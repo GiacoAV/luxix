@@ -1,7 +1,12 @@
-# HOWTO: work on the saved-photo (capture-path) bug
+# HOWTO: build and verify a capture-path patch
 
 A beginner's path from zero to a tested candidate fix. GX9 / MC282 only. You do not need a camera to start - and
 you should not use one until a fix passes the offline check.
+
+> **Note:** this HOWTO was written for the saved-photo bug, which is **fixed in 0.1.3**. It stays as the worked
+> walk-through of the method - toolchain, target, candidate fix, offline check, PR - because that method is the
+> same for any patch. For what is open now (the live-view geometry / display bugs), see the
+> [issue tracker](https://github.com/hoangphi01/novax9/issues).
 
 ## 0. Read the safety line first
 

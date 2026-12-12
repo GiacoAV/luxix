@@ -195,6 +195,13 @@ encode" shape we need on GX9 - study how GX80 does it, then find the GX9 capture
   See the dedicated section just below. **Needs an AF lens** - the maintainer only has a manual-focus lens.
 - **AF frame / focus peaking drawing over the on-screen menu** - the native AF overlay sits on a display layer the
   menu does not yet suppress. Lower-risk, display-side.
+- **Live view corrupts (white bars / banding) behind the film menu** - help-wanted issue
+  [#7](https://github.com/hoangphi01/novax9/issues/7). Per testing it appears *every* time the menu is open, creeps
+  in ~2s after opening, clears on close, on both the rear screen and the EVF. Likely the **same stale live-view
+  geometry root** as the AF half-press stretch - a pitch/resolution the firmware re-latches at menu-open and our
+  overlay then paints with a stale value. A menu-open *freeze* with some Olympus zooms (reported on
+  [#5](https://github.com/hoangphi01/novax9/issues/5)) probably shares it. Fix direction: re-latch plane geometry
+  when it changes instead of caching it once.
 
 ### The AF half-press stretch (needs an AF lens - story level)
 

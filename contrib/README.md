@@ -1,8 +1,11 @@
 # contrib/ - community reverse-engineering & patches
 
 A home for work the community shares back: reverse-engineering notes, disassembly, proof-of-concept patches,
-test results, and tools around the open problems (above all the saved-photo / capture-path bug - see
-[../docs/DEVELOPER.md](../docs/DEVELOPER.md#where-to-start-the-saved-photo-capture-path-bug---help-wanted)).
+test results, and tools around the open problems. The current open work is the live-view **geometry / display**
+bugs (the autofocus half-press stretch and the menu corruption/freeze) - see the
+[issue tracker](https://github.com/hoangphi01/novax9/issues). The solved saved-photo / capture-path bug stays a
+good worked example of the method - see the "Where to start" map in
+[../docs/DEVELOPER.md](../docs/DEVELOPER.md).
 
 ## How to contribute code here
 

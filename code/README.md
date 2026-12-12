@@ -1,7 +1,13 @@
 # NOVAX9 capture-path workspace (`code/`)
 
-A small, buildable starting point for the **one open bug** we most want help with: saved JPEGs do not carry the
-film look (live view does). GX9 / GX7 Mark III (**model MC282**) only.
+A small, buildable starting point for working on the NOVAX9 colour / capture path. GX9 / GX7 Mark III
+(**model MC282**) only.
+
+> **Status:** the saved-photo bug this skeleton was first built around - saved JPEGs not carrying the film look -
+> is **fixed in 0.1.3**. The skeleton stays here as the worked reference for *how* to build and verify a
+> capture-path patch (toolchain, preimage guard, offline check); the method is the same for any patch. The
+> **current** open work is the live-view **geometry / display** bugs (the autofocus half-press stretch and the
+> menu corruption/freeze) - see the [issue tracker](https://github.com/hoangphi01/novax9/issues).
 
 This is **not** the full NOVAX9 firmware. It is an empty skeleton - the *shape* of a capture-path patch - so a
 new contributor can get a toolchain working, understand the target, try a candidate fix, and verify it offline
@@ -37,9 +43,10 @@ Read [`../docs/IMPORTANT_NOTICE.md`](../docs/IMPORTANT_NOTICE.md). Develop and v
 (`sim_check.py`); the maintainer does, because the symptom is hard to reproduce by hand. NOVAX9 is an unofficial,
 GX9-only community project, not affiliated with Panasonic, with no warranty.
 
-## The bug, in one line
+## The capture-path bug, in one line (solved in 0.1.3 - kept as the worked example)
 
-Live view is graded; the stills/encode path is never routed through the colour engine, and the committer only
-re-uploads the LUT when a change-detection signature at `request+0xb70` differs. Mirror the live grade onto the
-capture path **and** make that signature change on a film switch. The full map and everything we have already
-tried (and why it failed) is in [`../docs/DEVELOPER.md`](../docs/DEVELOPER.md) "Where to start".
+Live view is graded; the stills/encode path was never routed through the colour engine, and the committer only
+re-uploads the LUT when a change-detection signature at `request+0xb70` differs. The fix mirrors the live grade
+onto the capture path **and** makes that signature change on a film switch. The full map and everything that was
+tried (and why each attempt failed) is in [`../docs/DEVELOPER.md`](../docs/DEVELOPER.md) "Where to start" - a good
+model for attacking the next bug the same way.

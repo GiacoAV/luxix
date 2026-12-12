@@ -51,7 +51,7 @@
       <nav class="nav-right" id="nav">
         <a class="nav-link" href="../get-started.html" data-i="nav-start">Get Started</a>
         <a class="nav-link" href="../install.html" data-i="nav-install">Install</a>
-        <a class="nav-link" href="../documentation.html" data-i="nav-docs">Documentation</a>
+        <a class="nav-link" href="contribute.html" data-i="nav-contribute">Contribute</a>
         <a class="nav-link" href="../faq.html" data-i="nav-faq">FAQ</a>
         <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
@@ -124,7 +124,7 @@
             <div class="ic"><i data-lucide="package"></i></div>
             <h3><a href="https://github.com/hoangphi01/novax9/tree/main/code" target="_blank" rel="noopener" data-i="ct-k1t">code/ - starter kit</a></h3>
             <p data-i="ct-k1p">A small, buildable skeleton: get an ARM toolchain working, build the empty payload, write a candidate fix behind a preimage guard, and verify it offline with a pure-Python check. Read HOWTO.md first.</p>
-            <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/code/HOWTO.md" target="_blank" rel="noopener" data-i="ct-k1l">Open HOWTO.md</a>
+            <div style="margin-top:16px"><a class="button primary" href="https://github.com/hoangphi01/novax9/blob/main/code/HOWTO.md" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span data-i="ct-k1l">Open HOWTO.md</span></a></div>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="map"></i></div>
@@ -155,29 +155,33 @@
 
         <div class="prose" style="margin-top:44px">
           <h2 data-i="ct-h3">Safety and what stays private</h2>
-          <p data-i="ct-p3">The project opens up in stages, for safety. The colour / capture-path reverse-engineering and the loader map are public because testers already disassemble the shipped binaries - sharing them helps and enables nothing dangerous on its own.</p>
+          <p data-i="ct-p3">The project opens up in stages for one reason: safety - so nothing we publish can brick someone's camera. The colour / capture-path reverse-engineering and the loader map are public because testers already disassemble the shipped binaries, so sharing them helps and risks nothing on its own.</p>
 
           <div class="callout ok"><i data-lucide="shield-check"></i><p data-i="ct-safe-ok"><b>Develop offline first.</b> Verify every change with the offline check before you go near a camera - the maintainer does, because the symptoms are hard to reproduce by hand. Keep the preimage-guard habit so a wrong camera or region is a safe no-op, not a mis-patch.</p></div>
 
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="ct-safe-warn"><b>Recover your own key material.</b> Cameras differ, so the safe path is to recover your own key from your own GX9 - a key lifted from another unit is the wrong one to trust on yours. Never post a key, or ask for one, in an issue or a pull request.</p></div>
 
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="ct-safe-danger"><b>These stay private.</b> The content key, the firmware-signing key, and the full loader/payload source (plus the simulator and build tools) are not public. Do not post them, ask for them, or try to reconstruct them - and never post an unverified flash or recovery procedure, which can brick a camera.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="ct-safe-danger"><b>These stay private - to keep cameras safe.</b> The flash and boot internals, the content key and the firmware-signing key are held back for one reason: a wrong flash, or the wrong key, can permanently brick a camera - yours or someone else's. The full loader/payload source, the simulator and the build tools stay private for the same reason. Please do not post them, ask for them, or try to reconstruct them, and never share an unverified flash or recovery procedure. None of us wants to be the reason another person's camera stops working.</p></div>
 
           <p data-i="ct-safe-read">For the authoritative line on what is public and what is not, read the safety rule and the important notice:</p>
-          <p>
-            <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener" data-i="ct-safe-l1">SAFE_RULE.md</a>
-            &nbsp;&middot;&nbsp;
-            <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/docs/IMPORTANT_NOTICE.md" target="_blank" rel="noopener" data-i="ct-safe-l2">IMPORTANT_NOTICE.md</a>
-          </p>
+          <div class="cta">
+            <a class="button ghost" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener"><i data-lucide="shield-check"></i><span data-i="ct-safe-l1">SAFE_RULE.md</span></a>
+            <a class="button ghost" href="https://github.com/hoangphi01/novax9/blob/main/docs/IMPORTANT_NOTICE.md" target="_blank" rel="noopener"><i data-lucide="triangle-alert"></i><span data-i="ct-safe-l2">IMPORTANT_NOTICE.md</span></a>
+          </div>
 
           <h2 data-i="ct-h4">Opening a pull request</h2>
           <p data-i="ct-p4">Fork and branch from main, and keep each pull request focused on one thing. For site copy, change both the inline text and its paired entry in both languages so English and Vietnamese stay in sync. Reuse the existing styles instead of inventing new ones. Commit messages follow Conventional Commits, and docs are updated in the same change as the code. No emoji; keep everything GX9-only and honest.</p>
-          <p>
-            <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-i="ct-p4l">Read the full contributing guide</a>
-          </p>
+          <div class="cta">
+            <a class="button primary" href="https://github.com/hoangphi01/novax9/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span data-i="ct-p4l">Read the full contributing guide</span></a>
+          </div>
 
           <h2 data-i="ct-h5">Licence</h2>
           <p data-i="ct-p5">NOVAX9 is released under the MIT Licence with the Commons Clause: you may use, modify, share and port it freely, but you may not sell the software itself. By contributing, you agree your contribution ships under the same licence. NOVAX9 is an unofficial community project, GX9 only, not affiliated with or endorsed by Panasonic, with no warranty.</p>
+
+          <div class="cta" style="margin-top:40px">
+            <a class="button ghost" href="limitations.html"><i data-lucide="clipboard-list"></i><span data-i="nav-limits">Limitations</span></a>
+            <a class="button ghost" href="../changelog.html"><i data-lucide="history"></i><span data-i="nav-changelog">Changelog</span></a>
+          </div>
         </div>
 
       </div>
@@ -244,10 +248,10 @@
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 is a port of NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.",
         "ct-h3":"Safety and what stays private",
-        "ct-p3":"The project opens up in stages, for safety. The colour / capture-path reverse-engineering and the loader map are public because testers already disassemble the shipped binaries - sharing them helps and enables nothing dangerous on its own.",
+        "ct-p3":"The project opens up in stages for one reason: safety - so nothing we publish can brick someone's camera. The colour / capture-path reverse-engineering and the loader map are public because testers already disassemble the shipped binaries, so sharing them helps and risks nothing on its own.",
         "ct-safe-ok":"<b>Develop offline first.</b> Verify every change with the offline check before you go near a camera - the maintainer does, because the symptoms are hard to reproduce by hand. Keep the preimage-guard habit so a wrong camera or region is a safe no-op, not a mis-patch.",
         "ct-safe-warn":"<b>Recover your own key material.</b> Cameras differ, so the safe path is to recover your own key from your own GX9 - a key lifted from another unit is the wrong one to trust on yours. Never post a key, or ask for one, in an issue or a pull request.",
-        "ct-safe-danger":"<b>These stay private.</b> The content key, the firmware-signing key, and the full loader/payload source (plus the simulator and build tools) are not public. Do not post them, ask for them, or try to reconstruct them - and never post an unverified flash or recovery procedure, which can brick a camera.",
+        "ct-safe-danger":"<b>These stay private - to keep cameras safe.</b> The flash and boot internals, the content key and the firmware-signing key are held back for one reason: a wrong flash, or the wrong key, can permanently brick a camera - yours or someone else's. The full loader/payload source, the simulator and the build tools stay private for the same reason. Please do not post them, ask for them, or try to reconstruct them, and never share an unverified flash or recovery procedure. None of us wants to be the reason another person's camera stops working.",
         "ct-safe-read":"For the authoritative line on what is public and what is not, read the safety rule and the important notice:",
         "ct-safe-l1":"SAFE_RULE.md",
         "ct-safe-l2":"IMPORTANT_NOTICE.md",
@@ -294,10 +298,10 @@
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 là bản port của NOVA cho GX80. Bản upstream tô màu cả live view lẫn ảnh lưu - nghiên cứu nó là manh mối tốt nhất để tìm các điểm tương ứng trên GX9.",
         "ct-h3":"An toàn và những gì giữ riêng",
-        "ct-p3":"Dự án mở dần theo từng giai đoạn, vì an toàn. Phần dịch ngược màu / đường capture và bản đồ loader là công khai vì người thử đã disassembly các binary phát hành - chia sẻ chúng có ích và tự thân không tạo ra nguy hiểm.",
+        "ct-p3":"Dự án mở dần theo từng giai đoạn vì một lý do: an toàn - để không có thứ gì ta công bố có thể làm hỏng máy của ai đó. Phần dịch ngược màu / đường capture và bản đồ loader là công khai vì người thử đã disassembly các binary phát hành, nên chia sẻ chúng có ích và tự thân không gây rủi ro.",
         "ct-safe-ok":"<b>Phát triển offline trước.</b> Kiểm tra mọi thay đổi bằng bước kiểm tra offline trước khi lại gần máy ảnh - người bảo trì cũng làm vậy, vì triệu chứng rất khó tái hiện bằng tay. Giữ thói quen preimage-guard để sai máy hay sai region là một no-op an toàn, không phải một bản vá sai chỗ.",
         "ct-safe-warn":"<b>Tự khôi phục key của bạn.</b> Máy khác nhau, nên cách an toàn là khôi phục key từ chính chiếc GX9 của bạn - một key lấy từ máy khác là sai để tin dùng trên máy bạn. Đừng bao giờ đăng key, hay xin key, trong issue hoặc pull request.",
-        "ct-safe-danger":"<b>Những thứ này giữ riêng.</b> Content key, firmware-signing key, và toàn bộ source loader/payload (cùng simulator và công cụ build) không công khai. Đừng đăng, đừng xin, đừng cố dựng lại chúng - và đừng bao giờ đăng một quy trình flash hay khôi phục chưa được kiểm chứng, nó có thể làm hỏng máy.",
+        "ct-safe-danger":"<b>Những thứ này giữ riêng - để máy ảnh được an toàn.</b> Phần internals flash/boot, content key và firmware-signing key được giữ lại vì một lý do: flash sai, hoặc sai key, có thể làm hỏng vĩnh viễn một chiếc máy - của bạn hoặc của người khác. Toàn bộ source loader/payload, simulator và công cụ build cũng giữ riêng vì lý do đó. Xin đừng đăng, đừng xin, đừng cố dựng lại chúng, và đừng bao giờ chia sẻ một quy trình flash hay khôi phục chưa kiểm chứng. Không ai trong chúng ta muốn là nguyên nhân khiến máy của người khác hỏng.",
         "ct-safe-read":"Để biết ranh giới chính thức giữa cái gì công khai và cái gì không, đọc quy tắc an toàn và thông báo quan trọng:",
         "ct-safe-l1":"SAFE_RULE.md",
         "ct-safe-l2":"IMPORTANT_NOTICE.md",

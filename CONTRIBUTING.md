@@ -12,12 +12,14 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 - **Hardware testing and reports** - install on your own GX9, tell us what worked, and share recovery experiences.
 - **Film suggestions** - film stocks or looks to add to the library.
 - **Bug reports and FAQ additions.**
-- **Colour / capture-path reverse-engineering** on the saved-photo bug (fixed in 0.1.3). We have published the mapped
-  develop/capture pipeline addresses, what we have tried and why each attempt failed, and the on-camera
-  diagnostic - see the "Where to start" map in [DEVELOPER.md](docs/DEVELOPER.md) and the `help-wanted` issue.
-  A buildable starting skeleton (empty hook, preimage guard, offline check) is in [`code/`](code/) - read
-  [`code/HOWTO.md`](code/HOWTO.md). Disassembly notes, a better model of the capture path, or a candidate fix
-  are all welcome here.
+- **Reverse-engineering** on the open bugs. The current open work is the live-view **geometry / display** bugs -
+  the autofocus half-press stretch and the menu corruption/freeze (both look like a plane geometry value latched
+  once and going stale) - tracked on the [issue tracker](https://github.com/hoangphi01/novax9/issues).
+  Disassembly notes, a better model of the display/capture path, or a candidate fix are all welcome. The
+  saved-photo / capture-path bug is **fixed in 0.1.3**, but its published map (the develop/capture addresses, what
+  was tried and why each attempt failed) and the buildable skeleton (empty hook, preimage guard, offline check) in
+  [`code/`](code/) stay as the worked example of the method - read [`code/HOWTO.md`](code/HOWTO.md). See the
+  "Where to start" map in [DEVELOPER.md](docs/DEVELOPER.md).
 
 The project opens up in *stages*, for safety (see docs/IMPORTANT_NOTICE.md). The colour / capture-path RE and the
 install/boot loader *map* (DEVELOPER.md "How NOVAX9 loads") are open now because testers are already disassembling
