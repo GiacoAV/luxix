@@ -6,6 +6,9 @@
 # not produce a working NOVAX9 payload (the film engine and the loader are not here, by design - safety).
 set -euo pipefail
 
+# Run from this script's own directory, so it works no matter where it is called from.
+cd "$(dirname "$0")"
+
 CC="${CC:-arm-none-eabi-gcc}"
 OBJCOPY="${OBJCOPY:-arm-none-eabi-objcopy}"
 OUT="${OUT:-out}"
@@ -25,4 +28,4 @@ echo "[build] $CC $(${CC} -dumpversion 2>/dev/null || echo '?')"
 "$OBJCOPY" -O binary "$OUT/skeleton.elf" "$OUT/skeleton.bin"
 
 echo "[build] wrote $OUT/skeleton.elf and $OUT/skeleton.bin"
-echo "[build] next: edit hook_skeleton.c, then verify offline with  python3 sim_check.py"
+echo "[build] next: edit payload/hook_skeleton.c, then verify offline with  python3 emu/sim_check.py"

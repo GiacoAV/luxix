@@ -13,7 +13,7 @@ you should not use one until a fix passes the offline check.
 - [`../docs/IMPORTANT_NOTICE.md`](../docs/IMPORTANT_NOTICE.md) - what can go wrong and how to recover.
 - [`../docs/SAFE_RULE.md`](../docs/SAFE_RULE.md) section 2 - what is public (the colour/capture-path RE) and what
   stays private (the key, the flash/boot internals, the full source). Never ask for or post the private parts.
-- The hard "never do this" list is at the bottom of [`gx9_public.h`](gx9_public.h). It is written from our own
+- The hard "never do this" list is at the bottom of [`payload/gx9_public.h`](payload/gx9_public.h). It is written from our own
   failed builds. Breaking one corrupts JPEGs, floods re-develops, or risks the camera.
 
 ## 1. Get a toolchain
@@ -28,10 +28,10 @@ You need an ARM bare-metal compiler. On most systems:
 
 ```
 cd code
-./build.sh
+./payload/build.sh
 ```
 
-This should produce `out/skeleton.elf` and `out/skeleton.bin`. It builds the *empty* skeleton on purpose - if
+This should produce `payload/out/skeleton.elf` and `payload/out/skeleton.bin`. It builds the *empty* skeleton on purpose - if
 this compiles, your toolchain is good. It is not a working NOVAX9 payload (the film engine and the loader are
 not here, by design).
 
@@ -52,9 +52,9 @@ bumps a monotonic serial into that signature. Studying that is the best lead for
 
 ## 4. Write a candidate fix
 
-- Put your logic in `cap_hook()` in [`hook_skeleton.c`](hook_skeleton.c). Keep it short and non-blocking -
+- Put your logic in `cap_hook()` in [`payload/hook_skeleton.c`](payload/hook_skeleton.c). Keep it short and non-blocking -
   capture-path code can run per frame.
-- Mirror the same logic in `candidate_signature()` in [`sim_check.py`](sim_check.py) so you can test it offline.
+- Mirror the same logic in `candidate_signature()` in [`emu/sim_check.py`](emu/sim_check.py) so you can test it offline.
 - Choose a **cold call site** to trampoline (never a hot per-frame body, never the flash hook). Record the exact
   bytes there from *your own* disassembly and put them in `PREIMAGE`/`PATCH`/`PATCH_SITE`. The install refuses
   unless the bytes match - that is the point.
@@ -62,7 +62,7 @@ bumps a monotonic serial into that signature. Studying that is the best lead for
 ## 5. Verify offline (do this before any camera)
 
 ```
-python3 sim_check.py
+python3 emu/sim_check.py
 ```
 
 Unedited, it **fails** on purpose (the default signature is constant - the bug). Make `candidate_signature()`

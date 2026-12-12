@@ -15,14 +15,19 @@ the way the maintainer does. The project opens up in stages; this is the public 
 
 ## What is here
 
-| File | What it is |
-|---|---|
-| `HOWTO.md` | Start here. Step-by-step: toolchain, build, the target, writing a fix, testing offline, sending a PR. |
-| `gx9_public.h` | The published capture/develop-path addresses + the hard safety line. Convenience copy of the `docs/DEVELOPER.md` map (which is authoritative). |
-| `preimage.h` | The one safety habit: verify the bytes before you patch them. Refuse on mismatch. |
-| `hook_skeleton.c` | A freestanding ARMv7 payload stub with an empty `cap_hook` body and a preimage-guarded install. Fill in the TODO. |
-| `sim_check.py` | Pure-Python offline check of the freeze invariant (a film switch must change the signature). No dependencies. |
-| `build.sh`, `payload.ld` | Build the empty skeleton into a `.bin` with an ARM bare-metal toolchain, to confirm your setup. |
+Laid out like the real workspace: `payload/` holds the source you build, `emu/` holds the offline check.
+
+```
+code/
+  HOWTO.md              Start here. Toolchain -> build -> target -> fix -> offline check -> PR.
+  payload/              The ARMv7 payload you compile.
+    hook_skeleton.c       Freestanding stub: an empty cap_hook body + a preimage-guarded install. Fill in the TODO.
+    gx9_public.h          Published capture/develop-path addresses + the hard safety line (copy of the docs/DEVELOPER.md map, which is authoritative).
+    preimage.h            The one safety habit: verify the bytes before you patch them. Refuse on mismatch.
+    build.sh, payload.ld  Build the empty skeleton into a .bin with an ARM bare-metal toolchain, to confirm your setup.
+  emu/
+    sim_check.py          Pure-Python offline check of the freeze invariant (a film switch must change the signature). No dependencies.
+```
 
 ## What is NOT here (and must not be added)
 
@@ -40,7 +45,7 @@ above to this folder.
 ## Before you touch a camera
 
 Read [`../docs/IMPORTANT_NOTICE.md`](../docs/IMPORTANT_NOTICE.md). Develop and verify **offline first**
-(`sim_check.py`); the maintainer does, because the symptom is hard to reproduce by hand. NOVAX9 is an unofficial,
+(`emu/sim_check.py`); the maintainer does, because the symptom is hard to reproduce by hand. NOVAX9 is an unofficial,
 GX9-only community project, not affiliated with Panasonic, with no warranty.
 
 ## The capture-path bug, in one line (solved in 0.1.3 - kept as the worked example)
