@@ -15,7 +15,8 @@ the way the maintainer does. The project opens up in stages; this is the public 
 
 ## What is here
 
-Laid out like the real workspace: `payload/` holds the source you build, `emu/` holds the offline check.
+Laid out like the real workspace: `payload/` holds the source you build, `emu/` holds the offline invariant check,
+and `verify/` holds a key-free flash-safety check anyone can run on a firmware image.
 
 ```
 code/
@@ -27,6 +28,9 @@ code/
     build.sh, payload.ld  Build the empty skeleton into a .bin with an ARM bare-metal toolchain, to confirm your setup.
   emu/
     sim_check.py          Pure-Python offline check of the freeze invariant (a film switch must change the signature). No dependencies.
+  verify/
+    verify_flash_safety.py  Key-free: checks a GX9__V15.bin changes ONLY the allowed partitions and every locked one (bootloaders, EEPROM calibration, storage) is byte-identical to Panasonic stock.
+    stock_partitions.json   SHA-256 of each stock partition's ENCRYPTED bytes (no content key used or needed).
 ```
 
 ## What is NOT here (and must not be added)

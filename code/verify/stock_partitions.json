@@ -1,0 +1,227 @@
+{
+  "model": "MC282",
+  "note": "SHA-256 of each partition's ENCRYPTED bytes in the Panasonic stock GX9__V15 firmware (fw 1.5). No content key is used or needed. 'locked' partitions must never change in a NOVAX9 build.",
+  "allowed_diff": [
+    "program",
+    "eep_fix"
+  ],
+  "count": 36,
+  "partitions": [
+    {
+      "name": "loader1",
+      "size": 4096,
+      "sha256": "01c8da47f05121999b230f4cb2aa62d4a42d848b3f0709c8c2dbce1938154bbf",
+      "locked": true
+    },
+    {
+      "name": "loader2",
+      "size": 32768,
+      "sha256": "5300fee80ad32ea693884942ccf52e68573ed4e513e842cf4442ae0bb96b06b6",
+      "locked": true
+    },
+    {
+      "name": "loader3",
+      "size": 40960,
+      "sha256": "18af2f0ce805930140bc9826788f272ca161acabd62827de92381e4f636d7681",
+      "locked": true
+    },
+    {
+      "name": "program",
+      "size": 9895936,
+      "sha256": "6bdcae6cf2bdd4b05e200b299f7fb08e3736973062284865c5b0e7d35722c3f3",
+      "locked": false
+    },
+    {
+      "name": "storage",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "locked": true
+    },
+    {
+      "name": "postboot1",
+      "size": 4456448,
+      "sha256": "2cd60ed701ce43907365db568325dfec844999a61bebeb4ba813c6039c2cb12e",
+      "locked": true
+    },
+    {
+      "name": "postboot2",
+      "size": 7602176,
+      "sha256": "c7c7b768b1fb0f1440dd48cc4a639adb08f7ace75adc86c63798dc45ed2a2a85",
+      "locked": true
+    },
+    {
+      "name": "postboot3",
+      "size": 131072,
+      "sha256": "3229ab9832a0de6ed8128bdbfb610eaafaf14ae12cd95f3de96dbb112b863dcc",
+      "locked": true
+    },
+    {
+      "name": "postboot4",
+      "size": 131072,
+      "sha256": "9ca0d1c154f9f6c5f093086d81f1f94688e06c84bb22aa111d077111f2f3acff",
+      "locked": true
+    },
+    {
+      "name": "postboot5",
+      "size": 1835008,
+      "sha256": "299fe461a36a289a77c7e2708e982d1f18961cc3564c81e2462c90a83f895e3d",
+      "locked": true
+    },
+    {
+      "name": "dram_sleep",
+      "size": 6144,
+      "sha256": "0c5419d89bec217fb30ec25520af8a267193df3f47ac11b6b04b4519677b8a5c",
+      "locked": true
+    },
+    {
+      "name": "eep_ow_a",
+      "size": 131072,
+      "sha256": "efeeb012b7f50349705e3bc7148824bc714071b4bd0a7977677a2895a83280e6",
+      "locked": true
+    },
+    {
+      "name": "eep_ow_b",
+      "size": 131072,
+      "sha256": "2c0b12009fc0f2edb8fb7dc2619636f76aa7798e8fb22ef2fa142da29f451adb",
+      "locked": true
+    },
+    {
+      "name": "eep_adj",
+      "size": 131072,
+      "sha256": "be71cbee749e24b6804b8b72827b6321655d2285b008f9d9b7eb4fe7f9cb6068",
+      "locked": true
+    },
+    {
+      "name": "eep_fix",
+      "size": 131072,
+      "sha256": "be2d2a9b9ed44b3a79b122644465270251b1fb249bf75ff55b81bfb58f8570cf",
+      "locked": false
+    },
+    {
+      "name": "history",
+      "size": 262144,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+      "locked": true
+    },
+    {
+      "name": "music",
+      "size": 3538944,
+      "sha256": "c0425aa3672ed8b23eb674d5f6c4ffa37ef6333c8e89107f460c13853c1ed1a9",
+      "locked": true
+    },
+    {
+      "name": "osdover",
+      "size": 8781824,
+      "sha256": "916cac31293883d9516cb9c8efa4a6c9beb3123c49a5c5c09b772c7b950988f9",
+      "locked": true
+    },
+    {
+      "name": "osddata",
+      "size": 9699328,
+      "sha256": "0a882b782d32633ace47aed46f5566ab688c930f2033d5ae09d95e495f342348",
+      "locked": true
+    },
+    {
+      "name": "fileinfo",
+      "size": 917504,
+      "sha256": "03cdeacb6a286652f8b3a2e4a6d6a3f81d4952762eb12b1659338722c7ab4a5b",
+      "locked": true
+    },
+    {
+      "name": "ninsho_db",
+      "size": 655360,
+      "sha256": "ff6335069b6e140eb47149d847aea80bf7e2b06bd80ae9708aa382efb3ae21ee",
+      "locked": true
+    },
+    {
+      "name": "koutei_kao",
+      "size": 114688,
+      "sha256": "f8f52d6ef59eb6445ae402378ea4a4f0f4ab16fe7f80d5d96f12822528cf480e",
+      "locked": true
+    },
+    {
+      "name": "avchd_info",
+      "size": 16384,
+      "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+      "locked": true
+    },
+    {
+      "name": "eep_net_a",
+      "size": 131072,
+      "sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "locked": true
+    },
+    {
+      "name": "eep_net_b",
+      "size": 131072,
+      "sha256": "b5a41c3758763bbec72769fab4a2533bf2db0b6312d93d25a695f9e4b9e02260",
+      "locked": true
+    },
+    {
+      "name": "wifi_info",
+      "size": 131072,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+      "locked": true
+    },
+    {
+      "name": "nfc_info",
+      "size": 131072,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+      "locked": true
+    },
+    {
+      "name": "zboot",
+      "size": 2048,
+      "sha256": "0cf37b5226b9189747a188f7cdbed44b0de74acf4d9608570d531f27f9ed8a8b",
+      "locked": true
+    },
+    {
+      "name": "dtb",
+      "size": 4096,
+      "sha256": "ff1731e5fb87e7bc02be44fc2e6d876d8296bfd6b3d235d45c1422f003704b69",
+      "locked": true
+    },
+    {
+      "name": "zimage",
+      "size": 2621440,
+      "sha256": "8d143897f44cb63d98f1a25d4db165339d4c467d77e8fe7c8426c6d7b40ec24d",
+      "locked": true
+    },
+    {
+      "name": "rootfs1",
+      "size": 4194304,
+      "sha256": "cadc0381dc914023d0a8af350b36524d0a999e4305502cdf8f773527dcbe2340",
+      "locked": true
+    },
+    {
+      "name": "rootfs2",
+      "size": 12582912,
+      "sha256": "8a8f68ac06e576a703628ca70cfd15ea655e63841dbb3b0c8b3a44f5baaa3ad9",
+      "locked": true
+    },
+    {
+      "name": "apu_boot",
+      "size": 262144,
+      "sha256": "19adf7a00e661a97853fc9cb9e535125bee3fd0ac876e000130e63bc3c8642ca",
+      "locked": true
+    },
+    {
+      "name": "apu_inst",
+      "size": 11264,
+      "sha256": "244ad2249a5238a9d88e0b2833127cfc3e74ed308dd139b5bc234f7b6e3886fb",
+      "locked": true
+    },
+    {
+      "name": "usbcharge",
+      "size": 131072,
+      "sha256": "c7b064d8f8e77304e04ad1b3e1b1ae2f32d6bec1202582a4a2055f40be8e003e",
+      "locked": true
+    },
+    {
+      "name": "focus_selec",
+      "size": 33554432,
+      "sha256": "598a21ea5ccd623c7b4d2f3190e4a35fa57aaec23a3e6520721d9c1f517c5a6f",
+      "locked": true
+    }
+  ]
+}
