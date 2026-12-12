@@ -33,9 +33,21 @@ The six pages above are published and must never move (their URLs are shared). A
 `pages/` instead, so the root stays clean and nothing breaks. See `pages/README.md`.
 | File | What it is |
 |---|---|
+| `pages/limitations.html` | Limitations & known issues - what is reported, by whom, the status, and which version fixed it. |
+| `pages/safety.html` | Safety & anti-brick - reversible by design, minimal-diff builds, the key-free verifier, recovery that is never gated, offline testing. |
+| `pages/contribute.html` | Contribute - the ways to help and the "get-started package" of public toolkits (code/, DEVELOPER.md, contrib/, the tracker). |
 | `pages/_template.html` | Copy-me skeleton for a new subpage (nav/footer/i18n wired, `noindex` until done). |
 | `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
 | `pages/README.md` | How to add a page, path rules, and where blog vs private blueprint content goes. |
+
+## Contributor toolkit (`code/`, `contrib/`)
+| File | What it is |
+|---|---|
+| `code/README.md` + `code/HOWTO.md` | The starter kit landing + the step-by-step method (toolchain -> build -> candidate fix -> offline check -> PR). |
+| `code/payload/` | The buildable ARMv7 payload skeleton: `hook_skeleton.c`, `gx9_public.h` (published addresses + safety line), `preimage.h`, `build.sh`, `payload.ld`. |
+| `code/emu/sim_check.py` | Pure-Python offline invariant check (the capture-path freeze). |
+| `code/verify/` | **Key-free flash-safety verifier**: `verify_flash_safety.py` + `stock_partitions.json` - checks a `GX9__V15.bin` only changes the allowed partitions and leaves every locked one byte-identical to Panasonic stock. No content key needed. |
+| `contrib/README.md` | Where the community shares work back: one folder per handle (`contrib/<handle>/`), PR into `main`. |
 
 ## Shared assets + config
 | File | What it is |
