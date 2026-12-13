@@ -119,6 +119,7 @@
   <script>
     /* ONE list of contributors (SSOT for this page). g = group key, w = short line on the wall, d = the longer credit. */
     var GROUPS = [
+      {k:'lead', ic:'hammer', en:'Maintainer', vi:'Người duy trì'},
       {k:'re', ic:'cpu', en:'Reverse-engineering', vi:'Dịch ngược (RE)'},
       {k:'test', ic:'camera', en:'Testing and reports', vi:'Thử nghiệm và báo lỗi'},
       {k:'looks', ic:'palette', en:'Film looks', vi:'Look phim'},
@@ -126,6 +127,10 @@
       {k:'base', ic:'history', en:'Foundations and references', vi:'Nền móng và tài liệu tham khảo'}
     ];
     var CONTRIB = [
+      {u:'hoangphi01', g:'lead',
+       w:['Maintainer, GX9 port','Người duy trì, port GX9'],
+       d:['The GX9 port and its reverse-engineering, the releases, and this site.',
+          'Port NOVA lên GX9 và phần dịch ngược, các bản phát hành, và trang web này.']},
       {u:'Muyky', g:'re',
        w:['Capture-path RE','RE đường chụp ảnh'],
        d:['Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer.',
