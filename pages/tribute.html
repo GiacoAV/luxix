@@ -69,6 +69,11 @@
         <div class="kicker"><i data-lucide="award"></i><span data-i="tb-kicker">Tribute</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="tb-title">The people behind NOVAX9</h1>
         <p class="lead" data-i="tb-lead">NOVAX9 is one maintainer and a community. Every name on this wall tested a build, filmed a bug, traced an address, shared an idea or built a look. Thank you.</p>
+        <div class="badges" style="margin:22px 0 0">
+          <span class="badge brand"><i data-lucide="heart-handshake"></i><b id="n-contrib">15</b> <span data-i="tb-b1">contributors</span></span>
+          <a class="badge" href="https://github.com/hoangphi01/novax9/issues?q=is%3Aissue" target="_blank" rel="noopener"><i data-lucide="bug"></i><b id="n-issues">11</b> <span data-i="tb-b2">issues</span></a>
+          <a class="badge" href="https://github.com/hoangphi01/novax9/commits/main" target="_blank" rel="noopener"><i data-lucide="git-branch"></i><b id="n-commits">136</b> <span data-i="tb-b3">commits</span></a>
+        </div>
       </div>
     </section>
 
@@ -195,6 +200,7 @@
         "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
         "tb-kicker":"Tribute", "tb-title":"The people behind NOVAX9",
         "tb-lead":"NOVAX9 is one maintainer and a community. Every name on this wall tested a build, filmed a bug, traced an address, shared an idea or built a look. Thank you.",
+        "tb-b1":"contributors", "tb-b2":"issues", "tb-b3":"commits",
         "tb-hint":"Hover to pause. Every name opens its GitHub profile.",
         "tb-h1":"Who did what", "tb-p1":"In no particular order inside each group. Credit for a specific fix also stays in the changelog and the issue where it happened.",
         "tb-join":"Missing from the wall, or want to join it? Every report, video, translation and look counts - start on the <a href='contribute.html'>Contribute</a> page, or tell us in an <a href='https://github.com/hoangphi01/novax9/issues' target='_blank' rel='noopener'>issue</a> if we forgot you."
@@ -205,6 +211,7 @@
         "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
         "tb-kicker":"Tri ân", "tb-title":"Những người làm nên NOVAX9",
         "tb-lead":"NOVAX9 là một người duy trì và cả một cộng đồng. Mỗi cái tên trên bức tường này đã test một bản build, quay lại một lỗi, lần ra một địa chỉ, góp một ý tưởng hay làm một look. Cảm ơn mọi người.",
+        "tb-b1":"người đóng góp", "tb-b2":"issue", "tb-b3":"commit",
         "tb-hint":"Rê chuột để dừng. Bấm vào tên để mở trang GitHub.",
         "tb-h1":"Ai đã làm gì", "tb-p1":"Trong mỗi nhóm không xếp thứ tự. Ghi công cho từng bản sửa cụ thể vẫn nằm trong changelog và issue tương ứng.",
         "tb-join":"Chưa thấy tên mình, hay muốn góp mặt? Mỗi báo lỗi, video, bản dịch và look đều đáng giá - bắt đầu ở trang <a href='contribute.html'>Đóng góp</a>, hoặc nhắn trong một <a href='https://github.com/hoangphi01/novax9/issues' target='_blank' rel='noopener'>issue</a> nếu chúng tôi lỡ quên bạn."
@@ -238,6 +245,21 @@
           }).join('') + '</ul>';
         groups.appendChild(card);
       });
+
+      // The badges: contributors = this list; issues + public-repo commits live from the GitHub API (fallback = the HTML numbers).
+      document.getElementById('n-contrib').textContent = CONTRIB.length;
+      if (window.fetch) {
+        fetch('https://api.github.com/search/issues?q=repo:hoangphi01/novax9+type:issue&per_page=1')
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){ if (j && typeof j.total_count === 'number') document.getElementById('n-issues').textContent = j.total_count; })
+          .catch(function(){});
+        fetch('https://api.github.com/repos/hoangphi01/novax9/commits?sha=main&per_page=1')
+          .then(function(r){
+            var m = r.ok && (r.headers.get('Link') || '').match(/[?&]page=(\d+)>; rel="last"/);
+            if (m) document.getElementById('n-commits').textContent = m[1];
+          })
+          .catch(function(){});
+      }
 
       // The drift: slow, bouncing, pausing on hover/focus or when off-screen. Reduced motion = the static wrap.
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
