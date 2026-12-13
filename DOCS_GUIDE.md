@@ -37,6 +37,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | `pages/safety.html` | Safety & anti-brick - reversible by design, minimal-diff builds, the key-free verifier, recovery that is never gated, offline testing. |
 | `pages/contribute.html` | Contribute - the ways to help and the "get-started package" of public toolkits (code/, DEVELOPER.md, contrib/, the tracker). |
 | `pages/_template.html` | Copy-me skeleton for a new subpage (nav/footer/i18n wired, `noindex` until done). |
+| `pages/tribute.html` | Tribute / Tri ân - the wall of everyone who helped (drifting name chips + "Who did what" cards). ONE list, `CONTRIB` in the page script, drives both: to credit someone, add one entry there (login, group, short wall line and longer credit, EN + VI). Linked from the Contribute page head ("Wall of thanks"). Reduced motion = a static wrap. |
 | `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
 | `pages/README.md` | How to add a page, path rules, and where blog vs private blueprint content goes. |
 
@@ -53,7 +54,7 @@ The six pages above are published and must never move (their URLs are shared). A
 ## Shared assets + config
 | File | What it is |
 |---|---|
-| `assets/css/site.css` | One stylesheet for every page (the design system). |
+| `assets/css/site.css` | One stylesheet for every page (the design system). The `.wall` / `.wall-chip` block is the Tribute wall only (pages/tribute.html); `ul.who` is the credit list inside a `.card`. Bump `?v=` on the pages that use a changed rule. |
 | `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. |
 | `assets/js/icons.js` | The Lucide icons the site uses, served locally (no CDN; same `lucide.createIcons()` API). Load it in `<head>` before `site.js`. A new `data-lucide` name must be added to this file first, or it will not render. |
 | `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. `shots/v020-*.png` are the 0.2.0 renders used on the home page and README: `v020-hero.png` (hero, FILMS shelf, 1080x720), `v020-film-grid.png` (FILMS shelf, COLOUR tab, 720x480), `v020-home.png` (HOME screen), `v020-bw-shelf.png` (B&W tab), `v020-evf.png` (FILMS shelf in the viewfinder, 1280x720). The older 0.1.x renders (`sim_menu.png`, `shots/film-*.png`) stay for old links. Community photos live in `demo/` with the photographer credited in the caption and linked to their original post (e.g. `demo/gx9-jimizhou-four-films.jpg`, @JimiZhou, consent in issue #2); strip EXIF/GPS first. Every image on the home page has a `.webp` sibling served through `<picture>` (renders lossless, photos q82); keep the PNG/JPG as the fallback and give every `<img>` its `width`/`height`. |
@@ -86,7 +87,9 @@ stale remains. Do not fix surfaces one at a time as people spot them.
 8. RE/disclosure facts: **docs/DEVELOPER.md**, **CONTRIBUTING.md**, **DOCS_GUIDE.md**, **docs/SAFE_RULE.md**,
    **docs/IMPORTANT_NOTICE.md** (do not delete a reference map - mark it "Fixed in x.y.z (kept as reference)").
 9. A release: the **GitHub Release** (assets + SHA256SUMS + notes) and the download links that point at a tag.
-10. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)
+10. A **new contributor** (a merged PR, a test result, a hardware report, an RE finding, a look): add one entry to
+    `CONTRIB` in **pages/tribute.html** (EN + VI), in the same change that credits them anywhere else.
+11. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)
     mentions remain.
 
 If you cannot update them all in one pass, the change is not done. A half-updated site is worse than an unchanged one.

@@ -284,3 +284,26 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
 .to-top svg{width:20px;height:20px}
 @media (max-width:480px){.to-top{bottom:16px;right:16px;width:42px;height:42px}}
+/* tribute wall (pages/tribute.html): contributor chips drifting slowly inside a card-styled box.
+   The script positions each .wall-chip with a transform; .wall.static (reduced motion / no JS) is a plain wrap. */
+.wall{position:relative;height:clamp(380px,58vh,560px);margin-top:28px;overflow:hidden;border:1px solid var(--line);
+  border-radius:var(--radius);background:radial-gradient(120% 90% at 50% 0%,var(--surface-2),var(--bg));box-shadow:var(--shadow)}
+.wall-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;
+  border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;
+  white-space:nowrap;box-shadow:var(--lift);will-change:transform;transition:border-color .15s,background .15s}
+.wall-chip:hover,.wall-chip:focus-visible{border-color:var(--brand);background:var(--surface-2);z-index:2;outline:none}
+.wall-chip img,.wall-chip .ini{width:38px;height:38px;border-radius:50%;flex:none;background:var(--surface-2)}
+.wall-chip .ini{display:none;align-items:center;justify-content:center;font-weight:700;color:var(--brand)}
+.wall-chip.noimg img{display:none}.wall-chip.noimg .ini{display:flex}
+.wall-chip span{display:flex;flex-direction:column;line-height:1.25}
+.wall-chip b{font-size:14.5px;font-weight:600}
+.wall-chip small{font-size:12px;color:var(--muted)}
+.wall-hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.wall.static{height:auto;display:flex;flex-wrap:wrap;gap:10px;padding:18px}
+.wall.static .wall-chip{position:static;transform:none!important}
+.card ul.who{list-style:none;margin:4px 0 0;padding:0}
+.card ul.who li{font-size:14.5px;color:var(--ink-2);padding:7px 0;border-top:1px solid var(--line)}
+.card ul.who li:first-child{border-top:0}
+.card ul.who a{color:var(--ink);font-weight:600;text-decoration:none}
+.card ul.who a:hover{color:var(--brand)}
+@media (max-width:480px){.wall{height:clamp(420px,70vh,560px)}.wall-chip small{display:none}}
