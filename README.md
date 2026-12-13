@@ -30,6 +30,13 @@ A short daily log of what's happening (updated as we go). Full history:
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
 [Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
 
+- **2026-12-13 (later) - three ways to help, no reverse-engineering needed.** A read-only tester build,
+  [0.2.0BATT](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0-batt), shows where the camera may keep its
+  battery level - photos with a full and a nearly empty battery finish the menu's battery icon
+  ([#11](https://github.com/hoangphi01/novax9/issues/11)). A restart test for saved photos is open on 0.2.0
+  ([#12](https://github.com/hoangphi01/novax9/issues/12)), and the autofocus stretch now looks independent of the film
+  look - retests on 0.2.0 help ([#5](https://github.com/hoangphi01/novax9/issues/5)). New on the page: saved-photo
+  results by @JimiZhou, and the third batch of [field notes](docs/IMPORTANT_NOTICE.md).
 - **2026-12-13 - [0.2.0 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0): a completely new
   interface.** The film menu is redesigned - hold DISP for a HOME screen with the active look, then a FILMS shelf of
   film-box flaps (brand, name, ISO) in six tabs, with the selected film's process and description at the bottom;
@@ -127,10 +134,11 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Viewfinder (EVF) view | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Bringing your eye to the viewfinder no longer loses the view (regression since 0.1.2) |
 | Freeze on autofocus half-press | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Tester-confirmed on 0.1.3FIXFREEZE; included in 0.2.0 |
 | Menu frozen under white stripes after a quick off/on ([#7](https://github.com/hoangphi01/novax9/issues/7)) | ![fix in 0.2.0 - please confirm](https://img.shields.io/badge/fix_in_0.2.0-please_confirm-c98a52?style=flat-square) | Should be fixed - NOVAX9 now closes the menu instead; please report if you still see stripes |
-| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help |
+| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, so retests on 0.2.0 help most |
+| Film look after a restart without changing film ([#12](https://github.com/hoangphi01/novax9/issues/12)) | ![under test](https://img.shields.io/badge/under_test-c98a52?style=flat-square) | Not confirmed as a bug - a review finding; the next release removes the risk either way. Results on 0.2.0 welcome |
 | Status-bar clock | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Real time |
 | Button input | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Hold DISP opens HOME; SET opens the film shelf; arrows browse; SET applies; Trash goes back / closes |
-| Battery in the status bar | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Reading wired; needs one on-camera step to finish |
+| Battery in the status bar ([#11](https://github.com/hoangphi01/novax9/issues/11)) | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | The icon is a placeholder for now. A read-only tester build (0.2.0BATT) is out - photos of its readout with a full and a nearly empty battery pin the byte |
 | Hide the AF frame + DISP overlays over the menu | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Cosmetic; the camera's focus-frame corners and DISP info (e.g. the level gauge) can show over the menu - only if it can be done safely |
 | User .cube LUTs (Real-Time LUT) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Load your own .cube files from the card |
 | Colour recipes (deep colour editor) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Per-colour hue/saturation + tone curve, tuned live and saved as your own recipe (not a copy of any one camera) |

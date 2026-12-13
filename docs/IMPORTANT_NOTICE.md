@@ -79,6 +79,23 @@ and other researchers without exposing the dangerous internals. More are added a
   suppressing or redrawing a native overlay (the AF frame, focus peaking, or the live-view layer behind a menu) safely
   takes care and timing. This is why some display fixes are deliberately slow: a careless change there risks the
   restart and IBIS hazard above.
+- **When the measuring tool fails, move the probe onto the card.** A value we needed (the battery level) required a
+  service-mode read at two charge levels, and service mode stopped entering reliably on the developer's camera. The same
+  reads work from the card build itself: a tester build that only *shows* the candidate values on screen needs no
+  service mode, no USB and no special tool, and anyone with two batteries can settle it with two photos.
+- **Learn a sibling camera's layout as a shape, not as addresses.** The GX9 shares a lot with the GX80, but its
+  addresses moved. What carried over was the *shape* of the data - which fields sit next to which (the clock, then the
+  card's free space, its cluster size, its state). Searching a memory dump for that pattern found the GX9 block at once;
+  copying the GX80 offsets would have pointed at zeros.
+- **One photo of on-screen values settles what reading the firmware only predicts.** Static reverse-engineering can
+  narrow a question to a few candidates but cannot always pick between them. Putting the candidates on screen in a
+  read-only tester build and asking for a photo decides it on real hardware in minutes, without writing anything.
+- **Run every check at release, not just the usual ones.** A test harness that nobody runs breaks silently. At one
+  release, an old check that was not in the habitual list turned out to have been broken for a long time; another caught a
+  problem the usual checks missed. Every release now runs the full set.
+- **A new memory read has to be modelled everywhere the code is tested.** When the build starts reading a new memory
+  region, every offline model that runs that code has to know about it - one model passed while another crashed on the
+  same read. And "this build only reads" should be a check that fails on any write, not a promise.
 
 ---
 

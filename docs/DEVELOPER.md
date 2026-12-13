@@ -74,6 +74,8 @@ in this map, and stays private: the content key, the firmware-signing key, and t
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
 | **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other ports. |
+| **Quick hardware tests (no RE)** | Three open asks anyone with a GX9 can do: photograph the 0.2.0BATT battery readout with a full and a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); the same-film restart test on 0.2.0 ([#12](https://github.com/hoangphi01/novax9/issues/12)); retest the autofocus stretch / menu freeze on 0.2.0 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). |
+| **Firmware RE: the status bar** | The menu clock is live; the **battery level** is still a placeholder. Two candidate addresses and a read-only tester build are out - see [The status bar: clock and battery](#the-status-bar-clock-and-battery-11) below. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
 
 ## Sharing your work - the `contrib/` folder
@@ -195,13 +197,38 @@ encode" shape we need on GX9 - study how GX80 does it, then find the GX9 capture
   See the dedicated section just below. **Needs an AF lens** - the maintainer only has a manual-focus lens.
 - **AF frame / focus peaking drawing over the on-screen menu** - the native AF overlay sits on a display layer the
   menu does not yet suppress. Lower-risk, display-side.
-- **Live view corrupts (white bars / banding) behind the film menu** - help-wanted issue
-  [#7](https://github.com/hoangphi01/novax9/issues/7). Per testing it appears *every* time the menu is open, creeps
-  in ~2s after opening, clears on close, on both the rear screen and the EVF. Likely the **same stale live-view
-  geometry root** as the AF half-press stretch - a pitch/resolution the firmware re-latches at menu-open and our
-  overlay then paints with a stale value. A menu-open *freeze* with some Olympus zooms (reported on
-  [#5](https://github.com/hoangphi01/novax9/issues/5)) probably shares it. Fix direction: re-latch plane geometry
-  when it changes instead of caching it once.
+- **Live view corrupts (white bars / banding) behind the film menu** - issue
+  [#7](https://github.com/hoangphi01/novax9/issues/7). Field testing tied it to switching the camera off with the film
+  menu open and straight back on. **0.2.0 ships a fix - please confirm on #7** if you still see stripes. A menu-open
+  *freeze* with some Olympus zooms ([#9](https://github.com/hoangphi01/novax9/issues/9)) is a separate open issue.
+
+### The status bar: clock and battery (#11)
+
+The NOVAX9 menu header shows a clock and a battery icon. All addresses are runtime addresses for **firmware 1.5**.
+
+- **Clock - live since 0.1.x (confirmed on hardware).** A broken-down date/time struct at **`0x05ec662c`**:
+  `+0x00 u16 year`, `+0x02 u8 month`, `+0x03 u8 day`, `+0x04 u8 hour` (0-23), `+0x05 u8 min`, `+0x06 u8 sec` -
+  plain binary, not BCD. The menu reads `+4` / `+5` with plain loads. Found by matching the wall clock in a RAM dump;
+  the same layout as the GX80's clock struct.
+- **Battery - still a placeholder.** Two leads, found by following the GX80 build first:
+  1. *Remote-liveview battery state (store certain from code).* The Wi-Fi remote-liveview message handler (switch at
+     `0x053cdb36`) does `ldr r4,=0x089b4dcc ; str r0,[r4,#0x5c]` at `0x053cdbd4` and then prints
+     `"gWlvBattState=%d"`; the next case stores `[0x089b4dcc+0x60]` and prints `"gWlvRemain=%d"`. So
+     `gWlvBattState` = u32 at **`0x089b4e28`**, `gWlvRemain` = u32 at **`0x089b4e2c`**. GX80 encoding: `1` = 3 bars,
+     `2` = 2, `3` = 1, `4` = empty, `5`/`6` = shutting down. Open: is it updated with Wi-Fi off?
+  2. *UI-state block (GX80 layout).* Next to the clock sits the card block: free clusters u32 at `0x05ec6968`,
+     cluster size 8 bytes after it, card state at `0x05ec6952` (the program loads exactly this address at
+     `0x041b25d4`). The GX80 keeps its battery byte at free-clusters minus `0x2c`; on the GX9 that byte
+     (`0x05ec693c`) reads 0, so the copy has moved. Candidates that read 1 at full charge: `0x05ec6938`, `0x05ec6940`,
+     `0x05ec6944`, `0x05ec6945`, `0x05ec694a`, `0x05ec6958`.
+- **The tester build.** [0.2.0BATT](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0-batt) adds a read-only
+  **BATTTEST** panel to the menu. Rows `W4E20` / `W4E30` dump `0x089b4e20..0x089b4e3f` and rows `U6900`...`U6960` dump
+  `0x05ec6900..0x05ec696f`, 16 bytes per row in **memory order** (each group of 8 hex digits = 4 consecutive bytes,
+  not a little-endian word). So `gWlvBattState` is the third group of row `W4E20`. The byte that steps with the
+  camera's own battery bars between a full and a nearly empty battery is the answer.
+- **How to help.** Photograph the panel at two charge levels and post on [#11](https://github.com/hoangphi01/novax9/issues/11). If you have a disassembly, the
+  shortest path is probably the camera's own battery indicator: find the routine that draws it and the byte it reads.
+  Read-only: never write these addresses.
 
 ### The AF half-press stretch (needs an AF lens - story level)
 
@@ -209,9 +236,13 @@ This one is written at story level on purpose: unlike the saved-photo bug, we do
 it, because the maintainer develops against a simulator and a manual-focus lens and cannot reproduce it. If you have
 a GX9 **and an autofocus lens**, you can move this forward in a way we currently can't.
 
-- **Symptom.** With a film applied, half-pressing the shutter to autofocus makes the live-view image briefly stretch
-  / flicker; the colour stays correct. Per @hxhc's testing it happens with any LUT, with peaking on or off, and with
-  no clear AFS vs AFC difference - so it is a display-timing glitch, not a focus failure.
+- **Symptom.** Half-pressing the shutter to autofocus makes the live-view image stretch / flicker; the colour stays
+  correct. Per @hxhc's and @kaweewattt's testing it happens with any LUT **and with no film selected**, with peaking on
+  or off, with no clear AFS vs AFC difference; only the picture stretches (the camera's icons and the NOVAX9 label stay
+  put); it is lens-dependent (Olympus 12-40mm f2.8), shows in bright light or with exposure compensation lowered, and
+  does **not** happen with the card out or with pin-point AF. So it is how NOVAX9 reacts to the camera's AF
+  live-view switch, not the film look and not a focus failure. 0.2.0 fixes the related half-press freeze; retests of
+  the stretch on 0.2.0 are welcome on #5.
 - **Likely cause (hypothesis).** On half-press the camera recomposes the live view (to draw the AF frame and
   peaking), which seems to switch the live-view resolution/geometry for a moment. NOVA's colour/overlay redraw does
   not re-sync with that switch, so you see a brief re-render/stretch. The fix is almost certainly to re-run our

@@ -115,6 +115,29 @@
         </div>
 
         <div class="prose" style="margin-top:44px">
+          <h2 data-i="ct-now-h">Help needed right now</h2>
+          <p data-i="ct-now-p">Three tests anyone with a GX9 can run - no reverse-engineering needed, and nothing is written to the camera.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="camera"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues/11" target="_blank" rel="noopener" data-i="ct-n1t">Photograph the battery readout (#11)</a></h3>
+            <p data-i="ct-n1p">Run the 0.2.0BATT tester build with two batteries - one full, one nearly empty - and post a photo of the menu's BATTTEST panel with each. That pins where the camera keeps its battery level, so the menu's battery icon can show the real charge.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="refresh-cw"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues/12" target="_blank" rel="noopener" data-i="ct-n2t">The restart test (#12)</a></h3>
+            <p data-i="ct-n2p">On 0.2.0: pick a film once, shoot, switch the camera off and on, pick the same film once, shoot again. Does the second saved photo still carry the look? Check the file on a computer.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="move-horizontal"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues/5" target="_blank" rel="noopener" data-i="ct-n3t">Retest the autofocus stretch on 0.2.0 (#5)</a></h3>
+            <p data-i="ct-n3p">Have an Olympus 12-40mm f2.8 or 14-150mm? Half-press once with no film and once with a film, and open the film menu once. A short video of each helps most.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
           <h2 data-i="ct-h2">The get-started package</h2>
           <p data-i="ct-p2">Everything a developer needs to begin is already public. Start with the buildable skeleton, read the map of what is known, then send your work back through a pull request. You do not need a camera to start - and you should not use one until a change passes the offline check.</p>
         </div>
@@ -144,7 +167,7 @@
           <div class="card">
             <div class="ic"><i data-lucide="list-todo"></i></div>
             <h3><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener" data-i="ct-k5t">Open issues - help wanted</a></h3>
-            <p data-i="ct-k5p">The live list of what we are working on. Right now the open problems are the live-view geometry and display bugs (the autofocus half-press stretch and the menu corruption). Pick one and dig in.</p>
+            <p data-i="ct-k5p">The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and a restart test for saved photos. Pick one and dig in.</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="git-branch"></i></div>
@@ -233,6 +256,14 @@
         "ct-w5p":"Copy, design, accessibility and SEO on this site are all fair game. Keep each page bilingual and reuse the existing styles.",
         "ct-w6t":"Reverse-engineer",
         "ct-w6p":"Disassembly notes, a better model of the display or capture path, or a candidate fix for an open bug - the toolkit below is your starting point.",
+        "ct-now-h":"Help needed right now",
+        "ct-now-p":"Three tests anyone with a GX9 can run - no reverse-engineering needed, and nothing is written to the camera.",
+        "ct-n1t":"Photograph the battery readout (#11)",
+        "ct-n1p":"Run the 0.2.0BATT tester build with two batteries - one full, one nearly empty - and post a photo of the menu's BATTTEST panel with each. That pins where the camera keeps its battery level, so the menu's battery icon can show the real charge.",
+        "ct-n2t":"The restart test (#12)",
+        "ct-n2p":"On 0.2.0: pick a film once, shoot, switch the camera off and on, pick the same film once, shoot again. Does the second saved photo still carry the look? Check the file on a computer.",
+        "ct-n3t":"Retest the autofocus stretch on 0.2.0 (#5)",
+        "ct-n3p":"Have an Olympus 12-40mm f2.8 or 14-150mm? Half-press once with no film and once with a film, and open the film menu once. A short video of each helps most.",
         "ct-h2":"The get-started package",
         "ct-p2":"Everything a developer needs to begin is already public. Start with the buildable skeleton, read the map of what is known, then send your work back through a pull request. You do not need a camera to start - and you should not use one until a change passes the offline check.",
         "ct-k1t":"code/ - starter kit",
@@ -245,7 +276,7 @@
         "ct-k4t":"contrib/ - share your work",
         "ct-k4p":"Put your notes, disassembly, proof-of-concept patches or tooling in contrib/your-handle/ and open a pull request into main. One folder per person, so nothing collides - credit stays with you.",
         "ct-k5t":"Open issues - help wanted",
-        "ct-k5p":"The live list of what we are working on. Right now the open problems are the live-view geometry and display bugs (the autofocus half-press stretch and the menu corruption). Pick one and dig in.",
+        "ct-k5p":"The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and a restart test for saved photos. Pick one and dig in.",
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 is a port of NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.",
         "ct-h3":"Safety and what stays private",
@@ -283,6 +314,14 @@
         "ct-w5p":"Câu chữ, thiết kế, khả năng tiếp cận và SEO của trang này đều có thể cải thiện. Giữ mỗi trang song ngữ và tái dùng style sẵn có.",
         "ct-w6t":"Dịch ngược (RE)",
         "ct-w6p":"Ghi chú disassembly, một mô hình tốt hơn về đường hiển thị hay capture, hoặc một bản vá thử cho lỗi đang mở - bộ công cụ bên dưới là điểm khởi đầu.",
+        "ct-now-h":"Cần giúp ngay",
+        "ct-now-p":"Ba bài test ai có GX9 cũng làm được - không cần biết dịch ngược, và không ghi gì vào máy.",
+        "ct-n1t":"Chụp bảng đọc pin (#11)",
+        "ct-n1p":"Chạy bản thử 0.2.0BATT với hai viên pin - một đầy, một gần cạn - và gửi ảnh chụp bảng BATTTEST trong menu với mỗi viên. Nhờ đó tìm ra nơi máy lưu mức pin, để biểu tượng pin trong menu hiện đúng mức pin thật.",
+        "ct-n2t":"Bài test tắt/bật máy (#12)",
+        "ct-n2p":"Trên 0.2.0: chọn một phim một lần, chụp, tắt rồi bật máy, chọn lại đúng phim đó một lần, chụp tiếp. Ảnh lưu thứ hai còn màu phim không? Hãy xem file trên máy tính.",
+        "ct-n3t":"Thử lại lỗi giãn hình khi lấy nét trên 0.2.0 (#5)",
+        "ct-n3p":"Có ống Olympus 12-40mm f2.8 hoặc 14-150mm? Nhấn nửa cò một lần khi chưa chọn phim và một lần khi đã chọn phim, rồi mở menu phim một lần. Một video ngắn cho mỗi trường hợp là giúp nhiều nhất.",
         "ct-h2":"Bộ công cụ khởi đầu",
         "ct-p2":"Mọi thứ một lập trình viên cần để bắt đầu đều đã công khai. Khởi đầu với bộ khung build được, đọc bản đồ những gì đã biết, rồi gửi phần việc của bạn qua pull request. Bạn không cần máy ảnh để bắt đầu - và đừng dùng máy cho tới khi một thay đổi vượt qua được bước kiểm tra offline.",
         "ct-k1t":"code/ - bộ khởi đầu",
@@ -295,7 +334,7 @@
         "ct-k4t":"contrib/ - chia sẻ phần việc",
         "ct-k4p":"Đặt ghi chú, disassembly, bản vá thử hoặc công cụ của bạn vào contrib/handle-của-bạn/ rồi mở pull request vào main. Mỗi người một thư mục, không đụng nhau - công lao vẫn ghi tên bạn.",
         "ct-k5t":"Issue đang mở - cần giúp",
-        "ct-k5p":"Danh sách sống những gì đang làm. Hiện các vấn đề mở là nhóm lỗi hình học và hiển thị live view (kéo giãn khi half-press lấy nét, và vỡ hình sau menu). Chọn một cái và đào sâu.",
+        "ct-k5p":"Danh sách sống những gì đang làm. Hiện tại: lỗi giãn hình khi nhấn nửa cò và lỗi đơ menu phim với một số ống kính, mức pin cho đầu menu, và bài test tắt/bật máy cho ảnh lưu. Chọn một cái và đào sâu.",
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 là bản port của NOVA cho GX80. Bản upstream tô màu cả live view lẫn ảnh lưu - nghiên cứu nó là manh mối tốt nhất để tìm các điểm tương ứng trên GX9.",
         "ct-h3":"An toàn và những gì giữ riêng",

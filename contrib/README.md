@@ -1,8 +1,9 @@
 # contrib/ - community reverse-engineering & patches
 
 A home for work the community shares back: reverse-engineering notes, disassembly, proof-of-concept patches,
-test results, and tools around the open problems. The current open work is the live-view **geometry / display**
-bugs (the autofocus half-press stretch and the menu corruption/freeze) - see the
+test results, and tools around the open problems. The current open work is the autofocus half-press stretch and the
+film-menu freeze with some lenses (#5, #9), the **battery level** for the menu header (#11, pinned - a read-only
+tester build is out) and a restart test for saved photos (#12) - see the
 [issue tracker](https://github.com/hoangphi01/novax9/issues). The solved saved-photo / capture-path bug stays a
 good worked example of the method - see the "Where to start" map in
 [../docs/DEVELOPER.md](../docs/DEVELOPER.md).
@@ -13,7 +14,7 @@ good worked example of the method - see the "Where to start" map in
 2. Put your work in **`contrib/<your-github-handle>/`** - one folder per contributor, so nothing collides. Add a
    short `README.md` in your folder saying what it is, which camera/region/firmware you tested on, and how to use it.
 3. Open a **pull request** into `main`. Describe what you found or changed and how you verified it.
-4. Discussion for the capture-path bug happens on the pinned help-wanted issue; link your PR there.
+4. Discuss on the issue your work addresses (the pinned help-wanted issues are the current focus); link your PR there.
 
 ## What is welcome
 
