@@ -96,6 +96,10 @@
   .flip-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;padding:5px 12px}
   .flip-btn svg{width:14px;height:14px}
   #rh-flip [hidden]{display:none}
+  .hero-flip{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+  .hero-flip img{aspect-ratio:3/2;object-fit:fill}
+  .hero-flip:focus-visible{outline:2px solid #c98a52;outline-offset:-2px}
+  #hero-flip [hidden],.device .cap [hidden]{display:none}
   @media(max-width:620px){
     .rel-ribbon .rr-text{display:none}
     .rel-ribbon .wrap{gap:10px;min-height:38px;padding:5px 42px 5px 14px}
@@ -158,8 +162,11 @@
           <span class="date"><i data-lucide="calendar-check"></i><span data-i="date">Launched v0.1.0 · 10 Dec 2026</span></span>
         </div>
         <div class="device">
-          <figure><img src="assets/img/shots/v020-hero.png" alt="The NOVAX9 0.2.0 film menu: the FILMS shelf, COLOUR tab, a grid of Kodak Portra film boxes with brand, name and ISO (simulation preview)" width="1080" height="720" /></figure>
-          <p class="cap"><i data-lucide="monitor-dot"></i><span data-i="cap">Simulation preview - the NOVAX9 0.2.0 film menu</span></p>
+          <figure id="hero-flip"><button type="button" class="hero-flip" aria-pressed="false" aria-label="Compare with the previous 0.1.x menu">
+            <img class="hf-new" src="assets/img/shots/v020-hero.png" alt="The NOVAX9 0.2.0 film menu: the FILMS shelf, COLOUR tab, a grid of Kodak Portra film boxes with brand, name and ISO (simulation preview)" width="1080" height="720">
+            <img class="hf-old" src="assets/img/sim_menu.png" alt="The previous NOVAX9 0.1.x film menu: a list-style COLOUR tab with Kodak Portra stocks (simulation preview)" width="864" height="493" loading="lazy" hidden>
+          </button></figure>
+          <p class="cap"><i data-lucide="monitor-dot"></i><span class="hf-new" data-i="cap">Simulation preview - the NOVAX9 0.2.0 film menu</span><span class="hf-old" data-i="cap-old" hidden>Simulation preview - the previous 0.1.x menu</span><span class="hf-hint" data-i="cap-tap" hidden> · tap to compare</span></p>
         </div>
       </div>
     </section>
@@ -231,6 +238,7 @@
           <figure class="shotcard"><img src="demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" width="1206" height="965" loading="lazy"><figcaption data-i="rh3"><b>HOME on the GX9</b> - the active look at the top and six tiles; FILMS opens the shelf, the others are marked "soon"</figcaption></figure>
           <figure class="shotcard"><img src="demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" loading="lazy"><figcaption data-i="rh2"><b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre</figcaption></figure>
         </div>
+        <script>(function(){var b=document.querySelector('#hero-flip .hero-flip');if(!b)return;var c=document.querySelector('.device .cap');function q(k,o){document.querySelectorAll('#hero-flip .'+k+(c?',.device .cap .'+k:'')).forEach(function(e){e.hidden=o;});}function show(old){q('hf-new',old);q('hf-old',!old);b.setAttribute('aria-pressed',old?'true':'false');}var h=c&&c.querySelector('.hf-hint');if(h)h.hidden=false;show(false);b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <script>(function(){var f=document.getElementById('rh-flip');if(!f)return;var b=f.querySelector('.flip-btn');if(!b)return;function show(old){f.querySelectorAll('.rhf-new').forEach(function(e){e.hidden=old;});f.querySelectorAll('.rhf-old').forEach(function(e){e.hidden=!old;});b.setAttribute('aria-pressed',old?'true':'false');}show(false);b.hidden=false;b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.</span></p>
       </div>
@@ -319,6 +327,7 @@
       cta:"Install guide", cta2:"Follow on GitHub",
       works:"Free & open source · GX9 only",
       cap:"Simulation preview - the NOVAX9 0.2.0 film menu",
+      "cap-old":"Simulation preview - the previous 0.1.x menu", "cap-tap":" · tap to compare",
       kicker:"What it does", "feat-lead":"A film lab inside your camera",
       "feat-sub":"Pick a look and it lands on live view at once - then shoot exactly what you see.",
       f1t:"Real-time film LUTs", f1p:"Analog film looks applied live to the image you frame and shoot.",
@@ -375,6 +384,7 @@
       cta:"Hướng dẫn cài đặt", cta2:"Theo dõi trên GitHub",
       works:"Miễn phí & mã nguồn mở · Chỉ dành cho GX9",
       cap:"Ảnh mô phỏng - menu phim NOVAX9 0.2.0",
+      "cap-old":"Ảnh mô phỏng - menu cũ 0.1.x", "cap-tap":" · chạm để so sánh",
       kicker:"Tính năng", "feat-lead":"Một phòng lab phim ngay trong máy ảnh",
       "feat-sub":"Chọn một màu phim, LUT 3D áp thẳng lên live view - chụp đúng như đang thấy.",
       f1t:"LUT phim thời gian thực", f1p:"Màu phim analog áp trực tiếp lên hình bạn ngắm và chụp.",
