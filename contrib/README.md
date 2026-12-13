@@ -8,6 +8,8 @@ tester build is out) and a restart test for saved photos (#12) - see the
 good worked example of the method - see the "Where to start" map in
 [../docs/DEVELOPER.md](../docs/DEVELOPER.md).
 
+Colour looks (`.cube` LUT sets) have their own folder: [`../luts/`](../luts/).
+
 ## How to contribute code here
 
 1. **Fork** this repo and make a branch.

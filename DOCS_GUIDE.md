@@ -40,7 +40,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
 | `pages/README.md` | How to add a page, path rules, and where blog vs private blueprint content goes. |
 
-## Contributor toolkit (`code/`, `contrib/`)
+## Contributor toolkit (`code/`, `contrib/`, `luts/`)
 | File | What it is |
 |---|---|
 | `code/README.md` + `code/HOWTO.md` | The starter kit landing + the step-by-step method (toolchain -> build -> candidate fix -> offline check -> PR). |
@@ -48,6 +48,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | `code/emu/sim_check.py` | Pure-Python offline invariant check (the capture-path freeze). |
 | `code/verify/` | **Key-free flash-safety verifier**: `verify_flash_safety.py` + `stock_partitions.json` - checks a `GX9__V15.bin` only changes the allowed partitions and leaves every locked one byte-identical to Panasonic stock. No content key needed. |
 | `contrib/README.md` | Where the community shares work back: one folder per handle (`contrib/<handle>/`), PR into `main`. |
+| `luts/README.md` | Community film looks as `.cube` LUT sets: one folder per handle (`luts/<handle>/<set>/`), the index table of sets, the contribution rules, and the in-camera status (not loadable on 0.2.0). Add a row to its table for every merged set. First set: @zctorbuildsthing (#13). |
 
 ## Shared assets + config
 | File | What it is |

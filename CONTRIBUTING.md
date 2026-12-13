@@ -10,7 +10,8 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 
 - **Website, docs and i18n** improvements (this repo) - copy, design, accessibility, SEO, and new translations.
 - **Hardware testing and reports** - install on your own GX9, tell us what worked, and share recovery experiences.
-- **Film suggestions** - film stocks or looks to add to the library.
+- **Film suggestions and looks** - film stocks or looks to add to the library, as a short description in an issue or
+  as `.cube` LUT sets in the [`luts/`](luts/) folder (see [luts/README.md](luts/README.md)).
 - **Bug reports and FAQ additions.**
 - **Reverse-engineering** on the open bugs. The current open work is the live-view **geometry / display** bugs -
   the autofocus half-press stretch and the menu corruption/freeze (both look like a plane geometry value latched

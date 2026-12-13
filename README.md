@@ -30,6 +30,10 @@ A short daily log of what's happening (updated as we go). Full history:
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
 [Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
 
+- **2026-12-13 (evening) - the first community film looks.** @zctorbuildsthing contributed two `.cube` LUT sets:
+  five looks after the Ricoh GR "Street Collection" recipes and three Leica-style looks
+  ([#13](https://github.com/hoangphi01/novax9/pull/13)). They now live in the new [`luts/`](luts/) folder, open to anyone
+  who builds looks. They work in desktop editors today; NOVAX9 cannot load your own `.cube` files in-camera yet.
 - **2026-12-13 (later) - three ways to help, no reverse-engineering needed.** A read-only tester build,
   [0.2.0BATT](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0-batt), shows where the camera may keep its
   battery level - photos with a full and a nearly empty battery finish the menu's battery icon
