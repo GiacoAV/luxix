@@ -12,6 +12,7 @@
   --inset:max(24px, calc((100vw - 1120px)/2 + 24px));
 }
 *{box-sizing:border-box;margin:0;padding:0}
+picture{display:contents} /* WebP <picture> wrappers: layout stays on the <img> */
 html{scroll-behavior:smooth}
 body{
   font-family:var(--sans);color:var(--ink);line-height:1.62;min-height:100vh;-webkit-font-smoothing:antialiased;

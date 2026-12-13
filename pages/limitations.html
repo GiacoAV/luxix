@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/css/site.css?v=10" />
-<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=11" />
+<script src="../assets/js/icons.js?v=1"></script>
 </head>
 <body>
   <header>
@@ -187,12 +187,12 @@
         "lim-lead":"NOVAX9 is experimental and improves release by release. Every known issue is listed here openly - what it is, who found it, its status, and which version fixed it.",
         "lim-honor":"<b>Thank you to everyone who tests on real hardware and reports back.</b> This project is community-driven - the people credited below made NOVAX9 better by finding and reporting a problem. Found something? Please <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>open an issue</a>; you'll be credited here.",
         "th-issue":"Issue", "th-by":"Reported by", "th-status":"Status", "th-fixed":"Fixed in", "th-notes":"Notes",
-        "i5-issue":"Saved photos don't follow a film switch (and the on-screen review can look wrong)",
+        "i5-issue":"<b>Saved photos don't follow a film switch (and the on-screen review can look wrong)</b>",
         "st-prog":"In prog", "i5-fixby":"HW-verified fix lead",
         "i5-notes":"<b>Fixed in 0.1.3.</b> Saved JPEGs now carry the selected film and track a switch (verified on real hardware, read on a computer). Originally the look reached live view but the saved photo kept the first film of the session, and the on-screen review could look wrong. The fix grades both from one hardware funnel with a per-film change signature, a completion barrier so the first shot after a switch is clean, and a lock-free double buffer so a quick switch never produces a garbled frame. HW-verified fix lead: @Muyky and @FuchaZ.",
         "i7-issue":"<b>Menu frozen under white bars & banding after switching off with the menu open and straight back on</b> (<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>)",
         "i7-notes":"<b>Fix in 0.2.0 - please confirm.</b> With the film menu open, the live view behind it could break into bright vertical white bars and banding, leaving the menu frozen; the colour grade was unaffected. It follows switching the camera off with the menu open and straight back on. NOVAX9 now notices when the camera starts reusing the menu's screen memory and closes the menu instead, which should stop it. Not yet confirmed in the field - if you still see stripes on 0.2.0, please report it on <a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>. Reported on 0.1.3.",
-        "i2-issue":"The camera's focus frame and DISP info overlays show over the menu (cosmetic)",
+        "i2-issue":"<b>The camera's focus frame and DISP info overlays show over the menu (cosmetic)</b>",
         "st-open":"Not fixed",
         "i2-notes":"Still open in 0.2.0. The camera draws some of its own overlays on top of the NOVAX9 menu: the AF frame corners (and green focus-peaking lines) when you half-press to focus, and the DISP info overlays such as the level gauge. Cosmetic - the menu and the film look still work. Being worked on.",
         "i1-issue":"<b>Live view stretched during autofocus half-press</b> (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>)",
@@ -201,12 +201,12 @@
         "i1-notes":"Still open in 0.2.0. With a film applied and some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image (the colour itself stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and clears on its own the moment focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry.",
         "i8-issue":"<b>Camera freezes on the film menu with certain lenses</b> (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>)",
         "i8-notes":"Still open in 0.2.0. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.",
-        "i4-issue":"Film look not applied at all (0.1.1 only)",
+        "i4-issue":"<b>Film look not applied at all (0.1.1 only)</b>",
         "i4-notes":"0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
         "lim-note":"<b>This page is updated as issues are reported and fixed.</b> For the full history of changes, see the <a href='../changelog.html'>changelog</a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk.",
-        "i9-issue":"Bringing your eye to the viewfinder loses the view (0.1.2 - 0.1.3)",
+        "i9-issue":"<b>Bringing your eye to the viewfinder loses the view (0.1.2 - 0.1.3)</b>",
         "i9-notes":"<b>Fixed in 0.2.0.</b> Since 0.1.2, switching from the rear screen to the viewfinder (bringing your eye to the EVF) could lose the view. The menu and the live-view label now follow the camera when it switches between the rear screen and the viewfinder, and the viewfinder uses its own full shape.",
-        "i10-issue":"Camera freezes on autofocus half-press with certain lenses",
+        "i10-issue":"<b>Camera freezes on autofocus half-press with certain lenses</b>",
         "i10-notes":"<b>Fixed in 0.2.0.</b> With some lenses, half-pressing the shutter to focus could freeze the camera until the lens was removed and re-attached. Confirmed fixed by a tester on the 0.1.3FIXFREEZE build, whose fix 0.2.0 includes. The live-view stretch on half-press is a separate issue and is still open (below).",
         "st-confirm":"Please confirm",
         "by-testing":"Found in testing"
@@ -220,12 +220,12 @@
         "lim-lead":"NOVAX9 là thử nghiệm và tốt lên qua từng bản. Mọi vấn đề đã biết đều được liệt kê công khai tại đây - là gì, ai phát hiện, trạng thái, và bản nào đã sửa.",
         "lim-honor":"<b>Cảm ơn tất cả những người thử trên máy thật và báo lại.</b> Đây là dự án cộng đồng - những người được ghi danh bên dưới đã giúp NOVAX9 tốt hơn bằng cách tìm ra và báo cáo một vấn đề. Phát hiện lỗi? Hãy <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>mở một issue</a>; bạn sẽ được ghi danh tại đây.",
         "th-issue":"Vấn đề", "th-by":"Người phát hiện", "th-status":"Trạng thái", "th-fixed":"Sửa ở bản", "th-notes":"Ghi chú",
-        "i5-issue":"Ảnh lưu không theo khi đổi phim (và màu xem lại trên màn có thể sai)",
+        "i5-issue":"<b>Ảnh lưu không theo khi đổi phim (và màu xem lại trên màn có thể sai)</b>",
         "st-prog":"Đang sửa", "i5-fixby":"Người xác minh cách sửa trên máy thật",
         "i5-notes":"<b>Đã sửa ở 0.1.3.</b> Ảnh JPEG lưu ra giờ có đúng phim đang chọn và đổi theo khi chuyển (đã kiểm trên máy thật, mở trên máy tính là thấy). Trước đây màu lên live view nhưng ảnh lưu giữ phim đầu phiên, và phần xem lại trên màn có thể hiện sai. Bản sửa tô cả hai từ một đường xử lý màu duy nhất của máy: mỗi phim có một dấu riêng để máy nhận ra bạn vừa đổi phim và tô lại; máy ghi xong hẳn bảng màu rồi mới chụp nên tấm đầu tiên sau khi đổi được sạch; và bộ đệm phim chạy double-buffer (không cần khóa) nên chuyển nhanh không bao giờ ra khung hình lỗi. Người xác minh cách sửa trên máy thật: @Muyky và @FuchaZ.",
         "i7-issue":"<b>Menu đứng dưới sọc trắng & banding sau khi tắt máy lúc menu đang mở rồi bật lại ngay</b> (<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>)",
         "i7-notes":"<b>Đã sửa ở 0.2.0 - cần bạn xác nhận.</b> Khi mở menu phim, hình live view phía sau có thể vỡ thành sọc trắng dọc và banding, khiến menu bị đứng; màu (grade) không bị ảnh hưởng. Lỗi xuất hiện sau khi tắt máy lúc menu đang mở rồi bật lại ngay. NOVAX9 giờ nhận ra khi máy bắt đầu dùng lại vùng nhớ màn hình của menu và sẽ đóng menu lại, nên lỗi này lẽ ra sẽ không còn. Chưa được xác nhận ngoài thực tế - nếu vẫn thấy sọc trên 0.2.0, hãy báo ở <a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>. Báo trên 0.1.3.",
-        "i2-issue":"Khung lấy nét và các lớp thông tin DISP của máy hiện đè lên menu (thẩm mỹ)",
+        "i2-issue":"<b>Khung lấy nét và các lớp thông tin DISP của máy hiện đè lên menu (thẩm mỹ)</b>",
         "st-open":"Chưa fix",
         "i2-notes":"Vẫn còn ở 0.2.0. Máy vẽ một số lớp hiển thị của chính nó đè lên menu NOVAX9: các góc khung AF (và vạch peaking xanh) khi nhấn nửa cò lấy nét, và các lớp thông tin của DISP như thước cân bằng. Chỉ là thẩm mỹ - menu và màu phim vẫn chạy bình thường. Đang được xử lý.",
         "i1-issue":"<b>Live view bị kéo giãn khi half-press lấy nét</b> (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>)",
@@ -234,18 +234,18 @@
         "i1-notes":"Vẫn còn ở 0.2.0. Khi đang áp phim và dùng một số ống Olympus, nhấn nửa cò để lấy nét có thể làm ảnh live view bị kéo giãn (màu vẫn đúng). Thử nghiệm trên máy thật (cảm ơn @kaweewattt) đã khoanh vùng: lỗi hiện khi trời/phòng sáng (hoặc khi giảm bù trừ sáng) và gần như không xảy ra khi tối, không phải mỗi lần nhấn nửa cò, và tự hết ngay khi khóa nét; nó độc lập với peaking và AFS/AFC, đến nay lặp lại với ống Olympus 12-40mm f2.8, và không xảy ra khi rút thẻ. Bản vá thử ở 0.1.1 đặt giả định sai và làm mất màu phim hoàn toàn, nên đã revert ở 0.1.2. 0.2.0 sửa được lỗi đơ khi nhấn nửa cò liên quan; riêng lỗi kéo giãn vẫn đang được xử lý. Nếu gặp: tắt máy; nếu máy không phản hồi, tháo pin và thẻ cùng lúc, chờ ~20 giây rồi thử lại.",
         "i8-issue":"<b>Máy đơ ở menu phim với một số ống kính</b> (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>)",
         "i8-notes":"Vẫn còn ở 0.2.0. Với ống Olympus 14-150mm f4-5.6 hoặc 12-40mm f2.8, mở menu phim có thể làm máy đơ ở màn phim; đổi sang ống khác lúc đang đơ thì máy thoát đơ. Áp phim mà không mở menu thì bình thường, và các ống khác đã thử (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) không lặp lại. Nếu gặp: tắt máy; nếu máy không phản hồi, tháo pin và thẻ cùng lúc, chờ ~20 giây rồi thử lại. Báo cáo kèm tên ống kính giúp ích rất nhiều. Báo trên 0.1.0 và 0.1.3; nhiều khả năng liên quan tới lỗi kéo giãn khi lấy nét bên dưới.",
-        "i4-issue":"Mất màu phim hoàn toàn (chỉ ở 0.1.1)",
+        "i4-issue":"<b>Mất màu phim hoàn toàn (chỉ ở 0.1.1)</b>",
         "i4-notes":"Bản vá AF-stretch ở 0.1.1 đặt giả định sai về pipeline ảnh và làm tắt LUT hoàn toàn (live view không có màu phim). Đã revert ở 0.1.2 - màu phim chạy lại. Lỗi AF stretch quay lại thành vấn đề đang mở ở trên.",
         "lim-note":"<b>Trang này được cập nhật mỗi khi có vấn đề được báo cáo và sửa.</b> Toàn bộ lịch sử thay đổi xem ở <a href='../changelog.html'>changelog</a>. NOVAX9 là dự án cộng đồng không chính thức, chỉ dành cho GX9 (MC282) - thử nghiệm, không bảo hành, tự chịu rủi ro.",
-        "i9-issue":"Đưa mắt vào khung ngắm thì mất hình (0.1.2 - 0.1.3)",
+        "i9-issue":"<b>Đưa mắt vào khung ngắm thì mất hình (0.1.2 - 0.1.3)</b>",
         "i9-notes":"<b>Đã sửa ở 0.2.0.</b> Từ 0.1.2, chuyển từ màn hình sau sang khung ngắm (đưa mắt vào EVF) có thể bị mất hình. Menu và nhãn live view giờ đi theo máy khi máy chuyển giữa màn hình sau và khung ngắm, và khung ngắm dùng trọn khung hình riêng của nó.",
-        "i10-issue":"Máy đơ khi nhấn nửa cò lấy nét với một số ống kính",
+        "i10-issue":"<b>Máy đơ khi nhấn nửa cò lấy nét với một số ống kính</b>",
         "i10-notes":"<b>Đã sửa ở 0.2.0.</b> Với một số ống kính, nhấn nửa cò để lấy nét có thể làm máy đơ cho tới khi tháo ống ra lắp lại. Đã được một tester xác nhận hết lỗi trên bản 0.1.3FIXFREEZE, và bản sửa đó có trong 0.2.0. Lỗi live view bị kéo giãn khi nhấn nửa cò là vấn đề riêng và vẫn đang mở (bên dưới).",
         "st-confirm":"Cần xác nhận",
         "by-testing":"Phát hiện khi thử nghiệm"
       }
     };
   </script>
-  <script src="../assets/js/site.js?v=6"></script>
+  <script src="../assets/js/site.js?v=7"></script>
 </body>
 </html>

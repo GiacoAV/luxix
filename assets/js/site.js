@@ -15,6 +15,7 @@
       }
     });
     try{ localStorage.setItem('novax9-lang', l); }catch(e){}
+    if(window.lucide) lucide.createIcons(); // a translation may bring its own <i data-lucide>
   }
   window.setLang = setLang;
 
