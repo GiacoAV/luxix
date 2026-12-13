@@ -72,6 +72,21 @@
       <div class="wrap">
         <div class="prose">
 
+          <div class="callout ok"><i data-lucide="sparkles"></i><p data-i="cl-new020"><b>New in 0.2.0:</b> a redesigned film menu, and the viewfinder works again. A card-only update for 0.1.x - replace <code>GX9LDR.BIN</code>, no re-flash. See <a href="pages/limitations.html">Known issues</a>.</p></div>
+
+          <h2 id="v020" data-i="cl-v020">0.2.0 - 13 Dec 2026</h2>
+          <p data-i="cl-v020-sub"><b>A redesigned film menu, and the viewfinder works again.</b> Card-only for anyone on 0.1.x - replace <code>GX9LDR.BIN</code>, no re-flash. <code>NOVALUTS.BIN</code> is unchanged from 0.1.3, and card out still reverts to a stock GX9.</p>
+          <ul>
+            <li data-i="cl-020-1"><b>New: the film menu is redesigned.</b> Hold DISP in live view to open it, as before. A new HOME screen shows the active look, and a FILMS shelf shows your films as a grid of film-box flaps (brand, name, ISO), sorted into tabs - COLOUR, SLIDE, B&amp;W, CINE, LUMIX and CREATIVE. The selected film's process and description appear at the bottom. FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT on the HOME screen are marked "soon".</li>
+            <li data-i="cl-020-2"><b>New: larger, clearer type,</b> sized to stay legible on the rear screen and in the viewfinder.</li>
+            <li data-i="cl-020-3"><b>New: true shapes on both screens.</b> Circles, icons and letters are no longer squeezed on the rear screen, and the viewfinder now uses its own full shape.</li>
+            <li data-i="cl-020-4"><b>Fixed: bringing your eye to the viewfinder no longer loses the view</b> (a regression since 0.1.2). The menu and the live-view label now follow the camera when it switches between the rear screen and the viewfinder.</li>
+            <li data-i="cl-020-5"><b>Fixed: autofocus half-press no longer freezes the camera</b> with the lenses that triggered it - confirmed by a tester on the 0.1.3FIXFREEZE build, whose fix this release includes.</li>
+            <li data-i="cl-020-6"><b>Fix - please confirm: switching off with the menu open and straight back on</b> could leave the menu frozen under white stripes (<a href="https://github.com/hoangphi01/novax9/issues/7" target="_blank" rel="noopener">#7</a>). NOVAX9 now notices when the camera starts reusing the menu's screen memory and closes the menu instead, which should stop it. Please report if you still see stripes.</li>
+            <li data-i="cl-020-7"><b>Known issues:</b> the camera's own focus-frame corners and the DISP info overlays (such as the level gauge) can still show on top of the menu - cosmetic, being worked on. With some Olympus lenses the film menu can still freeze and live view can still stretch (<a href="https://github.com/hoangphi01/novax9/issues/9" target="_blank" rel="noopener">#9</a>, <a href="https://github.com/hoangphi01/novax9/issues/5" target="_blank" rel="noopener">#5</a>). If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot - see <a href="pages/limitations.html">Known issues</a>.</li>
+            <li data-i="cl-020-8"><b>Thank you</b> to the testers whose reports shaped this release: <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a> (the lens-dependent freeze and stretch, with measurements and video), <a href="https://github.com/Ameridru" target="_blank" rel="noopener">@Ameridru</a>, <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a> and <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>.</li>
+          </ul>
+
           <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="cl-fixed013"><b>Fixed in 0.1.3:</b> the saved-photo bug - your saved JPEGs now carry the film look and track a film switch, verified on real hardware. The occasional garbled frame when switching quickly is gone too. See <a href="pages/limitations.html">Known issues</a>.</p></div>
 
           <h2 data-i="cl-v013">0.1.3 - 11 Dec 2026</h2>
@@ -110,7 +125,7 @@
             <li data-i="cl-6"><b>One-time install</b> - a firmware flash (shows as Ver 1.6) plus the <code>gx9_setpolicy.py</code> unlock tool, with reboot-loop recovery documented.</li>
             <li data-i="cl-7"><b>Guides in English and Vietnamese</b> - Get Started, a step-by-step Install guide with per-OS commands, and a FAQ.</li>
           </ul>
-          <div class="callout"><i data-lucide="info"></i><p data-i="cl-note">What is next (battery in the status bar, user <code>.cube</code> LUTs, LUT previews, video) is tracked in the <a href="https://github.com/hoangphi01/novax9#status-updated-2026-12-10" target="_blank" rel="noopener">repository Status table</a>.</p></div>
+          <div class="callout"><i data-lucide="info"></i><p data-i="cl-note">What is next (battery in the status bar, user <code>.cube</code> LUTs, LUT previews, video) is tracked in the <a href="https://github.com/hoangphi01/novax9#status-updated-2026-12-13" target="_blank" rel="noopener">repository Status table</a>.</p></div>
 
         </div>
       </div>
@@ -149,6 +164,17 @@
       "cl-kicker":"Changelog",
       "cl-title":"Changelog",
       "cl-lead":"Every NOVAX9 release and what changed. GX9 only.",
+      "cl-new020":"<b>New in 0.2.0:</b> a redesigned film menu, and the viewfinder works again. A card-only update for 0.1.x - replace <code>GX9LDR.BIN</code>, no re-flash. See <a href='pages/limitations.html'>Known issues</a>.",
+      "cl-v020":"0.2.0 - 13 Dec 2026",
+      "cl-v020-sub":"<b>A redesigned film menu, and the viewfinder works again.</b> Card-only for anyone on 0.1.x - replace <code>GX9LDR.BIN</code>, no re-flash. <code>NOVALUTS.BIN</code> is unchanged from 0.1.3, and card out still reverts to a stock GX9.",
+      "cl-020-1":"<b>New: the film menu is redesigned.</b> Hold DISP in live view to open it, as before. A new HOME screen shows the active look, and a FILMS shelf shows your films as a grid of film-box flaps (brand, name, ISO), sorted into tabs - COLOUR, SLIDE, B&amp;W, CINE, LUMIX and CREATIVE. The selected film's process and description appear at the bottom. FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT on the HOME screen are marked \"soon\".",
+      "cl-020-2":"<b>New: larger, clearer type,</b> sized to stay legible on the rear screen and in the viewfinder.",
+      "cl-020-3":"<b>New: true shapes on both screens.</b> Circles, icons and letters are no longer squeezed on the rear screen, and the viewfinder now uses its own full shape.",
+      "cl-020-4":"<b>Fixed: bringing your eye to the viewfinder no longer loses the view</b> (a regression since 0.1.2). The menu and the live-view label now follow the camera when it switches between the rear screen and the viewfinder.",
+      "cl-020-5":"<b>Fixed: autofocus half-press no longer freezes the camera</b> with the lenses that triggered it - confirmed by a tester on the 0.1.3FIXFREEZE build, whose fix this release includes.",
+      "cl-020-6":"<b>Fix - please confirm: switching off with the menu open and straight back on</b> could leave the menu frozen under white stripes (<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>). NOVAX9 now notices when the camera starts reusing the menu's screen memory and closes the menu instead, which should stop it. Please report if you still see stripes.",
+      "cl-020-7":"<b>Known issues:</b> the camera's own focus-frame corners and the DISP info overlays (such as the level gauge) can still show on top of the menu - cosmetic, being worked on. With some Olympus lenses the film menu can still freeze and live view can still stretch (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot - see <a href='pages/limitations.html'>Known issues</a>.",
+      "cl-020-8":"<b>Thank you</b> to the testers whose reports shaped this release: <a href='https://github.com/kaweewattt' target='_blank' rel='noopener'>@kaweewattt</a> (the lens-dependent freeze and stretch, with measurements and video), <a href='https://github.com/Ameridru' target='_blank' rel='noopener'>@Ameridru</a>, <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> and <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a>.",
       "cl-fixed013":"<b>Fixed in 0.1.3:</b> the saved-photo bug - your saved JPEGs now carry the film look and track a film switch, verified on real hardware. The occasional garbled frame when switching quickly is gone too. See <a href='pages/limitations.html'>Known issues</a>.",
       "cl-v013":"0.1.3 - 11 Dec 2026",
       "cl-v013-sub":"<b>The film look now saves to your photos.</b> Until now the look showed in live view but <b>saved JPEGs did not carry it</b>, and froze on the first film after a switch. 0.1.3 fixes it: saved photos carry the selected film and track a switch, read on a computer. Card-only - replace <code>GX9LDR.BIN</code>, no re-flash.",
@@ -175,7 +201,7 @@
       "cl-5":"<b>Runs from the SD card</b> - loads on every cold boot; take the card out and the camera is a stock GX9.",
       "cl-6":"<b>One-time install</b> - a firmware flash (shows as Ver 1.6) plus the <code>gx9_setpolicy.py</code> unlock tool, with reboot-loop recovery documented.",
       "cl-7":"<b>Guides in English and Vietnamese</b> - Get Started, a step-by-step Install guide with per-OS commands, and a FAQ.",
-      "cl-note":"What is next (battery in the status bar, user <code>.cube</code> LUTs, LUT previews, video) is tracked in the <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-10' target='_blank' rel='noopener'>repository Status table</a>."
+      "cl-note":"What is next (battery in the status bar, user <code>.cube</code> LUTs, LUT previews, video) is tracked in the <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-13' target='_blank' rel='noopener'>repository Status table</a>."
     },
     vi:{
       "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog", "nav-limits":"Giới hạn", "nav-safety":"An toàn", "nav-contribute":"Đóng góp",
@@ -185,6 +211,17 @@
       "cl-kicker":"Changelog",
       "cl-title":"Nhật ký thay đổi",
       "cl-lead":"Mỗi bản phát hành NOVAX9 và những gì đã thay đổi. Chỉ dành cho GX9.",
+      "cl-new020":"<b>Mới ở 0.2.0:</b> menu phim được thiết kế lại, và khung ngắm đã hoạt động trở lại. Bản cập nhật chỉ qua thẻ cho người đang dùng 0.1.x - thay <code>GX9LDR.BIN</code>, không cần flash lại. Xem <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
+      "cl-v020":"0.2.0 - 13 Thg 12 2026",
+      "cl-v020-sub":"<b>Menu phim được thiết kế lại, và khung ngắm đã hoạt động trở lại.</b> Chỉ qua thẻ cho người đang dùng 0.1.x - thay <code>GX9LDR.BIN</code>, không cần flash lại. <code>NOVALUTS.BIN</code> giữ nguyên như 0.1.3, và rút thẻ vẫn trở về GX9 nguyên bản.",
+      "cl-020-1":"<b>Mới: menu phim được thiết kế lại.</b> Vẫn giữ DISP trên live view để mở như trước. Màn HOME mới hiện màu phim đang dùng, còn kệ FILMS bày các cuộn phim thành lưới nắp hộp phim (hãng, tên, ISO), chia theo tab - COLOUR, SLIDE, B&amp;W, CINE, LUMIX và CREATIVE. Quy trình tráng và mô tả của phim đang chọn hiện ở phía dưới. Các ô FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS và ABOUT trên màn HOME đang ghi \"soon\" (sắp có).",
+      "cl-020-2":"<b>Mới: chữ to và rõ hơn,</b> canh cỡ để vẫn dễ đọc trên màn hình sau lẫn trong khung ngắm.",
+      "cl-020-3":"<b>Mới: hình dạng chuẩn trên cả hai màn hình.</b> Hình tròn, biểu tượng và chữ không còn bị bóp méo trên màn hình sau, và khung ngắm giờ dùng trọn khung hình riêng của nó.",
+      "cl-020-4":"<b>Đã sửa: đưa mắt vào khung ngắm không còn bị mất hình</b> (lỗi hồi quy từ 0.1.2). Menu và nhãn live view giờ đi theo máy khi máy chuyển giữa màn hình sau và khung ngắm.",
+      "cl-020-5":"<b>Đã sửa: nhấn nửa cò lấy nét không còn làm máy đơ</b> với những ống kính từng gây lỗi - đã được một tester xác nhận trên bản 0.1.3FIXFREEZE, và bản sửa đó có trong bản phát hành này.",
+      "cl-020-6":"<b>Đã sửa - cần bạn xác nhận: tắt máy khi menu đang mở rồi bật lại ngay</b> có thể làm menu bị đứng dưới các sọc trắng (<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>). NOVAX9 giờ nhận ra khi máy bắt đầu dùng lại vùng nhớ màn hình của menu và sẽ đóng menu lại, nên lỗi này lẽ ra sẽ không còn. Nếu vẫn thấy sọc, hãy báo cho chúng tôi.",
+      "cl-020-7":"<b>Vấn đề đã biết:</b> góc khung lấy nét của máy và các lớp thông tin của DISP (như thước cân bằng) vẫn có thể hiện đè lên menu - chỉ là thẩm mỹ, đang được xử lý. Với một số ống Olympus, menu phim vẫn có thể đơ và live view vẫn có thể bị kéo giãn (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Nếu gặp: tắt máy; nếu máy không phản hồi, tháo pin và thẻ cùng lúc, chờ ~20 giây rồi thử lại. Báo cáo kèm tên ống kính giúp ích rất nhiều - xem <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
+      "cl-020-8":"<b>Cảm ơn</b> các tester đã giúp định hình bản này: <a href='https://github.com/kaweewattt' target='_blank' rel='noopener'>@kaweewattt</a> (lỗi đơ và kéo giãn tùy ống kính, kèm số đo và video), <a href='https://github.com/Ameridru' target='_blank' rel='noopener'>@Ameridru</a>, <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> và <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a>.",
       "cl-fixed013":"<b>Đã sửa ở 0.1.3:</b> lỗi ảnh đã lưu - ảnh JPEG bạn chụp giờ có màu phim và đổi đúng theo phim khi bạn chuyển, đã kiểm trên máy thật. Thỉnh thoảng chuyển nhanh bị một khung hình lỗi thì nay cũng hết. Xem <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
       "cl-v013":"0.1.3 - 11 Thg 12 2026",
       "cl-v013-sub":"<b>Màu phim giờ được lưu vào ảnh của bạn.</b> Trước đây màu chỉ hiện trên live view còn <b>ảnh JPEG lưu ra lại không có</b>, và bị kẹt ở phim đầu tiên sau khi đổi. 0.1.3 khắc phục: ảnh lưu ra mang đúng phim bạn đang chọn và đổi theo khi bạn chuyển, mở trên máy tính là thấy. Chỉ qua thẻ - thay <code>GX9LDR.BIN</code>, không cần flash lại.",
@@ -211,7 +248,7 @@
       "cl-5":"<b>Chạy từ thẻ SD</b> - nạp mỗi lần cold boot; rút thẻ ra là máy trở lại GX9 nguyên bản.",
       "cl-6":"<b>Cài một lần</b> - nạp firmware (hiện Ver 1.6) kèm công cụ mở khóa <code>gx9_setpolicy.py</code>, có hướng dẫn khôi phục khi reboot loop.",
       "cl-7":"<b>Hướng dẫn tiếng Anh và tiếng Việt</b> - Bắt đầu, hướng dẫn Cài đặt từng bước kèm lệnh theo từng hệ điều hành, và FAQ.",
-      "cl-note":"Việc sắp tới (pin trên status bar, LUT <code>.cube</code> của người dùng, xem trước LUT, video) được theo dõi trong <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-10' target='_blank' rel='noopener'>bảng Status của repository</a>."
+      "cl-note":"Việc sắp tới (pin trên status bar, LUT <code>.cube</code> của người dùng, xem trước LUT, video) được theo dõi trong <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-13' target='_blank' rel='noopener'>bảng Status của repository</a>."
     }
   };
 </script>

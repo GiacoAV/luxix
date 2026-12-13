@@ -8,17 +8,17 @@
 
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
-  <img alt="Release: 0.1.0 pre-release" src="https://img.shields.io/badge/release-0.1.0%20pre--release-3fb950?style=flat-square">
-  <img alt="Released 10 Dec 2026" src="https://img.shields.io/badge/released-10%20Dec%202026-c98a52?style=flat-square">
+  <img alt="Latest release: 0.2.0" src="https://img.shields.io/badge/release-0.2.0-3fb950?style=flat-square">
+  <img alt="Released 13 Dec 2026" src="https://img.shields.io/badge/released-13%20Dec%202026-c98a52?style=flat-square">
   <img alt="Based on NOVA by frxncyyy" src="https://img.shields.io/badge/based%20on-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: MIT + Commons Clause (not for sale)" src="https://img.shields.io/badge/licence-MIT%20%2B%20Commons%20Clause-blue?style=flat-square">
 </p>
 
 ---
 
-> **NOVAX9 0.1.3 is out** - the film look now saves to your photos (the saved-photo bug is fixed). It is a card-only
-> update; a fresh install still flashes the firmware once (see the install guide).
-> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3)** and follow the
+> **NOVAX9 0.2.0 is out** - a completely new interface: a redesigned film menu, and the viewfinder works again. It is
+> a card-only update for 0.1.x (replace `GX9LDR.BIN`); a fresh install still flashes the firmware once (see the install guide).
+> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0)** and follow the
 > **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
 > released binaries and the one-time unlock tool. NOVAX9 will be fully open-sourced; it opens up in stages for
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
@@ -30,6 +30,18 @@ A short daily log of what's happening (updated as we go). Full history:
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
 [Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
 
+- **2026-12-13 - [0.2.0 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0): a completely new
+  interface.** The film menu is redesigned - hold DISP for a HOME screen with the active look, then a FILMS shelf of
+  film-box flaps (brand, name, ISO) in six tabs, with the selected film's process and description at the bottom;
+  larger, clearer type and true shapes on the rear screen and in the viewfinder. Fixed: bringing your eye to the
+  viewfinder no longer loses the view (a regression since 0.1.2), and autofocus half-press no longer freezes the camera
+  (tester-confirmed on 0.1.3FIXFREEZE). Switching off with the menu open and straight back on should no longer leave the
+  menu frozen under white stripes ([#7](https://github.com/hoangphi01/novax9/issues/7)) - please report if you still
+  see it. Still open: the camera's focus-frame corners and DISP overlays can show over the menu (cosmetic), and some
+  Olympus lenses can still freeze the menu or stretch live view ([#9](https://github.com/hoangphi01/novax9/issues/9),
+  [#5](https://github.com/hoangphi01/novax9/issues/5)). Card-only (replace `GX9LDR.BIN`; `NOVALUTS.BIN` is unchanged).
+  Thanks to @kaweewattt, @Ameridru, @zctorbuildsthing and @JimiZhou. See the
+  [changelog](https://hoangphi01.github.io/novax9/changelog.html).
 - **2026-12-11 - [0.1.3 released](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3): the film look now saves to
   your photos.** The saved-photo bug - saved JPEGs not carrying the look, and freezing on the first film after a switch
   - is fixed and verified on real hardware; the occasional garbled frame on a quick switch is gone too. Card-only
@@ -55,14 +67,15 @@ A short daily log of what's happening (updated as we go). Full history:
 
 ## Running on a real GX9
 
-Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the on-screen film menu, and a film applied in live view.
+Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the 0.2.0 film menu, and a film applied in live view.
 
 <p align="center">
-  <img alt="NOVAX9 film menu running on a real LUMIX GX9 (COLOUR tab, Kodak Portra stocks)" src="demo/gx9-film-menu.jpg" width="48%">
+  <img alt="NOVAX9 0.2.0 FILMS shelf on a real LUMIX GX9 (COLOUR tab, a grid of Kodak and Fujifilm film boxes)" src="demo/gx9-v020-film-grid.jpg" width="48%">
   <img alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film applied" src="demo/gx9-liveview-portra800.jpg" width="48%">
 </p>
 
-<p align="center"><sub>Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post.</sub></p>
+<p align="center"><sub>Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post.
+Also on the GX9: <a href="demo/gx9-v020-home.jpg">the 0.2.0 HOME screen</a> · previous menu (0.1.x): <a href="demo/gx9-film-menu.jpg">the old list-style film menu</a>.</sub></p>
 
 > [!IMPORTANT]
 > **Must read before any firmware or service-mode work: [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md)** - the
@@ -85,12 +98,13 @@ Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the on-screen film menu, and
 > filename has two underscores (`GX9__V15.bin`) - Panasonic's exact format, type it exactly.
 
 > [!NOTE]
-> **0.1.0 runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
-> boot, with a full-screen on-screen film menu (6 tabs, per-film detail, scroll), a live-view film-name chip, a
-> status-bar clock, and GX80-style button input (hold DISP to open, SET to apply). Card out = stock GX9.
+> **0.2.0 runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
+> boot, with a redesigned full-screen film menu (a HOME screen with the active look, and a FILMS shelf of film boxes
+> in 6 tabs with a process + description line), a live-view film-name chip, a status-bar clock, and GX80-style
+> button input (hold DISP to open, SET to apply). Card out = stock GX9.
 > This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
 
-## Status (updated 2026-12-10)
+## Status (updated 2026-12-13)
 
 What works today and what is next. (Feature-level; the project opens up in stages for safety - the GX9 is far riskier to modify than the GX80.)
 
@@ -99,13 +113,17 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Flash + recovery | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | One-time firmware flash; card-out = stock; reboot-loop recovery |
 | Runs from the SD card | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Loads every cold boot; remove the card for a stock GX9 |
 | Real film LUTs | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | 96 film stocks applied live to the image |
-| On-screen film menu | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Full-screen, 6 tabs, per-film detail line, scroll indicator |
+| On-screen film menu | ![redesigned in 0.2.0](https://img.shields.io/badge/redesigned-0.2.0-3fae6e?style=flat-square) | HOME screen + FILMS shelf of film boxes (brand, name, ISO), 6 tabs, process + description line; larger type, true shapes on both screens |
 | Live-view film chip | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Shows the active film's name over live view |
 | Film look on **saved photos** | ![fixed in 0.1.3](https://img.shields.io/badge/fixed-0.1.3-3fae6e?style=flat-square) | **Fixed in 0.1.3**, verified on hardware - saved JPEGs carry the film and track a switch. The reverse-engineering (now a reference map) is in [docs/DEVELOPER.md](docs/DEVELOPER.md) and [CAPTURE-LUT-SPEC.md](docs/CAPTURE-LUT-SPEC.md). |
+| Viewfinder (EVF) view | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Bringing your eye to the viewfinder no longer loses the view (regression since 0.1.2) |
+| Freeze on autofocus half-press | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Tester-confirmed on 0.1.3FIXFREEZE; included in 0.2.0 |
+| Menu frozen under white stripes after a quick off/on ([#7](https://github.com/hoangphi01/novax9/issues/7)) | ![fix in 0.2.0 - please confirm](https://img.shields.io/badge/fix_in_0.2.0-please_confirm-c98a52?style=flat-square) | Should be fixed - NOVAX9 now closes the menu instead; please report if you still see stripes |
+| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help |
 | Status-bar clock | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Real time |
-| Button input | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Hold DISP opens; arrows browse; SET applies; Trash cancels |
+| Button input | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Hold DISP opens HOME; SET opens the film shelf; arrows browse; SET applies; Trash goes back / closes |
 | Battery in the status bar | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Reading wired; needs one on-camera step to finish |
-| Hide the AF frame over the menu | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Native overlay - only if it can be done safely |
+| Hide the AF frame + DISP overlays over the menu | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Cosmetic; the camera's focus-frame corners and DISP info (e.g. the level gauge) can show over the menu - only if it can be done safely |
 | User .cube LUTs (Real-Time LUT) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Load your own .cube files from the card |
 | Colour recipes (deep colour editor) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Per-colour hue/saturation + tone curve, tuned live and saved as your own recipe (not a copy of any one camera) |
 | Film detail / tone-curve preview | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
@@ -122,8 +140,10 @@ What works today and what is next. (Feature-level; the project opens up in stage
 
 ## Download & install
 
-1. **[Download 0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)** - `MC282.upd` (+ `MC282e.upd`),
-   `GX9LDR.BIN`, `NOVALUTS.BIN`, `gx9_setpolicy.py`, and `SHA256SUMS`.
+1. **Download** - the one-time firmware `GX9__V15.bin` and the unlock tool `gx9_setpolicy.py` from
+   **[0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)**, and the latest card files `GX9LDR.BIN` +
+   `NOVALUTS.BIN` from **[0.2.0](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0)** (each release has its
+   own `SHA256SUMS`). Already installed? Just replace `GX9LDR.BIN` - no re-flash.
 2. Read the **[install guide](https://hoangphi01.github.io/novax9/install.html)** fully, then:
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
 3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.
@@ -227,11 +247,11 @@ Real-time film-emulation looks applied live to the image you frame and shoot, ch
 menu - on both the rear screen and the electronic viewfinder.
 
 <p align="center">
-  <img alt="NOVAX9 on-screen film menu (simulation preview)" src="assets/img/sim_menu.png" width="760">
+  <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab (simulation preview)" src="assets/img/shots/v020-film-grid.png" width="760">
 </p>
 
-The menu above is rendered by the project's own simulator; it will be replaced with on-camera captures as the
-release nears.
+The 0.2.0 menu above is rendered by the project's own simulator from the real overlay code; photos of it on a real
+GX9 are in [Running on a real GX9](#running-on-a-real-gx9).
 
 ## Contributing and development
 

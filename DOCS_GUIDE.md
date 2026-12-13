@@ -1,7 +1,7 @@
 # DOCS_GUIDE - what is in this repository
 
 A quick dictionary of every file here, so you can find the right one fast. This repo is the public NOVAX9
-landing site plus the 0.1.0 release materials. GX9 only (model MC282).
+landing site plus the release materials (latest: 0.2.0). GX9 only (model MC282).
 
 ## Start here (repo root)
 | File | What it is |
@@ -54,8 +54,8 @@ The six pages above are published and must never move (their URLs are shared). A
 |---|---|
 | `assets/css/site.css` | One stylesheet for every page (the design system). |
 | `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. |
-| `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. |
-| `demo/` | Real-hardware photos of NOVAX9 running on a GX9 (shown on the home page and in the README). |
+| `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. `shots/v020-*.png` are the 0.2.0 renders used on the home page and README: `v020-hero.png` (hero, FILMS shelf, 1080x720), `v020-film-grid.png` (FILMS shelf, COLOUR tab, 720x480), `v020-home.png` (HOME screen), `v020-bw-shelf.png` (B&W tab), `v020-evf.png` (FILMS shelf in the viewfinder, 1280x720). The older 0.1.x renders (`sim_menu.png`, `shots/film-*.png`) stay for old links. |
+| `demo/` | Real-hardware photos of NOVAX9 running on a GX9 (shown on the home page and in the README; EXIF stripped). 0.2.0: `gx9-v020-film-grid.jpg` (FILMS shelf) and `gx9-v020-home.jpg` (HOME screen); `gx9-film-menu.jpg` is the previous 0.1.x menu, kept for the home page before/after toggle; `gx9-liveview-portra800.jpg` is a film in live view. |
 | `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
 | `LICENSE` | MIT with the Commons Clause (use, modify, share, port; do not sell the software itself). |
 

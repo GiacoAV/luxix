@@ -22,8 +22,8 @@ Because the engine lives on the card, the camera stays reversible: **card out = 
 The project **opens up in stages**, because the GX9 is far harder and riskier to modify than the GX80. Sharing
 the hardened, proven parts first means opening up never puts anyone's camera at risk.
 
-- **Public now:** this landing site (edit it freely), the install guide, the 0.1.0 release binaries + the
-  one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
+- **Public now:** this landing site (edit it freely), the install guide, the release binaries (the one-time firmware
+  in 0.1.0, the latest card runtime in 0.2.0) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
   **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
   see "Where to start" below, and - new - the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below. Testers are already disassembling our shipped `GX9__V15.bin`
