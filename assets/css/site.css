@@ -307,3 +307,6 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
 .card ul.who a{color:var(--ink);font-weight:600;text-decoration:none}
 .card ul.who a:hover{color:var(--brand)}
 @media (max-width:480px){.wall{height:clamp(420px,70vh,560px)}.wall-chip small{display:none}}
+/* .grid.two: a two-column card grid (Tribute "Who did what"); one column on narrow screens */
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.grid.two{grid-template-columns:1fr}}
