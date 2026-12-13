@@ -2,6 +2,7 @@
 <!--
   Tribute page: the wall of everyone who helped NOVAX9. ONE data list (CONTRIB in the script at the bottom) drives
   both the drifting wall and the "Who did what" cards. To credit someone new, add one entry there (EN + VI text).
+  SEO copies of that list (keep in step when you add someone): the JSON-LD ItemList in <head> and the <noscript> list.
   Lives in pages/, so every path uses ../.
 -->
 <html lang="en" data-theme="dark">
@@ -15,21 +16,25 @@
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
 </script>
-<title>Tribute - NOVAX9</title>
-<meta name="description" content="The people behind NOVAX9 - testers, reverse-engineers, look makers and the projects it builds on. Thank you. GX9 (MC282) only." />
+<title>Tribute - the people behind NOVAX9, custom firmware for the LUMIX GX9</title>
+<meta name="description" content="The people behind NOVAX9, the community film-look firmware for the Panasonic LUMIX GX9: testers, reverse-engineers, film-look makers and the projects it builds on. Thank you." />
+<meta name="keywords" content="NOVAX9 contributors, NOVAX9 tribute, LUMIX GX9 custom firmware community, GX9 firmware reverse engineering, GX9 film LUT community, Panasonic DC-GX9, GX7 Mark III, MC282, NOVA firmware, open source camera firmware" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/tribute.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="Tribute - NOVAX9" />
+<meta property="og:title" content="Tribute - the people behind NOVAX9" />
 <meta property="og:description" content="The people behind NOVAX9 - testers, reverse-engineers, look makers and the projects it builds on." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/pages/tribute.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
+<meta name="twitter:title" content="Tribute - the people behind NOVAX9" />
+<meta name="twitter:description" content="Testers, reverse-engineers and film-look makers behind NOVAX9, the community firmware for the LUMIX GX9." />
 <meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
 <link rel="icon" type="image/png" sizes="256x256" href="../assets/img/favicon-256.png" />
@@ -39,6 +44,239 @@
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/css/site.css?v=13" />
 <script src="../assets/js/icons.js?v=1"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://hoangphi01.github.io/novax9/pages/tribute.html",
+   "url": "https://hoangphi01.github.io/novax9/pages/tribute.html",
+   "name": "Tribute - the people behind NOVAX9",
+   "description": "The people behind NOVAX9, the community film-look firmware for the Panasonic LUMIX GX9: testers, reverse-engineers, film-look makers and the projects it builds on. Thank you.",
+   "inLanguage": [
+    "en",
+    "vi"
+   ],
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "NOVAX9",
+    "url": "https://hoangphi01.github.io/novax9/"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "NOVAX9",
+    "applicationCategory": "Camera firmware",
+    "operatingSystem": "Panasonic LUMIX GX9 (MC282)",
+    "url": "https://hoangphi01.github.io/novax9/"
+   },
+   "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 15,
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+       "@type": "Person",
+       "name": "@hoangphi01",
+       "alternateName": "hoangphi01",
+       "url": "https://github.com/hoangphi01",
+       "description": "The GX9 port and its reverse-engineering, the releases, and this site."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+       "@type": "Person",
+       "name": "@Muyky",
+       "alternateName": "Muyky",
+       "url": "https://github.com/Muyky",
+       "description": "Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+       "@type": "Person",
+       "name": "@FuchaZ",
+       "alternateName": "FuchaZ",
+       "url": "https://github.com/FuchaZ",
+       "description": "An independent GX9 port: the playback split, the completion-barrier catch, and a data point for the autofocus stretch (#6)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+       "@type": "Person",
+       "name": "@angelevil-code",
+       "alternateName": "angelevil-code",
+       "url": "https://github.com/angelevil-code",
+       "description": "A parallel GX9 menu and LUT project; spotted the same-film-after-a-restart case that became the #12 test."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+       "@type": "Person",
+       "name": "@GiacoAV",
+       "alternateName": "GiacoAV",
+       "url": "https://github.com/GiacoAV",
+       "description": "Offline reverse-engineering of the LX100 II, a sibling body, shared back for the next person (discussion #10)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+       "@type": "Person",
+       "name": "@kaweewattt",
+       "alternateName": "kaweewattt",
+       "url": "https://github.com/kaweewattt",
+       "description": "The lens-dependent freeze and stretch, with measurements and videos (#5, #9), and the first restart-test result (#12)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+       "@type": "Person",
+       "name": "@JimiZhou",
+       "alternateName": "JimiZhou",
+       "url": "https://github.com/JimiZhou",
+       "description": "Early tests on a China-market GX9 and the four-film saved-photo sheet on the home page (#2)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+       "@type": "Person",
+       "name": "@Ameridru",
+       "alternateName": "Ameridru",
+       "url": "https://github.com/Ameridru",
+       "description": "Hardware reports and photos for the live-view corruption with the menu open (#7)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+       "@type": "Person",
+       "name": "@zctorbuildsthing",
+       "alternateName": "zctorbuildsthing",
+       "url": "https://github.com/zctorbuildsthing",
+       "description": "The first community look sets in luts/ - Ricoh GR Street Collection and a Leica-style homage (#13) - and the original #7 report."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+       "@type": "Person",
+       "name": "@hxhc",
+       "alternateName": "hxhc",
+       "url": "https://github.com/hxhc",
+       "description": "The first report of the screen flash on a shutter half-press (#1)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+       "@type": "Person",
+       "name": "@jsunny1998",
+       "alternateName": "jsunny1998",
+       "url": "https://github.com/jsunny1998",
+       "description": "An early beta report: live view worked, but a new look did not apply (#3)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+       "@type": "Person",
+       "name": "@stedio",
+       "alternateName": "stedio",
+       "url": "https://github.com/stedio",
+       "description": "Asked for an option to turn off in-camera noise reduction (#8)."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+       "@type": "Person",
+       "name": "@frxncyyy",
+       "alternateName": "frxncyyy",
+       "url": "https://github.com/frxncyyy",
+       "sameAs": [
+        "https://github.com/frxncyyy/nova"
+       ],
+       "description": "The original NOVA for the GX80 / GX85 / GX7 Mark II - the template this port follows."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+       "@type": "Person",
+       "name": "@flickering-star",
+       "alternateName": "flickering-star",
+       "url": "https://github.com/flickering-star",
+       "sameAs": [
+        "https://github.com/flickering-star/lumix-firmware-research"
+       ],
+       "description": "lumix-firmware-research, a reference for the GX9 firmware work."
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+       "@type": "Person",
+       "name": "@iampaulc",
+       "alternateName": "iampaulc",
+       "url": "https://github.com/iampaulc",
+       "sameAs": [
+        "https://github.com/iampaulc/open-camera-firmware"
+       ],
+       "description": "open-camera-firmware, a reference for the GX9 firmware work."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://hoangphi01.github.io/novax9/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Contribute",
+     "item": "https://hoangphi01.github.io/novax9/pages/contribute.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Tribute",
+     "item": "https://hoangphi01.github.io/novax9/pages/tribute.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
   <header>
@@ -91,6 +329,7 @@
           <p data-i="tb-p1">In no particular order inside each group. Credit for a specific fix also stays in the changelog and the issue where it happened.</p>
         </div>
         <div class="grid two" id="groups" style="margin-top:22px"></div>
+        <noscript><div class="card"><ul class="who"><li><a href="https://github.com/hoangphi01">@hoangphi01</a> - The GX9 port and its reverse-engineering, the releases, and this site.</li><li><a href="https://github.com/Muyky">@Muyky</a> - Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer.</li><li><a href="https://github.com/FuchaZ">@FuchaZ</a> - An independent GX9 port: the playback split, the completion-barrier catch, and a data point for the autofocus stretch (#6).</li><li><a href="https://github.com/angelevil-code">@angelevil-code</a> - A parallel GX9 menu and LUT project; spotted the same-film-after-a-restart case that became the #12 test.</li><li><a href="https://github.com/GiacoAV">@GiacoAV</a> - Offline reverse-engineering of the LX100 II, a sibling body, shared back for the next person (discussion #10).</li><li><a href="https://github.com/kaweewattt">@kaweewattt</a> - The lens-dependent freeze and stretch, with measurements and videos (#5, #9), and the first restart-test result (#12).</li><li><a href="https://github.com/JimiZhou">@JimiZhou</a> - Early tests on a China-market GX9 and the four-film saved-photo sheet on the home page (#2).</li><li><a href="https://github.com/Ameridru">@Ameridru</a> - Hardware reports and photos for the live-view corruption with the menu open (#7).</li><li><a href="https://github.com/zctorbuildsthing">@zctorbuildsthing</a> - The first community look sets in luts/ - Ricoh GR Street Collection and a Leica-style homage (#13) - and the original #7 report.</li><li><a href="https://github.com/hxhc">@hxhc</a> - The first report of the screen flash on a shutter half-press (#1).</li><li><a href="https://github.com/jsunny1998">@jsunny1998</a> - An early beta report: live view worked, but a new look did not apply (#3).</li><li><a href="https://github.com/stedio">@stedio</a> - Asked for an option to turn off in-camera noise reduction (#8).</li><li><a href="https://github.com/frxncyyy/nova">@frxncyyy</a> - The original NOVA for the GX80 / GX85 / GX7 Mark II - the template this port follows.</li><li><a href="https://github.com/flickering-star/lumix-firmware-research">@flickering-star</a> - lumix-firmware-research, a reference for the GX9 firmware work.</li><li><a href="https://github.com/iampaulc/open-camera-firmware">@iampaulc</a> - open-camera-firmware, a reference for the GX9 firmware work.</li></ul></div></noscript>
         <div class="prose" style="margin-top:40px">
           <div class="callout"><i data-lucide="heart-handshake"></i><p data-i="tb-join">Missing from the wall, or want to join it? Every report, video, translation and look counts - start on the <a href="contribute.html">Contribute</a> page, or tell us in an <a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">issue</a> if we forgot you.</p></div>
         </div>

@@ -88,7 +88,9 @@ stale remains. Do not fix surfaces one at a time as people spot them.
    **docs/IMPORTANT_NOTICE.md** (do not delete a reference map - mark it "Fixed in x.y.z (kept as reference)").
 9. A release: the **GitHub Release** (assets + SHA256SUMS + notes) and the download links that point at a tag.
 10. A **new contributor** (a merged PR, a test result, a hardware report, an RE finding, a look): add one entry to
-    `CONTRIB` in **pages/tribute.html** (EN + VI), in the same change that credits them anywhere else.
+    `CONTRIB` in **pages/tribute.html** (EN + VI), in the same change that credits them anywhere else - and the same
+    person in that page's two SEO copies: the JSON-LD `ItemList` in `<head>` (bump `numberOfItems`) and the
+    `<noscript>` list. Every page footer links Tribute (`nav-tribute`, EN "Tribute" / VI "Tri ân").
 11. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)
     mentions remain.
 
