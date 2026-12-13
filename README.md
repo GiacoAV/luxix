@@ -296,6 +296,8 @@ opens up with each release.
   `flickering-star/lumix-firmware-research` and `iampaulc/open-camera-firmware`, and the fellow GX9
   reverse-engineers [@Muyky](https://github.com/Muyky) and [@FuchaZ](https://github.com/FuchaZ), whose
   independent, hardware-verified work on the GX9 capture path helped this port.
+- Community film looks: [@zctorbuildsthing](https://github.com/zctorbuildsthing) - the first `.cube` look sets
+  (Ricoh GR Street Collection recipes and a Leica-style homage) in [`luts/`](luts/).
 - Licence: **MIT with the Commons Clause** (free to use, modify and share; not for sale), same as upstream NOVA.
   Third-party data and fonts keep their own licences.
 
