@@ -224,7 +224,7 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="camera"></i><span data-i="rh-kicker">On real hardware</span></div>
         <h2 data-i="rh-lead">Running on a real GX9</h2>
-        <p class="lead narrow" data-i="rh-sub">Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the new 0.2.0 film menu and HOME screen, and a film applied in live view.</p>
+        <p class="lead narrow" data-i="rh-sub">Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the new 0.2.0 film menu and HOME screen, a film applied in live view, and saved photos graded in the camera.</p>
         <div class="shots">
           <figure class="shotcard" id="rh-flip">
             <picture><source type="image/webp" srcset="demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="demo/gx9-v020-film-grid.jpg" alt="NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes" width="1206" height="965" loading="lazy"></picture>
@@ -238,6 +238,7 @@
           <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-v020-home.webp"><img src="demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>HOME on the GX9</b> - the active look at the top and six tiles; FILMS opens the shelf, the others are marked "soon"</figcaption></figure>
           <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-liveview-portra800.webp"><img src="demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre</figcaption></figure>
         </div>
+          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="demo/gx9-jimizhou-four-films.webp"><img src="demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a> - <a href="https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418" target="_blank" rel="noopener">original test</a>.</figcaption></figure>
         <script>(function(){var b=document.querySelector('#hero-flip .hero-flip');if(!b)return;var c=document.querySelector('.device .cap');function q(k,o){document.querySelectorAll('#hero-flip .'+k+(c?',.device .cap .'+k:'')).forEach(function(e){e.hidden=o;});}function show(old){q('hf-new',old);q('hf-old',!old);b.setAttribute('aria-pressed',old?'true':'false');}var h=c&&c.querySelector('.hf-hint');if(h)h.hidden=false;show(false);b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <script>(function(){var f=document.getElementById('rh-flip');if(!f)return;var b=f.querySelector('.flip-btn');if(!b)return;function show(old){f.querySelectorAll('.rhf-new').forEach(function(e){e.hidden=old;});f.querySelectorAll('.rhf-old').forEach(function(e){e.hidden=!old;});b.setAttribute('aria-pressed',old?'true':'false');}show(false);b.hidden=false;b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.</span></p>
@@ -352,11 +353,12 @@
       "gal-note":"Rendered by NOVAX9's own overlay code in the simulator - the same menu the GX9 draws on screen.",
       "rh-kicker":"On real hardware",
       "rh-lead":"Running on a real GX9",
-      "rh-sub":"Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the new 0.2.0 film menu and HOME screen, and a film applied in live view.",
+      "rh-sub":"Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the new 0.2.0 film menu and HOME screen, a film applied in live view, and saved photos graded in the camera.",
       "rh1":"<b>The 0.2.0 film menu on the GX9</b> - a shelf of film boxes (brand, name, ISO), tabbed by family",
       "rh1-old":"<b>The previous menu (0.1.x)</b> - the list-style film menu NOVAX9 shipped before 0.2.0",
       "rh-flip-old":"See the old menu (0.1.x)", "rh-flip-new":"Back to 0.2.0",
       "rh3":"<b>HOME on the GX9</b> - the active look at the top and six tiles; FILMS opens the shelf, the others are marked \"soon\"",
+      "rh4":"<b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>original test</a>.",
       "rh2":"<b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre",
       "rh-note":"Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.",
       "road-kicker":"Roadmap", "road-lead":"What's coming to the GX9", wip:"Available", plan:"Planned",
@@ -409,11 +411,12 @@
       "gal-note":"Kết xuất bằng chính code overlay của NOVAX9 trong trình giả lập - đúng menu mà GX9 vẽ lên màn hình.",
       "rh-kicker":"Trên máy thật",
       "rh-lead":"Chạy trên GX9 thật",
-      "rh-sub":"Không phải dựng giả: đây là ảnh chụp NOVAX9 đang chạy trên một chiếc LUMIX GX9 thật - menu phim và màn HOME mới của 0.2.0, cùng một cuốn phim áp lên live view.",
+      "rh-sub":"Không phải dựng giả: đây là ảnh chụp NOVAX9 đang chạy trên một chiếc LUMIX GX9 thật - menu phim và màn HOME mới của 0.2.0, một cuốn phim áp lên live view, và ảnh đã lưu được áp màu ngay trong máy.",
       "rh1":"<b>Menu phim 0.2.0 trên GX9</b> - một kệ hộp phim (hãng, tên, ISO), chia tab theo họ phim",
       "rh1-old":"<b>Menu cũ (0.1.x)</b> - menu phim dạng danh sách mà NOVAX9 dùng trước 0.2.0",
       "rh-flip-old":"Xem menu cũ (0.1.x)", "rh-flip-new":"Quay lại 0.2.0",
       "rh3":"<b>HOME trên GX9</b> - màu phim đang dùng ở trên cùng và sáu ô; FILMS mở kệ phim, các ô còn lại ghi \"soon\" (sắp có)",
+      "rh4":"<b>Ảnh đã lưu, lấy thẳng từ máy</b> - cùng một cảnh với Ultramax 400, Gold 200, Classic Negative và BW400CN, áp màu ngay trong máy (NOVAX9 0.1.3, GX9 bản Trung Quốc). Ảnh: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>bài test gốc</a>.",
       "rh2":"<b>Một cuốn phim trên live view</b> - Portra 800 đang áp, hiện ở chip giữa-trên",
       "rh-note":"Chụp trên GX9 thật (model MC282). Màu được áp trực tiếp trong máy, không phải hậu kỳ. Bấm nút dưới ảnh đầu tiên để so với menu cũ.",
       "road-kicker":"Lộ trình", "road-lead":"Sắp có trên GX9", wip:"Đã có", plan:"Dự kiến",

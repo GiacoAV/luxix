@@ -67,7 +67,7 @@ A short daily log of what's happening (updated as we go). Full history:
 
 ## Running on a real GX9
 
-Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the 0.2.0 film menu, and a film applied in live view.
+Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the 0.2.0 film menu, a film applied in live view, and saved photos graded in the camera.
 
 <p align="center">
   <img alt="NOVAX9 0.2.0 FILMS shelf on a real LUMIX GX9 (COLOUR tab, a grid of Kodak and Fujifilm film boxes)" src="demo/gx9-v020-film-grid.jpg" width="48%">
@@ -76,6 +76,14 @@ Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the 0.2.0 film menu, and a f
 
 <p align="center"><sub>Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post.
 Also on the GX9: <a href="demo/gx9-v020-home.jpg">the 0.2.0 HOME screen</a> · previous menu (0.1.x): <a href="demo/gx9-film-menu.jpg">the old list-style film menu</a>.</sub></p>
+
+<p align="center">
+  <img alt="Four saved JPEGs of the same scene graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" src="demo/gx9-jimizhou-four-films.jpg" width="80%">
+</p>
+
+<p align="center"><sub><b>Saved photos, straight out of the camera:</b> Ultramax 400 / Gold 200 / Classic Negative / BW400CN, graded in
+the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com/JimiZhou">@JimiZhou</a> -
+<a href="https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418">original test</a>.</sub></p>
 
 > [!IMPORTANT]
 > **Must read before any firmware or service-mode work: [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md)** - the
