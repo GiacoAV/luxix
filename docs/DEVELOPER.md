@@ -35,6 +35,11 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
   colour-path RE are shared because they are already derivable from the public binaries and enable nothing
   dangerous on their own.
 
+**Open tooling.** The repo's [`tools/`](../tools/) folder holds small, read-only helpers. `gx9_updinfo.py` lists
+the components of a Panasonic UPD firmware package (offsets, sizes, load destinations, encryption flags, CBC IVs)
+for any `UPD\0` image - it inspects the container only and does **not** decrypt (that needs the content key, which
+is not included). More tooling opens up in stages; see the Changelog.
+
 ## How NOVAX9 loads (install / boot map)
 
 This is NOVAX9's install/boot design: a one-time **policy unlock** plus a minimal **loader shim** that runs the
