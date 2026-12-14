@@ -153,7 +153,12 @@
           <div class="card">
             <div class="ic"><i data-lucide="map"></i></div>
             <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md" target="_blank" rel="noopener" data-i="ct-k2t">DEVELOPER.md - where to start</a></h3>
-            <p data-i="ct-k2p">The reverse-engineering map: the published develop/capture, loader-map and input/dial addresses, what has already been tried, and why each attempt failed. Read this before touching a hook.</p>
+            <p data-i="ct-k2p">The developer guide: how NOVAX9 loads, what has already been tried and why each attempt failed, and where to help. The published addresses themselves live in the GX9-MAPPING card next to this one.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="map-pinned"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md" target="_blank" rel="noopener" data-i="ct-k9t">GX9-MAPPING.md - the address map</a></h3>
+            <p data-i="ct-k9p">One consolidated table of the published GX9 addresses: the install/loader addresses, the memory and boot layout, and the input/dial map. Derivable from the shipped binary - verify against your own dump.</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="file-code"></i></div>
@@ -168,7 +173,7 @@
           <div class="card">
             <div class="ic"><i data-lucide="list-todo"></i></div>
             <h3><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener" data-i="ct-k5t">Open issues - help wanted</a></h3>
-            <p data-i="ct-k5p">The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and the camera's own overlays showing over the menu. Pick one and dig in.</p>
+            <p data-i="ct-k5p">The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and the camera's own overlays showing over the menu. Pick one and dig in. The full open-problems list, with what would move each, is in <a href="https://github.com/hoangphi01/novax9/blob/main/docs/OPEN-PROBLEMS.md" target="_blank" rel="noopener">OPEN-PROBLEMS.md</a>.</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="git-branch"></i></div>
@@ -310,15 +315,17 @@
         "ct-k1p":"A small, buildable skeleton: get an ARM toolchain working, build the empty payload, write a candidate fix behind a preimage guard, and verify it offline with a pure-Python check. Read HOWTO.md first.",
         "ct-k1l":"Open HOWTO.md",
         "ct-k2t":"DEVELOPER.md - where to start",
-        "ct-k2p":"The reverse-engineering map: the published develop/capture, loader-map and input/dial addresses, what has already been tried, and why each attempt failed. Read this before touching a hook.",
+        "ct-k2p":"The developer guide: how NOVAX9 loads, what has already been tried and why each attempt failed, and where to help. The published addresses themselves live in the GX9-MAPPING card next to this one.",
         "ct-k3t":"CAPTURE-LUT-SPEC.md",
         "ct-k3p":"The capture-path LUT format - how a film look is packed and routed, for anyone working on the colour engine.",
         "ct-k4t":"contrib/ - share your work",
         "ct-k4p":"Put your notes, disassembly, proof-of-concept patches or tooling in contrib/your-handle/ and open a pull request into main. One folder per person, so nothing collides - credit stays with you.",
         "ct-k5t":"Open issues - help wanted",
-        "ct-k5p":"The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and the camera's own overlays showing over the menu. Pick one and dig in.",
+        "ct-k5p":"The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and the camera's own overlays showing over the menu. Pick one and dig in. The full open-problems list, with what would move each, is in <a href=\"https://github.com/hoangphi01/novax9/blob/main/docs/OPEN-PROBLEMS.md\" target=\"_blank\" rel=\"noopener\">OPEN-PROBLEMS.md</a>.",
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 is a port of NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.",
+        "ct-k9t":"GX9-MAPPING.md - the address map",
+        "ct-k9p":"One consolidated table of the published GX9 addresses: the install/loader addresses, the memory and boot layout, and the input/dial map. Derivable from the shipped binary - verify against your own dump.",
         "ct-k7t":"tools/ - open tooling",
         "ct-k7p":"Small, read-only helpers that open up as the project does. <code>gx9_updinfo.py</code> lists the components of a Panasonic UPD firmware package (offsets, sizes, encryption flags) without decrypting anything.",
         "ct-k8t":"Field notes - lessons from the build",
@@ -373,15 +380,17 @@
         "ct-k1p":"Một bộ khung nhỏ, build được: dựng toolchain ARM, build payload rỗng, viết bản vá thử sau một preimage guard, và kiểm tra offline bằng một script Python thuần. Đọc HOWTO.md trước.",
         "ct-k1l":"Mở HOWTO.md",
         "ct-k2t":"DEVELOPER.md - bắt đầu từ đâu",
-        "ct-k2p":"Bản đồ dịch ngược: các địa chỉ develop/capture, loader-map và input/dial đã công khai, những gì đã thử, và vì sao mỗi lần thất bại. Đọc cái này trước khi đụng vào một hook.",
+        "ct-k2p":"Hướng dẫn cho lập trình viên: NOVAX9 nạp ra sao, những gì đã thử và vì sao mỗi lần thất bại, và chỗ cần giúp. Các địa chỉ công khai nằm ở card GX9-MAPPING bên cạnh.",
         "ct-k3t":"CAPTURE-LUT-SPEC.md",
         "ct-k3p":"Định dạng LUT của đường capture - một film look được đóng gói và dẫn đi ra sao, cho ai làm về engine màu.",
         "ct-k4t":"contrib/ - chia sẻ phần việc",
         "ct-k4p":"Đặt ghi chú, disassembly, bản vá thử hoặc công cụ của bạn vào contrib/handle-của-bạn/ rồi mở pull request vào main. Mỗi người một thư mục, không đụng nhau - công lao vẫn ghi tên bạn.",
         "ct-k5t":"Issue đang mở - cần giúp",
-        "ct-k5p":"Danh sách sống những gì đang làm. Hiện tại: lỗi giãn hình khi nhấn nửa cò và lỗi đơ menu phim với một số ống kính, mức pin cho đầu menu, và các lớp hiển thị của máy hiện đè lên menu. Chọn một cái và đào sâu.",
+        "ct-k5p":"Danh sách sống những gì đang làm. Hiện tại: lỗi giãn hình khi nhấn nửa cò và lỗi đơ menu phim với một số ống kính, mức pin cho đầu menu, và các lớp hiển thị của máy hiện đè lên menu. Chọn một cái và đào sâu. Danh sách đầy đủ các bài toán đang mở, kèm cái gì sẽ giải được, nằm ở <a href=\"https://github.com/hoangphi01/novax9/blob/main/docs/OPEN-PROBLEMS.md\" target=\"_blank\" rel=\"noopener\">OPEN-PROBLEMS.md</a>.",
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 là bản port của NOVA cho GX80. Bản upstream tô màu cả live view lẫn ảnh lưu - nghiên cứu nó là manh mối tốt nhất để tìm các điểm tương ứng trên GX9.",
+        "ct-k9t":"GX9-MAPPING.md - bản đồ địa chỉ",
+        "ct-k9p":"Một bảng gom các địa chỉ GX9 đã công khai: địa chỉ install/loader, bố cục bộ nhớ và boot, và bản đồ input/dial. Suy ra được từ binary đã phát hành - tự đối chiếu với dump của bạn.",
         "ct-k7t":"tools/ - công cụ mở",
         "ct-k7p":"Các tiện ích nhỏ, chỉ-đọc, mở dần theo dự án. <code>gx9_updinfo.py</code> liệt kê các thành phần của gói firmware Panasonic UPD (offset, kích thước, cờ mã hóa) mà không giải mã gì cả.",
         "ct-k8t":"Field notes - bài học từ quá trình làm",

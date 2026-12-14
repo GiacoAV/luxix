@@ -15,7 +15,9 @@ landing site plus the release materials (latest: 0.2.1). GX9 only (model MC282).
 |---|---|
 | `docs/SAFE_RULE.md` | The rules that keep the repo and live site healthy (do not break Pages links); DANGEROUS hardware rules are ported in here in stages. |
 | `docs/IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
-| `docs/DEVELOPER.md` | A developer's map: how NOVAX9 is built, what is public today, and where to help. |
+| `docs/DEVELOPER.md` | A developer's map (narrative): how NOVAX9 is built, what is public today, the install/boot loader story, and where to help. The address tables live in `GX9-MAPPING.md`; link there rather than re-listing addresses here. |
+| `docs/GX9-MAPPING.md` | The one consolidated GX9 address map: install/loader addresses, address spaces, component load map, boot flow, the task-list walk, and the input/dial map. Add new published addresses here. Keep out the content key, the EEPROM/flash write paths and the display solution. |
+| `docs/OPEN-PROBLEMS.md` | The live list of unsolved problems, grouped by no-RE tests / RE wanted / features / the display, each with status and what would move it. Links the open issues. Keep it in step as problems close. |
 | `docs/WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
 
 ## The website (served by GitHub Pages)

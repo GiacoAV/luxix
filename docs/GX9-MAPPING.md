@@ -1,0 +1,120 @@
+# GX9 address map
+
+The published GX9 (MC282, firmware 1.5) address map for NOVAX9, in one place: the install/loader addresses, the
+memory and boot layout, and the input/dial map. Everything here is derivable from the shipped `GX9__V15.bin` /
+`GX9LDR.BIN` or from a service-mode read, and the community (for example FuchaZ's `gx9-nova-lab`) has published the
+same layout. Verify against your own disassembly or dump.
+
+**Not here, and staying private:** the content key, the firmware-signing key, the EEPROM/flash write paths, the full
+loader/payload source, and the display/compositor solution. See [SAFE_RULE.md](SAFE_RULE.md) for why.
+
+Addresses are in the decrypted `program` region unless noted; file offset = address - `0x03e80000`. See
+[DEVELOPER.md](DEVELOPER.md) for the narrative of how NOVAX9 loads and where to help.
+
+## Install / loader addresses
+
+| What | Address | Note |
+|---|---|---|
+| Policy halfword | `0x03f1801a` | `00` enforce signature / `01` accept unsigned; lives in `eep_fix` (and its mirror). The one-time unlock. |
+| Retargeted BL | `0x0407d06a` | one stock `bl` repointed to the added loader |
+| Added loader | `0x047e0000` | ~352 B in all-`0xFF` slack; the ceiling for the card payload |
+| Card payload load | `0x04758000` | `a:\GX9LDR.BIN` is read here; a `GXLD` header (magic + size + entry), jump at entry `+0x0C` |
+| Preimage gate | `0x062191a8`, `0x0403f31e` | the loader reads the key-bitmap struct and checks the capture site still holds stock `0xfb37f7ff` before running (a wrong build refuses cleanly) |
+
+The card payload installs the capture/live hook at `0x0403f31e` and the key-scan hook at `0x041b5c12` (see the input
+map below), and reads `a:\NOVALUTS.BIN` (an `NLUT` pack).
+
+## Address spaces (three views of the same bytes)
+
+The `program` component (ThreadX, the camera's main RTOS, where NOVAX9 hooks) is viewed three ways:
+
+| View | Base | Used by |
+|---|---|---|
+| File offset | `0` | the decrypted `program` blob |
+| Virtual | `0x03e80000` | code literals, `vaddr = file_offset + 0x03e80000` |
+| Service / physical | `0x83e80000` | service-mode reads, `service = vaddr + 0x80000000` |
+
+So file offset `0x9801a` is virtual `0x03f1801a` and service `0x83f1801a` - the policy halfword above.
+
+## Component load map
+
+The UPD package's components load to fixed destinations (list them yourself with
+[`tools/gx9_updinfo.py`](../tools/gx9_updinfo.py)):
+
+| Service addr | Component | Role |
+|---|---|---|
+| `0x80000000` | loader3 | early loader |
+| `0x83e80000` | program | ThreadX RTOS - the camera core, where NOVAX9 hooks |
+| `0x83f00000` | eep_fix | the self-restoring settings bank; the policy halfword `0x83f1801a` lives here |
+| `0x847f0000` | postboot1 | the service-menu UI and ROM-backup labels (UTF-16) |
+| `0x84c30000` | postboot2 | the EEPROM backup / restore facility |
+| `0x853b0000` | postboot5 | the USB service-mode dispatcher |
+
+There is also a Linux subsystem (zimage, rootfs, apu) that NOVAX9 does not touch. The `program` region holds runtime
+copies of the EEPROM banks (UPDATE / ADJUST / FIX), reloaded from NOR flash at cold boot.
+
+## Boot flow
+
+Power-on runs the early loaders, which bring up two subsystems in parallel: the **ThreadX SMP RTOS** (`program`, on
+the Cortex-A7 cores - the camera's UI, imaging and menus) and a **Linux subsystem** (networking and apps, which
+NOVAX9 ignores). All of NOVAX9's work is on the ThreadX side.
+
+## Walking the task list (RAM)
+
+The runtime is standard ThreadX, so its own structures enumerate the firmware for you. The created-thread list head
+is at `0x05ed1bd4` and the count at `0x05ed1bd8` (around 235 threads on 1.5). Each TCB carries a name pointer at
+`+0x28` (into `program` rodata) and created-list next/prev at `+0x8c` / `+0x90`; walking the circular list names
+every task and its entry function, which is the fastest way to turn addresses into meaning. These are read-only
+runtime RAM addresses, not secrets.
+
+## Input map (keys and dials)
+
+The card payload reads the camera's buttons and both control dials at the **key-scan hook `0x041b5c12`** (scanner
+`0x041b58a6`), which runs in every mode. These are the record-mode input globals, HW-confirmed on a real GX9. The
+`0x0621xxxx` addresses are RAM; verify against your own dump. This is a **read** map - see the "never write" note at
+the end. It documents nothing about the display/compositor layer.
+
+### The key struct (`0x062191a8`)
+
+| Field | Address | Notes |
+|---|---|---|
+| MAIN key bitmap (u32) | `0x062191a8` | the pressed-key bits - see the table below |
+| SECONDARY (u32) | `0x062191ac` | ADC resistor-ladder keys + accumulator |
+| Rear-dial counter (u16) | `0x062191d8` (MAIN+0x30) | absolute; one count per detent |
+| Rear-dial delta (u16) | `0x062191d6` (MAIN+0x2e) | signed step this scan |
+| Front-dial counter (u16) | `0x062191dc` (MAIN+0x34) | absolute; one count per detent |
+| Front-dial delta (u16) | `0x062191da` (MAIN+0x32) | signed step this scan |
+
+A rising count means one turn direction, a falling count the other; both dials share the sign, and one detent is one count.
+
+### MAIN key bits (HW-confirmed)
+
+| Bit | Button |
+|---|---|
+| `0x01` | shutter half-press |
+| `0x02` | shutter full-press |
+| `0x08` | UP |
+| `0x10` | DOWN |
+| `0x20` | RIGHT |
+| `0x40` | LEFT |
+| `0x80` | Q.MENU / Fn2 |
+| `0x800` | DISP |
+| `0x1000` | MENU / SET |
+| `0x04000000` | rear-dial press |
+
+Q.MENU (`0x80`) and DISP (`0x800`) also appear as ADC resistor-ladder keys in SECONDARY.
+
+### The event pipeline
+
+- Scanner `0x041b58a6` (hook site `0x041b5c12`) rebuilds the struct each scan.
+- Event translator `0x041b5150` -> UI event word `0x06219228` (current) / `0x0621927c` (previous). Newly-pressed = current AND NOT previous.
+- Cooked key-event global: `0x06219478`. Bit-to-button name table: `0x045563c4`.
+- The dial counters come from the scanner's poll struct `0x05ecac60` (rear at `+0x08`, front at `+0x06`; a third encoder slot at `+0x0a` is unused on the GX9).
+
+### Never write these
+
+Writing the camera's own debounced input bytes fights the firmware's scan and is a known hazard (lockups, and the
+stabiliser can twitch). NOVAX9 only ever **reads** them.
+
+- The debounced direction/button bytes `0x062191b4..0x062191c3` (DOWN / LEFT / UP / RIGHT / SET / ...), and the maintained LVF/EVF state byte in the same block.
+- To make the camera ignore a dial turned behind an open menu, zero the two u16 **deltas** (`0x062191d6` / `0x062191da`) inside your own hook - never the debounced bytes.
