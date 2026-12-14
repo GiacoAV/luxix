@@ -3,7 +3,7 @@
 A home for work the community shares back: reverse-engineering notes, disassembly, proof-of-concept patches,
 test results, and tools around the open problems. The current open work is the autofocus half-press stretch and the
 film-menu freeze with some lenses (#5, #9), the **battery level** for the menu header (#11, pinned - a read-only
-tester build is out) and a restart test for saved photos (#12) - see the
+tester build is out) and the camera's own overlays showing over the menu - see the
 [issue tracker](https://github.com/hoangphi01/novax9/issues). The solved saved-photo / capture-path bug stays a
 good worked example of the method - see the "Where to start" map in
 [../docs/DEVELOPER.md](../docs/DEVELOPER.md).

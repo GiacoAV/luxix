@@ -23,7 +23,7 @@ The project **opens up in stages**, because the GX9 is far harder and riskier to
 the hardened, proven parts first means opening up never puts anyone's camera at risk.
 
 - **Public now:** this landing site (edit it freely), the install guide, the release binaries (the one-time firmware
-  in 0.1.0, the latest card runtime in 0.2.0) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
+  in 0.1.0, the latest card runtime in 0.2.1) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
   **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
   see "Where to start" below, and - new - the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below. Testers are already disassembling our shipped `GX9__V15.bin`
@@ -74,7 +74,7 @@ in this map, and stays private: the content key, the firmware-signing key, and t
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
 | **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other ports. |
-| **Quick hardware tests (no RE)** | Three open asks anyone with a GX9 can do: photograph the 0.2.0BATT battery readout with a full and a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); the same-film restart test on 0.2.0 ([#12](https://github.com/hoangphi01/novax9/issues/12)); retest the autofocus stretch / menu freeze on 0.2.0 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). |
+| **Quick hardware tests (no RE)** | Three open asks anyone with a GX9 can do: photograph the 0.2.0BATT battery readout with a full and a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); confirm the white-stripes fix by switching off with the menu open and straight back on ([#7](https://github.com/hoangphi01/novax9/issues/7)); retest the autofocus stretch / menu freeze on 0.2.1 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). |
 | **Firmware RE: the status bar** | The menu clock is live; the **battery level** is still a placeholder. Two candidate addresses and a read-only tester build are out - see [The status bar: clock and battery](#the-status-bar-clock-and-battery-11) below. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
 
@@ -242,7 +242,7 @@ a GX9 **and an autofocus lens**, you can move this forward in a way we currently
   put); it is lens-dependent (Olympus 12-40mm f2.8), shows in bright light or with exposure compensation lowered, and
   does **not** happen with the card out or with pin-point AF. So it is how NOVAX9 reacts to the camera's AF
   live-view switch, not the film look and not a focus failure. 0.2.0 fixes the related half-press freeze; retests of
-  the stretch on 0.2.0 are welcome on #5.
+  the stretch on 0.2.1 are welcome on #5.
 - **Likely cause (hypothesis).** On half-press the camera recomposes the live view (to draw the AF frame and
   peaking), which seems to switch the live-view resolution/geometry for a moment. NOVA's colour/overlay redraw does
   not re-sync with that switch, so you see a brief re-render/stretch. The fix is almost certainly to re-run our

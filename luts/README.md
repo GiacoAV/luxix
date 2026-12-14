@@ -3,7 +3,7 @@
 Colour looks shared by the community as `.cube` 3D LUTs. You do not need to reverse-engineer anything to help here:
 if you can build a look in a colour tool, you can contribute it.
 
-**In-camera status:** NOVAX9 0.2.0 cannot load your own `.cube` files on the GX9 yet. The looks here work today in
+**In-camera status:** NOVAX9 0.2.1 cannot load your own `.cube` files on the GX9 yet. The looks here work today in
 desktop editors (Lightroom, Capture One, DaVinci Resolve, Premiere). We plan to convert selected sets into the
 camera's film library after they have been checked on a real GX9, with the author credited in the menu. There is no
 date for that yet; this page will say when it happens.
