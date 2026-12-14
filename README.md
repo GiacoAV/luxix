@@ -11,7 +11,7 @@
   <img alt="Latest release: 0.2.1" src="https://img.shields.io/badge/release-0.2.1-3fb950?style=flat-square">
   <img alt="Released 14 Dec 2026" src="https://img.shields.io/badge/released-14%20Dec%202026-c98a52?style=flat-square">
   <img alt="Based on NOVA by frxncyyy" src="https://img.shields.io/badge/based%20on-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
-  <img alt="Licence: MIT + Commons Clause (not for sale)" src="https://img.shields.io/badge/licence-MIT%20%2B%20Commons%20Clause-blue?style=flat-square">
+  <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-blue?style=flat-square">
 </p>
 
 ---
@@ -312,7 +312,7 @@ opens up with each release.
   independent, hardware-verified work on the GX9 capture path helped this port.
 - Community film looks: [@zctorbuildsthing](https://github.com/zctorbuildsthing) - the first `.cube` look sets
   (Ricoh GR Street Collection recipes and a Leica-style homage) in [`luts/`](luts/).
-- Licence: **MIT with the Commons Clause** (free to use, modify and share; not for sale), same as upstream NOVA.
+- Licence: **MIT** (free to use, modify, share, sell and port). Based on NOVA by frxncyyy.
   Third-party data and fonts keep their own licences.
 
 <p align="center"><sub>Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</sub></p>

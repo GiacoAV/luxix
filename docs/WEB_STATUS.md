@@ -53,7 +53,7 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 - Not affiliated with / endorsed by Panasonic. No warranty.
 - The gallery + menu preview are NOVAX9 simulator renders (the project's own overlay code), not on-camera GX9
   captures; stated on the pages that show them.
-- Licence: MIT + Commons Clause. Full SOURCE is not public yet - it opens up as the project matures (the 0.1.0
+- Licence: MIT. Full SOURCE is not public yet - it opens up as the project matures (the 0.1.0
   release ships the firmware + the unlock tool, not the source). Keep this wording consistent everywhere.
 - Last official GX9 firmware fact: Version 1.5, July 2020.
 

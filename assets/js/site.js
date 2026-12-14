@@ -5,9 +5,9 @@
   // A page's own window.I18N overrides these if it defines the same key.
   var FOOT = {
     en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery",
-         "foot-based":"Based on NOVA by frxncyyy. MIT with the Commons Clause." },
+         "foot-based":"Based on NOVA by frxncyyy. MIT License." },
     vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng", "nav-gallery":"Thư viện ảnh",
-         "foot-based":"Dựa trên NOVA của frxncyyy. MIT kèm Commons Clause." }
+         "foot-based":"Dựa trên NOVA của frxncyyy. Giấy phép MIT." }
   };
   function setLang(l){
     document.documentElement.lang = l;
