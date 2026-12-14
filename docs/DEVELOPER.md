@@ -64,6 +64,59 @@ Because the engine lives on the card, **card-out = stock** and routine updates a
 / `NOVALUTS.BIN`, no reflash). The only reflash-level change is the loader shim above, which is rare. What is *not*
 in this map, and stays private: the content key, the firmware-signing key, and the full loader/payload source.
 
+## GX9 input map (keys and dials)
+
+The card payload reads the camera's buttons and both control dials at the **key-scan hook `0x041b5c12`**
+(scanner `0x041b58a6`), which runs in every mode. These are the record-mode input globals, HW-confirmed on a
+real GX9. The `0x0621xxxx` addresses are RAM; verify against your own dump. This is a **read** map - see the
+"never write" note at the end. Like the loader map, it mirrors the input-layer address tables the community
+(for example FuchaZ's `gx9-nova-lab`) has already published, and it documents nothing about the display/compositor layer.
+
+### The key struct (`0x062191a8`)
+
+| Field | Address | Notes |
+|---|---|---|
+| MAIN key bitmap (u32) | `0x062191a8` | the pressed-key bits - see the table below |
+| SECONDARY (u32) | `0x062191ac` | ADC resistor-ladder keys + accumulator |
+| Rear-dial counter (u16) | `0x062191d8` (MAIN+0x30) | absolute; one count per detent |
+| Rear-dial delta (u16) | `0x062191d6` (MAIN+0x2e) | signed step this scan |
+| Front-dial counter (u16) | `0x062191dc` (MAIN+0x34) | absolute; one count per detent |
+| Front-dial delta (u16) | `0x062191da` (MAIN+0x32) | signed step this scan |
+
+A rising count means one turn direction, a falling count the other; both dials share the sign, and one detent is one count.
+
+### MAIN key bits (HW-confirmed)
+
+| Bit | Button |
+|---|---|
+| `0x01` | shutter half-press |
+| `0x02` | shutter full-press |
+| `0x08` | UP |
+| `0x10` | DOWN |
+| `0x20` | RIGHT |
+| `0x40` | LEFT |
+| `0x80` | Q.MENU / Fn2 |
+| `0x800` | DISP |
+| `0x1000` | MENU / SET |
+| `0x04000000` | rear-dial press |
+
+Q.MENU (`0x80`) and DISP (`0x800`) also appear as ADC resistor-ladder keys in SECONDARY.
+
+### The event pipeline
+
+- Scanner `0x041b58a6` (hook site `0x041b5c12`) rebuilds the struct each scan.
+- Event translator `0x041b5150` -> UI event word `0x06219228` (current) / `0x0621927c` (previous). Newly-pressed = current AND NOT previous.
+- Cooked key-event global: `0x06219478`. Bit-to-button name table: `0x045563c4`.
+- The dial counters come from the scanner's poll struct `0x05ecac60` (rear at `+0x08`, front at `+0x06`; a third encoder slot at `+0x0a` is unused on the GX9).
+
+### Never write these
+
+Writing the camera's own debounced input bytes fights the firmware's scan and is a known hazard (lockups, and
+the stabiliser can twitch). NOVAX9 only ever **reads** them.
+
+- The debounced direction/button bytes `0x062191b4..0x062191c3` (DOWN / LEFT / UP / RIGHT / SET / ...), and the maintained LVF/EVF state byte in the same block.
+- To make the camera ignore a dial turned behind an open menu, zero the two u16 **deltas** (`0x062191d6` / `0x062191da`) inside your own hook - never the debounced bytes.
+
 ## Where you can help now (focus areas)
 
 | Area | What that looks like |
