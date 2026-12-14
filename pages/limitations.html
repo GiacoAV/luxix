@@ -94,6 +94,34 @@
                   <td data-i="i11-notes">The battery icon in the NOVAX9 menu header is a placeholder: it always shows the same level. Use the camera's own battery indicator in live view. A read-only tester build (0.2.0BATT) is out to find where the camera keeps its battery level - if you have two batteries, one full and one nearly empty, you can help on <a href="https://github.com/hoangphi01/novax9/issues/11" target="_blank" rel="noopener">#11</a>.</td>
                 </tr>
                 <tr>
+                  <td data-i="i13-issue"><b>A quick button press in the menu is sometimes ignored</b></td>
+                  <td><span data-i="by-testing">Found in testing</span></td>
+                  <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">In prog</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i13-notes"><b>Improved in 0.2.1, not gone yet.</b> Pressing the arrow buttons quickly in the NOVAX9 menu can skip a press: while the menu is redrawing, the camera does not read the buttons, so a tap that starts and ends inside a redraw is lost. 0.2.1 redraws the menu 2.4x faster, so it happens much less often. If a press is missed, press again or a little slower. The camera"s own menu does not have this.</td>
+                </tr>
+                <tr>
+                  <td data-i="i15-issue"><b>Films far down the list take a little longer to apply</b></td>
+                  <td><span data-i="by-testing">Found in testing</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i15-notes">Still open in 0.2.1. Applying a film from the later tabs can take up to about 0.6 s longer than one from the first tab, because NOVAX9 reads its film file on the card from the start to find it. A faster way to jump straight to the film is being worked on. The film still applies correctly.</td>
+                </tr>
+                <tr>
+                  <td data-i="i16-issue"><b>Some film descriptions are cut short (cosmetic)</b></td>
+                  <td><span data-i="by-testing">Found in testing</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i16-notes">Still open in 0.2.1. On the film screen, some longer film descriptions do not fit on one line and end in "...". Cosmetic - the film itself is not affected. Shorter descriptions or a second line on a film detail screen are planned.</td>
+                </tr>
+                <tr>
+                  <td data-i="i14-issue"><b>Brief glitch when opening the menu right after switching on</b></td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a> (<span data-i="by-video">video</span>)</td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
+                  <td class="nowrap"><b>0.2.1</b></td>
+                  <td data-i="i14-notes"><b>Fixed in 0.2.1.</b> Opening the NOVAX9 menu in the first moments after switching the camera on could show a brief glitch on screen, because the screen was not ready yet. NOVAX9 now waits until the screen is ready before it draws the menu. Thanks to @kaweewattt for the video on <a href="https://github.com/hoangphi01/novax9/issues/12" target="_blank" rel="noopener">#12</a>.</td>
+                </tr>
+                <tr>
                   <td data-i="i12-issue"><b>Film look after a restart without changing film</b> (<a href="https://github.com/hoangphi01/novax9/issues/12" target="_blank" rel="noopener">#12</a>)</td>
                   <td><a href="https://github.com/angelevil-code" target="_blank" rel="noopener">@angelevil-code</a>; <span data-i="i12-testby">tested by</span>: <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
                   <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
@@ -228,6 +256,15 @@
         "i12-issue":"<b>Film look after a restart without changing film</b> (<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>)",
         "i12-testby":"tested by",
         "i12-notes":"<b>Fixed in 0.2.1.</b> A case spotted in review: if you pick the same film once before and once after switching the camera off and on, the saved photo could in theory come out with the stock colours (live view was not affected). A tester ran the restart test on 0.2.0 and the saved photos were fine. 0.2.1 makes sure of it: NOVAX9 now marks every power-on as new, so the camera always reloads the film you pick for the saved photo.",
+        "i13-issue":"<b>A quick button press in the menu is sometimes ignored</b>",
+        "i13-notes":"<b>Improved in 0.2.1, not gone yet.</b> Pressing the arrow buttons quickly in the NOVAX9 menu can skip a press: while the menu is redrawing, the camera does not read the buttons, so a tap that starts and ends inside a redraw is lost. 0.2.1 redraws the menu 2.4x faster, so it happens much less often. If a press is missed, press again or a little slower. The camera's own menu does not have this.",
+        "i14-issue":"<b>Brief glitch when opening the menu right after switching on</b>",
+        "i14-notes":"<b>Fixed in 0.2.1.</b> Opening the NOVAX9 menu in the first moments after switching the camera on could show a brief glitch on screen, because the screen was not ready yet. NOVAX9 now waits until the screen is ready before it draws the menu. Thanks to @kaweewattt for the video on <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>.",
+        "i15-issue":"<b>Films far down the list take a little longer to apply</b>",
+        "i15-notes":"Still open in 0.2.1. Applying a film from the later tabs can take up to about 0.6 s longer than one from the first tab, because NOVAX9 reads its film file on the card from the start to find it. A faster way to jump straight to the film is being worked on. The film still applies correctly.",
+        "i16-issue":"<b>Some film descriptions are cut short (cosmetic)</b>",
+        "i16-notes":"Still open in 0.2.1. On the film screen, some longer film descriptions do not fit on one line and end in \"...\". Cosmetic - the film itself is not affected. Shorter descriptions or a second line on a film detail screen are planned.",
+        "by-video":"video",
         "st-test":"Under test",
         "st-confirm":"Please confirm",
         "by-testing":"Found in testing"
@@ -267,6 +304,15 @@
         "i12-issue":"<b>Màu phim sau khi tắt/bật máy mà không đổi phim</b> (<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>)",
         "i12-testby":"người thử",
         "i12-notes":"<b>Đã sửa ở 0.2.1.</b> Một trường hợp được phát hiện khi rà soát: nếu bạn chọn cùng một phim một lần trước và một lần sau khi tắt/bật máy, về lý thuyết ảnh lưu có thể ra màu gốc của máy (live view không bị ảnh hưởng). Một tester đã chạy bài test tắt/bật máy trên 0.2.0 và ảnh lưu vẫn đúng màu. 0.2.1 làm cho chắc chắn: NOVAX9 giờ coi mỗi lần bật máy là một lần mới, nên máy luôn nạp lại phim bạn chọn cho ảnh lưu.",
+        "i13-issue":"<b>Đôi khi menu bỏ qua một lần bấm phím nhanh</b>",
+        "i13-notes":"<b>Đã cải thiện ở 0.2.1, chưa hết hẳn.</b> Bấm các phím mũi tên thật nhanh trong menu NOVAX9 có thể bị nuốt mất một lần bấm: trong lúc menu đang vẽ lại, máy không đọc phím, nên một lần bấm bắt đầu và kết thúc trọn trong lúc vẽ sẽ bị mất. 0.2.1 vẽ lại menu nhanh gấp 2,4 lần nên chuyện này hiếm hơn nhiều. Nếu một lần bấm bị bỏ qua, hãy bấm lại hoặc bấm chậm hơn một chút. Menu gốc của máy không bị lỗi này.",
+        "i14-issue":"<b>Nháy hình thoáng qua khi mở menu ngay sau khi bật máy</b>",
+        "i14-notes":"<b>Đã sửa ở 0.2.1.</b> Mở menu NOVAX9 trong những giây đầu sau khi bật máy có thể làm màn hình nháy lỗi thoáng qua, vì màn hình chưa sẵn sàng. NOVAX9 giờ chờ màn hình sẵn sàng rồi mới vẽ menu. Cảm ơn @kaweewattt đã quay video ở <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>.",
+        "i15-issue":"<b>Phim ở cuối danh sách áp chậm hơn một chút</b>",
+        "i15-notes":"Vẫn còn ở 0.2.1. Áp một phim ở các tab sau có thể chậm hơn tới khoảng 0,6 giây so với phim ở tab đầu, vì NOVAX9 đọc file phim trên thẻ từ đầu để tìm tới nó. Đang làm cách nhảy thẳng tới phim cho nhanh hơn. Phim vẫn được áp đúng.",
+        "i16-issue":"<b>Một số dòng mô tả phim bị cắt ngắn (thẩm mỹ)</b>",
+        "i16-notes":"Vẫn còn ở 0.2.1. Trên màn phim, một số dòng mô tả dài không vừa một dòng và kết thúc bằng \"...\". Chỉ là thẩm mỹ - phim không bị ảnh hưởng. Dự kiến rút gọn mô tả hoặc thêm dòng thứ hai trên màn chi tiết phim.",
+        "by-video":"video",
         "st-test":"Đang kiểm tra",
         "st-confirm":"Cần xác nhận",
         "by-testing":"Phát hiện khi thử nghiệm"
