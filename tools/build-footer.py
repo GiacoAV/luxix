@@ -24,6 +24,7 @@ PAGES = [
     "get-started.html",
     "install.html",
     "pages/_template.html",
+    "pages/gallery.html",
     "pages/contribute.html",
     "pages/limitations.html",
     "pages/safety.html",

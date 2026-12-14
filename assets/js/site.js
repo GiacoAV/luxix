@@ -4,9 +4,9 @@
   // Shared footer strings, so every page's footer stays identical.
   // A page's own window.I18N overrides these if it defines the same key.
   var FOOT = {
-    en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community",
+    en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery",
          "foot-based":"Based on NOVA by frxncyyy. MIT with the Commons Clause." },
-    vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng",
+    vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng", "nav-gallery":"Thư viện ảnh",
          "foot-based":"Dựa trên NOVA của frxncyyy. MIT kèm Commons Clause." }
   };
   function setLang(l){
