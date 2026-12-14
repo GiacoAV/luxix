@@ -1,12 +1,20 @@
 /* NOVAX9 shared site script: EN/VI i18n, mobile nav, year, icons.
    Each page defines window.I18N = { en:{...}, vi:{...} } before loading this file. */
 (function(){
+  // Shared footer strings, so every page's footer stays identical.
+  // A page's own window.I18N overrides these if it defines the same key.
+  var FOOT = {
+    en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community",
+         "foot-based":"Based on NOVA by frxncyyy. MIT with the Commons Clause." },
+    vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng",
+         "foot-based":"Dựa trên NOVA của frxncyyy. MIT kèm Commons Clause." }
+  };
   function setLang(l){
     document.documentElement.lang = l;
     var en = document.getElementById('en'), vi = document.getElementById('vi');
     if(en){ en.classList.toggle('on', l==='en'); en.setAttribute('aria-pressed', l==='en'?'true':'false'); }
     if(vi){ vi.classList.toggle('on', l==='vi'); vi.setAttribute('aria-pressed', l==='vi'?'true':'false'); }
-    var d = (window.I18N && window.I18N[l]) || {};
+    var d = Object.assign({}, FOOT[l] || {}, (window.I18N && window.I18N[l]) || {});
     document.querySelectorAll('[data-i]').forEach(function(el){
       var k = el.getAttribute('data-i');
       if(d[k]!==undefined){
