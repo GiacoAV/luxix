@@ -96,6 +96,29 @@ and other researchers without exposing the dangerous internals. More are added a
 - **A new memory read has to be modelled everywhere the code is tested.** When the build starts reading a new memory
   region, every offline model that runs that code has to know about it - one model passed while another crashed on the
   same read. And "this build only reads" should be a check that fails on any write, not a promise.
+- **A second entry can wipe your "already running" flag.** On the GX9 a card-mount callback can run a mod's entry
+  point a second time; if the entry clears its zero-initialised memory first, an "already running" latch kept there is
+  lost and a duplicate task spawns on the same stack - this is what broke Wi-Fi transfer in a parallel mod. Keep the
+  run-once marker in *initialised* data, re-check the site you patched, and have the card payload create no task of its
+  own. Reading the other GX9 projects' bug reports against your own code the same day turns their bugs into your tests.
+- **"It compiles and links" is not "the feature is on."** A converter can sit fully built inside the payload yet never
+  be called by the model-specific entry file, so the linker may even strip it and the feature simply is not there on
+  that camera. Grep for real callers in the target's own entry before assuming a feature exists; a host round-trip test
+  proves the code is correct, not that it is wired in.
+- **"Not ready yet" is not "failed" - a fallback that writes must wait for a definite failure.** Right after power-on,
+  parts of the display are still being set up. A fallback that treats "not ready yet" the same as "permanently failed"
+  and writes to the screen on the very first frame can paint while the camera is still drawing, giving a banded,
+  see-through or split frame. A transient not-ready state should draw nothing; only a definite failure should trigger a
+  fallback that writes; and bound every wait below the watchdog that would otherwise close the menu. (This is the
+  early-open glitch fixed in 0.2.1.)
+- **Swallow an exit key until it is released, not on the press.** Closing a menu the instant a button goes down is not
+  enough: a still-held shutter reaches the camera on the next scan and can fire autofocus or a capture you did not want.
+  Hold the key suppressed on every scan until the keypad is idle, and confirm the next fresh press passes through. (This
+  is behind the half-press-to-exit in 0.2.1.)
+- **An on/off flag is not the identity of the thing.** A state flag that only says "a film is active / none" cannot
+  tell film A from film B, so a "did the film change?" check that reads only that flag fires on on-to-off but never on
+  an A-to-B switch. Change detection has to compare the real identity (which film), not the on/off flag - the same trap
+  as the saved-file change signature above.
 
 ---
 
