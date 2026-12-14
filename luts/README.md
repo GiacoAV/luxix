@@ -30,6 +30,6 @@ Brand and film names describe the look being evoked. The sets are not affiliated
 
 **Only share what is yours to share.** Original work, or a look you built yourself from a published recipe (credited).
 Never re-upload LUTs from paid or licensed packs, or files copied from a camera maker's software. By opening a PR you
-agree the files ship under the repo's licence (the MIT License), with your name on your folder.
+agree the files ship under the repo's licence (GPLv3), with your name on your folder.
 
 Not a LUT person? You can still suggest a film or a look in an issue - a short, concrete description is enough.

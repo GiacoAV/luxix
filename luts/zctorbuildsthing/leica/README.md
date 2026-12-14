@@ -44,5 +44,5 @@ fails.
 ## Licence
 
 Original work. If contributed to NOVAX9 it falls under the repo licence,
-the **MIT License**, per CONTRIBUTING.md. "Leica" is used only to name the
+**GPLv3**, per CONTRIBUTING.md. "Leica" is used only to name the
 look being evoked; not affiliated with Leica Camera AG or Panasonic.

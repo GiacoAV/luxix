@@ -66,5 +66,5 @@ ricohrecipes.com, or Panasonic.
 
 The `.cube` files and `make_ricoh_cubes.py` in this folder are original work
 (a numeric colour transform derived from the published settings). If contributed
-to NOVAX9 they fall under the repo licence, the **MIT License**, per
+to NOVAX9 they fall under the repo licence, **GPLv3**, per
 CONTRIBUTING.md. This does not relicense ricohrecipes.com's own content.

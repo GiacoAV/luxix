@@ -60,7 +60,7 @@ Open a GitHub issue with:
 
 ## Licence
 
-By contributing, you agree your contribution is licensed under the **MIT License** - the same licence
+By contributing, you agree your contribution is licensed under **GPLv3** - the same licence
 as the project (use, modify, share and port; do not sell the software itself).
 
 ## Be kind

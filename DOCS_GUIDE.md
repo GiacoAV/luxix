@@ -64,7 +64,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. `shots/v020-*.png` are the 0.2.0 renders used on the home page and README: `v020-hero.png` (hero, FILMS shelf, 1080x720), `v020-film-grid.png` (FILMS shelf, COLOUR tab, 720x480), `v020-home.png` (HOME screen), `v020-bw-shelf.png` (B&W tab), `v020-evf.png` (FILMS shelf in the viewfinder, 1280x720). The older 0.1.x renders (`sim_menu.png`, `shots/film-*.png`) stay for old links. Community photos live in `demo/` with the photographer credited in the caption and linked to their original post (e.g. `demo/gx9-jimizhou-four-films.jpg`, @JimiZhou, consent in issue #2); strip EXIF/GPS first. Every image on the home page has a `.webp` sibling served through `<picture>` (renders lossless, photos q82); keep the PNG/JPG as the fallback and give every `<img>` its `width`/`height`. |
 | `demo/` | Real-hardware photos of NOVAX9 running on a GX9 (shown on the home page and in the README; EXIF stripped). 0.2.0: `gx9-v020-film-grid.jpg` (FILMS shelf) and `gx9-v020-home.jpg` (HOME screen); `gx9-film-menu.jpg` is the previous 0.1.x menu, kept for the home page before/after toggle; `gx9-liveview-portra800.jpg` is a film in live view. |
 | `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
-| `LICENSE` | The MIT License (use, modify, share, sell, port). NOVAX9's own code; based on NOVA by frxncyyy. |
+| `LICENSE` | GPLv3 (use, modify, share, port; forks stay open). NOVAX9's own code; free and never sold; inspired by NOVA by frxncyyy. |
 
 ## Where things live elsewhere
 - **Downloads** (firmware, runtime, film pack, unlock tool, checksums): the GitHub **Releases** page.
