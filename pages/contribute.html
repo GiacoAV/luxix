@@ -153,7 +153,7 @@
           <div class="card">
             <div class="ic"><i data-lucide="map"></i></div>
             <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md" target="_blank" rel="noopener" data-i="ct-k2t">DEVELOPER.md - where to start</a></h3>
-            <p data-i="ct-k2p">The reverse-engineering map: the published develop/capture and loader-map addresses, what has already been tried, and why each attempt failed. Read this before touching a hook.</p>
+            <p data-i="ct-k2p">The reverse-engineering map: the published develop/capture, loader-map and input/dial addresses, what has already been tried, and why each attempt failed. Read this before touching a hook.</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="file-code"></i></div>
@@ -174,6 +174,16 @@
             <div class="ic"><i data-lucide="git-branch"></i></div>
             <h3><a href="https://github.com/frxncyyy/nova" target="_blank" rel="noopener" data-i="ct-k6t">GX80 upstream (NOVA)</a></h3>
             <p data-i="ct-k6p">NOVAX9 is a port of NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="wrench"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/tree/main/tools" target="_blank" rel="noopener" data-i="ct-k7t">tools/ - open tooling</a></h3>
+            <p data-i="ct-k7p">Small, read-only helpers that open up as the project does. <code>gx9_updinfo.py</code> lists the components of a Panasonic UPD firmware package (offsets, sizes, encryption flags) without decrypting anything.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="notebook-pen"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/IMPORTANT_NOTICE.md" target="_blank" rel="noopener" data-i="ct-k8t">Field notes - lessons from the build</a></h3>
+            <p data-i="ct-k8p">Plain-language, hard-won lessons from building NOVAX9: the hazards that only show on real hardware, and the habits that keep a camera safe. Read these before your first hardware test.</p>
           </div>
         </div>
 
@@ -300,7 +310,7 @@
         "ct-k1p":"A small, buildable skeleton: get an ARM toolchain working, build the empty payload, write a candidate fix behind a preimage guard, and verify it offline with a pure-Python check. Read HOWTO.md first.",
         "ct-k1l":"Open HOWTO.md",
         "ct-k2t":"DEVELOPER.md - where to start",
-        "ct-k2p":"The reverse-engineering map: the published develop/capture and loader-map addresses, what has already been tried, and why each attempt failed. Read this before touching a hook.",
+        "ct-k2p":"The reverse-engineering map: the published develop/capture, loader-map and input/dial addresses, what has already been tried, and why each attempt failed. Read this before touching a hook.",
         "ct-k3t":"CAPTURE-LUT-SPEC.md",
         "ct-k3p":"The capture-path LUT format - how a film look is packed and routed, for anyone working on the colour engine.",
         "ct-k4t":"contrib/ - share your work",
@@ -309,6 +319,10 @@
         "ct-k5p":"The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, the battery level for the menu header, and the camera's own overlays showing over the menu. Pick one and dig in.",
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 is a port of NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.",
+        "ct-k7t":"tools/ - open tooling",
+        "ct-k7p":"Small, read-only helpers that open up as the project does. <code>gx9_updinfo.py</code> lists the components of a Panasonic UPD firmware package (offsets, sizes, encryption flags) without decrypting anything.",
+        "ct-k8t":"Field notes - lessons from the build",
+        "ct-k8p":"Plain-language, hard-won lessons from building NOVAX9: the hazards that only show on real hardware, and the habits that keep a camera safe. Read these before your first hardware test.",
         "ct-h3":"Safety and what stays private",
         "ct-p3":"The project opens up in stages for one reason: safety - so nothing we publish can brick someone's camera. The colour / capture-path reverse-engineering and the loader map are public because testers already disassemble the shipped binaries, so sharing them helps and risks nothing on its own.",
         "ct-safe-ok":"<b>Develop offline first.</b> Verify every change with the offline check before you go near a camera - the maintainer does, because the symptoms are hard to reproduce by hand. Keep the preimage-guard habit so a wrong camera or region is a safe no-op, not a mis-patch.",
@@ -359,7 +373,7 @@
         "ct-k1p":"Một bộ khung nhỏ, build được: dựng toolchain ARM, build payload rỗng, viết bản vá thử sau một preimage guard, và kiểm tra offline bằng một script Python thuần. Đọc HOWTO.md trước.",
         "ct-k1l":"Mở HOWTO.md",
         "ct-k2t":"DEVELOPER.md - bắt đầu từ đâu",
-        "ct-k2p":"Bản đồ dịch ngược: các địa chỉ develop/capture và loader-map đã công khai, những gì đã thử, và vì sao mỗi lần thất bại. Đọc cái này trước khi đụng vào một hook.",
+        "ct-k2p":"Bản đồ dịch ngược: các địa chỉ develop/capture, loader-map và input/dial đã công khai, những gì đã thử, và vì sao mỗi lần thất bại. Đọc cái này trước khi đụng vào một hook.",
         "ct-k3t":"CAPTURE-LUT-SPEC.md",
         "ct-k3p":"Định dạng LUT của đường capture - một film look được đóng gói và dẫn đi ra sao, cho ai làm về engine màu.",
         "ct-k4t":"contrib/ - chia sẻ phần việc",
@@ -368,6 +382,10 @@
         "ct-k5p":"Danh sách sống những gì đang làm. Hiện tại: lỗi giãn hình khi nhấn nửa cò và lỗi đơ menu phim với một số ống kính, mức pin cho đầu menu, và các lớp hiển thị của máy hiện đè lên menu. Chọn một cái và đào sâu.",
         "ct-k6t":"GX80 upstream (NOVA)",
         "ct-k6p":"NOVAX9 là bản port của NOVA cho GX80. Bản upstream tô màu cả live view lẫn ảnh lưu - nghiên cứu nó là manh mối tốt nhất để tìm các điểm tương ứng trên GX9.",
+        "ct-k7t":"tools/ - công cụ mở",
+        "ct-k7p":"Các tiện ích nhỏ, chỉ-đọc, mở dần theo dự án. <code>gx9_updinfo.py</code> liệt kê các thành phần của gói firmware Panasonic UPD (offset, kích thước, cờ mã hóa) mà không giải mã gì cả.",
+        "ct-k8t":"Field notes - bài học từ quá trình làm",
+        "ct-k8p":"Những bài học xương máu, diễn đạt mộc, từ quá trình làm NOVAX9: các mối nguy chỉ lộ trên máy thật, và những thói quen giữ máy an toàn. Đọc trước khi test phần cứng lần đầu.",
         "ct-h3":"An toàn và những gì giữ riêng",
         "ct-p3":"Dự án mở dần theo từng giai đoạn vì một lý do: an toàn - để không có thứ gì ta công bố có thể làm hỏng máy của ai đó. Phần dịch ngược màu / đường capture và bản đồ loader là công khai vì người thử đã disassembly các binary phát hành, nên chia sẻ chúng có ích và tự thân không gây rủi ro.",
         "ct-safe-ok":"<b>Phát triển offline trước.</b> Kiểm tra mọi thay đổi bằng bước kiểm tra offline trước khi lại gần máy ảnh - người bảo trì cũng làm vậy, vì triệu chứng rất khó tái hiện bằng tay. Giữ thói quen preimage-guard để sai máy hay sai region là một no-op an toàn, không phải một bản vá sai chỗ.",

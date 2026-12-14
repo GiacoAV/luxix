@@ -22,7 +22,7 @@ landing site plus the release materials (latest: 0.2.1). GX9 only (model MC282).
 | File | Page / purpose |
 |---|---|
 | `index.html` | Home - hero, what NOVAX9 does, the film-menu gallery, roadmap, licence, credits. |
-| `get-started.html` | Get Started - what you need, how it installs and runs, why the GX9 is harder, the flow at a glance. |
+| `get-started.html` | Get Started - what you get, what you need, how it installs and runs, why the GX9 is harder, the flow at a glance, a **Downloads** section (one-time firmware from the `v0.1.0` release + the card runtime from the latest release + `SHA256SUMS`), and a **Want to help?** block that leads to Contribute. Keep the Downloads release links in step when releases change. |
 | `install.html` | Install - the full step-by-step install, with per-OS commands and the controls table. |
 | `documentation.html` | Documentation - what the GX9 is, why a community mod, what NOVAX9 is/does, how it loads, the licence. |
 | `faq.html` | FAQ - common questions, in English and Vietnamese, with FAQ structured data. |
@@ -35,7 +35,7 @@ The six pages above are published and must never move (their URLs are shared). A
 |---|---|
 | `pages/limitations.html` | Limitations & known issues - what is reported, by whom, the status, and which version fixed it. |
 | `pages/safety.html` | Safety & anti-brick - reversible by design, minimal-diff builds, the key-free verifier, recovery that is never gated, offline testing. |
-| `pages/contribute.html` | Contribute - the ways to help and the "get-started package" of public toolkits (code/, DEVELOPER.md, contrib/, the tracker). |
+| `pages/contribute.html` | Contribute - the ways to help and the "get-started package" of public toolkits (code/, DEVELOPER.md incl. the input/dial map, CAPTURE-LUT-SPEC, contrib/, the tracker, NOVA upstream, `tools/` open tooling, and the IMPORTANT_NOTICE field notes). Get Started's "Want to help?" block leads here. Add a card when a new public toolkit/doc ships. |
 | `pages/_template.html` | Copy-me skeleton for a new subpage (nav/footer/i18n wired, `noindex` until done). |
 | `pages/tribute.html` | Tribute / Tri ân - the wall of everyone who helped (drifting name chips + "Who did what" cards). ONE list, `CONTRIB` in the page script, drives both: to credit someone, add one entry there (login, group, short wall line and longer credit, EN + VI). Linked from the Contribute page head ("Wall of thanks", gold primary button). Reduced motion = a static wrap. Head badges: contributors = `CONTRIB.length`; issues (GitHub search API, issues only) and commits (public repo `main`, from the commits API `Link` last page) load live on each visit; the numbers in the HTML are the fallback if the API is rate-limited (60/h per visitor) - refresh them now and then. |
 | `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
