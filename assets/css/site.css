@@ -168,7 +168,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 .tablewrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .dtable{width:100%;min-width:720px;border-collapse:collapse;font-size:14px;table-layout:fixed}
 .dtable th,.dtable td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}
-.dtable thead th{border-top:0;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:color-mix(in srgb,var(--ink-2) 7%,transparent)}
+.dtable thead th{border-top:0;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;white-space:normal;overflow-wrap:normal;background:color-mix(in srgb,var(--ink-2) 7%,transparent)}
 .dtable td b{color:var(--ink)}
 .dtable td a{word-break:break-word}
 .dtable .nowrap{white-space:nowrap}
