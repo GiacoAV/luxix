@@ -2,7 +2,7 @@
   <img alt="NOVAX9 - Custom Firmware for LUMIX GX9" src="assets/img/banner.png" width="820">
 </p>
 
-<h3 align="center">NOVAX9 - film looks, Real-Time LUTs and an on-screen film menu for the Panasonic LUMIX GX9</h3>
+<h3 align="center">The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9: film looks, Real-Time LUTs and a film menu, live in the viewfinder</h3>
 
 <p align="center"><b>[PUBLIC VERSION]</b> · landing page: <a href="https://hoangphi01.github.io/novax9/">hoangphi01.github.io/novax9</a></p>
 
