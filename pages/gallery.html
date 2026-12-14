@@ -33,6 +33,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/css/site.css?v=15" />
+<style>
+  .shots .shotcard img{cursor:zoom-in}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:1000;padding:24px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:var(--shadow);cursor:default}
+  .lb-close{position:absolute;top:14px;right:20px;color:#fff;font-size:34px;line-height:1;background:none;border:0;cursor:pointer;opacity:.8}
+  .lb-close:hover{opacity:1}
+</style>
 <script src="../assets/js/icons.js?v=1"></script>
 </head>
 <body>
@@ -85,6 +93,11 @@
       </div>
     </section>
   </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+    <button type="button" class="lb-close" aria-label="Close">&times;</button>
+    <img id="lb-img" src="" alt="" />
+  </div>
 
 <!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
   <footer>
@@ -178,5 +191,17 @@
     };
   </script>
   <script src="../assets/js/site.js?v=8"></script>
+  <script>
+    (function(){
+      var lb=document.getElementById('lb'), img=document.getElementById('lb-img');
+      if(!lb||!img) return;
+      document.querySelectorAll('.shots .shotcard img').forEach(function(el){
+        el.addEventListener('click',function(){ img.src=el.currentSrc||el.src; img.alt=el.alt; lb.classList.add('open'); });
+      });
+      function close(){ lb.classList.remove('open'); img.src=''; }
+      lb.addEventListener('click',close);
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+    })();
+  </script>
 </body>
 </html>
