@@ -27,8 +27,7 @@ map below), and reads `a:\NOVALUTS.BIN` (an `NLUT` pack).
 
 ### The `GXLD` card payload header
 
-Any payload that the NOVAX9 loader runs is the file `a:\GX9LDR.BIN`, read whole (at most `0x80000` bytes = 512 KiB)
-to `0x04758000`. It starts with a 12-byte little-endian header:
+Any payload that the NOVAX9 loader runs is the file `a:\GX9LDR.BIN`. It starts with a 12-byte little-endian header:
 
 | Offset | Size | Field | Rule the loader checks |
 |---|---|---|---|
@@ -36,16 +35,40 @@ to `0x04758000`. It starts with a 12-byte little-endian header:
 | `+0x04` | u32 | `size` = loadable file length (no `.bss`) | `12 <= size <= bytes actually read` |
 | `+0x08` | u32 | `entry_off` = entry point offset from the load base | `12 <= entry_off < size` |
 
-If every rule holds, the loader cleans the data cache and invalidates the instruction cache over the loaded bytes,
-then calls `(0x04758000 + entry_off) | 1` (Thumb) with `r0 = 0x04758000`. If any rule fails, or the file is missing,
-the camera simply boots stock (this is also why a card holding only a firmware update file is left alone).
+**What the loader does, in order** (once per power cycle, after the card is mounted):
+1. The flashed mount-task hook (`0x0407d06a`, loader at `0x047e0000`) spawns one worker thread named `NOVA`, at the
+   lowest priority (`0x1f`), with an 8 KiB stack. It does this only once per power cycle (a spawn sentinel), only
+   with a card present, and not at all if the colour/LUT site `0x0403f31e` no longer holds its stock `bl 0x0403e990`
+   (word `0xfb37f7ff`): that is how the loader knows a payload is already running (or that the firmware is not the
+   one it was built for).
+2. The worker skips everything if DISP is held at switch-on (best effort; card out always gives a stock camera).
+3. It reads `a:\GX9LDR.BIN` (read only, at most `0x80000` bytes) to `0x04758000` and checks the three header rules.
+4. It cleans the data cache and invalidates the instruction cache, then calls `(0x04758000 + entry_off) | 1`
+   (Thumb) with `r0 = 0x04758000`, from that worker thread.
+5. If anything fails (no file, bad magic, a rule broken), nothing is called and the camera boots stock. This is also
+   why a card that only holds a firmware update file is left alone.
 
-Notes for payload authors:
-- The loader runs once per power cycle, from a worker thread spawned by the mount-task hook, and only reads the card
-  (it never writes). Holding DISP while switching on skips it (best effort); card out always gives a stock camera.
-- The load region is all-`0xFF` program padding, not zeroed RAM: a payload must zero its own `.bss`.
-- NOVAX9's own payload puts its entry right after the header (`entry_off = 0x0C`), so anything between the header and
-  `entry_off` would be ignored by this loader. That is where an optional project-ID word could go later.
+**Rules for payload authors** (each one cost us a failed build or a crash at least once):
+- **Link at `0x04758000` and stay below `0x047e0000`.** The file AND its `.bss` together must end at or before
+  `0x047e0000` (557,056 B in total). `0x047e0000..0x047f0000` holds the loader itself, its spawn sentinel and the
+  worker's stack and TCB; a `.bss` that runs into it overwrites the thread that is calling you. The 512 KiB read limit
+  is never the binding one. NOVAX9 enforces this with a linker `ASSERT`.
+- **`size` must equal the file length exactly.** A header that claims more bytes than the file holds is rejected
+  silently (stock boot, no crash), which looks exactly like "the mod does not work". A trailing `ALIGN` outside a
+  section is the usual cause: `objcopy -O binary` does not emit that padding. Check `len(file) == size` in your build.
+- **Zero your own `.bss`.** The load region is the program image's `0xFF` padding, not zeroed RAM. One-time guards
+  should compare against a magic value, never against 0.
+- **Return from the entry.** You are called on the loader's worker thread: install your hooks (or start your own
+  thread) and return. Do not busy-wait there, and keep stack use well under 8 KiB.
+- **Never write to the card from the entry or a hook.** Reads are proven safe in this context; a write from this early
+  worker corrupted a card's file system in our tests.
+- **Patch firmware code only in RAM, behind a preimage check**, and after each patch clean the D-cache to the point of
+  coherency and broadcast an I-cache / branch-predictor invalidate to all cores (the firmware's `0x043268e0` only
+  covers the core it runs on; the GX9 has four).
+- **Test a new build after a true cold boot** (battery out and back in with the card inside). A soft power-off keeps
+  RAM, so the previous payload can stay resident and your new file seems to do nothing.
+- NOVAX9's own payload puts its entry right after the header (`entry_off = 0x0C`). Anything between the header and
+  `entry_off` is ignored by this loader, which is where an optional project-ID word could go later.
 - **One package per card.** Other GX9 projects now build payloads for this same loader and use the same file names.
   The header does not identify a project, so keep only one package's files on the card at a time and replace the
   whole set when switching.
