@@ -14,11 +14,12 @@ addresses), the [developer guide](DEVELOPER.md), and
   placeholder battery icon because the real level is not wired up yet. A read-only tester build puts candidate values
   on screen; photograph it with a full and a nearly empty battery so we can tell which one is the real charge.
 - **Does the film look survive a restart? ([#12](https://github.com/hoangphi01/novax9/issues/12)).** Shoot, power
-  cycle, shoot again without changing film, and compare the saved files on a computer. We want confirmation the
-  saved-photo look stays correct across a power cycle.
+  cycle, shoot again without changing film, and compare the saved files on a computer. Confirmed fine on 0.2.1 by
+  @plasmasd ([#15](https://github.com/hoangphi01/novax9/issues/15)); more bodies and lenses still welcome.
 - **Retest the autofocus stretch on the latest build ([#5](https://github.com/hoangphi01/novax9/issues/5)).** With an
   autofocus lens (for example an Olympus 12-40 or 14-150), half-press and watch live view, and report whether the
-  stretch or flicker still happens on the current release. A short clip helps.
+  stretch or flicker still happens on the current release. A short clip helps. New lead (@Ameridru, Panasonic Leica
+  DG 12-60mm): the stretch showed handheld but not with the camera resting on a table - try both.
 
 ## Reverse-engineering wanted
 

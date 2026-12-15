@@ -23,7 +23,7 @@ The project **opens up in stages**, because the GX9 is far harder and riskier to
 the hardened, proven parts first means opening up never puts anyone's camera at risk.
 
 - **Public now:** this landing site (edit it freely), the install guide, the release binaries (the one-time firmware
-  in 0.1.0, the latest card runtime in 0.2.1) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
+  in 0.1.0, the latest card runtime in 0.2.2) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
   **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
   see "Where to start" below, and - new - the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below. Testers are already disassembling our shipped `GX9__V15.bin`
@@ -207,8 +207,9 @@ encode" shape we need on GX9 - study how GX80 does it, then find the GX9 capture
 - **Live-view stretch/flicker on autofocus half-press** - help-wanted issue
   [#5](https://github.com/hoangphi01/novax9/issues/5) (original report + videos: [#1](https://github.com/hoangphi01/novax9/issues/1)).
   See the dedicated section just below. **Needs an AF lens** - the maintainer only has a manual-focus lens.
-- **AF frame / focus peaking drawing over the on-screen menu** - the native AF overlay sits on a display layer the
-  menu does not yet suppress. Lower-risk, display-side.
+- **AF frame / level gauge / histogram drawing over the on-screen menu - fixed in 0.2.2** (kept here as a record).
+  The camera's own live-view overlays no longer show over the NOVAX9 menu in any DISP mode, with no write to any
+  display or compositor register.
 - **Live view corrupts (white bars / banding) behind the film menu** - issue
   [#7](https://github.com/hoangphi01/novax9/issues/7). Field testing tied it to switching the camera off with the film
   menu open and straight back on. **0.2.0 ships a fix - please confirm on #7** if you still see stripes. A menu-open
@@ -254,7 +255,8 @@ a GX9 **and an autofocus lens**, you can move this forward in a way we currently
   put); it is lens-dependent (Olympus 12-40mm f2.8), shows in bright light or with exposure compensation lowered, and
   does **not** happen with the card out or with pin-point AF. So it is how NOVAX9 reacts to the camera's AF
   live-view switch, not the film look and not a focus failure. 0.2.0 fixes the related half-press freeze; retests of
-  the stretch on 0.2.1 are welcome on #5.
+  the stretch on 0.2.2 are welcome on #5. A newer report (@Ameridru, Panasonic Leica DG 12-60mm, 0.2.0)
+  saw the stretch only handheld, not with the camera resting on a table - a lead worth testing.
 - **Likely cause (hypothesis).** On half-press the camera recomposes the live view (to draw the AF frame and
   peaking), which seems to switch the live-view resolution/geometry for a moment. NOVA's colour/overlay redraw does
   not re-sync with that switch, so you see a brief re-render/stretch. The fix is almost certainly to re-run our

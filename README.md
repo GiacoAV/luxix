@@ -8,18 +8,18 @@
 
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
-  <img alt="Latest release: 0.2.1" src="https://img.shields.io/badge/release-0.2.1-3fb950?style=flat-square">
-  <img alt="Released 14 Dec 2026" src="https://img.shields.io/badge/released-14%20Dec%202026-c98a52?style=flat-square">
+  <img alt="Latest release: 0.2.2" src="https://img.shields.io/badge/release-0.2.2-3fb950?style=flat-square">
+  <img alt="Released 15 Dec 2026" src="https://img.shields.io/badge/released-15%20Dec%202026-c98a52?style=flat-square">
   <img alt="Based on NOVA by frxncyyy" src="https://img.shields.io/badge/based%20on-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: GPLv3" src="https://img.shields.io/badge/licence-GPLv3-blue?style=flat-square">
 </p>
 
 ---
 
-> **NOVAX9 0.2.1 is out** - the menu redraws 2.4x faster, the dial changes the film tab, and a half-press takes you
-> straight back to live view. It is a card-only update for 0.1.x and 0.2.0 (replace `GX9LDR.BIN`, then cold boot); a
-> fresh install still flashes the firmware once (see the install guide).
-> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.2.1)** and follow the
+> **NOVAX9 0.2.2 is out** - the camera's focus frame, level gauge and histogram no longer show on top of the film
+> menu. It is a card-only update for 0.1.x and 0.2.x (replace `GX9LDR.BIN`, then cold boot); a fresh install still
+> flashes the firmware once (see the install guide).
+> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.2.2)** and follow the
 > **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
 > released binaries and the one-time unlock tool. NOVAX9 will be fully open-sourced; it opens up in stages for
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
@@ -31,6 +31,15 @@ A short daily log of what's happening (updated as we go). Full history:
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
 [Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
 
+- **2026-12-15 - [0.2.2 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.2): a clean menu.** The
+  camera's own AF frame corners and DISP overlays such as the level gauge and the histogram no longer show on top of the
+  NOVAX9 menu, in every DISP mode. When you hold DISP the camera's own menu shows for a moment before NOVAX9 opens, and
+  again for a moment when you close it - that is normal. Opened from the camera's menu, Photo Style or the control
+  panel, NOVAX9 opens right there and closes back to that screen. Fixed: opening the menu from the control panel and
+  closing it could leave a garbled screen. Card-only (replace `GX9LDR.BIN`; `NOVALUTS.BIN` is unchanged). Thanks to
+  @plasmasd for the full 0.2.1 test report and the histogram case ([#15](https://github.com/hoangphi01/novax9/issues/15))
+  and @Ameridru for the handheld stretch data ([#5](https://github.com/hoangphi01/novax9/issues/5)). See the
+  [changelog](https://hoangphi01.github.io/novax9/changelog.html).
 - **2026-12-14 - [0.2.1 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.1): menu redraw 2.4x
   faster.** Each move in the film menu takes 2.4x less work to draw, with exactly the same pixels, so quick presses no
   longer get lost. New navigation: the arrows stay inside the grid and carry on into the neighbouring tab at the edges,
@@ -127,13 +136,14 @@ the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com
 > filename has two underscores (`GX9__V15.bin`) - Panasonic's exact format, type it exactly.
 
 > [!NOTE]
-> **0.2.1 runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
+> **0.2.2 runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
 > boot, with a full-screen film menu that redraws 2.4x faster (a HOME screen with the active look, and a FILMS shelf of
 > film boxes in 6 tabs with a process + description line), a live-view film-name chip, a status-bar clock, and button
-> input (hold DISP to open, arrows and either dial to browse, SET to apply, half-press to exit). Card out = stock GX9.
+> input (hold DISP to open, arrows and either dial to browse, SET to apply, half-press to exit), with no camera focus
+> frame, level gauge or histogram drawn over the menu. Card out = stock GX9.
 > This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
 
-## Status (updated 2026-12-14)
+## Status (updated 2026-12-15)
 
 What works today and what is next. (Feature-level; the project opens up in stages for safety - the GX9 is far riskier to modify than the GX80.)
 
@@ -148,7 +158,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Viewfinder (EVF) view | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Bringing your eye to the viewfinder no longer loses the view (regression since 0.1.2) |
 | Freeze on autofocus half-press | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Tester-confirmed on 0.1.3FIXFREEZE; included in 0.2.0 |
 | Menu frozen under white stripes after a quick off/on ([#7](https://github.com/hoangphi01/novax9/issues/7)) | ![fix in 0.2.0 - please confirm](https://img.shields.io/badge/fix_in_0.2.0-please_confirm-c98a52?style=flat-square) | Should be fixed - NOVAX9 now closes the menu instead; please report if you still see stripes |
-| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, so retests on 0.2.1 help most |
+| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, and a new report shows it with the Panasonic Leica 12-60mm mostly when handheld, so retests on 0.2.2 help most |
 | Film look after a restart without changing film ([#12](https://github.com/hoangphi01/novax9/issues/12)) | ![fixed in 0.2.1](https://img.shields.io/badge/fixed-0.2.1-3fae6e?style=flat-square) | Tested fine on 0.2.0; 0.2.1 marks every power-on as new, so the camera always reloads the film you pick |
 | A quick button press in the menu is sometimes ignored | ![improved in 0.2.1](https://img.shields.io/badge/improved-0.2.1-c98a52?style=flat-square) | The camera does not read the buttons while the menu redraws; 0.2.1 redraws 2.4x faster so it is much rarer. If a press is missed, press again or a little slower |
 | Films far down the list take a little longer to apply | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Up to about 0.6 s longer from the later tabs; a faster jump to the film is being worked on |
@@ -157,7 +167,8 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Status-bar clock | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Real time |
 | Button input | ![new controls in 0.2.1](https://img.shields.io/badge/new_controls-0.2.1-3fae6e?style=flat-square) | Hold DISP opens HOME (and reopens where you left); SET opens the film shelf; arrows browse the grid and carry on into the next tab at the edges; either dial changes the tab; SET applies; half-press or hold Q.MENU (trash) closes; a short Q.MENU press goes back one step |
 | Battery in the status bar ([#11](https://github.com/hoangphi01/novax9/issues/11)) | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | The icon is a placeholder for now. A read-only tester build (0.2.0BATT) is out - photos of its readout with a full and a nearly empty battery pin the byte |
-| Hide the AF frame + DISP overlays over the menu | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Cosmetic; the camera's focus-frame corners and DISP info (e.g. the level gauge) can show over the menu - only if it can be done safely |
+| Focus frame, level gauge and histogram over the menu ([#15](https://github.com/hoangphi01/novax9/issues/15)) | ![fixed in 0.2.2](https://img.shields.io/badge/fixed-0.2.2-3fae6e?style=flat-square) | No longer drawn over the NOVAX9 menu in any DISP mode; the camera's own menu shows for a moment as NOVAX9 opens and closes |
+| Garbled screen after using the menu from the control panel | ![fixed in 0.2.2](https://img.shields.io/badge/fixed-0.2.2-3fae6e?style=flat-square) | Opening and closing NOVAX9 from the control panel now leaves the screen clean |
 | User .cube LUTs (Real-Time LUT) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Load your own .cube files from the card |
 | Colour recipes (deep colour editor) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Per-colour hue/saturation + tone curve, tuned live and saved as your own recipe (not a copy of any one camera) |
 | Film detail / tone-curve preview | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
@@ -176,7 +187,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 
 1. **Download** - the one-time firmware `GX9__V15.bin` and the unlock tool `gx9_setpolicy.py` from
    **[0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)**, and the latest card files `GX9LDR.BIN` +
-   `NOVALUTS.BIN` from **[0.2.1](https://github.com/hoangphi01/novax9/releases/tag/v0.2.1)** (each release has its
+   `NOVALUTS.BIN` from **[0.2.2](https://github.com/hoangphi01/novax9/releases/tag/v0.2.2)** (each release has its
    own `SHA256SUMS`). Already installed? Just replace `GX9LDR.BIN` - no re-flash.
 2. Read the **[install guide](https://hoangphi01.github.io/novax9/install.html)** fully, then:
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
