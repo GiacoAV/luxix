@@ -185,6 +185,15 @@ What works today and what is next. (Feature-level; the project opens up in stage
 
 ## Download & install
 
+> [!CAUTION]
+> **Only one `.bin` set on the card at a time.** The NOVAX9 loader runs exactly one card payload, `a:\GX9LDR.BIN`,
+> and other GX9 projects now ship their own `GX9LDR.BIN` (with companion files such as `NOVALUTS.BIN` or
+> `NOVAUI.BIN`) for the same loader. Keep only one project's files on the card. To switch, delete the old set
+> completely (leftover companion files can be picked up by the other payload), copy the new set from one release,
+> then do a **cold boot** (battery out and back in): a soft power-off can keep the previous payload running from RAM.
+> Never mix files from two packages. Developers: the payload contract is in
+> [GX9-MAPPING.md - the GXLD header](docs/GX9-MAPPING.md#the-gxld-card-payload-header).
+
 1. **Download** - the one-time firmware `GX9__V15.bin` and the unlock tool `gx9_setpolicy.py` from
    **[0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)**, and the latest card files `GX9LDR.BIN` +
    `NOVALUTS.BIN` from **[0.2.2](https://github.com/hoangphi01/novax9/releases/tag/v0.2.2)** (each release has its
@@ -196,7 +205,8 @@ What works today and what is next. (Feature-level; the project opens up in stage
 4. **One project per card.** Several GX9 mods (some built on NOVAX9's own loader) use the same card file names
    `GX9LDR.BIN` / `NOVALUTS.BIN`; files from different packages mixed on one card can restart-loop the camera. Keep only
    one package's files on the card, use the files from the NOVAX9 releases (checked against `SHA256SUMS`), and remove the
-   other package's files before switching (for a different firmware, uninstall NOVAX9 first).
+   other package's files before switching, then cold boot (for a different firmware, uninstall NOVAX9 first). See the
+   caution box above.
 
 ### The install flow
 
