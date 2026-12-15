@@ -162,6 +162,11 @@
             <p data-i="ct-k9p">One consolidated table of the published GX9 addresses: the install/loader addresses, the memory and boot layout, and the input/dial map. Derivable from the shipped binary - verify against your own dump.</p>
           </div>
           <div class="card">
+            <div class="ic"><i data-lucide="monitor-dot"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md" target="_blank" rel="noopener" data-i="ct-k10t">GX9-DISPLAY.md - the display map</a></h3>
+            <p data-i="ct-k10p">How NOVAX9 gets its menu onto the GX9 screen: the overlay plane, LCD vs viewfinder geometry, the no-race descriptor patch, the lens freeze fix, the focus-frame buffer-screen rule, and the display hazards to never touch. Read the hazards first.</p>
+          </div>
+          <div class="card">
             <div class="ic"><i data-lucide="file-code"></i></div>
             <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md" target="_blank" rel="noopener" data-i="ct-k3t">CAPTURE-LUT-SPEC.md</a></h3>
             <p data-i="ct-k3p">The capture-path LUT format - how a film look is packed and routed, for anyone working on the colour engine.</p>
@@ -329,6 +334,8 @@
         "ct-k6p":"NOVAX9 is a port of NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.",
         "ct-k9t":"GX9-MAPPING.md - the address map",
         "ct-k9p":"One consolidated table of the published GX9 addresses: the install/loader addresses, the memory and boot layout, and the input/dial map. Derivable from the shipped binary - verify against your own dump.",
+        "ct-k10t":"GX9-DISPLAY.md - the display map",
+        "ct-k10p":"How NOVAX9 gets its menu onto the GX9 screen: the overlay plane, LCD vs viewfinder geometry, the no-race descriptor patch, the lens freeze fix, the focus-frame buffer-screen rule, and the display hazards to never touch. Read the hazards first.",
         "ct-k7t":"tools/ - open tooling",
         "ct-k7p":"Small, read-only helpers that open up as the project does. <code>gx9_updinfo.py</code> lists the components of a Panasonic UPD firmware package (offsets, sizes, encryption flags) without decrypting anything.",
         "ct-k8t":"Field notes - lessons from the build",
@@ -394,6 +401,8 @@
         "ct-k6p":"NOVAX9 là bản port của NOVA cho GX80. Bản upstream tô màu cả live view lẫn ảnh lưu - nghiên cứu nó là manh mối tốt nhất để tìm các điểm tương ứng trên GX9.",
         "ct-k9t":"GX9-MAPPING.md - bản đồ địa chỉ",
         "ct-k9p":"Một bảng gom các địa chỉ GX9 đã công khai: địa chỉ install/loader, bố cục bộ nhớ và boot, và bản đồ input/dial. Suy ra được từ binary đã phát hành - tự đối chiếu với dump của bạn.",
+        "ct-k10t":"GX9-DISPLAY.md - bản đồ màn hình",
+        "ct-k10p":"NOVAX9 đưa menu lên màn hình GX9 như thế nào: lớp overlay, hình học LCD và viewfinder, cách vá descriptor không tranh chấp, bản sửa lỗi đơ do ống kính, quy tắc màn đệm để ẩn khung AF, và các vùng hiển thị tuyệt đối không được ghi. Đọc phần nguy hiểm trước.",
         "ct-k7t":"tools/ - công cụ mở",
         "ct-k7p":"Các tiện ích nhỏ, chỉ-đọc, mở dần theo dự án. <code>gx9_updinfo.py</code> liệt kê các thành phần của gói firmware Panasonic UPD (offset, kích thước, cờ mã hóa) mà không giải mã gì cả.",
         "ct-k8t":"Field notes - bài học từ quá trình làm",

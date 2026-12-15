@@ -5,8 +5,9 @@ memory and boot layout, and the input/dial map. Everything here is derivable fro
 `GX9LDR.BIN` or from a service-mode read, and the community (for example FuchaZ's `gx9-nova-lab`) has published the
 same layout. Verify against your own disassembly or dump.
 
-**Not here, and staying private:** the content key, the firmware-signing key, the EEPROM/flash write paths, the full
-loader/payload source, and the display/compositor solution. See [SAFE_RULE.md](SAFE_RULE.md) for why.
+**Not here, and staying private:** the content key, the firmware-signing key, the EEPROM/flash write paths and the full
+loader/payload source. See [SAFE_RULE.md](SAFE_RULE.md) for why. The display/compositor side (published 2026-12-15) has
+its own map: [GX9-DISPLAY.md](GX9-DISPLAY.md).
 
 Addresses are in the decrypted `program` region unless noted; file offset = address - `0x03e80000`. See
 [DEVELOPER.md](DEVELOPER.md) for the narrative of how NOVAX9 loads and where to help.

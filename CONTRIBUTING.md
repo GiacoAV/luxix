@@ -16,7 +16,8 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 - **Reverse-engineering** on the open bugs. The current open work is the live-view **geometry / display** bugs -
   the autofocus half-press stretch and the menu corruption/freeze (both look like a plane geometry value latched
   once and going stale) - tracked on the [issue tracker](https://github.com/hoangphi01/novax9/issues).
-  Disassembly notes, a better model of the display/capture path, or a candidate fix are all welcome. The
+  Disassembly notes, a better model of the display/capture path, or a candidate fix are all welcome. The display
+  map is public: [docs/GX9-DISPLAY.md](docs/GX9-DISPLAY.md) (read its hazards section first). The
   saved-photo / capture-path bug is **fixed in 0.1.3**, but its published map (the develop/capture addresses, what
   was tried and why each attempt failed) and the buildable skeleton (empty hook, preimage guard, offline check) in
   [`code/`](code/) stay as the worked example of the method - read [`code/HOWTO.md`](code/HOWTO.md). See the

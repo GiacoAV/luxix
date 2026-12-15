@@ -193,9 +193,10 @@ What works today and what is next. (Feature-level; the project opens up in stage
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
 3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.
    Card out = stock, any time.
-4. **Do not mix GX9 projects.** Other GX9 mods also name their card files `GX9LDR.BIN` / `NOVALUTS.BIN`, but each only
-   works with its own firmware - one project's card file on another's firmware can restart-loop the camera. Use only
-   the files from the NOVAX9 releases (checked against `SHA256SUMS`); to move to another project, uninstall NOVAX9 first.
+4. **One project per card.** Several GX9 mods (some built on NOVAX9's own loader) use the same card file names
+   `GX9LDR.BIN` / `NOVALUTS.BIN`; files from different packages mixed on one card can restart-loop the camera. Keep only
+   one package's files on the card, use the files from the NOVAX9 releases (checked against `SHA256SUMS`), and remove the
+   other package's files before switching (for a different firmware, uninstall NOVAX9 first).
 
 ### The install flow
 

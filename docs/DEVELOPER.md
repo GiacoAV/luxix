@@ -25,8 +25,10 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
 - **Public now:** this landing site (edit it freely), the install guide, the release binaries (the one-time firmware
   in 0.1.0, the latest card runtime in 0.2.2) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
   **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
-  see "Where to start" below, and - new - the **install/boot loader map** (how the flashed firmware loads the
-  card payload), see "How NOVAX9 loads" just below. Testers are already disassembling our shipped `GX9__V15.bin`
+  see "Where to start" below, the **install/boot loader map** (how the flashed firmware loads the
+  card payload), see "How NOVAX9 loads" just below, and - new on 2026-12-15 - the **display map**
+  ([GX9-DISPLAY.md](GX9-DISPLAY.md)): how the menu reaches the screen, the no-race descriptor patch, the lens
+  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, and the display hazards. Testers are already disassembling our shipped `GX9__V15.bin`
   and `GX9LDR.BIN` themselves (and have independently published the loader addresses), so documenting them here
   matches what is already out and exposes nothing that was really hidden.
 - **Still private:** the recovered **content key**, the **firmware-signing private key**, and the **full
@@ -71,7 +73,8 @@ in this map, and stays private: the content key, the firmware-signing key, and t
 
 ## GX9 address map
 
-The published address map - the install/loader addresses, the memory and boot layout, and the input/dial map - now lives in one place: [GX9-MAPPING.md](GX9-MAPPING.md). It is derivable from the shipped binary or a service-mode read, and mirrors what the community has published. The content key, the EEPROM/flash write paths and the display solution are not in it.
+The published address map - the install/loader addresses, the memory and boot layout, and the input/dial map - now lives in one place: [GX9-MAPPING.md](GX9-MAPPING.md). It is derivable from the shipped binary or a service-mode read, and mirrors what the community has published. The content key and the EEPROM/flash write paths are not in it. The display side has its own map:
+[GX9-DISPLAY.md](GX9-DISPLAY.md).
 
 ## Where you can help now (focus areas)
 
@@ -257,6 +260,9 @@ a GX9 **and an autofocus lens**, you can move this forward in a way we currently
   live-view switch, not the film look and not a focus failure. 0.2.0 fixes the related half-press freeze; retests of
   the stretch on 0.2.2 are welcome on #5. A newer report (@Ameridru, Panasonic Leica DG 12-60mm, 0.2.0)
   saw the stretch only handheld, not with the camera resting on a table - a lead worth testing.
+- **Mapped since (2026-12-15):** the freeze half of this family is a live-view geometry reconfigure (864x480 <->
+  1280x720) racing our display patch; the mechanism, the addresses and the fix are in
+  [GX9-DISPLAY.md](GX9-DISPLAY.md) section 4. The stretch itself is still open.
 - **Likely cause (hypothesis).** On half-press the camera recomposes the live view (to draw the AF frame and
   peaking), which seems to switch the live-view resolution/geometry for a moment. NOVA's colour/overlay redraw does
   not re-sync with that switch, so you see a brief re-render/stretch. The fix is almost certainly to re-run our

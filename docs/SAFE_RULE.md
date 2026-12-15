@@ -63,7 +63,8 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
   reverse-engineering for an open bug may be shared (addresses, pipeline, what was tried), and so may the
   **install/boot loader MAP** (the policy byte, the `0x0407d06a` loader shim, the card-load flow + `GXLD`/entry
   ABI) - both are owner-approved and are already derivable from the shipped binaries (testers have published
-  them). But **never publish** the recovered content **key**, the **firmware-signing private key**, or the
+  them). Since 2026-12-15 the **display map** ([GX9-DISPLAY.md](GX9-DISPLAY.md)) is public too. But **never publish**
+  the recovered content **key**, the **firmware-signing private key**, or the
   **full loader/payload source** (nor the simulator code / build tools). Those are key material or turnkey brick
   risk. When unsure, it stays private. See [DEVELOPER.md](DEVELOPER.md) "How NOVAX9 loads" for what is public and
   `RESPONSIBLE_RELEASE_CONTEXT.md` (private) for the authoritative line.
@@ -107,7 +108,8 @@ you and everyone who tries your work safe. Read [IMPORTANT_NOTICE.md](IMPORTANT_
   corrupts saved JPEGs through timing and can destabilise capture. Hook once-per-shutter / once-per-event cold
   sites only.
 - **Never write display-compositor / OSD plane-enable or IBIS-related registers.** These can trigger a boot/
-  restart loop and actuate the IBIS unit - see the IBIS boot-loop rule above. If a boot loop clicks/clunks, pull
+  restart loop and actuate the IBIS unit - see the IBIS boot-loop rule above and the measured list in
+  [GX9-DISPLAY.md](GX9-DISPLAY.md) section 6. If a boot loop clicks/clunks, pull
   battery + card together, wait ~20s, reinsert battery only.
 - **Say what you tested on.** In your PR/report, give the camera model region (CN `国行` vs other), the firmware
   file you flashed (`MC282.upd` / `MC282e.upd`), and how you verified (pixel-check the saved file, not just camera

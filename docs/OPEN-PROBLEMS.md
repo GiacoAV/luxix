@@ -49,8 +49,9 @@ addresses), the [developer guide](DEVELOPER.md), and
 Issues [#5](https://github.com/hoangphi01/novax9/issues/5), [#7](https://github.com/hoangphi01/novax9/issues/7) and
 [#9](https://github.com/hoangphi01/novax9/issues/9) all touch the display path, which on the GX9 is composited across
 several engines on the GPU. This is the deepest and riskiest work: a careless change there can trigger a reboot loop
-that actuates the in-body stabiliser (see the field notes). It is where NOVAX9 has spent the most effort, and it
-opens up further with each release.
+that actuates the in-body stabiliser (see the field notes). It is where NOVAX9 has spent the most effort; the map is
+now public in [GX9-DISPLAY.md](GX9-DISPLAY.md) (start with its hazards section). Open there right now: the rear-LCD
+backlight dip on menu moves in strong light with Monitor Luminance AUTO, and the AF half-press stretch.
 
 ## Before you dig in
 

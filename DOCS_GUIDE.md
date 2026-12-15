@@ -17,6 +17,7 @@ landing site plus the release materials (latest: 0.2.2). GX9 only (model MC282).
 | `docs/IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
 | `docs/DEVELOPER.md` | A developer's map (narrative): how NOVAX9 is built, what is public today, the install/boot loader story, and where to help. The address tables live in `GX9-MAPPING.md`; link there rather than re-listing addresses here. |
 | `docs/GX9-MAPPING.md` | The one consolidated GX9 address map: install/loader addresses, address spaces, component load map, boot flow, the task-list walk, and the input/dial map. Add new published addresses here. Keep out the content key, the EEPROM/flash write paths and the display solution. |
+| `docs/GX9-DISPLAY.md` | The GX9 display map (public since 2026-12-15): the CPU plane and the mirror, LCD/EVF/AF-lens geometry, the no-race slot-0 descriptor patch + spool buffers, the VD hook and transition guards, the lens freeze reconfigure fix, the screen-id + focus-frame buffer-screen rule, and the measured display hazards. A map, no source. |
 | `docs/OPEN-PROBLEMS.md` | The live list of unsolved problems, grouped by no-RE tests / RE wanted / features / the display, each with status and what would move it. Links the open issues. Keep it in step as problems close. |
 | `docs/WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
 
