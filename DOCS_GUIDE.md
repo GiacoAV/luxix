@@ -1,7 +1,7 @@
 # DOCS_GUIDE - what is in this repository
 
 A quick dictionary of every file here, so you can find the right one fast. This repo is the public NOVAX9
-landing site plus the release materials (latest: 0.2.2). GX9 only (model MC282).
+landing site plus the release materials (latest: 0.2.3, the stable version). GX9 only (model MC282).
 
 ## Start here (repo root)
 | File | What it is |

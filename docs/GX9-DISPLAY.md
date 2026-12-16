@@ -121,8 +121,10 @@ The firmware's per-frame source of truth for slot 0 is a **fixed global descript
   button in playback). Opened from a screen that is already not live view, it opens in place and presses nothing.
 - **Why this is safe:** zero display-register writes, no screen-id write, every injection stops the very scan the
   screen-id reports live view, never the full shutter press (`0x02`), and if the camera never leaves live view the
-  menu simply opens the old way after a timeout. It works on every open, on the LCD and in the viewfinder. The cost is
-  that the camera's menu shows for a moment as NOVAX9 opens and closes.
+  menu simply opens the old way after a timeout. It works on every open, on the LCD and in the viewfinder. In 0.2.2 the
+  cost was that the camera's menu showed for a moment as NOVAX9 opened and closed; 0.2.3 prepares the menu during the
+  DISP hold and shows it on the first frame of the camera's menu, so nothing shows in between (except with an
+  autofocus lens on the LCD, where the screen size differs and the old path is used).
 
 ## 6. Hazards: never write these
 

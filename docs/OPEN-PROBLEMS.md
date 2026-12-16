@@ -10,9 +10,9 @@ addresses), the [developer guide](DEVELOPER.md), and
 
 ## Anyone with a GX9 can help (no RE needed)
 
-- **Confirm the battery readout ([#11](https://github.com/hoangphi01/novax9/issues/11)).** The menu header shows a
-  placeholder battery icon because the real level is not wired up yet. A read-only tester build puts candidate values
-  on screen; photograph it with a full and a nearly empty battery so we can tell which one is the real charge.
+- **Check the battery level on a low battery ([#11](https://github.com/hoangphi01/novax9/issues/11)).** Since 0.2.3
+  the menu shows the camera's real charge (checked with a full battery). If the level looks wrong when the battery is
+  nearly empty, post a photo of the HOME screen next to the camera's own battery icon.
 - **Does the film look survive a restart? ([#12](https://github.com/hoangphi01/novax9/issues/12)).** Shoot, power
   cycle, shoot again without changing film, and compare the saved files on a computer. Confirmed fine on 0.2.1 by
   @plasmasd ([#15](https://github.com/hoangphi01/novax9/issues/15)); more bodies and lenses still welcome.
@@ -33,8 +33,8 @@ addresses), the [developer guide](DEVELOPER.md), and
 - **Wi-Fi transfer with NOVAX9 loaded.** Untested. A parallel mod hit a Wi-Fi hang from a double-entry bug (see the
   field notes); NOVAX9 is immune by construction, but transfer itself has not been exercised with the mod loaded.
   Anyone with a GX9 and the Wi-Fi app can check.
-- **Faster film switching.** Later films in the pack apply up to ~0.6 s slower because the pack is read from the start
-  each time; an index or a cached offset would fix it. This is shipped behaviour, not a crash.
+- **Faster film switching - done in 0.2.3.** Later films used to apply up to ~0.6 s slower because the pack was read
+  from the start each time; 0.2.3 seeks straight to the film record (kept here as a record).
 
 ## Features and polish
 

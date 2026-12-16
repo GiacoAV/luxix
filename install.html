@@ -73,7 +73,7 @@
       <div class="wrap">
         <div class="prose">
 
-          <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="in-workaround"><b>New in 0.2.2: the camera's focus frame, level gauge and histogram no longer show on top of the film menu.</b> Saved JPEGs carry the selected film (since 0.1.3), and the 0.2.0 menu redesign and the 0.2.1 faster menu and controls are included. If you are on an older build, update <code>GX9LDR.BIN</code> to 0.2.2 (card-only; <code>NOVALUTS.BIN</code> is unchanged). After any card update, pull the battery for ~30s and cold-boot so the new build loads. The controls are in <a href="#controls">everyday controls</a> below; see also <a href="pages/limitations.html">Known issues</a>.</p></div>
+          <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="in-workaround"><b>New in 0.2.3 (Stable): the menu opens and closes without the camera's own menu flashing in between, the screen stays steady, every film applies quickly, the battery icon is real, and there is an About page.</b> Saved JPEGs carry the selected film (since 0.1.3), and the clean menu of 0.2.2, the 0.2.0 redesign and the 0.2.1 controls are included. If you are on an older build, update <code>GX9LDR.BIN</code> to 0.2.3 (card-only; <code>NOVALUTS.BIN</code> is unchanged). After any card update, pull the battery for ~30s and cold-boot so the new build loads. The controls are in <a href="#controls">everyday controls</a> below; see also <a href="pages/limitations.html">Known issues</a>.</p></div>
 
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.</p></div>
 
@@ -92,7 +92,7 @@
             <ol>
               <li data-i="in-upd-1"><b>Download the latest release</b> from the <a href="https://github.com/hoangphi01/novax9/releases/latest" target="_blank" rel="noopener">GitHub releases page</a>.</li>
               <li data-i="in-upd-2"><b>Copy the new card files to the SD card root</b>, replacing the old ones: <code>GX9LDR.BIN</code> (the runtime) and, if the release includes it, <code>NOVALUTS.BIN</code> (the film pack). Overwrite when asked.</li>
-              <li data-i="in-upd-3"><b>Cold boot</b> - take the battery out and back in. The new version loads; the on-screen menu title shows the version (e.g. "NOVAX9 0.2.2") so you can confirm which build you are on.</li>
+              <li data-i="in-upd-3"><b>Cold boot</b> - take the battery out and back in. The new version loads; the on-screen menu title shows the version (e.g. "NOVAX9 0.2.3"), and from 0.2.3 HOME -> About shows the version and build date, so you can confirm which build you are on. If a newer build gives you trouble, go back to 0.2.3, the stable version.</li>
             </ol>
             <div class="callout"><i data-lucide="info"></i><p data-i="in-upd-note"><b>No re-flash, no policy step, no service mode for an update.</b> Those are the one-time firmware steps you already did for the first install. If a future release ever needs a new firmware flash, its release notes will say so explicitly.</p></div>
           </div>
@@ -208,7 +208,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
 
           <h2 id="controls" data-i="ctrl-h">Using NOVAX9 - everyday controls</h2>
           <div class="spec" style="margin-top:18px">
-            <div class="row"><div class="k" data-i="ctrl-1k">Open the film menu</div><div class="v" data-i="ctrl-1v"><b>Hold DISP</b> - opens HOME with FILMS selected (the camera's own menu shows for a moment first - normal); press <b>SET</b> to open the film shelf</div></div>
+            <div class="row"><div class="k" data-i="ctrl-1k">Open the film menu</div><div class="v" data-i="ctrl-1v"><b>Hold DISP</b> - opens HOME with FILMS selected; press <b>SET</b> to open the film shelf</div></div>
             <div class="row"><div class="k" data-i="ctrl-2k">Browse films</div><div class="v" data-i="ctrl-2v"><b>Arrows</b> - move inside the grid of film boxes; at the edges they carry on into the next / previous tab, so holding <b>Right</b> walks through every film</div></div>
             <div class="row"><div class="k" data-i="ctrl-3k">Switch film family</div><div class="v" data-i="ctrl-3v"><b>Turn either dial</b> - each tab remembers your place; <b>Left</b> on NONE / <b>Right</b> on the last film also continue to the neighbouring tab</div></div>
             <div class="row"><div class="k" data-i="ctrl-4k">Apply a film</div><div class="v" data-i="ctrl-4v"><b>SET</b> - applies it and returns to live view</div></div>
@@ -302,7 +302,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
       "in-kicker":"Install",
       "in-title":"Installing NOVAX9",
-      "in-workaround":"<b>New in 0.2.2: the camera's focus frame, level gauge and histogram no longer show on top of the film menu.</b> Saved JPEGs carry the selected film (since 0.1.3), and the 0.2.0 menu redesign and the 0.2.1 faster menu and controls are included. If you are on an older build, update <code>GX9LDR.BIN</code> to 0.2.2 (card-only; <code>NOVALUTS.BIN</code> is unchanged). After any card update, pull the battery for ~30s and cold-boot so the new build loads. The controls are in <a href='#controls'>everyday controls</a> below; see also <a href='pages/limitations.html'>Known issues</a>.",
+      "in-workaround":"<b>New in 0.2.3 (Stable): the menu opens and closes without the camera's own menu flashing in between, the screen stays steady, every film applies quickly, the battery icon is real, and there is an About page.</b> Saved JPEGs carry the selected film (since 0.1.3), and the clean menu of 0.2.2, the 0.2.0 redesign and the 0.2.1 controls are included. If you are on an older build, update <code>GX9LDR.BIN</code> to 0.2.3 (card-only; <code>NOVALUTS.BIN</code> is unchanged). After any card update, pull the battery for ~30s and cold-boot so the new build loads. The controls are in <a href='#controls'>everyday controls</a> below; see also <a href='pages/limitations.html'>Known issues</a>.",
       "in-lead":"The full install, step by step, for the GX9 only. Read it through once before you start.",
       "in-warn":"<b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.",
       "in-notstock":"<b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)",
@@ -313,7 +313,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-upd-h":"Update to the latest NOVAX9",
       "in-upd-1":"<b>Download the latest release</b> from the <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>GitHub releases page</a>.",
       "in-upd-2":"<b>Copy the new card files to the SD card root</b>, replacing the old ones: <code>GX9LDR.BIN</code> (the runtime) and, if the release includes it, <code>NOVALUTS.BIN</code> (the film pack). Overwrite when asked.",
-      "in-upd-3":"<b>Cold boot</b> - take the battery out and back in. The new version loads; the on-screen menu title shows the version (e.g. \"NOVAX9 0.2.2\") so you can confirm which build you are on.",
+      "in-upd-3":"<b>Cold boot</b> - take the battery out and back in. The new version loads; the on-screen menu title shows the version (e.g. \"NOVAX9 0.2.3\"), and from 0.2.3 HOME -> About shows the version and build date, so you can confirm which build you are on. If a newer build gives you trouble, go back to 0.2.3, the stable version.",
       "in-upd-note":"<b>No re-flash, no policy step, no service mode for an update.</b> Those are the one-time firmware steps you already did for the first install. If a future release ever needs a new firmware flash, its release notes will say so explicitly.",
       "in-flow-h":"The install flow at a glance",
       "in-flow-p":"The whole process on one page. The two amber steps - <b>Unlock</b> and <b>Flash</b> - are the irreversible ones; everything else is reversible (card out = stock). The detailed steps follow below.",
@@ -357,7 +357,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-p6":"Do a <b>cold boot</b>: <b>take the battery out, wait a few seconds, and put it back in</b> (a normal power-off is not enough). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
       "in-c5":"<b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.",
       "ctrl-h":"Using NOVAX9 - everyday controls",
-      "ctrl-1k":"Open the film menu", "ctrl-1v":"<b>Hold DISP</b> - opens HOME with FILMS selected (the camera's own menu shows for a moment first - normal); press <b>SET</b> to open the film shelf",
+      "ctrl-1k":"Open the film menu", "ctrl-1v":"<b>Hold DISP</b> - opens HOME with FILMS selected; press <b>SET</b> to open the film shelf",
       "ctrl-2k":"Browse films", "ctrl-2v":"<b>Arrows</b> - move inside the grid of film boxes; at the edges they carry on into the next / previous tab, so holding <b>Right</b> walks through every film",
       "ctrl-3k":"Switch film family", "ctrl-3v":"<b>Turn either dial</b> - each tab remembers your place; <b>Left</b> on NONE / <b>Right</b> on the last film also continue to the neighbouring tab",
       "ctrl-4k":"Apply a film", "ctrl-4v":"<b>SET</b> - applies it and returns to live view",
@@ -383,7 +383,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
       "in-kicker":"Cài đặt",
       "in-title":"Cài đặt NOVAX9",
-      "in-workaround":"<b>Mới ở 0.2.2: khung lấy nét, thước cân bằng và histogram của máy không còn hiện đè lên menu phim.</b> Ảnh JPEG lưu ra có đúng phim đang chọn (từ 0.1.3), và vẫn có đủ menu thiết kế lại của 0.2.0 cùng menu nhanh hơn và cách điều khiển của 0.2.1. Nếu đang dùng bản cũ, cập nhật <code>GX9LDR.BIN</code> lên 0.2.2 (chỉ qua thẻ; <code>NOVALUTS.BIN</code> giữ nguyên). Sau mỗi lần cập nhật thẻ, tháo pin ~30 giây rồi cold-boot để nạp bản mới. Cách điều khiển nằm ở phần <a href='#controls'>điều khiển hằng ngày</a> bên dưới; xem thêm <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
+      "in-workaround":"<b>Mới ở 0.2.3 (Stable): menu mở và đóng mà menu của máy không còn lóe lên ở giữa, màn hình đứng yên, phim nào cũng áp nhanh, biểu tượng pin hiện mức pin thật, và có trang About.</b> Ảnh JPEG lưu ra có đúng phim đang chọn (từ 0.1.3), và vẫn có đủ menu sạch của 0.2.2, thiết kế lại của 0.2.0 và cách điều khiển của 0.2.1. Nếu đang dùng bản cũ, cập nhật <code>GX9LDR.BIN</code> lên 0.2.3 (chỉ qua thẻ; <code>NOVALUTS.BIN</code> giữ nguyên). Sau mỗi lần cập nhật thẻ, tháo pin ~30 giây rồi cold-boot để nạp bản mới. Cách điều khiển nằm ở phần <a href='#controls'>điều khiển hằng ngày</a> bên dưới; xem thêm <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
       "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ dành cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
       "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> NOVAX9 là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
       "in-notstock":"<b><code>GX9__V15.bin</code> KHÔNG phải firmware gốc của Panasonic.</b> Đây là bản NOVAX9 đã chỉnh sửa. Bạn phải <b>set policy trước (Bước 3)</b>: flash lên máy chưa mở khóa có thể lỗi. Luôn làm đúng thứ tự - mở khóa rồi mới flash. (Tên file có <b>hai dấu gạch dưới</b>: <code>GX9__V15.bin</code> - đúng chuẩn Panasonic, không phải gõ nhầm.)",
@@ -394,7 +394,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-upd-h":"Cập nhật lên NOVAX9 mới nhất",
       "in-upd-1":"<b>Tải bản phát hành mới nhất</b> từ <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>trang GitHub releases</a>.",
       "in-upd-2":"<b>Chép file thẻ mới vào thư mục gốc thẻ SD</b>, ghi đè file cũ: <code>GX9LDR.BIN</code> (runtime) và <code>NOVALUTS.BIN</code> (gói phim) nếu bản phát hành có kèm. Chọn ghi đè khi được hỏi.",
-      "in-upd-3":"<b>Cold boot</b> - tháo pin ra lắp lại. Bản mới nạp lên; tiêu đề menu trên màn hình hiện phiên bản (vd \"NOVAX9 0.2.2\") để bạn xác nhận đang ở bản nào.",
+      "in-upd-3":"<b>Cold boot</b> - tháo pin ra lắp lại. Bản mới nạp lên; tiêu đề menu trên màn hình hiện phiên bản (vd \"NOVAX9 0.2.3\"), và từ 0.2.3 HOME -> About hiện phiên bản cùng ngày build, để bạn xác nhận đang ở bản nào. Nếu một bản mới hơn gây lỗi, hãy quay về 0.2.3, bản ổn định.",
       "in-upd-note":"<b>Cập nhật thì KHÔNG nạp lại firmware, KHÔNG set policy, KHÔNG service mode.</b> Đó là các bước firmware một lần bạn đã làm khi cài lần đầu. Nếu sau này có bản cần nạp firmware mới, ghi chú phát hành sẽ nói rõ.",
       "in-flow-h":"Toàn cảnh quy trình cài",
       "in-flow-p":"Toàn bộ quy trình trên một trang. Hai bước màu hổ phách - <b>Mở khóa</b> và <b>Nạp</b> - là hai bước không thể hoàn tác; mọi bước còn lại đều đảo ngược được (rút thẻ = nguyên bản). Các bước chi tiết ở ngay bên dưới.",
@@ -439,7 +439,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-c5":"<b>Cold boot, không phải ngủ.</b> NOVAX9 nạp trong quá trình khởi động đầy đủ. Đánh thức từ ngủ (warm boot) không nạp lại, nên sau một thời gian ngủ dài, hãy cold-boot lại máy.",
       "in-ibis":"<b>Nếu máy bị boot-loop mà nghe tiếng lục cục, dừng lại ngay.</b> Tiếng lục cục lặp lại từ bên trong nghĩa là nguồn đang đóng-ngắt bộ <b>IBIS</b> (ổn định cảm biến) liên tục - để yên như vậy có thể làm <b>hỏng phần cứng vĩnh viễn</b>. Tháo <b>pin VÀ thẻ nhớ ra cùng lúc ngay lập tức</b>, đợi khoảng <b>20 giây</b>, rồi chỉ <b>lắp pin lại</b> (không thẻ). Đừng để máy lặp tiếp.",
       "ctrl-h":"Dùng NOVAX9 - điều khiển hằng ngày",
-      "ctrl-1k":"Mở menu phim", "ctrl-1v":"<b>Giữ DISP</b> - mở màn HOME với ô FILMS đã được chọn (menu của máy hiện lên một chút trước - bình thường); bấm <b>SET</b> để mở kệ phim",
+      "ctrl-1k":"Mở menu phim", "ctrl-1v":"<b>Giữ DISP</b> - mở màn HOME với ô FILMS đã được chọn; bấm <b>SET</b> để mở kệ phim",
       "ctrl-2k":"Duyệt phim", "ctrl-2v":"<b>Các phím mũi tên</b> - di chuyển trong lưới hộp phim; tới mép lưới thì đi tiếp sang tab sau / tab trước, nên cứ giữ <b>Phải</b> là đi lần lượt qua mọi phim",
       "ctrl-3k":"Đổi họ phim", "ctrl-3v":"<b>Xoay một trong hai dial</b> - mỗi tab nhớ chỗ bạn đang đứng; bấm <b>Trái</b> ở NONE / <b>Phải</b> ở phim cuối cũng sang tab bên cạnh",
       "ctrl-4k":"Áp một phim", "ctrl-4v":"<b>SET</b> - áp và quay lại live view",
