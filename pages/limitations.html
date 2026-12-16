@@ -88,6 +88,13 @@
               </thead>
               <tbody>
                 <tr>
+                  <td data-i="i21-issue"><b>GX7 Mark III (Japanese GX9, model DC-GX7MK3): the look does not show in live view</b></td>
+                  <td><a href="https://github.com/starcapeJio" target="_blank" rel="noopener">@starcapeJio</a></td>
+                  <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">In prog</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i21-notes">A Japanese GX7 Mark III names itself DC-GX7MK3, and the 0.2.3 safety check only accepted DC-GX9, so on that body the live-view look is not switched on; the menu and the rest of NOVAX9 still start. GX9 bodies are not affected: there the look has shown in live view since 0.1.0 and in saved photos since 0.1.3. Found in our code after @starcapeJio's report on a sibling project (FuchaZ/gx9-nova-lab #4); not yet confirmed on a GX7 Mark III running NOVAX9. The next release accepts exactly the two names DC-GX9 and DC-GX7MK3.</td>
+                </tr>
+                <tr>
                   <td data-i="i18-issue"><b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when NOVAX9 opens</b></td>
                   <td><span data-i="by-testing">Found in testing</span></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
@@ -324,6 +331,8 @@
         "i15-notes":"<b>Fixed in 0.2.3.</b> Applying a film from the later tabs could take up to about 0.6 s longer than one from the first tab, because NOVAX9 read its film file on the card from the start. 0.2.3 jumps straight to the film, so every film applies quickly (verified on hardware).",
         "i16-issue":"<b>Some film descriptions are cut short (cosmetic)</b>",
         "i16-notes":"Still open in 0.2.3. On the film screen, some longer film descriptions do not fit on one line and end in \"...\". Cosmetic - the film itself is not affected. Shorter descriptions or a second line on a film detail screen are planned.",
+        "i21-issue":"<b>GX7 Mark III (Japanese GX9, model DC-GX7MK3): the look does not show in live view</b>",
+        "i21-notes":"A Japanese GX7 Mark III names itself DC-GX7MK3, and the 0.2.3 safety check only accepted DC-GX9, so on that body the live-view look is not switched on; the menu and the rest of NOVAX9 still start. GX9 bodies are not affected: there the look has shown in live view since 0.1.0 and in saved photos since 0.1.3. Found in our code after @starcapeJio's report on a sibling project (FuchaZ/gx9-nova-lab #4); not yet confirmed on a GX7 Mark III running NOVAX9. The next release accepts exactly the two names DC-GX9 and DC-GX7MK3.",
         "i18-issue":"<b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when NOVAX9 opens</b>",
         "i18-notes":"New in 0.2.3 (known issue). With an autofocus lens the rear screen runs at a different size, so NOVAX9 cannot prepare the menu ahead and the camera's own menu can show for a moment on open, as in 0.2.2. Closing, the viewfinder and manual lenses are not affected. Reports with your lens model help.",
         "i19-issue":"<b>The camera's own menu showed for a moment as NOVAX9 opened and closed</b>",
@@ -380,6 +389,8 @@
         "i15-notes":"<b>Đã sửa ở 0.2.3.</b> Trước đây áp một phim ở các tab sau có thể chậm hơn tới khoảng 0,6 giây so với phim ở tab đầu, vì NOVAX9 đọc file phim trên thẻ từ đầu. 0.2.3 nhảy thẳng tới phim, nên phim nào cũng áp nhanh (đã kiểm trên máy thật).",
         "i16-issue":"<b>Một số dòng mô tả phim bị cắt ngắn (thẩm mỹ)</b>",
         "i16-notes":"Vẫn còn ở 0.2.3. Trên màn phim, một số dòng mô tả dài không vừa một dòng và kết thúc bằng \"...\". Chỉ là thẩm mỹ - phim không bị ảnh hưởng. Dự kiến rút gọn mô tả hoặc thêm dòng thứ hai trên màn chi tiết phim.",
+        "i21-issue":"<b>GX7 Mark III (GX9 bản Nhật, model DC-GX7MK3): màu phim không hiện trên live view</b>",
+        "i21-notes":"Máy GX7 Mark III bản Nhật tự báo tên là DC-GX7MK3, mà bước kiểm tra an toàn ở 0.2.3 chỉ nhận DC-GX9, nên trên máy này màu phim trên live view không được bật; menu và các phần khác của NOVAX9 vẫn chạy. Máy GX9 không bị ảnh hưởng: màu phim đã hiện trên live view từ 0.1.0 và trên ảnh lưu từ 0.1.3. Phát hiện trong code của ta sau báo cáo của @starcapeJio ở một dự án anh em (FuchaZ/gx9-nova-lab #4); chưa được xác nhận trên GX7 Mark III chạy NOVAX9. Bản phát hành tới nhận đúng hai tên DC-GX9 và DC-GX7MK3.",
         "i18-issue":"<b>Khi gắn ống kính lấy nét tự động và dùng màn hình sau, menu của máy có thể hiện lên một chút lúc NOVAX9 mở</b>",
         "i18-notes":"Mới ở 0.2.3 (lỗi đã biết). Khi gắn ống kính lấy nét tự động, màn hình sau chạy ở kích thước khác, nên NOVAX9 không chuẩn bị sẵn menu được và menu của máy có thể hiện lên một chút lúc mở, giống 0.2.2. Lúc đóng menu, khung ngắm EVF và ống kính manual không bị ảnh hưởng. Báo cáo kèm tên ống kính sẽ giúp rất nhiều.",
         "i19-issue":"<b>Menu của máy hiện lên một chút khi NOVAX9 mở và đóng</b>",
