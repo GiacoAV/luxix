@@ -293,11 +293,13 @@ you pick up an issue, say so on the tracker so efforts don't collide, and link a
 
 ## Working on the site
 
-The site is plain static files - open any `.html` in a browser to preview; no toolchain required.
+The site is plain static files built by one script: edit a page in `_src/`, run `python3 tools/build-site.py`
+(Python 3 + Node), then open the built `.html` in a browser.
 
-- Every page shares the header, footer, `assets/css/site.css`, `assets/js/site.js`, and an EN/VI i18n pattern:
-  text carries a `data-i` key and comes from a per-page `window.I18N = { en:{...}, vi:{...} }` dictionary applied
-  by `setLang()`. Change BOTH the inline HTML and the matching dictionary entries, and keep EN and VI in sync.
+- Every page shares the header, footer, `assets/css/site.css` and `assets/js/site.js`. Text carries a `data-i` key
+  and comes from the page's `window.I18N = { en:{...}, vi:{...}, ja:{...}, zh:{...} }`; the build renders English at
+  the root and `/vi/`, `/ja/`, `/zh/`. Change the inline HTML and every language's entry together
+  (`docs/LOCALIZATION.md`).
 - Reuse the existing design-system classes (`.callout`, `.button`, `.card`, `.badge`, `.prose`, `.spec`, ...)
   rather than inventing new ones. Callouts are full-border boxes: `.callout` (info), `.callout.warn` (amber),
   `.callout.danger` (red), `.callout.ok` (green).
