@@ -79,7 +79,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   with numbered dots and the step list. Screen images after the first load on first scroll (`data-src`).
 - **SEO / social**: per-page title/description/canonical/OG/Twitter/theme-color. `WebSite` JSON-LD on home,
   `SoftwareApplication` JSON-LD on home (0.3.0), `FAQPage` JSON-LD on the FAQ (generated from the visible Q&A, per language).
-  `robots.txt` + a generated `sitemap.xml` (13 pages x 5 languages, with `xhtml:link` alternates); `hreflang` on every page.
+  `robots.txt` + a generated `sitemap.xml` (listed in the host root robots.txt of hoangphi01.github.io, the one crawlers read; 13 pages x 5 languages less the changelogs still mostly English, with `xhtml:link` alternates); `hreflang` on every page.
 - **Analytics**: GA4 tag `G-6S9X5DN7GL` on every page.
 - **Structure**: media under `site/assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
   and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in

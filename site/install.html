@@ -12,7 +12,6 @@
 </script>
 <title>Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
 <meta name="description" content="How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only." />
-<meta name="keywords" content="install NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, flash GX9 firmware, gx9_setpolicy, GX9LDR.BIN, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/install.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
@@ -324,7 +323,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
 <script>
   window.I18N = {
     en:{
-        "meta-title":"Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only.", "ft-s5l":"an .S5L file", "ft-cube":"a .cube, renamed", "ft-own":"your own LUTs", "ft-pack":"the film + LUT pack", "ft-runtime":"the NOVAX9 runtime", "ft-photos":"your photos and videos", "fl-title":"NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock", "fl-17":"card out, any time", "fl-16":"Stock GX9", "fl-15":"hold DISP for the film menu", "fl-14":"Film look live in view", "fl-13":"battery out and back in", "fl-12":"6 · Cold boot", "fl-11":"runtime + film pack to a FAT32 SD", "fl-10":"5 · Copy card files", "fl-9":"GX9__V15.bin · shows Ver 1.6", "fl-8":"4 · Flash firmware", "fl-7":"set policy via the on-card service menu", "fl-6":"3 · Unlock (one-time)", "fl-5":"save factory settings to the card", "fl-4":"2 · Back up", "fl-3":"GX9 / MC282 · firmware 1.5", "fl-2":"1 · Check camera", "fl-1":"card out", "alt-1":"The back of the Panasonic LUMIX GX9 with its buttons", "aria-os":"Operating system", "aria-itype":"Install type",
+        "meta-title":"Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"How to install NOVAX9 on the Panasonic LUMIX GX9: download, back up, set the policy, flash GX9__V15.bin, add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only.", "ft-s5l":"an .S5L file", "ft-cube":"a .cube, renamed", "ft-own":"your own LUTs", "ft-pack":"the film + LUT pack", "ft-runtime":"the NOVAX9 runtime", "ft-photos":"your photos and videos", "fl-title":"NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock", "fl-17":"card out, any time", "fl-16":"Stock GX9", "fl-15":"hold DISP for the film menu", "fl-14":"Film look live in view", "fl-13":"battery out and back in", "fl-12":"6 · Cold boot", "fl-11":"runtime + film pack to a FAT32 SD", "fl-10":"5 · Copy card files", "fl-9":"GX9__V15.bin · shows Ver 1.6", "fl-8":"4 · Flash firmware", "fl-7":"set policy via the on-card service menu", "fl-6":"3 · Unlock (one-time)", "fl-5":"save factory settings to the card", "fl-4":"2 · Back up", "fl-3":"GX9 / MC282 · firmware 1.5", "fl-2":"1 · Check camera", "fl-1":"card out", "alt-1":"The back of the Panasonic LUMIX GX9 with its buttons", "aria-os":"Operating system", "aria-itype":"Install type",
         "og-title":"Install - NOVAX9 for the Panasonic LUMIX GX9", "og-desc":"Download, back up, set the policy, flash, add the card files, cold boot. GX9 only.",
       "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
       star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
@@ -435,8 +434,8 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "in-note":"<b>Verify every file against SHA256SUMS before flashing.</b> NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
     },
     vi: {
-      "meta-title":"Cài đặt - NOVAX9 cho Panasonic LUMIX GX9",
-      "meta-desc":"Cách cài NOVAX9 trên Panasonic LUMIX GX9 (GX7 Mark III, MC282): tải file, sao lưu, đặt policy bằng gx9_setpolicy.py, nạp firmware (GX9__V15.bin), chép GX9LDR.BIN và NOVALUTS.BIN, khởi động nguội. Chỉ dành cho GX9.",
+      "meta-title":"Cài đặt - NOVAX9 custom firmware cho Panasonic LUMIX GX9",
+      "meta-desc":"Cách cài NOVAX9 trên Panasonic LUMIX GX9: tải file, sao lưu, đặt policy, nạp GX9__V15.bin, chép GX9LDR.BIN và NOVALUTS.BIN, khởi động nguội. Chỉ dành cho GX9.",
       "nav-home":"Trang chủ",
       "nav-start":"Bắt đầu",
       "nav-install":"Cài đặt",
@@ -600,12 +599,12 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"LUT của riêng bạn",
       "ft-cube":"file .cube đã đổi tên",
       "ft-s5l":"một file .S5L",
-      "og-title":"Cài đặt - NOVAX9 cho Panasonic LUMIX GX9",
+      "og-title":"Cài đặt - NOVAX9 custom firmware cho Panasonic LUMIX GX9",
       "og-desc":"Tải về, sao lưu, set policy, nạp firmware, thêm file vào thẻ, cold boot. Chỉ dành cho GX9."
     },
     de: {
       "meta-title":"Installation - NOVAX9 Custom-Firmware für die Panasonic LUMIX GX9",
-      "meta-desc":"So installieren Sie NOVAX9 auf der Panasonic LUMIX GX9 (GX7 Mark III, MC282): Dateien herunterladen, sichern, die Policy mit gx9_setpolicy.py setzen, die Firmware flashen (GX9__V15.bin), GX9LDR.BIN und NOVALUTS.BIN hinzufügen, Kaltstart. Nur für die GX9.",
+      "meta-desc":"So installieren Sie NOVAX9 auf der LUMIX GX9: laden, sichern, Policy setzen, GX9__V15.bin flashen, GX9LDR.BIN und NOVALUTS.BIN kopieren, Kaltstart. Nur GX9.",
       "og-title":"Installation - NOVAX9 für die Panasonic LUMIX GX9",
       "og-desc":"Herunterladen, sichern, Policy setzen, flashen, Kartendateien hinzufügen, Kaltstart. Nur für die GX9.",
       "nav-home":"Start",
@@ -774,7 +773,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
     },
     zh: {
       "meta-title":"安装｜适用于松下 LUMIX GX9 的 NOVAX9 自定义固件",
-      "meta-desc":"如何在松下 LUMIX GX9（GX7 Mark III，内部型号 MC282）上安装 NOVAX9：下载文件、备份、用 gx9_setpolicy.py 设置策略（policy）、刷写固件（GX9__V15.bin）、添加 GX9LDR.BIN 和 NOVALUTS.BIN，然后冷启动。仅适用于 GX9。",
+      "meta-desc":"如何在松下 LUMIX GX9 上安装 NOVAX9：下载、备份、设置策略、刷写 GX9__V15.bin、添加 GX9LDR.BIN 和 NOVALUTS.BIN，然后冷启动。仅限 GX9。",
       "og-title":"安装｜适用于松下 LUMIX GX9 的 NOVAX9",
       "og-desc":"下载、备份、设置策略、刷写、添加卡文件、冷启动。仅适用于 GX9。",
       "nav-home":"首页",
@@ -943,7 +942,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
     },
     ja: {
       "meta-title":"インストール｜NOVAX9：LUMIX GX9／GX7MK3用カスタムファームウェア",
-      "meta-desc":"パナソニックのLUMIX GX9（日本名 DC-GX7MK3、MC282）にNOVAX9をインストールする方法：ファイルのダウンロード、バックアップ、gx9_setpolicy.pyでのポリシー設定、ファームウェア（GX9__V15.bin）の書き込み、GX9LDR.BINとNOVALUTS.BINの追加、コールドブート。GX9専用です。",
+      "meta-desc":"LUMIX GX9へのNOVAX9のインストール：バックアップ、ポリシー設定、GX9__V15.binの書き込み、GX9LDR.BINとNOVALUTS.BINの追加、コールドブート。",
       "og-title":"インストール｜パナソニックLUMIX GX9用NOVAX9",
       "og-desc":"ダウンロード、バックアップ、ポリシー設定、書き込み、カードファイルの追加、コールドブート。GX9専用です。",
       "nav-home":"ホーム",

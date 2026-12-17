@@ -223,6 +223,65 @@ def relink_all(text, page_dir, depth_extra):
 
 
 # ---------------------------------------------------------------- one page, one language
+EXCL = set()      # (page, lang code) built but kept out of search: noindex, no hreflang, not in the sitemap
+CONTRIB = {}      # tribute: GitHub user -> [line per language in tribute LANGS order] (for its JSON-LD)
+TRIBUTE_LANGS = ["en", "vi", "ja", "zh", "de"]
+
+
+def image_info(rel):
+    """(width, height, mime) of a PNG / JPEG in the published tree, or None"""
+    for base in (SRC, ROOT):
+        p = os.path.join(base, rel)
+        if os.path.exists(p):
+            break
+    else:
+        return None
+    with open(p, "rb") as f:
+        h = f.read(1 << 17)
+    if h[:8] == b"\x89PNG\r\n\x1a\n":
+        w, hh = __import__("struct").unpack(">II", h[16:24]); return w, hh, "image/png"
+    if h[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(h):
+            if h[i] != 0xFF:
+                i += 1; continue
+            mk = h[i + 1]; ln = int.from_bytes(h[i + 2:i + 4], "big")
+            if 0xC0 <= mk <= 0xCF and mk not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(h[i + 7:i + 9], "big"), int.from_bytes(h[i + 5:i + 7], "big"), "image/jpeg"
+            i += 2 + ln
+    return None
+
+
+def social(text, d, problems, where):
+    """One social block per page, rebuilt from og:image + the (translated) og:title / og:description: og:image type,
+    size and alt, and the twitter card. Old og:image:* / twitter:* lines are dropped first, so no page has half a set."""
+    m = re.search(r'<meta property="og:image" content="([^"]*)" />', text)
+    if not m:
+        return text
+    img = m.group(1)
+    text = re.sub(r'\n?<meta (?:property="og:image:(?:secure_url|type|width|height|alt)"|name="twitter:[\w:]+") content="[^"]*" />', "", text)
+    m = re.search(r'<meta property="og:image" content="([^"]*)" />', text)
+    og = lambda prop: (re.search(r'<meta property="%s" content="([^"]*)" />' % prop, text) or [None, ""])[1]
+    info = image_info(img.replace(SITE_URL, ""))
+    if not info:
+        problems.append("%s: og:image %s not found or not PNG / JPEG" % (where, img))
+    alt = esc_attr(d.get("og-image-alt", ""))
+    lines = []
+    if info:
+        lines += ['<meta property="og:image:type" content="%s" />' % info[2],
+                  '<meta property="og:image:width" content="%d" />' % info[0], '<meta property="og:image:height" content="%d" />' % info[1]]
+    lines += ['<meta property="og:image:alt" content="%s" />' % alt, '<meta name="twitter:card" content="summary_large_image" />',
+              '<meta name="twitter:title" content="%s" />' % og("og:title"), '<meta name="twitter:description" content="%s" />' % og("og:description"),
+              '<meta name="twitter:image" content="%s" />' % img, '<meta name="twitter:image:alt" content="%s" />' % alt]
+    return text[:m.end()] + "\n" + "\n".join(lines) + text[m.end():]
+
+
+def width(s):
+    """display width: East Asian wide / full-width characters count 2 (what a search snippet fits)"""
+    import unicodedata
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
+
+
 def url_of(lang, page):
     p = "" if page == "index.html" else page
     return SITE_URL + lang["dir"] + p
@@ -336,12 +395,16 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
     # canonical, og:url, locales, hreflang
     url = url_of(lang, page)
     text = re.sub(r'<link rel="canonical" href="[^"]*" />', '<link rel="canonical" href="%s" />' % url, text, count=1)
-    alts = "".join('\n<link rel="alternate" hreflang="%s" href="%s" />' % (l["tag"], url_of(l, page)) for l in built_langs)
+    cluster = [l for l in built_langs if (page, l["code"]) not in EXCL]
+    alts = "".join('\n<link rel="alternate" hreflang="%s" href="%s" />' % (l["tag"], url_of(l, page)) for l in cluster)
     alts += '\n<link rel="alternate" hreflang="x-default" href="%s" />' % url_of(LANGS[0], page)
+    if (page, code) in EXCL:      # mostly English fallback: keep it for readers, out of search (no duplicate of /en)
+        alts = ""
+        text = re.sub(r'<meta name="robots" content="[^"]*" />', '<meta name="robots" content="noindex, follow" />', text, count=1)
     text = re.sub(r'(<link rel="canonical" href="[^"]*" />)', lambda m: m.group(1) + alts, text, count=1)
     text = re.sub(r'<meta property="og:url" content="[^"]*" />', '<meta property="og:url" content="%s" />' % url, text, count=1)
     text = re.sub(r'(<meta property="og:locale:alternate" content="[^"]*" />\n?)+', "", text)
-    others = "".join('<meta property="og:locale:alternate" content="%s" />\n' % l["og"] for l in built_langs if l is not lang)
+    others = "".join('<meta property="og:locale:alternate" content="%s" />\n' % l["og"] for l in cluster if l is not lang)
     text = re.sub(r'<meta property="og:locale" content="[^"]*" />\n?',
                   lambda m: '<meta property="og:locale" content="%s" />\n%s' % (lang["og"], others), text, count=1)
     if page == "index.html" and code == "en":
@@ -349,6 +412,46 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
         text = text.replace("<title", REDIRECT % json.dumps(homes) + "<title", 1)
 
     # JSON-LD
+    def en_page(u):
+        """the page path of an English site URL, or None"""
+        if not isinstance(u, str) or not u.startswith(SITE_URL):
+            return None
+        rest = u[len(SITE_URL):]
+        return "index.html" if rest == "" else rest if rest in PAGES else None
+
+    def node(n):
+        t = n.get("@type")
+        if "inLanguage" in n and t != "WebSite":
+            n["inLanguage"] = lang["tag"]
+        for f in ("url", "@id"):
+            pg = en_page(n.get(f))
+            if pg:
+                n[f] = url_of(lang, pg)
+        if t in ("CollectionPage", "WebPage"):
+            n["name"] = d.get("meta-title", n.get("name"))
+            n["description"] = d.get("meta-desc", n.get("description"))
+        if t == "SoftwareApplication":
+            if "ld-desc" in d:
+                n["description"] = d["ld-desc"]
+            elif code != "en":
+                n["description"] = d.get("meta-desc", n.get("description"))
+        if t == "BreadcrumbList":
+            names = {"index.html": "nav-home", "pages/contribute.html": "nav-contribute", "pages/tribute.html": "nav-tribute"}
+            for it in n.get("itemListElement", []):
+                pg = en_page(it.get("item"))
+                if pg:
+                    it["item"] = url_of(lang, pg)
+                    if names.get(pg) in d:
+                        it["name"] = d[names[pg]]
+        if t == "Person" and n.get("alternateName") in CONTRIB:
+            lines = CONTRIB[n["alternateName"]]
+            i = TRIBUTE_LANGS.index(code) if code in TRIBUTE_LANGS else 0
+            n["description"] = lines[i] if i < len(lines) and lines[i] else lines[0]
+        for v in n.values():
+            for x in (v if isinstance(v, list) else [v]):
+                if isinstance(x, dict):
+                    node(x)
+
     def ld(m):
         body = m.group(2)
         try:
@@ -362,15 +465,13 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
             data["mainEntity"] = faq_entities(text)
             data["inLanguage"] = lang["tag"]
         else:
-            if "inLanguage" in data:
-                data["inLanguage"] = lang["tag"] if t != "WebSite" else [l["tag"] for l in built_langs]
-            if data.get("url") == url_of(LANGS[0], page):
-                data["url"] = url
-            if t == "SoftwareApplication" and "ld-desc" in d:
-                data["description"] = d["ld-desc"]
+            if t == "WebSite" and "inLanguage" in data:
+                data["inLanguage"] = [l["tag"] for l in built_langs]
+            node(data)
         return m.group(1) + "\n" + json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/") + "\n" + m.group(3)
     text = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, text, flags=re.S)
     text = re.sub(r"\n<script type=\"application/ld\+json\"></script>", "", text)
+    text = social(text, d, problems, "%s [%s]" % (page, code))
 
     # the page keeps its own dictionary (+ English for fallback), with the footer strings merged in
     span = find_dict(text, "window.I18N")
@@ -457,6 +558,19 @@ def main():
     ev = eval_literals(lits)
     foot = ev.pop("__foot")
     built = [l for l in LANGS if all(l["code"] in ev[p] for p in PAGES)]
+    # a partial page (the changelog) that is still mostly English in a language stays out of search for that language
+    for page in PARTIAL:
+        en_keys = [k for k in ev[page]["en"]]
+        for l in built:
+            own = ev[page].get(l["code"], {})
+            if l["code"] != "en" and sum(1 for k in en_keys if k not in own) > len(en_keys) / 2:
+                EXCL.add((page, l["code"]))
+    # the tribute contributor lines (its JSON-LD Person descriptions follow the page language)
+    trib = srcs["pages/tribute.html"]
+    cl = trib[trib.index("var CONTRIB = ") + len("var CONTRIB = "):]
+    cl = cl[:cl.index("];") + 1]
+    for c in eval_literals({"c": "{a:" + cl + "}"})["c"]["a"]:
+        CONTRIB[c["u"]] = c["d"]
     problems = []
     outputs = {}
     OUT_DIRS.update(COPY_DIRS)
@@ -486,6 +600,17 @@ def main():
                 except ValueError as e:
                     problems.append("%s: JSON-LD does not parse (%s)" % (rel, e))
     check_scripts(outputs, problems)
+    warns = []
+    for rel, text in outputs.items():
+        if rel.endswith(".html") and not rel.startswith("site/"):
+            t = re.search(r"<title[^>]*>([^<]*)</title>", text)
+            dsc = re.search(r'<meta name="description" content="([^"]*)" />', text)
+            if t and width(htmlmod.unescape(t.group(1))) > 65:
+                warns.append("%s: title is %d wide (aim <= 65)" % (rel, width(htmlmod.unescape(t.group(1)))))
+            if dsc and width(htmlmod.unescape(dsc.group(1))) > 160:
+                warns.append("%s: description is %d wide (aim <= 160)" % (rel, width(htmlmod.unescape(dsc.group(1)))))
+    for w in warns:
+        print("WARN", w)
     for p in problems:
         print("PROBLEM", p)
     langs = ", ".join(l["code"] for l in built)
@@ -522,12 +647,20 @@ def main():
 
 def sitemap(built):
     """Every page in every language, each listing all its versions (changefreq / priority: SITEMAP_META)."""
-    meta = {p: "\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>" % (TODAY, cf, pr)
+    def lastmod(page):           # the last commit that touched the page source (Actions checks out full history)
+        try:
+            r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", os.path.join("site", page)], cwd=ROOT,
+                               capture_output=True, text=True)
+            return r.stdout.strip() or TODAY
+        except OSError:
+            return TODAY
+    meta = {p: "\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>" % (lastmod(p), cf, pr)
             for p, (cf, pr) in SITEMAP_META.items()}
     rows = []
     for page in PAGES:
-        for l in built:
-            alts = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (a["tag"], url_of(a, page)) for a in built)
+        cluster = [l for l in built if (page, l["code"]) not in EXCL]
+        for l in cluster:
+            alts = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (a["tag"], url_of(a, page)) for a in cluster)
             alts += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url_of(LANGS[0], page)
             rows.append("  <url>\n    <loc>%s</loc>%s%s\n  </url>" % (url_of(l, page), meta.get(page, ""), alts))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

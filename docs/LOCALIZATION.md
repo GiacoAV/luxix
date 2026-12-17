@@ -32,7 +32,11 @@ only (no Traditional yet). German addresses the reader as Sie and spells with ß
   `<title>`, the meta description and the social cards come from `meta-title` / `meta-desc` (`og-title` /
   `og-desc` when the social text is shorter).
 - Only the changelog may be partial: a key a language lacks stays English and is marked `lang="en"`; the
-  `cl-older` line says so.
+  `cl-older` line says so. While more than half of it is English in a language, that language's changelog is
+  `noindex` and out of hreflang and the sitemap (the build decides; translating it brings it back).
+- Search snippets: `meta-title` at most 65 display width and naming the page, NOVAX9 and the GX9; `meta-desc` 110-160
+  (CJK characters count 2); no release numbers in the home description. The build warns when a page is over.
+  `og-image-alt` (in `site/_foot.js`) is the alt text of the share image in each language.
 - No font is downloaded for Japanese or Chinese: kana and hanzi come from the reader's system fonts
   (`:lang(ja)` / `:lang(zh-Hans)` rules in `site/assets/css/site.css`), so the site works behind any firewall.
 
