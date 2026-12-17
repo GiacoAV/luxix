@@ -11,7 +11,7 @@
   <img alt="Latest release: 0.3.0" src="https://img.shields.io/badge/latest-0.3.0-3fae6e?style=flat-square">
   <img alt="Stable release: 0.2.3" src="https://img.shields.io/badge/stable-0.2.3-3fb950?style=flat-square">
   <img alt="Released 17 Dec 2026" src="https://img.shields.io/badge/released-17%20Dec%202026-c98a52?style=flat-square">
-  <img alt="Based on NOVA by frxncyyy" src="https://img.shields.io/badge/based%20on-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
+  <img alt="Inspired by NOVA by frxncyyy" src="https://img.shields.io/badge/inspired%20by-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: GPLv3" src="https://img.shields.io/badge/licence-GPLv3-blue?style=flat-square">
 </p>
 
