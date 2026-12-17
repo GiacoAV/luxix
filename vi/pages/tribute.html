@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<!--
+  Tribute page: the wall of everyone who helped NOVAX9. ONE data list (CONTRIB in the script at the bottom) drives
+  both the drifting wall and the "Who did what" cards. To credit someone new, add one entry there (EN + VI text).
+  SEO copies of that list (keep in step when you add someone): the JSON-LD ItemList in <head> and the <noscript> list.
+  Lives in pages/, so every path uses ../.
+-->
+<html lang="vi" data-theme="dark" data-lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>Tri ân - những người làm nên NOVAX9, custom firmware cho LUMIX GX9</title>
+<meta name="description" content="Những người làm nên NOVAX9, firmware look phim cộng đồng cho Panasonic LUMIX GX9: người test, người dịch ngược, người làm look và các dự án nền móng. Cảm ơn mọi người." />
+<meta name="keywords" content="NOVAX9 contributors, NOVAX9 tribute, LUMIX GX9 custom firmware community, GX9 firmware reverse engineering, GX9 film LUT community, Panasonic DC-GX9, GX7 Mark III, MC282, NOVA firmware, open source camera firmware" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/pages/tribute.html" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/tribute.html" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/tribute.html" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/tribute.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Tri ân - những người làm nên NOVAX9, custom firmware cho LUMIX GX9" />
+<meta property="og:description" content="Những người làm nên NOVAX9, firmware look phim cộng đồng cho Panasonic LUMIX GX9: người test, người dịch ngược, người làm look và các dự án nền móng. Cảm ơn mọi người." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/pages/tribute.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="vi_VN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
+<meta name="twitter:title" content="Tri ân - những người làm nên NOVAX9, custom firmware cho LUMIX GX9" />
+<meta name="twitter:description" content="Những người làm nên NOVAX9, firmware look phim cộng đồng cho Panasonic LUMIX GX9: người test, người dịch ngược, người làm look và các dự án nền móng. Cảm ơn mọi người." />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="../../assets/img/favicon-256.png" />
+<link rel="stylesheet" href="../../assets/css/site.css?v=20" />
+<script src="../../assets/js/icons.js?v=1"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://hoangphi01.github.io/novax9/pages/tribute.html",
+      "url": "https://hoangphi01.github.io/novax9/pages/tribute.html",
+      "name": "Tribute - the people behind NOVAX9",
+      "description": "The people behind NOVAX9, the community film-look firmware for the Panasonic LUMIX GX9: testers, reverse-engineers, film-look makers and the projects it builds on. Thank you.",
+      "inLanguage": [
+        "en",
+        "vi"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "NOVAX9",
+        "url": "https://hoangphi01.github.io/novax9/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "NOVAX9",
+        "applicationCategory": "Camera firmware",
+        "operatingSystem": "Panasonic LUMIX GX9 (MC282)",
+        "url": "https://hoangphi01.github.io/novax9/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 18,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Person",
+              "name": "@hoangphi01",
+              "alternateName": "hoangphi01",
+              "url": "https://github.com/hoangphi01",
+              "description": "NOVAX9 for the GX9 and its reverse-engineering, the releases, and this site."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Person",
+              "name": "@Muyky",
+              "alternateName": "Muyky",
+              "url": "https://github.com/Muyky",
+              "description": "Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer; and the map of the camera's screen-brightness logic that pointed the 0.2.3 flicker fix the right way."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Person",
+              "name": "@FuchaZ",
+              "alternateName": "FuchaZ",
+              "url": "https://github.com/FuchaZ",
+              "description": "An independent GX9 project: the playback split, the completion-barrier catch, a data point for the autofocus stretch (#6), and the power-on check idea behind the clean off/on in 0.2.3."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Person",
+              "name": "@angelevil-code",
+              "alternateName": "angelevil-code",
+              "url": "https://github.com/angelevil-code",
+              "description": "A parallel GX9 menu and LUT project; spotted the same-film-after-a-restart case that became the #12 test, settled in 0.2.1."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "Person",
+              "name": "@GiacoAV",
+              "alternateName": "GiacoAV",
+              "url": "https://github.com/GiacoAV",
+              "description": "Offline reverse-engineering of the LX100 II, a sibling body, shared back for the next person (discussion #10)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "Person",
+              "name": "@kaweewattt",
+              "alternateName": "kaweewattt",
+              "url": "https://github.com/kaweewattt",
+              "description": "The lens-dependent freeze and stretch, with measurements and videos (#5, #9); the #12 restart test, and the video that showed the early-open glitch fixed in 0.2.1."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "Person",
+              "name": "@JimiZhou",
+              "alternateName": "JimiZhou",
+              "url": "https://github.com/JimiZhou",
+              "description": "Early tests on a China-market GX9 and the four-film saved-photo sheet on the home page (#2)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "Person",
+              "name": "@starcapeJio",
+              "alternateName": "starcapeJio",
+              "url": "https://github.com/starcapeJio",
+              "description": "On a GX7 Mark III: found that the Japanese body reads its model as DC-GX7MK3 and takes the one-time firmware as GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - the fix and the install note for that camera."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "Person",
+              "name": "@Ameridru",
+              "alternateName": "Ameridru",
+              "url": "https://github.com/Ameridru",
+              "description": "Hardware reports and photos for the live-view corruption with the menu open (#7), and the handheld-only stretch data with the 12-60mm (#5)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "Person",
+              "name": "@zctorbuildsthing",
+              "alternateName": "zctorbuildsthing",
+              "url": "https://github.com/zctorbuildsthing",
+              "description": "The first community look sets in luts/ - Ricoh GR Street Collection and a Leica-style homage (#13) - and the original #7 report."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "Person",
+              "name": "@hxhc",
+              "alternateName": "hxhc",
+              "url": "https://github.com/hxhc",
+              "description": "The first report of the screen flash on a shutter half-press (#1)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "item": {
+              "@type": "Person",
+              "name": "@jsunny1998",
+              "alternateName": "jsunny1998",
+              "url": "https://github.com/jsunny1998",
+              "description": "An early beta report: live view worked, but a new look did not apply (#3)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "item": {
+              "@type": "Person",
+              "name": "@stedio",
+              "alternateName": "stedio",
+              "url": "https://github.com/stedio",
+              "description": "Asked for an option to turn off in-camera noise reduction (#8)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "item": {
+              "@type": "Person",
+              "name": "@frxncyyy",
+              "alternateName": "frxncyyy",
+              "url": "https://github.com/frxncyyy",
+              "sameAs": [
+                "https://github.com/frxncyyy/nova"
+              ],
+              "description": "The original NOVA for the GX80 / GX85 / GX7 Mark II - the project that inspired NOVAX9."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "item": {
+              "@type": "Person",
+              "name": "@flickering-star",
+              "alternateName": "flickering-star",
+              "url": "https://github.com/flickering-star",
+              "sameAs": [
+                "https://github.com/flickering-star/lumix-firmware-research"
+              ],
+              "description": "lumix-firmware-research: the GX9 native LUT table walk that NOVAX9's LUT converter follows, and a reference for the GX9 firmware work."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "item": {
+              "@type": "Person",
+              "name": "@iampaulc",
+              "alternateName": "iampaulc",
+              "url": "https://github.com/iampaulc",
+              "sameAs": [
+                "https://github.com/iampaulc/open-camera-firmware"
+              ],
+              "description": "open-camera-firmware, a reference for the GX9 firmware work."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "item": {
+              "@type": "Person",
+              "name": "@plasmasd",
+              "alternateName": "plasmasd",
+              "url": "https://github.com/plasmasd",
+              "description": "A full 0.2.1 test report on the 14-42mm power zoom - every known issue checked, the restart test confirmed - and the histogram case that the 0.2.2 clean menu fixed (#15)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "item": {
+              "@type": "Person",
+              "name": "@xwx-maker",
+              "alternateName": "xwx-maker",
+              "url": "https://github.com/xwx-maker",
+              "description": "nova-gx9 (NOVA X9 Studio): the verified GX9 battery reading behind the real battery level (#11) and the background-drawing lead behind the steady menu, both in 0.2.3."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hoangphi01.github.io/novax9/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contribute",
+          "item": "https://hoangphi01.github.io/novax9/pages/contribute.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tribute",
+          "item": "https://hoangphi01.github.io/novax9/pages/tribute.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">Bắt đầu</a>
+        <a class="nav-link" href="../install.html" data-i="nav-install">Cài đặt</a>
+        <a class="nav-link" href="guide.html" data-i="nav-guide">Hướng dẫn</a>
+        <a class="nav-link active" href="contribute.html" data-i="nav-contribute">Đóng góp</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">Hỏi đáp</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/tribute.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/tribute.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li></ul></nav>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="award"></i><span data-i="tb-kicker">Tri ân</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="tb-title">Những người làm nên NOVAX9</h1>
+        <p class="lead" data-i="tb-lead">NOVAX9 là một người duy trì và cả một cộng đồng. Mỗi cái tên trên bức tường này đã test một bản build, quay lại một lỗi, lần ra một địa chỉ, góp một ý tưởng hay làm một look. Cảm ơn mọi người.</p>
+        <div class="badges" style="margin:22px 0 0">
+          <span class="badge brand"><i data-lucide="heart-handshake"></i><b id="n-contrib">15</b> <span data-i="tb-b1">người đóng góp</span></span>
+          <a class="badge" href="https://github.com/hoangphi01/novax9/issues?q=is%3Aissue" target="_blank" rel="noopener"><i data-lucide="bug"></i><b id="n-issues">11</b> <span data-i="tb-b2">issue</span></a>
+          <a class="badge" href="https://github.com/hoangphi01/novax9/commits/main" target="_blank" rel="noopener"><i data-lucide="git-branch"></i><b id="n-commits">136</b> <span data-i="tb-b3">commit</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:12px">
+      <div class="wrap">
+        <div class="wall static" id="wall" aria-label="Contributors"></div>
+        <p class="wall-hint" data-i="tb-hint">Rê chuột để dừng. Bấm vào tên để mở trang GitHub.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:44px">
+      <div class="wrap">
+        <div class="prose">
+          <h2 data-i="tb-h1">Ai đã làm gì</h2>
+          <p data-i="tb-p1">Trong mỗi nhóm không xếp thứ tự. Lời tri ân cho từng bản sửa cụ thể vẫn nằm trong changelog và issue tương ứng.</p>
+        </div>
+        <div class="grid two" id="groups" style="margin-top:22px"></div>
+        <noscript><div class="card"><ul class="who"><li><a href="https://github.com/hoangphi01">@hoangphi01</a> - NOVAX9 for the GX9 and its reverse-engineering, the releases, and this site.</li><li><a href="https://github.com/xwx-maker">@xwx-maker</a> - nova-gx9 (NOVA X9 Studio): the verified GX9 battery reading behind the real battery level (#11) and the background-drawing lead behind the steady menu, both in 0.2.3.</li><li><a href="https://github.com/Muyky">@Muyky</a> - Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer; and the map of the camera's screen-brightness logic that pointed the 0.2.3 flicker fix the right way.</li><li><a href="https://github.com/FuchaZ">@FuchaZ</a> - An independent GX9 project: the playback split, the completion-barrier catch, a data point for the autofocus stretch (#6), and the power-on check idea behind the clean off/on in 0.2.3.</li><li><a href="https://github.com/angelevil-code">@angelevil-code</a> - A parallel GX9 menu and LUT project; spotted the same-film-after-a-restart case that became the #12 test, settled in 0.2.1.</li><li><a href="https://github.com/GiacoAV">@GiacoAV</a> - Offline reverse-engineering of the LX100 II, a sibling body, shared back for the next person (discussion #10).</li><li><a href="https://github.com/kaweewattt">@kaweewattt</a> - The lens-dependent freeze and stretch, with measurements and videos (#5, #9); the #12 restart test, and the video that showed the early-open glitch fixed in 0.2.1.</li><li><a href="https://github.com/JimiZhou">@JimiZhou</a> - Early tests on a China-market GX9 and the four-film saved-photo sheet on the home page (#2).</li><li><a href="https://github.com/starcapeJio">@starcapeJio</a> - On a GX7 Mark III: found that the Japanese body reads its model as DC-GX7MK3 and takes the one-time firmware as GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - the fix and the install note for that camera.</li><li><a href="https://github.com/Ameridru">@Ameridru</a> - Hardware reports and photos for the live-view corruption with the menu open (#7), and the handheld-only stretch data with the 12-60mm (#5).</li><li><a href="https://github.com/plasmasd">@plasmasd</a> - A full 0.2.1 test report on the 14-42mm power zoom - every known issue checked, the restart test confirmed - and the histogram case that the 0.2.2 clean menu fixed (#15).</li><li><a href="https://github.com/zctorbuildsthing">@zctorbuildsthing</a> - The first community look sets in luts/ - Ricoh GR Street Collection and a Leica-style homage (#13) - and the original #7 report.</li><li><a href="https://github.com/hxhc">@hxhc</a> - The first report of the screen flash on a shutter half-press (#1).</li><li><a href="https://github.com/jsunny1998">@jsunny1998</a> - An early beta report: live view worked, but a new look did not apply (#3).</li><li><a href="https://github.com/stedio">@stedio</a> - Asked for an option to turn off in-camera noise reduction (#8).</li><li><a href="https://github.com/frxncyyy/nova">@frxncyyy</a> - The original NOVA for the GX80 / GX85 / GX7 Mark II - the project that inspired NOVAX9.</li><li><a href="https://github.com/flickering-star/lumix-firmware-research">@flickering-star</a> - lumix-firmware-research: the GX9 native LUT table walk that NOVAX9's LUT converter follows, and a reference for the GX9 firmware work.</li><li><a href="https://github.com/iampaulc/open-camera-firmware">@iampaulc</a> - open-camera-firmware, a reference for the GX9 firmware work.</li></ul></div></noscript>
+        <div class="prose" style="margin-top:40px">
+          <div class="callout"><i data-lucide="heart-handshake"></i><p data-i="tb-join">Chưa thấy tên mình, hay muốn góp mặt? Mỗi báo lỗi, video, bản dịch và look đều đáng giá - bắt đầu ở trang <a href='contribute.html'>Đóng góp</a>, hoặc nhắn trong một <a href='https://github.com/hoangphi01/novax9/issues' target='_blank' rel='noopener'>issue</a> nếu chúng tôi lỡ quên bạn.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">Dự án firmware phim cộng đồng cho LUMIX GX9</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Bắt đầu</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Khám phá</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">Trang chủ</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">Bắt đầu</a></li>
+              <li><a href="../install.html" data-i="nav-install">Cài đặt</a></li>
+              <li><a href="../pages/guide.html" data-i="nav-guide">Hướng dẫn</a></li>
+              <li><a href="../pages/convert.html" data-i="nav-convert">Chuyển đổi LUT</a></li>
+              <li><a href="../documentation.html" data-i="nav-docs">Tài liệu</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">Hỏi đáp</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">Thư viện ảnh</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Dự án</div>
+            <ul class="footer-links">
+              <li><a href="../pages/limitations.html" data-i="nav-limits">Giới hạn</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">An toàn</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">Đóng góp</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">Tri ân</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Cộng đồng</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Mở Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.</span>
+        <span class="footer-disc" data-i="cr5">Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    /* ONE list of contributors (SSOT for this page). g = group key, w = short line on the wall, d = the longer credit. */
+    var GROUPS = [
+      {k:'lead', ic:'hammer', en:'Maintainer', vi:'Người duy trì'},
+      {k:'re', ic:'cpu', en:'Reverse-engineering', vi:'Dịch ngược (RE)'},
+      {k:'test', ic:'camera', en:'Testing and reports', vi:'Thử nghiệm và báo lỗi'},
+      {k:'looks', ic:'palette', en:'Film looks', vi:'Look phim'},
+      {k:'ideas', ic:'megaphone', en:'Ideas', vi:'Ý tưởng'},
+      {k:'base', ic:'history', en:'Foundations and references', vi:'Nền móng và tài liệu tham khảo'}
+    ];
+    var CONTRIB = [
+      {u:'hoangphi01', g:'lead',
+       w:['Maintainer, NOVAX9','Người duy trì NOVAX9'],
+       d:['NOVAX9 for the GX9 and its reverse-engineering, the releases, and this site.',
+          'NOVAX9 cho GX9 và phần dịch ngược, các bản phát hành, và trang web này.']},
+      {u:'Muyky', g:'re',
+       w:['Capture-path RE','RE đường chụp ảnh'],
+       d:['Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer; and the map of the camera\'s screen-brightness logic that pointed the 0.2.3 flicker fix the right way.',
+          'Những phát hiện về đường chụp ảnh, đã kiểm chứng trên máy, làm nên 0.1.3: tô màu qua một đường duy nhất, dấu nhận biết đổi phim, double-buffer không cần khóa; và bản đồ logic độ sáng màn hình của máy đã chỉ đúng hướng cho bản sửa lỗi chớp ở 0.2.3.']},
+      {u:'FuchaZ', g:'re',
+       w:['Independent GX9 project','Dự án GX9 độc lập'],
+       d:['An independent GX9 project: the playback split, the completion-barrier catch, a data point for the autofocus stretch (#6), and the power-on check idea behind the clean off/on in 0.2.3.',
+          'Một dự án GX9 độc lập: tách riêng đường xem lại, phát hiện chỗ cần ghi xong bảng màu trước khi chụp, dữ liệu cho lỗi kéo giãn khi lấy nét (#6), và ý tưởng kiểm tra lúc bật máy làm nên việc tắt/bật sạch ở 0.2.3.']},
+      {u:'xwx-maker', g:'re',
+       w:['nova-gx9 (NOVA X9 Studio)','nova-gx9 (NOVA X9 Studio)'],
+       d:['nova-gx9 (NOVA X9 Studio): the verified GX9 battery reading behind the real battery level (#11) and the background-drawing lead behind the steady menu, both in 0.2.3.',
+          'nova-gx9 (NOVA X9 Studio): số đọc pin GX9 đã kiểm chứng làm nên mức pin thật (#11) và gợi ý vẽ ở nền làm nên menu đứng yên, cả hai ở 0.2.3.']},
+      {u:'angelevil-code', g:'re',
+       w:['Parallel GX9 project','Dự án GX9 song song'],
+       d:['A parallel GX9 menu and LUT project; spotted the same-film-after-a-restart case that became the #12 test, settled in 0.2.1.',
+          'Một dự án menu và LUT cho GX9 chạy song song; phát hiện trường hợp cùng một phim sau khi khởi động lại, thành bài test #12 và được xử lý dứt điểm ở 0.2.1.']},
+      {u:'GiacoAV', g:'re',
+       w:['LX100 II research','Nghiên cứu LX100 II'],
+       d:['Offline reverse-engineering of the LX100 II, a sibling body, shared back for the next person (discussion #10).',
+          'Dịch ngược offline LX100 II, một máy cùng dòng, và chia sẻ lại cho người đi sau (discussion #10).']},
+      {u:'kaweewattt', g:'test',
+       w:['Lens tests and videos','Test ống kính và video'],
+       d:['The lens-dependent freeze and stretch, with measurements and videos (#5, #9); the #12 restart test, and the video that showed the early-open glitch fixed in 0.2.1.',
+          'Lỗi đơ và kéo giãn tùy ống kính, kèm số đo và video (#5, #9); bài test khởi động lại #12, và video cho thấy lỗi hình khi mở menu sớm, đã sửa ở 0.2.1.']},
+      {u:'JimiZhou', g:'test',
+       w:['Saved-photo results','Kết quả ảnh đã lưu'],
+       d:['Early tests on a China-market GX9 and the four-film saved-photo sheet on the home page (#2).',
+          'Test sớm trên GX9 bản Trung Quốc và bộ ảnh bốn phim trên trang chủ (#2).']},
+      {u:'starcapeJio', g:'test',
+       w:['GX7 Mark III report','Báo cáo GX7 Mark III'],
+       d:['On a GX7 Mark III: found that the Japanese body reads its model as DC-GX7MK3 and takes the one-time firmware as GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - the fix and the install note for that camera.',
+          'Trên GX7 Mark III: phát hiện máy bản Nhật đọc tên model là DC-GX7MK3 và nhận firmware nạp một lần dưới tên GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - nguồn của bản sửa và ghi chú cài đặt cho máy này.']},
+      {u:'Ameridru', g:'test',
+       w:['Live-view reports','Báo lỗi live view'],
+       d:['Hardware reports and photos for the live-view corruption with the menu open (#7), and the handheld-only stretch data with the 12-60mm (#5).',
+          'Báo lỗi và ảnh chụp trên máy thật cho lỗi hình live view khi mở menu (#7), và dữ liệu lỗi kéo giãn chỉ khi cầm tay với ống 12-60mm (#5).']},
+      {u:'plasmasd', g:'test',
+       w:['Full test report','Báo cáo test đầy đủ'],
+       d:['A full 0.2.1 test report on the 14-42mm power zoom - every known issue checked, the restart test confirmed - and the histogram case that the 0.2.2 clean menu fixed (#15).',
+          'Báo cáo test 0.2.1 đầy đủ với ống 14-42mm power zoom - kiểm từng lỗi đã biết, xác nhận bài test tắt/bật máy - và trường hợp histogram được menu sạch của 0.2.2 sửa (#15).']},
+      {u:'zctorbuildsthing', g:'looks',
+       w:['Looks and #7 reports','Look phim và báo lỗi #7'],
+       d:['The first community look sets in luts/ - Ricoh GR Street Collection and a Leica-style homage (#13) - and the original #7 report.',
+          'Các bộ look cộng đồng đầu tiên trong luts/ - Ricoh GR Street Collection và một bộ mang phong cách Leica (#13) - và báo lỗi #7 ban đầu.']},
+      {u:'hxhc', g:'test',
+       w:['First half-press report','Báo lỗi nhấn nửa đầu tiên'],
+       d:['The first report of the screen flash on a shutter half-press (#1).',
+          'Báo lỗi đầu tiên về màn hình nháy khi nhấn nửa nút chụp (#1).']},
+      {u:'jsunny1998', g:'test',
+       w:['Early beta report','Báo lỗi bản beta sớm'],
+       d:['An early beta report: live view worked, but a new look did not apply (#3).',
+          'Báo lỗi bản beta sớm: live view chạy nhưng look mới không được áp (#3).']},
+      {u:'stedio', g:'ideas',
+       w:['Noise-reduction idea','Ý tưởng tắt khử nhiễu'],
+       d:['Asked for an option to turn off in-camera noise reduction (#8).',
+          'Đề xuất tùy chọn tắt khử nhiễu trong máy (#8).']},
+      {u:'frxncyyy', g:'base', href:'https://github.com/frxncyyy/nova',
+       w:['Original NOVA','NOVA gốc'],
+       d:['The original NOVA for the GX80 / GX85 / GX7 Mark II - the project that inspired NOVAX9.',
+          'NOVA gốc cho GX80 / GX85 / GX7 Mark II - dự án truyền cảm hứng cho NOVAX9.']},
+      {u:'flickering-star', g:'base', href:'https://github.com/flickering-star/lumix-firmware-research',
+       w:['Lumix firmware research','Nghiên cứu firmware Lumix'],
+       d:['lumix-firmware-research: the GX9 native LUT table walk that NOVAX9\'s LUT converter follows, and a reference for the GX9 firmware work.',
+          'lumix-firmware-research: cách duyệt bảng LUT gốc của GX9 mà trình chuyển LUT của NOVAX9 đi theo, và tài liệu tham khảo cho phần firmware GX9.']},
+      {u:'iampaulc', g:'base', href:'https://github.com/iampaulc/open-camera-firmware',
+       w:['Open camera firmware','Firmware máy ảnh mở'],
+       d:['open-camera-firmware, a reference for the GX9 firmware work.',
+          'open-camera-firmware, tài liệu tham khảo cho phần firmware GX9.']}
+    ];
+    window.I18N = {
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "to-top": "Back to top",
+  "meta-title": "Tribute - the people behind NOVAX9, custom firmware for the LUMIX GX9",
+  "meta-desc": "The people behind NOVAX9, the community film-look firmware for the Panasonic LUMIX GX9: testers, reverse-engineers, film-look makers and the projects it builds on. Thank you.",
+  "og-title": "Tribute - the people behind NOVAX9",
+  "og-desc": "The people behind NOVAX9 - testers, reverse-engineers, look makers and the projects it builds on.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "nav-tribute": "Tribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "tb-kicker": "Tribute",
+  "tb-title": "The people behind NOVAX9",
+  "tb-lead": "NOVAX9 is one maintainer and a community. Every name on this wall tested a build, filmed a bug, traced an address, shared an idea or built a look. Thank you.",
+  "tb-b1": "contributors",
+  "tb-b2": "issues",
+  "tb-b3": "commits",
+  "tb-hint": "Hover to pause. Every name opens its GitHub profile.",
+  "tb-h1": "Who did what",
+  "tb-p1": "In no particular order inside each group. Credit for a specific fix also stays in the changelog and the issue where it happened.",
+  "tb-join": "Missing from the wall, or want to join it? Every report, video, translation and look counts - start on the <a href='contribute.html'>Contribute<\/a> page, or tell us in an <a href='https://github.com/hoangphi01/novax9/issues' target='_blank' rel='noopener'>issue<\/a> if we forgot you."
+ },
+ "vi": {
+  "foot-explore": "Khám phá",
+  "foot-project": "Dự án",
+  "foot-connect": "Cộng đồng",
+  "nav-gallery": "Thư viện ảnh",
+  "nav-guide": "Hướng dẫn",
+  "promo-cta": "Mở Fotollection",
+  "nav-convert": "Chuyển đổi LUT",
+  "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
+  "lang-menu": "Ngôn ngữ",
+  "to-top": "Lên đầu trang",
+  "meta-title": "Tri ân - những người làm nên NOVAX9, custom firmware cho LUMIX GX9",
+  "meta-desc": "Những người làm nên NOVAX9, firmware look phim cộng đồng cho Panasonic LUMIX GX9: người test, người dịch ngược, người làm look và các dự án nền móng. Cảm ơn mọi người.",
+  "nav-home": "Trang chủ",
+  "nav-start": "Bắt đầu",
+  "nav-install": "Cài đặt",
+  "nav-docs": "Tài liệu",
+  "nav-faq": "Hỏi đáp",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Giới hạn",
+  "nav-safety": "An toàn",
+  "nav-contribute": "Đóng góp",
+  "nav-tribute": "Tri ân",
+  "star": "Star",
+  "sponsor": "Ủng hộ",
+  "kofi": "Ko-fi",
+  "foot": "Dự án firmware phim cộng đồng cho LUMIX GX9",
+  "cr5": "Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+  "tb-kicker": "Tri ân",
+  "tb-title": "Những người làm nên NOVAX9",
+  "tb-lead": "NOVAX9 là một người duy trì và cả một cộng đồng. Mỗi cái tên trên bức tường này đã test một bản build, quay lại một lỗi, lần ra một địa chỉ, góp một ý tưởng hay làm một look. Cảm ơn mọi người.",
+  "tb-b1": "người đóng góp",
+  "tb-b2": "issue",
+  "tb-b3": "commit",
+  "tb-hint": "Rê chuột để dừng. Bấm vào tên để mở trang GitHub.",
+  "tb-h1": "Ai đã làm gì",
+  "tb-p1": "Trong mỗi nhóm không xếp thứ tự. Lời tri ân cho từng bản sửa cụ thể vẫn nằm trong changelog và issue tương ứng.",
+  "tb-join": "Chưa thấy tên mình, hay muốn góp mặt? Mỗi báo lỗi, video, bản dịch và look đều đáng giá - bắt đầu ở trang <a href='contribute.html'>Đóng góp<\/a>, hoặc nhắn trong một <a href='https://github.com/hoangphi01/novax9/issues' target='_blank' rel='noopener'>issue<\/a> nếu chúng tôi lỡ quên bạn."
+ }
+};
+    (function(){
+      // CONTRIB / GROUPS hold one string per language in LANGS order; the page is built in one language (NOVA_LANG).
+      var LANGS = ['en', 'vi', 'ja', 'zh'], li = Math.max(0, LANGS.indexOf(document.documentElement.getAttribute('data-lang') || 'en'));
+      function pick(a){ return a[li] || a[0]; }
+      var wall = document.getElementById('wall'), groups = document.getElementById('groups');
+      function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+      // shuffled order on the wall, so nobody is always first
+      var order = CONTRIB.slice().sort(function(){ return Math.random() - .5; });
+      order.forEach(function(c){
+        var a = document.createElement('a');
+        a.className = 'wall-chip'; a.href = c.href || ('https://github.com/' + c.u); a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<img src="https://github.com/' + c.u + '.png?size=80" alt="" width="38" height="38" loading="lazy" />' +
+          '<span class="ini">' + esc(c.u.charAt(0).toUpperCase()) + '</span>' +
+          '<span><b>@' + esc(c.u) + '</b><small>' + esc(pick(c.w)) + '</small></span>';
+        a.querySelector('img').addEventListener('error', function(){ a.classList.add('noimg'); });
+        wall.appendChild(a);
+      });
+      GROUPS.forEach(function(g){
+        var people = CONTRIB.filter(function(c){ return c.g === g.k; });
+        if (!people.length) return;
+        var card = document.createElement('div'); card.className = 'card';
+        card.innerHTML = '<div class="ic"><i data-lucide="' + g.ic + '"></i></div><h3>' + esc(g[LANGS[li]] || g.en) + '</h3>' +
+          '<ul class="who">' + people.map(function(c){
+            return '<li><a href="../' + (c.href || ('https://github.com/' + c.u)) + '" target="_blank" rel="noopener">@' + esc(c.u) +
+              '</a> - <span>' + esc(pick(c.d)) + '</span></li>';
+          }).join('') + '</ul>';
+        groups.appendChild(card);
+      });
+
+      // The badges: contributors = this list; issues + public-repo commits live from the GitHub API (fallback = the HTML numbers).
+      document.getElementById('n-contrib').textContent = CONTRIB.length;
+      if (window.fetch) {
+        fetch('https://api.github.com/search/issues?q=repo:hoangphi01/novax9+type:issue&per_page=1')
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){ if (j && typeof j.total_count === 'number') document.getElementById('n-issues').textContent = j.total_count; })
+          .catch(function(){});
+        fetch('https://api.github.com/repos/hoangphi01/novax9/commits?sha=main&per_page=1')
+          .then(function(r){
+            var m = r.ok && (r.headers.get('Link') || '').match(/[?&]page=(\d+)>; rel="last"/);
+            if (m) document.getElementById('n-commits').textContent = m[1];
+          })
+          .catch(function(){});
+      }
+
+      // The drift: slow, bouncing, pausing on hover/focus or when off-screen. Reduced motion = the static wrap.
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      wall.classList.remove('static');
+      var chips = [].slice.call(wall.querySelectorAll('.wall-chip')), st = [], W = 0, H = 0, paused = false, visible = true, last = 0;
+      function size(){ W = wall.clientWidth; H = wall.clientHeight; }
+      function place(){
+        size();
+        chips.forEach(function(el, i){
+          var w = el.offsetWidth, h = el.offsetHeight, best = null, bestHit = 1e9;
+          for (var t = 0; t < 40; t++) {                       // try a few spots, keep the least crowded one
+            var x = Math.random() * Math.max(1, W - w), y = Math.random() * Math.max(1, H - h), hit = 0;
+            for (var j = 0; j < st.length; j++) {
+              var o = st[j], dx = Math.max(0, Math.min(x + w, o.x + o.w) - Math.max(x, o.x)), dy = Math.max(0, Math.min(y + h, o.y + o.h) - Math.max(y, o.y));
+              hit += dx * dy;
+            }
+            if (hit < bestHit) { bestHit = hit; best = [x, y]; if (!hit) break; }
+          }
+          var ang = Math.random() * Math.PI * 2, sp = 9 + Math.random() * 8;   // px per second: slow
+          st.push({el: el, x: best[0], y: best[1], w: w, h: h, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp});
+        });
+      }
+      function step(ts){
+        var dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts;
+        if (!paused && visible) {
+          st.forEach(function(s){
+            s.x += s.vx * dt; s.y += s.vy * dt;
+            if (s.x < 0) { s.x = 0; s.vx = Math.abs(s.vx); } else if (s.x + s.w > W) { s.x = Math.max(0, W - s.w); s.vx = -Math.abs(s.vx); }
+            if (s.y < 0) { s.y = 0; s.vy = Math.abs(s.vy); } else if (s.y + s.h > H) { s.y = Math.max(0, H - s.h); s.vy = -Math.abs(s.vy); }
+          });
+          for (var i = 0; i < st.length; i++) for (var j = i + 1; j < st.length; j++) {   // gentle push apart when two overlap
+            var a = st[i], b = st[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+            if (ox > 0 && oy > 0) {
+              var cx = (a.x + a.w / 2) - (b.x + b.w / 2), cy = (a.y + a.h / 2) - (b.y + b.h / 2), k = 6 * dt;
+              if (ox < oy * 3) { var sx = cx >= 0 ? 1 : -1; a.x += sx * k; b.x -= sx * k; if (a.vx * sx < 0) { a.vx = -a.vx; } if (b.vx * sx > 0) { b.vx = -b.vx; } }
+              else { var sy = cy >= 0 ? 1 : -1; a.y += sy * k; b.y -= sy * k; if (a.vy * sy < 0) { a.vy = -a.vy; } if (b.vy * sy > 0) { b.vy = -b.vy; } }
+            }
+          }
+          st.forEach(function(s){ s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,0)'; });
+        }
+        requestAnimationFrame(step);
+      }
+      wall.addEventListener('mouseenter', function(){ paused = true; });
+      wall.addEventListener('mouseleave', function(){ paused = false; });
+      wall.addEventListener('focusin', function(){ paused = true; });
+      wall.addEventListener('focusout', function(){ paused = false; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible = e[0].isIntersecting; }).observe(wall);
+      window.addEventListener('resize', function(){
+        size(); st.forEach(function(s){ s.w = s.el.offsetWidth; s.h = s.el.offsetHeight; s.x = Math.min(s.x, Math.max(0, W - s.w)); s.y = Math.min(s.y, Math.max(0, H - s.h)); });
+      });
+      function start(){ place(); requestAnimationFrame(step); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    })();
+  </script>
+  <script src="../../assets/js/site.js?v=14"></script>
+</body>
+</html>

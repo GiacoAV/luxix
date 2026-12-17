@@ -66,7 +66,9 @@ class Lists(HTMLParser):
 
 base = selectors(open("assets/css/site.css", encoding="utf-8").read())
 bad = 0
-pages = sorted(glob.glob("*.html") + glob.glob("pages/**/*.html", recursive=True) + ["assets/_footer.html"])
+pages = sorted(glob.glob("*.html") + glob.glob("pages/**/*.html", recursive=True) + ["assets/_footer.html"]
+               + glob.glob("_src/**/*.html", recursive=True)  # sources (templates included)
+               + [f for l in ("vi", "ja", "zh") for f in glob.glob(l + "/**/*.html", recursive=True)])  # built languages
 for f in pages:
     p = Lists(); p.feed(open(f, encoding="utf-8").read())
     sels = base + selectors(p.style)

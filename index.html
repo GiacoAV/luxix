@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,9 +11,21 @@
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
 </script>
+<script>
+/* First visit (Fotollection's rule): the English home sends a reader to the home in the language they picked in the
+   menu, or else the first of their browser's languages the site has. Never a crawler (it reads every version through
+   hreflang + the sitemap). No cookie, no IP. */
+(function(){var homes={"en": "./", "vi": "./vi/"};if(navigator.webdriver||/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))return;
+var saved=null;try{saved=localStorage.getItem('novax9-lang');}catch(e){}var pick=saved&&homes[saved]!==undefined?saved:null;
+if(!pick){var w=navigator.languages||[navigator.language||''];for(var i=0;i<w.length&&!pick;i++){var c=String(w[i]).toLowerCase().split('-')[0];if(homes[c]!==undefined)pick=c;}}
+if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash);})();
+</script>
 <title>NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9</title>
 <meta name="description" content="NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free &amp; open source. Version 0.3.0 out now (0.2.3 stays the stable version)." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
@@ -36,49 +48,64 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
-<meta name="twitter:description" content="The FIRST working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Version 0.3.0 out now (0.2.3 stays the stable version)." />
+<meta name="twitter:title" content="NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9" />
+<meta name="twitter:description" content="The FIRST working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free &amp; open source. Version 0.3.0 out now (0.2.3 stays the stable version)." />
 <meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta name="twitter:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 
 <!-- Structured data -->
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebSite",
-  "name":"NOVAX9",
-  "url":"https://hoangphi01.github.io/novax9/",
-  "description":"NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free and open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
-  "image":"https://hoangphi01.github.io/novax9/assets/img/banner.png",
-  "author":{"@type":"Person","name":"hoangphi01","url":"https://github.com/hoangphi01"},
-  "inLanguage":["en","vi"]
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "NOVAX9",
+  "url": "https://hoangphi01.github.io/novax9/",
+  "description": "NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free and open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
+  "image": "https://hoangphi01.github.io/novax9/assets/img/banner.png",
+  "author": {
+    "@type": "Person",
+    "name": "hoangphi01",
+    "url": "https://github.com/hoangphi01"
+  },
+  "inLanguage": [
+    "en",
+    "vi"
+  ]
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"SoftwareApplication",
-  "name":"NOVAX9",
-  "applicationCategory":"Camera firmware",
-  "operatingSystem":"Panasonic LUMIX GX9 (DC-GX9 / GX7 Mark III, model MC282)",
-  "softwareVersion":"0.3.0",
-  "datePublished":"2026-12-17",
-  "releaseNotes":"https://github.com/hoangphi01/novax9/releases/tag/v0.3.0",
-  "description":"NOVAX9 is the first working custom firmware for the Panasonic LUMIX GX9 (sold as the GX7 Mark III, model MC282). It applies film looks and Real-Time LUTs live in the viewfinder and on the rear screen, and adds a full screen film menu. It is free and open source, runs from the SD card, and is fully reversible: with the card out the camera is a stock GX9.",
-  "url":"https://hoangphi01.github.io/novax9/",
-  "downloadUrl":"https://github.com/hoangphi01/novax9/releases/tag/v0.3.0",
-  "image":"https://hoangphi01.github.io/novax9/assets/img/banner.png",
-  "author":{"@type":"Person","name":"hoangphi01","url":"https://github.com/hoangphi01"},
-  "license":"https://github.com/hoangphi01/novax9/blob/main/LICENSE",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "inLanguage":["en","vi"]
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NOVAX9",
+  "applicationCategory": "Camera firmware",
+  "operatingSystem": "Panasonic LUMIX GX9 (DC-GX9 / GX7 Mark III, model MC282)",
+  "softwareVersion": "0.3.0",
+  "datePublished": "2026-12-17",
+  "releaseNotes": "https://github.com/hoangphi01/novax9/releases/tag/v0.3.0",
+  "description": "NOVAX9 is the first working custom firmware for the Panasonic LUMIX GX9 (sold as the GX7 Mark III, model MC282). It applies film looks and Real-Time LUTs live in the viewfinder and on the rear screen, and adds a full screen film menu. It is free and open source, runs from the SD card, and is fully reversible: with the card out the camera is a stock GX9.",
+  "url": "https://hoangphi01.github.io/novax9/",
+  "downloadUrl": "https://github.com/hoangphi01/novax9/releases/tag/v0.3.0",
+  "image": "https://hoangphi01.github.io/novax9/assets/img/banner.png",
+  "author": {
+    "@type": "Person",
+    "name": "hoangphi01",
+    "url": "https://github.com/hoangphi01"
+  },
+  "license": "https://github.com/hoangphi01/novax9/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "en"
 }
 </script>
 
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
 <link rel="icon" type="image/png" sizes="256x256" href="assets/img/favicon-256.png" />
 <link rel="apple-touch-icon" href="assets/img/favicon-256.png" />
-<link rel="stylesheet" href="assets/css/site.css?v=19" />
+<link rel="stylesheet" href="assets/css/site.css?v=20" />
 <style>
   /* release announcement ribbon (0.3.0) - sticks just BELOW the 66px nav (nav stays on top), dismissible, compact on mobile */
   .rel-ribbon{position:relative;z-index:20;background:linear-gradient(90deg,#1f3a2a,#24503a);border-bottom:1px solid #2f6b4a}
@@ -209,10 +236,8 @@
         <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
-        <div class="lang" role="group" aria-label="Language">
-          <button id="en" type="button" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
-          <button id="vi" type="button" aria-pressed="false" onclick="setLang('vi')">VI</button>
-        </div>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="Language"><i data-lucide="languages"></i><span class="lang-code">EN</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -221,7 +246,7 @@
     <div class="rel-ribbon rb-danger" id="mix-ribbon">
       <span class="wrap">
         <strong class="rr-tag" data-i="mx-tag">SAFETY</strong>
-        <a class="rr-link" href="install.html#mix"><span class="rr-text" data-i="mx-text">One project per card: several GX9 mods use the same GX9LDR.BIN name. Keep one package's files and check SHA256SUMS</span> <span class="rr-cta" data-i="mx-cta">Why &rarr;</span></a>
+        <a class="rr-link" href="install.html#mix"><span class="rr-text" data-i="mx-text">One project per card: several GX9 mods use the same GX9LDR.BIN name. Keep one package's files and check SHA256SUMS</span> <span class="rr-cta" data-i="mx-cta">Why →</span></a>
         <button class="rr-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
       </span>
     </div>
@@ -374,7 +399,7 @@
           <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-v020-home.webp"><img src="demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>HOME in 0.2.0 on the GX9</b> - the active look at the top and six tiles (in 0.3.0 every tile opens)</figcaption></figure>
           <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-liveview-portra800.webp"><img src="demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre</figcaption></figure>
         </div>
-          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="demo/gx9-jimizhou-four-films.webp"><img src="demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a> - <a href="https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418" target="_blank" rel="noopener">original test</a>.</figcaption></figure>
+          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="demo/gx9-jimizhou-four-films.webp"><img src="demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>original test</a>.</figcaption></figure>
         <script>(function(){var b=document.querySelector('#hero-flip .hero-flip');if(!b)return;var c=document.querySelector('.device .cap');function q(k,o){document.querySelectorAll('#hero-flip .'+k+(c?',.device .cap .'+k:'')).forEach(function(e){e.hidden=o;});}function show(old){q('hf-new',old);q('hf-old',!old);b.setAttribute('aria-pressed',old?'true':'false');}var h=c&&c.querySelector('.hf-hint');if(h)h.hidden=false;show(false);b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <script>(function(){var f=document.getElementById('rh-flip');if(!f)return;var b=f.querySelector('.flip-btn');if(!b)return;function show(old){f.querySelectorAll('.rhf-new').forEach(function(e){e.hidden=old;});f.querySelectorAll('.rhf-old').forEach(function(e){e.hidden=!old;});b.setAttribute('aria-pressed',old?'true':'false');}show(false);b.hidden=false;b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.</span></p>
@@ -408,10 +433,10 @@
     <div class="wrap">
       <div class="credits">
         <h4 data-i="cr-title">Credits &amp; licence</h4>
-        <p data-i="cr1"><b>NOVAX9 &amp; reverse-engineering:</b> <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">hoangphi01</a> - NOVAX9 for the GX9 (MC282): the firmware reverse-engineering, the design and the code.</p>
-        <p data-i="cr2">Inspired by the original <a href="https://github.com/frxncyyy/nova" target="_blank" rel="noopener">NOVA by frxncyyy</a> (GX80 / GX85 / GX7 Mark II), where the idea began.</p>
-        <p data-i="cr3">Built on public GX9 research shared by the community: <a href="https://github.com/flickering-star/lumix-firmware-research" target="_blank" rel="noopener">flickering-star</a> (the GX9 native LUT table walk that NOVAX9's LUT converter follows), <a href="https://github.com/Muyky" target="_blank" rel="noopener">Muyky</a>, <a href="https://github.com/FuchaZ" target="_blank" rel="noopener">FuchaZ</a>, <a href="https://github.com/xwx-maker" target="_blank" rel="noopener">xwx-maker</a>, <a href="https://github.com/angelevil-code" target="_blank" rel="noopener">angelevil-code</a> and others, with <a href="https://github.com/iampaulc/open-camera-firmware" target="_blank" rel="noopener">iampaulc/open-camera-firmware</a> as a reference.</p>
-        <p data-i="cr3b"><b>Community film looks:</b> <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a> - the first .cube look sets (Ricoh GR Street Collection recipes and a Leica-style homage) in <a href="https://github.com/hoangphi01/novax9/tree/main/luts" target="_blank" rel="noopener">luts/</a>.</p>
+        <p data-i="cr1"><b>NOVAX9 & reverse-engineering:</b> <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01</a> - NOVAX9 for the GX9 (MC282): the firmware reverse-engineering, the design and the code.</p>
+        <p data-i="cr2">Inspired by the original <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA by frxncyyy</a> (GX80 / GX85 / GX7 Mark II), where the idea began.</p>
+        <p data-i="cr3">Built on public GX9 research shared by the community: <a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star</a> (the GX9 native LUT table walk that NOVAX9's LUT converter follows), <a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky</a>, <a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ</a>, <a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker</a>, <a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code</a> and others, with <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a> as a reference.</p>
+        <p data-i="cr3b"><b>Community film looks:</b> <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> - the first .cube look sets (Ricoh GR Street Collection recipes and a Leica-style homage) in <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/</a>.</p>
         <p data-i="cr4">Licence: GPLv3 (free to use, study, modify and share; forks stay open under the same licence). NOVAX9 is free and we never sell it. Inspired by NOVA by frxncyyy. Third-party data and fonts keep their own licences.</p>
       </div>
       <div class="promo">
@@ -476,247 +501,140 @@
 
 <script>
   window.I18N = {
-    en:{
-      "st-skip":"Skip the camera tour",
-      "st-pill":"<b>New</b> 0.3.0 - your own LUTs, a quick switch, recipes",
-      "st-lead":"A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.",
-      "st-new":"What's new in 0.3.0",
-      "st-risk":"GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.",
-      "st-kick":"How it works",
-      "st-h2":"A few buttons. That's all.",
-      "s1l":"<b>Hold DISP</b> - open NOVAX9",
-      "ts1p":"HOME: your active look, its strength, and six tiles.",
-      "s2l":"<b>Rear dial</b> - change tab<br><b>Arrows + SET</b> - pick",
-      "ts2p":"96 film looks and up to 32 of your own LUTs, each by its name.",
-      "s3l":"<b>UP, then a dial</b> - strength",
-      "ts3p":"On HOME the top bar is the strength of the look in use. Every look keeps its own, 10 % a step.",
-      "s4l":"<b>Hold AF/AE LOCK</b> - quick switch",
-      "ts4p":"Change the look and its strength without leaving live view: the front dial sets the strength.",
-      "s5l":"Everything else",
-      "s5a":"<b>Q.MENU</b> - back, hold to close",
-      "s5b":"<b>PLAY</b> - a look's options",
-      "s5c":"<b>Half-press</b> - close and shoot",
-      "s5d":"<a href='pages/guide.html'>The full guide</a>",
-      "cap-creative":"FILMS - the CREATIVE tab",
-      "cap-home":"HOME",
-      "cap-custluts":"CUSTOM LUTS",
-      "cap-homebar":"HOME - the strength bar",
-      "cap-qs":"Quick switch, over live view",
-      "cap-chip":"Live view - the name chip of the look in use",
-      "yc-kick":"Is this your camera?",
-      "yc-h2":"The LUMIX GX9. Real photos, real screen.",
-      "yc-lead":"NOVAX9 runs on the Panasonic LUMIX GX9 only - sold in Japan as the GX7 Mark III (model MC282). Not on the GX80, GX85 or GX7 Mark II.",
-      "yc-f":"Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.",
-      "yc-b":"Back - NOVAX9 on the rear screen, photographed on the maintainer's GX9.",
-      "nav-home":"Home",
-      "nav-start":"Get Started",
-      "nav-install":"Install",
-      "nav-docs":"Documentation",
-      "nav-faq":"FAQ",
-      "nav-changelog":"Changelog",
-      "nav-limits":"Limitations",
-      "nav-safety":"Safety",
-      "nav-contribute":"Contribute",
-      "nav-tribute":"Tribute",
-      "star":"Star",
-      "sponsor":"Sponsor",
-      "kofi":"Ko-fi",
-      "mx-tag":"SAFETY",
-      "mx-text":"One project per card: several GX9 mods use the same GX9LDR.BIN name. Keep one package's files and check SHA256SUMS",
-      "mx-cta":"Why →",
-      "h1a":"Film looks,",
-      "h1b":"live",
-      "h1c":".",
-      "note":"<b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental; modifying camera firmware carries risk and is entirely at your own responsibility. Olympus and PEN-F are trademarks of their owners, named here only for comparison; NOVAX9 is not affiliated with them.",
-      "foot":"A community film-firmware project for the LUMIX GX9",
-      "cr-title":"Credits & licence",
-      "cr1":"<b>NOVAX9 & reverse-engineering:</b> <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01</a> - NOVAX9 for the GX9 (MC282): the firmware reverse-engineering, the design and the code.",
-      "cr2":"Inspired by the original <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA by frxncyyy</a> (GX80 / GX85 / GX7 Mark II), where the idea began.",
-      "cr3":"Built on public GX9 research shared by the community: <a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star</a> (the GX9 native LUT table walk that NOVAX9's LUT converter follows), <a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky</a>, <a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ</a>, <a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker</a>, <a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code</a> and others, with <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a> as a reference.",
-      "cr3b":"<b>Community film looks:</b> <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> - the first .cube look sets (Ricoh GR Street Collection recipes and a Leica-style homage) in <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/</a>.",
-      "cr4":"Licence: GPLv3 (free to use, study, modify and share; forks stay open under the same licence). NOVAX9 is free and we never sell it. Inspired by NOVA by frxncyyy. Third-party data and fonts keep their own licences.",
-      "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
-      "promo":"Want deeper edits on your computer? Try <b>Fotollection</b> - free, by the same maker.",
-      "promo-cta":"Open Fotollection",
-      "rh-kicker":"On real hardware",
-      "rh-gal":"See the gallery - straight out of camera",
-      "rh-lead":"Running on a real GX9",
-      "rh-sub":"Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the 0.2.0 film menu and HOME screen, a film applied in live view, and saved photos graded in the camera.",
-      "rh1":"<b>The 0.2.0 film menu on the GX9</b> - a shelf of film boxes (brand, name, ISO), tabbed by family",
-      "rh1-old":"<b>The previous menu (0.1.x)</b> - the list-style film menu NOVAX9 shipped before 0.2.0",
-      "rh-flip-old":"See the old menu (0.1.x)",
-      "rh-flip-new":"Back to 0.2.0",
-      "rh3":"<b>HOME in 0.2.0 on the GX9</b> - the active look at the top and six tiles (in 0.3.0 every tile opens)",
-      "rh4":"<b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>original test</a>.",
-      "rh2":"<b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre",
-      "rh-note":"Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.",
-      "gift-kicker":"A gift to the community",
-      "gift-lead":"On the shoulders of giants.",
-      "gift1":"The GX9 arrived in 2018, and it has had no new firmware since version 1.5 in July 2020. Eight years on, NOVAX9 gives it a second life: 96 film looks, your own LUTs and recipes, live in the viewfinder and in every JPEG.",
-      "gift1b":"None of it would exist without the people before us - NOVA by frxncyyy, where the idea began, and the GX9 research the community shared in the open. So NOVAX9 keeps their spirit: free, never sold, and GPLv3 so it stays that way - use it, study it, change it, share it; every fork stays open too.",
-      "gift2":"Everyone who made it possible is named in <a href='#credits'>the credits</a> and on <a href='pages/tribute.html'>the tribute wall</a>. And we give back what we learn. Already public: <a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>the GX9 display map</a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>the address and input map</a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>the capture-LUT spec</a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>the developer guide</a> and <a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>safety rules</a>, <a href='pages/convert.html'>the LUT converter</a> in your browser, and <a href='https://github.com/hoangphi01/novax9/releases'>every release</a> with its checksums. The full source opens up in stages, as each part becomes safe to share. The photos you make are yours, for personal or commercial use; bundled third-party data and fonts keep their own licences.",
-      "cta2":"Get started",
-      "sc-kicker":"New in 0.3.0",
-      "sc-title":"The biggest update yet",
-      "sc-lead":"Everything below runs on the camera - these are the real NOVAX9 0.3.0 screens.",
-      "s1t":"Switch looks without leaving live view",
-      "s1p":"Hold AF/AE LOCK and a name bar opens over live view. LEFT / RIGHT or the rear dial change the look, graded live; the front dial sets its strength, written right under the bar. SET keeps it, Q.MENU takes you back.",
-      "s2t":"Your own LUTs, by name",
-      "s2p":"Copy .S5L and .CUB files into a CUSTLUTS folder on the card: up to 16 of each, listed with their full titles. Every file is checked before it is used - a broken one is refused, never shown as a garbled picture.",
-      "s2a":"How to prepare your LUTs →",
-      "s3t":"Recipes on top of any look",
-      "s3h":"<b>Fell for the colour wheel of the Olympus PEN-F?</b> Now the GX9 has one too.",
-      "s3p":"A 12-hue colour wheel, 8-colour HSL, a tone curve and white balance - up to three recipes, each on its own look. The wheel even names the opposite hue: a red subject pops against a blue sky.",
-      "s4t":"Strength at your fingertips",
-      "s4p":"Every look keeps its own strength. On HOME the active-look bar is the strength: press UP, turn a dial, and the picture follows a moment later. A gold LUT ON sign says a look is applied.",
-      "car-title":"And more on the camera",
-      "c1":"<strong>The look, always in view.</strong> A small chip names the look while you shoot, on the rear screen and in the viewfinder.",
-      "c2":"<strong>96 film looks.</strong> A shelf of film boxes, tabbed by family, read from the film pack on your card.",
-      "c3":"<strong>Recipes.</strong> Up to three, each with a swatch of what it does to skin, sky and foliage.",
-      "c4":"<strong>Settings.</strong> Turn the live-view chip off, or give the AF/AE LOCK button back to the camera.",
-      "c5":"<strong>About.</strong> The version, the film pack and the custom LUTs found - everything a bug report needs, on one screen.",
-      "c6":"<strong>In the viewfinder.</strong> Every screen is drawn for the EVF too, at its own shape.",
-      "safe-kicker":"Built safe",
-      "safe-title":"How NOVAX9 0.3.0 protects your camera",
-      "st1":"writes to your card or the camera's settings in 0.3.0",
-      "st2":"automated checks of the real code before every card build",
-      "st3":"custom LUTs from your card, each checked before it is used",
-      "safe-cta":"Read the details",
-      "sv1t":"Card out = a stock GX9",
-      "sv1p":"Take the card out and the camera starts as a plain GX9. Every way back works with NOVAX9 gone.",
-      "sv2t":"Nothing is written",
-      "sv2p":"0.3.0 never writes to your card or the camera's settings. Favorites, recipes and strengths live in memory.",
-      "sv3t":"Every LUT file is checked",
-      "sv3p":"Format, size, grid and checksum are checked first. A damaged file is refused with a message and your look stays.",
-      "sv4t":"A fixed memory budget",
-      "sv4p":"NOVAX9 has a fixed space in the camera's memory. The build refuses to finish if it would outgrow it.",
-      "sv5t":"Hands off the risky display parts",
-      "sv5p":"The parts of the display system that can crash the camera are never written - a simulator check enforces it.",
-      "sv6t":"Tested before it reaches you",
-      "sv6p":"78 automated checks of the real code on every build, then a real GX9 before release. 0.2.3 stays the stable fallback.",
-      "road-line":"What comes next - film details, fine-tune, languages and more: see the <a href=\"changelog.html\">changelog</a> and the <a href=\"https://github.com/hoangphi01/novax9\">project</a>.",
-    },
-    vi:{
-      "st-skip":"Bỏ qua phần giới thiệu máy",
-      "st-pill":"<b>Mới</b> 0.3.0 - LUT của riêng bạn, quick switch, recipe",
-      "st-lead":"Mod màu phim miễn phí, chỉ dành cho LUMIX GX9: 96 màu phim và LUT của riêng bạn, thấy ngay trong khung ngắm và trong mọi ảnh JPEG. Rút thẻ ra là máy về nguyên bản.",
-      "st-new":"Có gì mới ở 0.3.0",
-      "st-risk":"Chỉ dành cho GX9. Cài đặt sẽ flash firmware của máy - hãy đọc <a href='pages/safety.html'>ghi chú an toàn</a> trước.",
-      "st-kick":"Cách dùng",
-      "st-h2":"Vài nút bấm. Chỉ vậy thôi.",
-      "s1l":"<b>Giữ DISP</b> - mở NOVAX9",
-      "ts1p":"HOME: look đang dùng, strength của nó, và sáu ô.",
-      "s2l":"<b>Dial sau</b> - đổi tab<br><b>Mũi tên + SET</b> - chọn",
-      "ts2p":"96 màu phim và tối đa 32 LUT của riêng bạn, mỗi cái hiện đúng tên.",
-      "s3l":"<b>UP, rồi xoay dial</b> - strength",
-      "ts3p":"Ở HOME, thanh trên cùng là strength của look đang dùng. Mỗi look giữ strength riêng, mỗi nấc 10 %.",
-      "s4l":"<b>Giữ AF/AE LOCK</b> - quick switch",
-      "ts4p":"Đổi look và strength mà không rời live view: dial trước chỉnh strength.",
-      "s5l":"Còn lại",
-      "s5a":"<b>Q.MENU</b> - quay lại, giữ để đóng",
-      "s5b":"<b>PLAY</b> - tuỳ chọn của look",
-      "s5c":"<b>Nhấn nửa cò</b> - đóng và chụp",
-      "s5d":"<a href='pages/guide.html'>Hướng dẫn đầy đủ</a>",
-      "cap-creative":"FILMS - tab CREATIVE",
-      "cap-home":"HOME",
-      "cap-custluts":"CUSTOM LUTS",
-      "cap-homebar":"HOME - thanh strength",
-      "cap-qs":"Quick switch, trên live view",
-      "cap-chip":"Live view - nhãn tên của look đang dùng",
-      "yc-kick":"Đây có phải máy của bạn?",
-      "yc-h2":"LUMIX GX9. Ảnh thật, màn hình thật.",
-      "yc-lead":"NOVAX9 chỉ chạy trên Panasonic LUMIX GX9 - ở Nhật bán với tên GX7 Mark III (model MC282). Không dùng cho GX80, GX85 hay GX7 Mark II.",
-      "yc-f":"Mặt trước - nóc máy phẳng, logo LUMIX, và núm chế độ chồng trên núm bù sáng, phía trên báng cầm.",
-      "yc-b":"Mặt sau - NOVAX9 trên màn hình sau, ảnh chụp chính chiếc GX9 của người phát triển.",
-      "nav-home":"Trang chủ",
-      "nav-start":"Bắt đầu",
-      "nav-install":"Cài đặt",
-      "nav-docs":"Tài liệu",
-      "nav-faq":"Hỏi đáp",
-      "nav-changelog":"Changelog",
-      "nav-limits":"Giới hạn",
-      "nav-safety":"An toàn",
-      "nav-contribute":"Đóng góp",
-      "nav-tribute":"Tri ân",
-      "star":"Star",
-      "sponsor":"Ủng hộ",
-      "kofi":"Ko-fi",
-      "mx-tag":"AN TOÀN",
-      "mx-text":"Mỗi thẻ một dự án: nhiều bản mod GX9 dùng chung tên GX9LDR.BIN. Chỉ để file của một gói và kiểm tra SHA256SUMS",
-      "mx-cta":"Vì sao →",
-      "h1a":"Màu phim,",
-      "h1b":"trực tiếp",
-      "h1c":".",
-      "note":"<b>Không liên kết, không được Panasonic cấp phép hay chứng thực.</b> NOVAX9 là dự án cộng đồng độc lập, chỉ dành cho Panasonic LUMIX DC-GX9. Dự án mang tính thử nghiệm; việc chỉnh sửa firmware có rủi ro và bạn hoàn toàn tự chịu trách nhiệm. Olympus và PEN-F là thương hiệu của chủ sở hữu tương ứng, chỉ được nhắc để so sánh; NOVAX9 không liên kết với họ.",
-      "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
-      "cr-title":"Tri ân & giấy phép",
-      "cr1":"<b>NOVAX9 & dịch ngược:</b> <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01</a> - NOVAX9 cho GX9 (MC282): dịch ngược firmware, thiết kế và mã nguồn.",
-      "cr2":"Lấy cảm hứng từ <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA gốc của frxncyyy</a> (GX80 / GX85 / GX7 Mark II), nơi ý tưởng bắt đầu.",
-      "cr3":"Dựa trên nghiên cứu GX9 công khai do cộng đồng chia sẻ: <a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star</a> (cách duyệt bảng LUT gốc của GX9 mà trình chuyển LUT của NOVAX9 đi theo), <a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky</a>, <a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ</a>, <a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker</a>, <a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code</a> và nhiều người khác, cùng <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a> làm tài liệu tham khảo.",
-      "cr3b":"<b>Look phim từ cộng đồng:</b> <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> - các bộ look .cube đầu tiên (theo công thức Ricoh GR Street Collection và một bộ mang phong cách Leica) trong <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/</a>.",
-      "cr4":"Giấy phép: GPLv3 (tự do dùng, nghiên cứu, sửa và chia sẻ; bản fork phải giữ mở theo cùng giấy phép). NOVAX9 miễn phí và chúng tôi không bán. Lấy cảm hứng từ NOVA của frxncyyy. Dữ liệu và font bên thứ ba giữ giấy phép riêng.",
-      "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
-      "promo":"Muốn chỉnh sâu hơn trên máy tính? Thử <b>Fotollection</b> - miễn phí, cùng tác giả.",
-      "promo-cta":"Mở Fotollection",
-      "rh-kicker":"Trên máy thật",
-      "rh-gal":"Xem thư viện ảnh - xuất thẳng từ máy",
-      "rh-lead":"Chạy trên GX9 thật",
-      "rh-sub":"Không phải dựng giả: đây là ảnh chụp NOVAX9 đang chạy trên một chiếc LUMIX GX9 thật - menu phim và màn HOME của 0.2.0, một cuốn phim áp lên live view, và ảnh đã lưu được áp màu ngay trong máy.",
-      "rh1":"<b>Menu phim 0.2.0 trên GX9</b> - một kệ hộp phim (hãng, tên, ISO), chia tab theo họ phim",
-      "rh1-old":"<b>Menu cũ (0.1.x)</b> - menu phim dạng danh sách mà NOVAX9 dùng trước 0.2.0",
-      "rh-flip-old":"Xem menu cũ (0.1.x)",
-      "rh-flip-new":"Quay lại 0.2.0",
-      "rh3":"<b>HOME của 0.2.0 trên GX9</b> - look đang dùng ở trên cùng và sáu ô (ở 0.3.0 mọi ô đều mở được)",
-      "rh4":"<b>Ảnh đã lưu, lấy thẳng từ máy</b> - cùng một cảnh với Ultramax 400, Gold 200, Classic Negative và BW400CN, áp màu ngay trong máy (NOVAX9 0.1.3, GX9 bản Trung Quốc). Ảnh: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>bài test gốc</a>.",
-      "rh2":"<b>Một cuốn phim trên live view</b> - Portra 800 đang áp, hiện ở chip giữa-trên",
-      "rh-note":"Chụp trên GX9 thật (model MC282). Màu được áp trực tiếp trong máy, không phải hậu kỳ. Bấm nút dưới ảnh đầu tiên để so với menu cũ.",
-      "gift-kicker":"Món quà cho cộng đồng",
-      "gift-lead":"Đứng trên vai những người khổng lồ.",
-      "gift1":"GX9 ra mắt năm 2018, và từ bản 1.5 hồi tháng 7/2020 đến nay, máy không còn nhận thêm firmware mới nào. Tám năm sau, NOVAX9 thổi một cuộc đời mới vào chiếc máy: 96 màu phim, LUT và recipe của riêng bạn, thấy ngay trong khung ngắm và trong mọi ảnh JPEG.",
-      "gift1b":"Không điều gì trong số đó thành hình nếu thiếu những người đi trước - NOVA của frxncyyy, nơi ý tưởng bắt đầu, và những nghiên cứu GX9 cộng đồng đã chia sẻ công khai. Vì thế NOVAX9 giữ đúng tinh thần ấy: miễn phí, không bao giờ bán, và theo GPLv3 để luôn như vậy - được dùng, nghiên cứu, sửa và chia sẻ; mọi bản fork cũng phải giữ mở.",
-      "gift2":"Tất cả những người góp sức đều có tên trong <a href='#credits'>phần tri ân</a> và trên <a href='pages/tribute.html'>trang Tribute</a>. Và những gì học được, chúng tôi trả lại cho cộng đồng. Đã công khai: <a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>bản đồ màn hình GX9</a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>bản đồ địa chỉ và phím bấm</a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>đặc tả capture-LUT</a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>hướng dẫn developer</a> và <a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>quy tắc an toàn</a>, <a href='pages/convert.html'>công cụ chuyển LUT</a> ngay trên trình duyệt, cùng <a href='https://github.com/hoangphi01/novax9/releases'>mọi bản phát hành</a> kèm checksum. Mã nguồn đầy đủ sẽ mở dần, khi từng phần đủ an toàn để chia sẻ. Ảnh bạn chụp là của bạn, cho mục đích cá nhân hay thương mại; dữ liệu và font bên thứ ba giữ giấy phép riêng.",
-      "cta2":"Bắt đầu",
-      "sc-kicker":"Mới trong 0.3.0",
-      "sc-title":"Bản cập nhật lớn nhất",
-      "sc-lead":"Mọi thứ dưới đây chạy trên máy ảnh - đây là giao diện thật của NOVAX9 0.3.0.",
-      "s1t":"Đổi look mà không rời live view",
-      "s1p":"Giữ AF/AE LOCK, một thanh tên hiện trên live view. LEFT / RIGHT hoặc dial sau đổi look, màu đổi ngay; dial trước chỉnh strength, số ghi ngay dưới thanh. SET để giữ, Q.MENU để quay lại.",
-      "s2t":"LUT của bạn, đúng tên",
-      "s2p":"Chép file .S5L và .CUB vào thư mục CUSTLUTS trên thẻ: tối đa 16 file mỗi loại, hiện đúng tên đầy đủ. Mỗi file được kiểm trước khi dùng - file hỏng bị từ chối, không bao giờ ra ảnh méo.",
-      "s2a":"Cách chuẩn bị LUT →",
-      "s3t":"Recipe trên mọi look",
-      "s3h":"<b>Mê mẩn bánh xe màu của Olympus PEN-F?</b> Giờ GX9 cũng có, nhờ NOVAX9.",
-      "s3p":"Bánh xe 12 màu, HSL 8 màu, đường cong tông và cân bằng trắng - tối đa ba recipe, mỗi cái trên một look. Bánh xe còn gọi tên màu đối diện: chủ thể đỏ nổi bật trên nền trời xanh.",
-      "s4t":"Strength trong tầm tay",
-      "s4p":"Mỗi look giữ strength riêng. Ở HOME, thanh look đang dùng chính là strength: bấm UP, xoay dial, ảnh theo ngay sau đó. Nhãn LUT ON vàng báo đang áp một look.",
-      "car-title":"Và còn nữa trên máy",
-      "c1":"<strong>Luôn thấy look đang dùng.</strong> Một chip nhỏ ghi tên look khi chụp, trên màn hình sau và trong khung ngắm.",
-      "c2":"<strong>96 màu phim.</strong> Kệ hộp phim chia tab theo dòng, đọc từ gói film trên thẻ.",
-      "c3":"<strong>Recipe.</strong> Tối đa ba cái, mỗi cái có ô màu cho thấy tác động lên da, trời và lá.",
-      "c4":"<strong>Settings.</strong> Tắt chip trên live view, hoặc trả nút AF/AE LOCK lại cho máy.",
-      "c5":"<strong>About.</strong> Phiên bản, gói film và các LUT tìm thấy - mọi thứ cần cho một báo lỗi, trên một màn hình.",
-      "c6":"<strong>Trong khung ngắm.</strong> Mọi màn hình đều được vẽ cho EVF, đúng tỷ lệ của nó.",
-      "safe-kicker":"An toàn từ thiết kế",
-      "safe-title":"NOVAX9 0.3.0 bảo vệ máy của bạn thế nào",
-      "st1":"lần ghi vào thẻ hay settings của máy trong 0.3.0",
-      "st2":"bài kiểm tự động chạy đúng code trước mỗi bản build lên thẻ",
-      "st3":"LUT riêng từ thẻ, mỗi file đều được kiểm trước khi dùng",
-      "safe-cta":"Xem chi tiết",
-      "sv1t":"Rút thẻ = GX9 nguyên bản",
-      "sv1p":"Rút thẻ ra là máy khởi động như một GX9 bình thường. Mọi cách quay lại đều chạy được khi không có NOVAX9.",
-      "sv2t":"Không ghi gì cả",
-      "sv2p":"0.3.0 không bao giờ ghi vào thẻ hay settings của máy. Favorites, recipe và strength nằm trong bộ nhớ.",
-      "sv3t":"Mọi file LUT đều được kiểm",
-      "sv3p":"Định dạng, kích thước, lưới và checksum được kiểm trước. File hỏng bị từ chối kèm thông báo, look của bạn giữ nguyên.",
-      "sv4t":"Ngân sách bộ nhớ cố định",
-      "sv4p":"NOVAX9 có một vùng nhớ cố định trong máy. Bản build sẽ không hoàn tất nếu vượt quá vùng đó.",
-      "sv5t":"Không đụng phần hiển thị nguy hiểm",
-      "sv5p":"Phần hệ thống hiển thị có thể làm treo máy không bao giờ bị ghi - một bài kiểm trên trình giả lập bắt buộc điều đó.",
-      "sv6t":"Được kiểm trước khi đến tay bạn",
-      "sv6p":"78 bài kiểm tự động trên mã thật ở mỗi bản build, rồi thử trên GX9 thật trước khi phát hành. 0.2.3 vẫn là bản ổn định để quay lại.",
-      "road-line":"Sắp tới - chi tiết film, fine-tune, ngôn ngữ và hơn nữa: xem <a href=\"changelog.html\">changelog</a> và <a href=\"https://github.com/hoangphi01/novax9\">dự án</a>.",
-    }
-  };
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "to-top": "Back to top",
+  "meta-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
+  "meta-desc": "NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
+  "og-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
+  "og-desc": "The FIRST working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
+  "st-skip": "Skip the camera tour",
+  "st-pill": "<b>New<\/b> 0.3.0 - your own LUTs, a quick switch, recipes",
+  "st-lead": "A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.",
+  "st-new": "What's new in 0.3.0",
+  "st-risk": "GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes<\/a> first.",
+  "st-kick": "How it works",
+  "st-h2": "A few buttons. That's all.",
+  "s1l": "<b>Hold DISP<\/b> - open NOVAX9",
+  "ts1p": "HOME: your active look, its strength, and six tiles.",
+  "s2l": "<b>Rear dial<\/b> - change tab<br><b>Arrows + SET<\/b> - pick",
+  "ts2p": "96 film looks and up to 32 of your own LUTs, each by its name.",
+  "s3l": "<b>UP, then a dial<\/b> - strength",
+  "ts3p": "On HOME the top bar is the strength of the look in use. Every look keeps its own, 10 % a step.",
+  "s4l": "<b>Hold AF/AE LOCK<\/b> - quick switch",
+  "ts4p": "Change the look and its strength without leaving live view: the front dial sets the strength.",
+  "s5l": "Everything else",
+  "s5a": "<b>Q.MENU<\/b> - back, hold to close",
+  "s5b": "<b>PLAY<\/b> - a look's options",
+  "s5c": "<b>Half-press<\/b> - close and shoot",
+  "s5d": "<a href='pages/guide.html'>The full guide<\/a>",
+  "cap-creative": "FILMS - the CREATIVE tab",
+  "cap-home": "HOME",
+  "cap-custluts": "CUSTOM LUTS",
+  "cap-homebar": "HOME - the strength bar",
+  "cap-qs": "Quick switch, over live view",
+  "cap-chip": "Live view - the name chip of the look in use",
+  "yc-kick": "Is this your camera?",
+  "yc-h2": "The LUMIX GX9. Real photos, real screen.",
+  "yc-lead": "NOVAX9 runs on the Panasonic LUMIX GX9 only - sold in Japan as the GX7 Mark III (model MC282). Not on the GX80, GX85 or GX7 Mark II.",
+  "yc-f": "Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.",
+  "yc-b": "Back - NOVAX9 on the rear screen, photographed on the maintainer's GX9.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "nav-tribute": "Tribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "mx-tag": "SAFETY",
+  "mx-text": "One project per card: several GX9 mods use the same GX9LDR.BIN name. Keep one package's files and check SHA256SUMS",
+  "mx-cta": "Why →",
+  "h1a": "Film looks,",
+  "h1b": "live",
+  "h1c": ".",
+  "note": "<b>Not affiliated with, authorized or endorsed by Panasonic.<\/b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental; modifying camera firmware carries risk and is entirely at your own responsibility. Olympus and PEN-F are trademarks of their owners, named here only for comparison; NOVAX9 is not affiliated with them.",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr-title": "Credits & licence",
+  "cr1": "<b>NOVAX9 & reverse-engineering:<\/b> <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01<\/a> - NOVAX9 for the GX9 (MC282): the firmware reverse-engineering, the design and the code.",
+  "cr2": "Inspired by the original <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA by frxncyyy<\/a> (GX80 / GX85 / GX7 Mark II), where the idea began.",
+  "cr3": "Built on public GX9 research shared by the community: <a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star<\/a> (the GX9 native LUT table walk that NOVAX9's LUT converter follows), <a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky<\/a>, <a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ<\/a>, <a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker<\/a>, <a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code<\/a> and others, with <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware<\/a> as a reference.",
+  "cr3b": "<b>Community film looks:<\/b> <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing<\/a> - the first .cube look sets (Ricoh GR Street Collection recipes and a Leica-style homage) in <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/<\/a>.",
+  "cr4": "Licence: GPLv3 (free to use, study, modify and share; forks stay open under the same licence). NOVAX9 is free and we never sell it. Inspired by NOVA by frxncyyy. Third-party data and fonts keep their own licences.",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "promo": "Want deeper edits on your computer? Try <b>Fotollection<\/b> - free, by the same maker.",
+  "rh-kicker": "On real hardware",
+  "rh-gal": "See the gallery - straight out of camera",
+  "rh-lead": "Running on a real GX9",
+  "rh-sub": "Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the 0.2.0 film menu and HOME screen, a film applied in live view, and saved photos graded in the camera.",
+  "rh1": "<b>The 0.2.0 film menu on the GX9<\/b> - a shelf of film boxes (brand, name, ISO), tabbed by family",
+  "rh1-old": "<b>The previous menu (0.1.x)<\/b> - the list-style film menu NOVAX9 shipped before 0.2.0",
+  "rh-flip-old": "See the old menu (0.1.x)",
+  "rh-flip-new": "Back to 0.2.0",
+  "rh3": "<b>HOME in 0.2.0 on the GX9<\/b> - the active look at the top and six tiles (in 0.3.0 every tile opens)",
+  "rh4": "<b>Saved photos, straight out of the camera<\/b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou<\/a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>original test<\/a>.",
+  "rh2": "<b>A film in live view<\/b> - Portra 800 applied, shown by the chip top-centre",
+  "rh-note": "Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.",
+  "gift-kicker": "A gift to the community",
+  "gift-lead": "On the shoulders of giants.",
+  "gift1": "The GX9 arrived in 2018, and it has had no new firmware since version 1.5 in July 2020. Eight years on, NOVAX9 gives it a second life: 96 film looks, your own LUTs and recipes, live in the viewfinder and in every JPEG.",
+  "gift1b": "None of it would exist without the people before us - NOVA by frxncyyy, where the idea began, and the GX9 research the community shared in the open. So NOVAX9 keeps their spirit: free, never sold, and GPLv3 so it stays that way - use it, study it, change it, share it; every fork stays open too.",
+  "gift2": "Everyone who made it possible is named in <a href='#credits'>the credits<\/a> and on <a href='pages/tribute.html'>the tribute wall<\/a>. And we give back what we learn. Already public: <a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>the GX9 display map<\/a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>the address and input map<\/a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>the capture-LUT spec<\/a>, <a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>the developer guide<\/a> and <a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>safety rules<\/a>, <a href='pages/convert.html'>the LUT converter<\/a> in your browser, and <a href='https://github.com/hoangphi01/novax9/releases'>every release<\/a> with its checksums. The full source opens up in stages, as each part becomes safe to share. The photos you make are yours, for personal or commercial use; bundled third-party data and fonts keep their own licences.",
+  "cta2": "Get started",
+  "sc-kicker": "New in 0.3.0",
+  "sc-title": "The biggest update yet",
+  "sc-lead": "Everything below runs on the camera - these are the real NOVAX9 0.3.0 screens.",
+  "s1t": "Switch looks without leaving live view",
+  "s1p": "Hold AF/AE LOCK and a name bar opens over live view. LEFT / RIGHT or the rear dial change the look, graded live; the front dial sets its strength, written right under the bar. SET keeps it, Q.MENU takes you back.",
+  "s2t": "Your own LUTs, by name",
+  "s2p": "Copy .S5L and .CUB files into a CUSTLUTS folder on the card: up to 16 of each, listed with their full titles. Every file is checked before it is used - a broken one is refused, never shown as a garbled picture.",
+  "s2a": "How to prepare your LUTs →",
+  "s3t": "Recipes on top of any look",
+  "s3h": "<b>Fell for the colour wheel of the Olympus PEN-F?<\/b> Now the GX9 has one too.",
+  "s3p": "A 12-hue colour wheel, 8-colour HSL, a tone curve and white balance - up to three recipes, each on its own look. The wheel even names the opposite hue: a red subject pops against a blue sky.",
+  "s4t": "Strength at your fingertips",
+  "s4p": "Every look keeps its own strength. On HOME the active-look bar is the strength: press UP, turn a dial, and the picture follows a moment later. A gold LUT ON sign says a look is applied.",
+  "car-title": "And more on the camera",
+  "c1": "<strong>The look, always in view.<\/strong> A small chip names the look while you shoot, on the rear screen and in the viewfinder.",
+  "c2": "<strong>96 film looks.<\/strong> A shelf of film boxes, tabbed by family, read from the film pack on your card.",
+  "c3": "<strong>Recipes.<\/strong> Up to three, each with a swatch of what it does to skin, sky and foliage.",
+  "c4": "<strong>Settings.<\/strong> Turn the live-view chip off, or give the AF/AE LOCK button back to the camera.",
+  "c5": "<strong>About.<\/strong> The version, the film pack and the custom LUTs found - everything a bug report needs, on one screen.",
+  "c6": "<strong>In the viewfinder.<\/strong> Every screen is drawn for the EVF too, at its own shape.",
+  "safe-kicker": "Built safe",
+  "safe-title": "How NOVAX9 0.3.0 protects your camera",
+  "st1": "writes to your card or the camera's settings in 0.3.0",
+  "st2": "automated checks of the real code before every card build",
+  "st3": "custom LUTs from your card, each checked before it is used",
+  "safe-cta": "Read the details",
+  "sv1t": "Card out = a stock GX9",
+  "sv1p": "Take the card out and the camera starts as a plain GX9. Every way back works with NOVAX9 gone.",
+  "sv2t": "Nothing is written",
+  "sv2p": "0.3.0 never writes to your card or the camera's settings. Favorites, recipes and strengths live in memory.",
+  "sv3t": "Every LUT file is checked",
+  "sv3p": "Format, size, grid and checksum are checked first. A damaged file is refused with a message and your look stays.",
+  "sv4t": "A fixed memory budget",
+  "sv4p": "NOVAX9 has a fixed space in the camera's memory. The build refuses to finish if it would outgrow it.",
+  "sv5t": "Hands off the risky display parts",
+  "sv5p": "The parts of the display system that can crash the camera are never written - a simulator check enforces it.",
+  "sv6t": "Tested before it reaches you",
+  "sv6p": "78 automated checks of the real code on every build, then a real GX9 before release. 0.2.3 stays the stable fallback.",
+  "road-line": "What comes next - film details, fine-tune, languages and more: see the <a href=\"changelog.html\">changelog<\/a> and the <a href=\"https://github.com/hoangphi01/novax9\">project<\/a>."
+ }
+};
 </script>
   <script>
   (function(){                                       /* camera tour: one passive scroll listener + rAF; reads first, then writes */
@@ -769,7 +687,7 @@
     tick();
   })();
   </script>
-  <script src="assets/js/site.js?v=13"></script>
+  <script src="assets/js/site.js?v=14"></script>
 <script src="assets/js/carousel.js?v=1" defer></script>
 </body>
 </html>

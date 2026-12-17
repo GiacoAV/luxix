@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>Documentation - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
+<meta name="description" content="NOVAX9 documentation: NOVAX9 is the first working custom firmware for the Panasonic LUMIX GX9 (GX7 Mark III, MC282). What the GX9 is, why a community firmware mod, what NOVAX9 does, how it loads from the SD card, and the licence." />
+<meta name="keywords" content="NOVAX9 documentation, custom firmware for GX9, Lumix GX9 custom firmware, how NOVAX9 works, real-time LUT GX9, Panasonic DC-GX9, GX7 Mark III, MC282" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/documentation.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Documentation - NOVAX9 for the Panasonic LUMIX GX9" />
+<meta property="og:description" content="NOVAX9 is the first working custom firmware for the GX9. What the GX9 is, why a community firmware mod, what NOVAX9 does, and how it loads from the SD card." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/documentation.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="assets/img/favicon-256.png" />
+<link rel="stylesheet" href="assets/css/site.css?v=20" />
+<script src="assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link" href="install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="pages/guide.html" data-i="nav-guide">Guide</a>
+        <a class="nav-link" href="pages/contribute.html" data-i="nav-contribute">Contribute</a>
+        <a class="nav-link" href="faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <!--lang-menu-->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="book-open"></i><span data-i="d-kicker">Documentation</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="d-title">What NOVAX9 is</h1>
+        <p class="lead" data-i="d-lead">A plain-language overview of the camera, the project, and how NOVAX9 works. High-level only; the developer docs are public on GitHub; the full source follows in stages, for safety.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 data-i="d-h1">The camera: Panasonic LUMIX GX9</h2>
+          <p data-i="d-p1">The <b>Panasonic LUMIX DC-GX9</b> is a compact, rangefinder-style Micro Four Thirds camera announced in 2018. In Japan the same body is sold as the <b>LUMIX GX7 Mark III</b>. Its internal model code is <b>MC282</b>. It has a 20-megapixel sensor, in-body stabilisation, a tilting electronic viewfinder and a tilting touchscreen - a small, pocketable body that is still a favourite for street and everyday photography.</p>
+          <div class="spec">
+            <div class="row"><div class="k" data-i="d-s1k">Marketing name</div><div class="v" data-i="d-s1v">LUMIX DC-GX9 (Japan: GX7 Mark III)</div></div>
+            <div class="row"><div class="k" data-i="d-s2k">Internal model code</div><div class="v">MC282</div></div>
+            <div class="row"><div class="k" data-i="d-s3k">Mount / format</div><div class="v" data-i="d-s3v">Micro Four Thirds</div></div>
+            <div class="row"><div class="k" data-i="d-s4k">Announced</div><div class="v" data-i="d-s4v">2018</div></div>
+            <div class="row"><div class="k" data-i="d-s5k">Last official firmware</div><div class="v" data-i="d-s5v">Version 1.5 - July 2020</div></div>
+          </div>
+
+          <h2 data-i="d-h2">Why a community firmware mod</h2>
+          <p data-i="d-p2">The GX9 is a mature camera. Panasonic's last official firmware for it was <b>Version 1.5, released in July 2020</b>; the body has had no new features from the manufacturer since. That is exactly the kind of camera a community project is made for - the hardware is capable and well understood, and owners want to keep getting more out of it years after the last official update. NOVAX9 is an independent, community effort in that spirit. It is not made, endorsed or supported by Panasonic.</p>
+          <div class="callout"><i data-lucide="info"></i><p data-i="d-c1"><b>Independent project.</b> NOVAX9 is not affiliated with, authorized or endorsed by Panasonic. "LUMIX", "GX9" and "GX7 Mark III" are used only to describe the camera it is built for.</p></div>
+
+          <h2 data-i="d-h3">What NOVAX9 is</h2>
+          <p data-i="d-p3">NOVAX9 is its own film-look firmware for the LUMIX <b>GX9</b> - inspired by <b>NOVA</b>, the open-source firmware add-on by frxncyyy that brings film-emulation looks, Real-Time LUTs and extra video and exposure tools to the Lumix <b>GX80 / GX85 / GX7 Mark II</b> family, and built on public GX9 research shared by the community: flickering-star, Muyky, FuchaZ, xwx-maker, angelevil-code and others. NOVA is where the idea began; NOVAX9 has its own interface and its own features.</p>
+          <p data-i="d-p3b">It is possible because the GX9 is built on the <b>same Panasonic firmware code base</b> as the GX80 family - the same real-time operating system, the same display stack and the same Photo Style menu system. That shared foundation, and the research the community has shared openly, is what let the ideas proven on the GX80 carry over to the GX9, rather than starting from nothing.</p>
+
+          <h2 data-i="d-h4">What it does</h2>
+          <ul>
+            <li data-i="d-l1"><b>Real-time film looks</b> - analog film emulations applied live to the image you frame and shoot, not a post-process on the computer.</li>
+            <li data-i="d-l2"><b>An on-screen film menu</b> - browse and apply looks from a full-screen menu, tabbed by type and brand, right on the camera.</li>
+            <li data-i="d-l3"><b>Live view and EVF</b> - the chosen look follows you on both the rear screen and the electronic viewfinder.</li>
+            <li data-i="d-l4"><b>Your own LUTs and a quick switch</b> - since 0.3.0, load your own <code>.cube</code> / <code>.S5L</code> looks from the card and change looks in live view with one button. A flatter capture profile and cinema-style video options are on the roadmap.</li>
+          </ul>
+
+          <h2 data-i="d-h5">How it loads</h2>
+          <p data-i="d-p5">NOVAX9 is designed to run <b>from the SD card</b>. The feature set loads from the card when the camera starts. Because of that, the camera stays reversible by design:</p>
+          <ul>
+            <li data-i="d-l5a"><b>Card in</b> - the camera starts with NOVAX9's looks and menu available.</li>
+            <li data-i="d-l5b"><b>Card out</b> - the camera behaves exactly like a stock GX9 again.</li>
+          </ul>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="d-c2"><b>0.3.0 is available, and 0.2.3 stays the stable version.</b> Download the package from the GitHub releases and follow the install guide. Any firmware modification carries risk and is done at your own responsibility - GX9 only.</p></div>
+
+          <h2 data-i="d-h6">Compatibility</h2>
+          <p data-i="d-p6">NOVAX9 is <b>for the GX9 (GX7 Mark III, MC282) only</b>. Do not install it on a GX80 / GX85 / GX7 Mark II (model MC262) - for those cameras, use the original <a href="https://github.com/frxncyyy/nova" target="_blank" rel="noopener">NOVA by frxncyyy</a>. The firmwares are different builds; the GX80 NOVA does not run on the GX9, and this GX9 work does not run on the GX80 family. Always check your camera's model before doing anything.</p>
+
+          <h2 data-i="d-h7">Licence</h2>
+          <p data-i="d-p7">NOVAX9 is licensed under <b>GPLv3</b>; the full source opens up in the <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">project repository</a> in stages, for safety - the GX9 is far riskier to modify than the GX80. In plain terms: you are free to use it, study it, modify it, share it and build on it, for your own photos or for paid work (any fork stays open under GPLv3). NOVAX9 is free and we never sell it. It is inspired by NOVA by frxncyyy. Third-party data and fonts keep their own licences.</p>
+
+          <div class="callout" style="margin-top:48px">
+            <i data-lucide="info"></i>
+            <p data-i="d-note"><b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental; modifying camera firmware carries risk and is entirely at your own responsibility.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">A community film-firmware project for the LUMIX GX9</p>
+          <a class="promo-btn" href="get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Get Started</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Explore</div>
+            <ul class="footer-links">
+              <li><a href="index.html" data-i="nav-home">Home</a></li>
+              <li><a href="get-started.html" data-i="nav-start">Get Started</a></li>
+              <li><a href="install.html" data-i="nav-install">Install</a></li>
+              <li><a href="pages/guide.html" data-i="nav-guide">Guide</a></li>
+              <li><a href="pages/convert.html" data-i="nav-convert">LUT converter</a></li>
+              <li><a href="documentation.html" data-i="nav-docs">Documentation</a></li>
+              <li><a href="faq.html" data-i="nav-faq">FAQ</a></li>
+              <li><a href="pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
+              <li><a href="changelog.html" data-i="nav-changelog">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Project</div>
+            <ul class="footer-links">
+              <li><a href="pages/limitations.html" data-i="nav-limits">Limitations</a></li>
+              <li><a href="pages/safety.html" data-i="nav-safety">Safety</a></li>
+              <li><a href="pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
+              <li><a href="pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Community</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Open Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence"><img src="assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">Inspired by NOVA by frxncyyy. GPLv3, free and never sold.</span>
+        <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+<script>
+  window.I18N = {
+    en:{
+        "meta-title":"Documentation - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"NOVAX9 documentation: NOVAX9 is the first working custom firmware for the Panasonic LUMIX GX9 (GX7 Mark III, MC282). What the GX9 is, why a community firmware mod, what NOVAX9 does, how it loads from the SD card, and the licence.",
+        "og-title":"Documentation - NOVAX9 for the Panasonic LUMIX GX9", "og-desc":"NOVAX9 is the first working custom firmware for the GX9. What the GX9 is, why a community firmware mod, what NOVAX9 does, and how it loads from the SD card.",
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
+      star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
+      foot:"A community film-firmware project for the LUMIX GX9",
+      cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+      "d-kicker":"Documentation",
+      "d-title":"What NOVAX9 is",
+      "d-lead":"A plain-language overview of the camera, the project, and how NOVAX9 works. High-level only; the developer docs are public on GitHub; the full source follows in stages, for safety.",
+      "d-h1":"The camera: Panasonic LUMIX GX9",
+      "d-p1":"The <b>Panasonic LUMIX DC-GX9</b> is a compact, rangefinder-style Micro Four Thirds camera announced in 2018. In Japan the same body is sold as the <b>LUMIX GX7 Mark III</b>. Its internal model code is <b>MC282</b>. It has a 20-megapixel sensor, in-body stabilisation, a tilting electronic viewfinder and a tilting touchscreen - a small, pocketable body that is still a favourite for street and everyday photography.",
+      "d-s1k":"Marketing name", "d-s1v":"LUMIX DC-GX9 (Japan: GX7 Mark III)",
+      "d-s2k":"Internal model code",
+      "d-s3k":"Mount / format", "d-s3v":"Micro Four Thirds",
+      "d-s4k":"Announced", "d-s4v":"2018",
+      "d-s5k":"Last official firmware", "d-s5v":"Version 1.5 - July 2020",
+      "d-h2":"Why a community firmware mod",
+      "d-p2":"The GX9 is a mature camera. Panasonic's last official firmware for it was <b>Version 1.5, released in July 2020</b>; the body has had no new features from the manufacturer since. That is exactly the kind of camera a community project is made for - the hardware is capable and well understood, and owners want to keep getting more out of it years after the last official update. NOVAX9 is an independent, community effort in that spirit. It is not made, endorsed or supported by Panasonic.",
+      "d-c1":"<b>Independent project.</b> NOVAX9 is not affiliated with, authorized or endorsed by Panasonic. \"LUMIX\", \"GX9\" and \"GX7 Mark III\" are used only to describe the camera it is built for.",
+      "d-h3":"What NOVAX9 is",
+      "d-p3":"NOVAX9 is its own film-look firmware for the LUMIX <b>GX9</b> - inspired by <b>NOVA</b>, the open-source firmware add-on by frxncyyy that brings film-emulation looks, Real-Time LUTs and extra video and exposure tools to the Lumix <b>GX80 / GX85 / GX7 Mark II</b> family, and built on public GX9 research shared by the community: flickering-star, Muyky, FuchaZ, xwx-maker, angelevil-code and others. NOVA is where the idea began; NOVAX9 has its own interface and its own features.",
+      "d-p3b":"It is possible because the GX9 is built on the <b>same Panasonic firmware code base</b> as the GX80 family - the same real-time operating system, the same display stack and the same Photo Style menu system. That shared foundation, and the research the community has shared openly, is what let the ideas proven on the GX80 carry over to the GX9, rather than starting from nothing.",
+      "d-h4":"What it does",
+      "d-l1":"<b>Real-time film looks</b> - analog film emulations applied live to the image you frame and shoot, not a post-process on the computer.",
+      "d-l2":"<b>An on-screen film menu</b> - browse and apply looks from a full-screen menu, tabbed by type and brand, right on the camera.",
+      "d-l3":"<b>Live view and EVF</b> - the chosen look follows you on both the rear screen and the electronic viewfinder.",
+      "d-l4":"<b>Your own LUTs and a quick switch</b> - since 0.3.0, load your own <code>.cube</code> / <code>.S5L</code> looks from the card and change looks in live view with one button. A flatter capture profile and cinema-style video options are on the roadmap.",
+      "d-h5":"How it loads",
+      "d-p5":"NOVAX9 is designed to run <b>from the SD card</b>. The feature set loads from the card when the camera starts. Because of that, the camera stays reversible by design:",
+      "d-l5a":"<b>Card in</b> - the camera starts with NOVAX9's looks and menu available.",
+      "d-l5b":"<b>Card out</b> - the camera behaves exactly like a stock GX9 again.",
+      "d-c2":"<b>0.3.0 is available, and 0.2.3 stays the stable version.</b> Download the package from the GitHub releases and follow the install guide. Any firmware modification carries risk and is done at your own responsibility - GX9 only.",
+      "d-h6":"Compatibility",
+      "d-p6":"NOVAX9 is <b>for the GX9 (GX7 Mark III, MC282) only</b>. Do not install it on a GX80 / GX85 / GX7 Mark II (model MC262) - for those cameras, use the original <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA by frxncyyy</a>. The firmwares are different builds; the GX80 NOVA does not run on the GX9, and this GX9 work does not run on the GX80 family. Always check your camera's model before doing anything.",
+      "d-h7":"Licence",
+      "d-p7":"NOVAX9 is licensed under <b>GPLv3</b>; the full source opens up in the <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>project repository</a> in stages, for safety - the GX9 is far riskier to modify than the GX80. In plain terms: you are free to use it, study it, modify it, share it and build on it, for your own photos or for paid work (any fork stays open under GPLv3). NOVAX9 is free and we never sell it. It is inspired by NOVA by frxncyyy. Third-party data and fonts keep their own licences.",
+      "d-note":"<b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental; modifying camera firmware carries risk and is entirely at your own responsibility."
+    },
+    vi:{
+        "meta-title":"Tài liệu - NOVAX9 cho Panasonic LUMIX GX9", "meta-desc":"Tài liệu NOVAX9: custom firmware đầu tiên chạy được trên Panasonic LUMIX GX9 (GX7 Mark III, MC282). GX9 là máy gì, vì sao có một bản mod firmware cộng đồng, NOVAX9 làm gì, cách nó chạy từ thẻ SD, và giấy phép.",
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog", "nav-limits":"Giới hạn", "nav-safety":"An toàn", "nav-contribute":"Đóng góp", "nav-tribute":"Tri ân",
+      star:"Star", sponsor:"Ủng hộ", kofi:"Ko-fi",
+      foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
+      cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+      "d-kicker":"Tài liệu",
+      "d-title":"NOVAX9 là gì",
+      "d-lead":"Giới thiệu dễ hiểu về chiếc máy ảnh, về dự án, và cách NOVAX9 hoạt động. Chỉ ở mức tổng quan; tài liệu cho developer đã public trên GitHub; mã nguồn đầy đủ sẽ mở dần theo từng bước, vì an toàn.",
+      "d-h1":"Chiếc máy ảnh: Panasonic LUMIX GX9",
+      "d-p1":"<b>Panasonic LUMIX DC-GX9</b> là máy ảnh Micro Four Thirds nhỏ gọn, kiểu rangefinder, ra mắt năm 2018. Tại Nhật, cùng thân máy này được bán với tên <b>LUMIX GX7 Mark III</b>. Mã model nội bộ là <b>MC282</b>. Máy có cảm biến 20 megapixel, chống rung trong thân, khung ngắm điện tử lật được và màn hình cảm ứng lật - một thân máy nhỏ, bỏ túi được, vẫn được yêu thích cho ảnh đường phố và đời thường.",
+      "d-s1k":"Tên thương mại", "d-s1v":"LUMIX DC-GX9 (Nhật: GX7 Mark III)",
+      "d-s2k":"Mã model nội bộ",
+      "d-s3k":"Ngàm / định dạng", "d-s3v":"Micro Four Thirds",
+      "d-s4k":"Ra mắt", "d-s4v":"2018",
+      "d-s5k":"Firmware chính thức cuối", "d-s5v":"Phiên bản 1.5 - Tháng 7 2020",
+      "d-h2":"Vì sao có bản mod firmware cộng đồng",
+      "d-p2":"GX9 là một máy ảnh đã chững. Firmware chính thức cuối cùng của Panasonic cho máy là <b>phiên bản 1.5, phát hành tháng 7 năm 2020</b>; từ đó hãng không thêm tính năng mới nào. Đây đúng là loại máy mà một dự án cộng đồng được sinh ra để phục vụ - phần cứng mạnh và được hiểu rõ, còn người dùng muốn khai thác thêm nhiều năm sau bản cập nhật chính thức cuối. NOVAX9 là nỗ lực cộng đồng độc lập theo tinh thần đó, không do Panasonic phát triển, chứng thực hay hỗ trợ.",
+      "d-c1":"<b>Dự án độc lập.</b> NOVAX9 không liên kết, không được Panasonic cấp phép hay chứng thực. Các tên \"LUMIX\", \"GX9\" và \"GX7 Mark III\" chỉ dùng để nói đến chiếc máy mà firmware này được làm cho.",
+      "d-h3":"NOVAX9 là gì",
+      "d-p3":"NOVAX9 là firmware màu phim riêng cho LUMIX <b>GX9</b> - lấy cảm hứng từ <b>NOVA</b>, add-on firmware mã nguồn mở của frxncyyy mang màu giả lập phim, Real-Time LUTs và thêm các công cụ video, phơi sáng cho dòng Lumix <b>GX80 / GX85 / GX7 Mark II</b>, và dựa trên nghiên cứu GX9 công khai do cộng đồng chia sẻ: flickering-star, Muyky, FuchaZ, xwx-maker, angelevil-code và nhiều người khác. NOVA là nơi ý tưởng bắt đầu; NOVAX9 có giao diện và tính năng riêng.",
+      "d-p3b":"Điều này khả thi vì GX9 được dựng trên <b>cùng nền tảng mã firmware</b> với dòng GX80 - cùng hệ điều hành thời gian thực, cùng display stack và cùng hệ menu Photo Style. Nền tảng chung đó, cùng nghiên cứu mà cộng đồng chia sẻ công khai, cho phép những ý tưởng đã được kiểm chứng trên GX80 được mang sang GX9, thay vì bắt đầu từ con số không.",
+      "d-h4":"NOVAX9 làm được gì",
+      "d-l1":"<b>Màu phim thời gian thực</b> - giả lập phim analog áp trực tiếp lên hình bạn ngắm và chụp, không phải chỉnh hậu kỳ trên máy tính.",
+      "d-l2":"<b>Menu phim trên màn hình</b> - duyệt và áp màu từ menu toàn màn hình, chia tab theo loại và hãng, ngay trên máy.",
+      "d-l3":"<b>Live view và EVF</b> - màu đã chọn theo bạn trên cả màn hình sau lẫn khung ngắm điện tử.",
+      "d-l4":"<b>LUT riêng và đổi nhanh</b> - từ 0.3.0, nạp look <code>.cube</code> / <code>.S5L</code> của riêng bạn từ thẻ và đổi look ngay trong live view bằng một nút. Hồ sơ quay phẳng hơn và các tùy chọn video kiểu điện ảnh đang nằm trong lộ trình.",
+      "d-h5":"Cơ chế nạp",
+      "d-p5":"NOVAX9 được thiết kế để chạy <b>từ thẻ SD</b>. Bộ tính năng nạp từ thẻ khi máy khởi động. Nhờ vậy, máy luôn có thể đảo ngược theo thiết kế:",
+      "d-l5a":"<b>Có thẻ</b> - máy khởi động với các màu và menu của NOVAX9 sẵn sàng.",
+      "d-l5b":"<b>Rút thẻ</b> - máy hoạt động y hệt một GX9 nguyên bản.",
+      "d-c2":"<b>Đã có 0.3.0, và 0.2.3 vẫn là bản ổn định.</b> Tải gói từ GitHub releases và làm theo hướng dẫn cài. Mọi chỉnh sửa firmware đều có rủi ro và bạn tự chịu trách nhiệm - chỉ dành cho GX9.",
+      "d-h6":"Tương thích",
+      "d-p6":"NOVAX9 <b>chỉ dành cho GX9 (GX7 Mark III, MC282)</b>. Đừng cài lên GX80 / GX85 / GX7 Mark II (model MC262) - với các máy đó, hãy dùng <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA gốc của frxncyyy</a>. Các firmware là bản dựng khác nhau; NOVA GX80 không chạy trên GX9, và phần GX9 này không chạy trên dòng GX80. Luôn kiểm tra model máy trước khi làm bất cứ điều gì.",
+      "d-h7":"Giấy phép",
+      "d-p7":"NOVAX9 theo <b>giấy phép GPLv3</b>; toàn bộ mã nguồn sẽ mở dần trong <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>repository dự án</a> theo từng bước vì an toàn - mod GX9 rủi ro hơn GX80 rất nhiều. Nói đơn giản: bạn được tự do dùng, nghiên cứu, sửa, chia sẻ và phát triển thêm, cho ảnh của bạn hay cho công việc có trả phí (bản fork phải giữ mở theo GPLv3). NOVAX9 miễn phí và không bán. Dự án lấy cảm hứng từ NOVA của frxncyyy. Dữ liệu và font bên thứ ba giữ giấy phép riêng.",
+      "d-note":"<b>Không liên kết, không được Panasonic cấp phép hay chứng thực.</b> NOVAX9 là dự án cộng đồng độc lập, chỉ dành cho Panasonic LUMIX DC-GX9. Dự án mang tính thử nghiệm; việc chỉnh sửa firmware có rủi ro và bạn hoàn toàn tự chịu trách nhiệm."
+    }
+  };
+</script>
+<script src="assets/js/site.js?v=14"></script>
+</body>
+</html>

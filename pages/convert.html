@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,9 @@
 <title>LUT converter - NOVAX9</title>
 <meta name="description" content="Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/convert.html" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/convert.html" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/convert.html" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/convert.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
@@ -29,7 +32,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
 <link rel="icon" type="image/png" sizes="256x256" href="../assets/img/favicon-256.png" />
 <link rel="apple-touch-icon" href="../assets/img/favicon-256.png" />
-<link rel="stylesheet" href="../assets/css/site.css?v=19" />
+<link rel="stylesheet" href="../assets/css/site.css?v=20" />
 <script src="../assets/js/icons.js?v=2"></script>
 <style>
   /* LUT converter (0.3.0; owner-approved page CSS, 2026-12-17): a drop zone, the file rows, the format pills reuse .ostab-btn */
@@ -69,10 +72,8 @@
         <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
-        <div class="lang" role="group" aria-label="Language">
-          <button id="en" type="button" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
-          <button id="vi" type="button" aria-pressed="false" onclick="setLang('vi')">VI</button>
-        </div>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="Language"><i data-lucide="languages"></i><span class="lang-code">EN</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="../pages/convert.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../vi/pages/convert.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -183,59 +184,85 @@
 
   <script>
     window.I18N = {
-      en: {
-        "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
-        "star":"Star", "sponsor":"Sponsor", "kofi":"Ko-fi", "foot":"A community film-firmware project for the LUMIX GX9",
-        "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
-        "pg-kicker":"Tool", "pg-title":"LUT converter", "pg-lead":"Get your .cube LUTs ready for CUSTOM LUTS: a name the camera can list, your full title on screen, as .CUB or .S5L.",
-        "cv-private":"<b>Your files never leave your browser.</b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
-        "cv-drop":"Drop .cube files here, or click to choose", "cv-drop2":".cube files only - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
-        "cv-fmt":"Save as", "cv-cub":".CUB (recommended)", "cv-s17":".S5L 17-point", "cv-s33":".S5L 33-point",
-        "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).",
-        "cv-dl":"Download", "cv-clear":"Clear", "cv-h-next":"Then, on the card",
-        "cv-n1":"Make a folder named <code>CUSTLUTS</code> at the top of the SD card (next to <code>GX9LDR.BIN</code>).",
-        "cv-n2":"Copy the files in <b>with the names given here</b> - 8 letters or digits, then <code>.CUB</code> or <code>.S5L</code>. Up to 16 of each.",
-        "cv-n3":"On the camera: HOME, then CUSTOM LUTS. Your full title is shown on screen.",
-        "cv-more":"More in the install guide: <a href=\"../install.html#custom-luts\">Custom LUTs</a>.",
-        "sk-head":"Skipped:", "sk-type":"not a .cube file", "sk-big":"larger than 16 MB", "sk-empty":"empty file", "sk-dup":"already in the list", "sk-max":"more than 64 files at once",
-        "many":"The camera reads up to 16 files of each type from CUSTLUTS. You have {n} ready - keep the 16 you want most.",
-        "e-notcube":"Not a 3D .cube LUT (no LUT_3D_SIZE line).", "e-1d":"1D / shaper LUTs are not supported - use a 3D LUT.",
-        "e-size":"The camera's .CUB takes 2 to 33 points - choose .S5L to bake this LUT.", "e-big":"Over the 2 MB the camera reads for a .CUB - choose .S5L to bake it.",
-        "e-tiny":"A LUT needs at least 2 points.", "e-domain":"DOMAIN_MAX must be greater than DOMAIN_MIN on every channel - the camera refuses this file.",
-        "e-data":"The colour lines do not match LUT_3D_SIZE (cut short, extra lines or unreadable numbers).", "e-other":"This file cannot be converted.",
-        "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
-        "w-non-ascii":"Letters outside A-Z show as ? on the camera.", "w-long-title":"Longer than 23 bytes: the camera shortens it.", "w-title-not-in-first-512":"The title line could not be placed at the top of the file."
-      },
-      vi: {
-        "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog", "nav-limits":"Giới hạn", "nav-safety":"An toàn", "nav-contribute":"Đóng góp", "nav-tribute":"Tri ân",
-        "star":"Star", "sponsor":"Ủng hộ", "kofi":"Ko-fi", "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
-        "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
-        "pg-kicker":"Công cụ", "pg-title":"Chuyển đổi LUT", "pg-lead":"Chuẩn bị LUT .cube cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.",
-        "cv-private":"<b>File của bạn không rời trình duyệt.</b> Công cụ chạy ngay trên trang này, trên máy tính của bạn: không tải lên, không lưu lại gì.",
-        "cv-drop":"Thả file .cube vào đây, hoặc bấm để chọn", "cv-drop2":"Chỉ nhận file .cube - .CUB từ 2 đến 33 điểm, tối đa 2 MB; LUT lớn hơn: chọn .S5L",
-        "cv-fmt":"Lưu dạng", "cv-cub":".CUB (khuyên dùng)", "cv-s17":".S5L 17 điểm", "cv-s33":".S5L 33 điểm",
-        "cv-fmt-note":".CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).",
-        "cv-dl":"Tải về", "cv-clear":"Xóa", "cv-h-next":"Sau đó, trên thẻ",
-        "cv-n1":"Tạo thư mục <code>CUSTLUTS</code> ở gốc thẻ SD (cạnh <code>GX9LDR.BIN</code>).",
-        "cv-n2":"Chép file vào <b>giữ đúng tên ở đây</b> - 8 chữ hoặc số, rồi <code>.CUB</code> hoặc <code>.S5L</code>. Tối đa 16 file mỗi loại.",
-        "cv-n3":"Trên máy: HOME, rồi CUSTOM LUTS. Tên đầy đủ hiện trên màn hình.",
-        "cv-more":"Xem thêm trong hướng dẫn cài đặt: <a href=\"../install.html#custom-luts\">Custom LUTs</a>.",
-        "sk-head":"Bỏ qua:", "sk-type":"không phải file .cube", "sk-big":"lớn hơn 16 MB", "sk-empty":"file rỗng", "sk-dup":"đã có trong danh sách", "sk-max":"quá 64 file một lần",
-        "many":"Máy đọc tối đa 16 file mỗi loại trong CUSTLUTS. Bạn đang có {n} file sẵn sàng - hãy giữ 16 file bạn muốn nhất.",
-        "e-notcube":"Không phải LUT 3D dạng .cube (không có dòng LUT_3D_SIZE).", "e-1d":"Không hỗ trợ LUT 1D / shaper - hãy dùng LUT 3D.",
-        "e-size":".CUB của máy nhận từ 2 đến 33 điểm - chọn .S5L để chuyển LUT này.", "e-big":"Vượt 2 MB mà máy đọc cho .CUB - chọn .S5L để chuyển.",
-        "e-tiny":"LUT cần ít nhất 2 điểm.", "e-domain":"DOMAIN_MAX phải lớn hơn DOMAIN_MIN ở mọi kênh - máy sẽ từ chối file này.",
-        "e-data":"Số dòng màu không khớp LUT_3D_SIZE (file bị cắt, thừa dòng hoặc số không đọc được).", "e-other":"Không chuyển được file này.",
-        "cv-name":"Tên trên màn hình", "cv-saveas":"Lưu thành", "cv-ok":"Sẵn sàng", "cv-err":"Không chuyển được", "cv-zip":"Tải tất cả (.zip)",
-        "w-non-ascii":"Chữ ngoài A-Z hiện thành ? trên máy.", "w-long-title":"Dài hơn 23 byte: máy sẽ rút gọn.", "w-title-not-in-first-512":"Không đặt được dòng tên ở đầu file."
-      }
-    };
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "to-top": "Back to top",
+  "meta-title": "LUT converter - NOVAX9",
+  "meta-desc": "Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded.",
+  "og-title": "LUT converter - NOVAX9",
+  "og-desc": "Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS - in your browser, nothing is uploaded.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "nav-tribute": "Tribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "pg-kicker": "Tool",
+  "pg-title": "LUT converter",
+  "pg-lead": "Get your .cube LUTs ready for CUSTOM LUTS: a name the camera can list, your full title on screen, as .CUB or .S5L.",
+  "cv-private": "<b>Your files never leave your browser.<\/b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
+  "cv-drop": "Drop .cube files here, or click to choose",
+  "cv-drop2": ".cube files only - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
+  "cv-fmt": "Save as",
+  "cv-cub": ".CUB (recommended)",
+  "cv-s17": ".S5L 17-point",
+  "cv-s33": ".S5L 33-point",
+  "cv-fmt-note": ".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).",
+  "cv-dl": "Download",
+  "cv-clear": "Clear",
+  "cv-h-next": "Then, on the card",
+  "cv-n1": "Make a folder named <code>CUSTLUTS<\/code> at the top of the SD card (next to <code>GX9LDR.BIN<\/code>).",
+  "cv-n2": "Copy the files in <b>with the names given here<\/b> - 8 letters or digits, then <code>.CUB<\/code> or <code>.S5L<\/code>. Up to 16 of each.",
+  "cv-n3": "On the camera: HOME, then CUSTOM LUTS. Your full title is shown on screen.",
+  "cv-more": "More in the install guide: <a href=\"../install.html#custom-luts\">Custom LUTs<\/a>.",
+  "sk-head": "Skipped:",
+  "sk-type": "not a .cube file",
+  "sk-big": "larger than 16 MB",
+  "sk-empty": "empty file",
+  "sk-dup": "already in the list",
+  "sk-max": "more than 64 files at once",
+  "many": "The camera reads up to 16 files of each type from CUSTLUTS. You have {n} ready - keep the 16 you want most.",
+  "e-notcube": "Not a 3D .cube LUT (no LUT_3D_SIZE line).",
+  "e-1d": "1D / shaper LUTs are not supported - use a 3D LUT.",
+  "e-size": "The camera's .CUB takes 2 to 33 points - choose .S5L to bake this LUT.",
+  "e-big": "Over the 2 MB the camera reads for a .CUB - choose .S5L to bake it.",
+  "e-tiny": "A LUT needs at least 2 points.",
+  "e-domain": "DOMAIN_MAX must be greater than DOMAIN_MIN on every channel - the camera refuses this file.",
+  "e-data": "The colour lines do not match LUT_3D_SIZE (cut short, extra lines or unreadable numbers).",
+  "e-other": "This file cannot be converted.",
+  "cv-name": "Name on screen",
+  "cv-saveas": "Saved as",
+  "cv-ok": "Ready",
+  "cv-err": "Not converted",
+  "cv-zip": "Download all (.zip)",
+  "w-non-ascii": "Letters outside A-Z show as ? on the camera.",
+  "w-long-title": "Longer than 23 bytes: the camera shortens it.",
+  "w-title-not-in-first-512": "The title line could not be placed at the top of the file."
+ }
+};
   </script>
-  <script src="../assets/js/site.js?v=13"></script>
+  <script src="../assets/js/site.js?v=14"></script>
   <script type="module">
     import { convert, crc32 } from "../assets/js/convert.js?v=2";
     const $ = (s) => document.querySelector(s);
-    const T = (k) => { const L = (window.I18N && (window.I18N[document.documentElement.lang] || window.I18N.en)) || {}; return L[k] || window.I18N.en[k] || k; };
+    const T = (k) => { const L = (window.I18N && (window.I18N[window.NOVA_LANG || "en"] || window.I18N.en)) || {}; return L[k] || window.I18N.en[k] || k; };
     let fmt = "cub", items = [];                       // {file, bytes, title, res, err}
     document.querySelectorAll(".cv-opts .ostab-btn").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".cv-opts .ostab-btn").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -322,7 +349,6 @@
       else if (ok.length > 1) { const a = document.createElement("a"); a.href = URL.createObjectURL(zip(ok)); a.download = "CUSTLUTS.zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
     });
     $("#cv-clear").addEventListener("click", () => { items = []; skipped = []; draw(); });
-    document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(draw, 0)));
   </script>
 </body>
 </html>

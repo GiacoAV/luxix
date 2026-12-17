@@ -1,81 +1,237 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hoangphi01.github.io/novax9/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/"/>
   </url>
   <url>
     <loc>https://hoangphi01.github.io/novax9/get-started.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/get-started.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/get-started.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/get-started.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/get-started.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/get-started.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/get-started.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/get-started.html"/>
   </url>
   <url>
     <loc>https://hoangphi01.github.io/novax9/install.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/install.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/install.html"/>
   </url>
   <url>
-    <loc>https://hoangphi01.github.io/novax9/documentation.html</loc>
+    <loc>https://hoangphi01.github.io/novax9/vi/install.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/install.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/install.html"/>
   </url>
   <url>
     <loc>https://hoangphi01.github.io/novax9/faq.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/faq.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/faq.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/faq.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/documentation.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/documentation.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/documentation.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/documentation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/documentation.html"/>
   </url>
   <url>
     <loc>https://hoangphi01.github.io/novax9/changelog.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/changelog.html"/>
   </url>
   <url>
-    <loc>https://hoangphi01.github.io/novax9/pages/limitations.html</loc>
+    <loc>https://hoangphi01.github.io/novax9/vi/changelog.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hoangphi01.github.io/novax9/pages/gallery.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hoangphi01.github.io/novax9/pages/contribute.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hoangphi01.github.io/novax9/pages/safety.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hoangphi01.github.io/novax9/pages/tribute.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hoangphi01.github.io/novax9/pages/convert.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/changelog.html"/>
   </url>
   <url>
     <loc>https://hoangphi01.github.io/novax9/pages/guide.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/guide.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/guide.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/guide.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/pages/convert.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/convert.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/convert.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/convert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/convert.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/pages/gallery.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/gallery.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/pages/safety.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/safety.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/safety.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/safety.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/safety.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/safety.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/pages/limitations.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/limitations.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/limitations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/limitations.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/limitations.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/limitations.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/limitations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/limitations.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/pages/contribute.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/contribute.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/contribute.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/contribute.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/contribute.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/contribute.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/contribute.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/contribute.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/pages/tribute.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/tribute.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/tribute.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/tribute.html"/>
+  </url>
+  <url>
+    <loc>https://hoangphi01.github.io/novax9/vi/pages/tribute.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/tribute.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/tribute.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/tribute.html"/>
   </url>
 </urlset>

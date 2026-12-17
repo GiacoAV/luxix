@@ -1,31 +1,27 @@
-/* NOVAX9 shared site script: EN/VI i18n, mobile nav, year, icons.
-   Each page defines window.I18N = { en:{...}, vi:{...} } before loading this file. */
+/* NOVAX9 shared site script: language menu, mobile nav, year, icons.
+   Pages are built per language by tools/build-site.py; window.I18N holds this page's strings for scripts. */
 (function(){
-  // Shared footer strings, so every page's footer stays identical.
-  // A page's own window.I18N overrides these if it defines the same key.
-  var FOOT = {
-    en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter",
-         "foot-based":"Inspired by NOVA by frxncyyy. GPLv3, free and never sold." },
-    vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng", "nav-gallery":"Thư viện ảnh", "nav-guide":"Hướng dẫn", "promo-cta":"Mở Fotollection", "nav-convert":"Chuyển đổi LUT",
-         "foot-based":"Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán." }
-  };
-  function setLang(l){
-    document.documentElement.lang = l;
-    var en = document.getElementById('en'), vi = document.getElementById('vi');
-    if(en){ en.classList.toggle('on', l==='en'); en.setAttribute('aria-pressed', l==='en'?'true':'false'); }
-    if(vi){ vi.classList.toggle('on', l==='vi'); vi.setAttribute('aria-pressed', l==='vi'?'true':'false'); }
-    var d = Object.assign({}, FOOT[l] || {}, (window.I18N && window.I18N[l]) || {});
-    document.querySelectorAll('[data-i]').forEach(function(el){
-      var k = el.getAttribute('data-i');
-      if(d[k]!==undefined){
-        if(typeof d[k]==='string' && d[k].indexOf('<')>=0) el.innerHTML = d[k];
-        else el.textContent = d[k];
-      }
+  // The page is already in its language (tools/build-site.py renders one copy per language); scripts that draw text
+  // read window.I18N[NOVA_LANG], with English as the fallback.
+  var LANG = document.documentElement.getAttribute('data-lang') || 'en';
+  window.NOVA_LANG = LANG;
+  var D = (window.I18N && window.I18N[LANG]) || {};
+
+  // The language menu (Fotollection's): opens under its button; a pick is remembered for the first-visit redirect.
+  var langMenu = document.getElementById('lang-menu');
+  if(langMenu){
+    langMenu.addEventListener('beforetoggle', function(e){
+      if(e.newState !== 'open') return;
+      var b = document.querySelector('[popovertarget="lang-menu"]'); if(!b) return;
+      var r = b.getBoundingClientRect();
+      langMenu.style.top = (r.bottom + 8) + 'px';
+      langMenu.style.right = Math.max(16, innerWidth - r.right) + 'px';
     });
-    try{ localStorage.setItem('novax9-lang', l); }catch(e){}
-    if(window.lucide) lucide.createIcons(); // a translation may bring its own <i data-lucide>
+    langMenu.addEventListener('click', function(e){
+      var a = e.target.closest('a[data-lang]');
+      if(a) try{ localStorage.setItem('novax9-lang', a.getAttribute('data-lang')); }catch(err){}
+    });
   }
-  window.setLang = setLang;
 
   // mobile nav toggle
   var ham = document.querySelector('.hamburger');
@@ -46,12 +42,6 @@
 
   var yr = document.getElementById('yr');
   if(yr) yr.textContent = new Date().getFullYear();
-
-  (function(){
-    var l; try{ l = localStorage.getItem('novax9-lang'); }catch(e){}
-    if(!l) l = (navigator.language||'en').toLowerCase().indexOf('vi')===0 ? 'vi' : 'en';
-    setLang(l);
-  })();
 
   // OS tabs (install guide): switch the Windows / macOS / Linux panel
   function setOS(os){
@@ -74,7 +64,7 @@
   // back-to-top button (created once; shows after scrolling, bottom-right)
   var toTop = document.createElement('button');
   toTop.className = 'to-top'; toTop.type = 'button';
-  toTop.setAttribute('aria-label','Back to top');
+  toTop.setAttribute('aria-label', D['to-top'] || 'Back to top');
   toTop.innerHTML = '<i data-lucide="arrow-up"></i>';
   toTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
   document.body.appendChild(toTop);

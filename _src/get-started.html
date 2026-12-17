@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>Get Started - NOVAX9, the First Custom Firmware for the Panasonic LUMIX GX9</title>
+<meta name="description" content="Get started with NOVAX9 - the first working custom firmware for the Panasonic LUMIX GX9 (GX7 Mark III, MC282): what you need, how the one-time firmware step and the SD-card runtime work, and the install flow at a glance. GX9 only." />
+<meta name="keywords" content="NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, Panasonic GX9 firmware mod, install GX9 firmware, GX7 Mark III, DC-GX9, MC282, film LUT" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/get-started.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Get Started - NOVAX9, the First Custom Firmware for the GX9" />
+<meta property="og:description" content="What you need, how it works, and the install flow at a glance for NOVAX9 on the GX9." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/get-started.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="assets/img/favicon-256.png" />
+<link rel="stylesheet" href="assets/css/site.css?v=20" />
+<script src="assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link active" href="get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link" href="install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="pages/guide.html" data-i="nav-guide">Guide</a>
+        <a class="nav-link" href="pages/contribute.html" data-i="nav-contribute">Contribute</a>
+        <a class="nav-link" href="faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <!--lang-menu-->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="rocket"></i><span data-i="gs-kicker">Get Started</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="gs-title">Get started with NOVAX9</h1>
+        <p class="lead" data-i="gs-lead">What you need, how NOVAX9 installs and runs, and the whole flow at a glance before the detailed steps.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 data-i="gs-get-h">What you get</h2>
+          <p data-i="gs-get">NOVAX9 brings film-look colour and a film menu right into the camera, live as you shoot. You pick from around 96 film looks (colour, slide, black and white and more) in a menu in the viewfinder, and the look is baked into the saved JPEG, not just the preview. Since 0.3.0 you can also load your own LUTs from the card, switch looks in live view with one button, and use favorites and colour recipes. It all runs from the SD card, so card-out puts the GX9 back to stock.</p>
+
+          <h2 data-i="gs-h1">What you need</h2>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="gs-need"><b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with an SD card reader; and about <b>15 minutes</b>.</p></div>
+
+          <h2 data-i="gs-h2">How it works</h2>
+          <p data-i="gs-p2">NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.</p>
+
+          <h2 data-i="gs-h-hard">Why the GX9 is harder than the GX80</h2>
+          <p data-i="gs-hard">The GX80 can be modified with a desktop app - plug the camera in over USB, click once, and it is done. On the GX9 that is impossible, for specific technical reasons. Here is what is actually different, and why NOVAX9's install has manual on-camera steps instead of a one-click tool:</p>
+          <ul>
+            <li data-i="gs-hard1"><b>No one-click USB installer is possible.</b> On the GX80, a one-time region unlock keeps a hidden USB service mode alive on every normal boot, so a computer app can flash the whole mod over the cable. On the GX9 that service link can only read and write the camera's temporary memory - nothing it changes survives a power-off, and it cannot run code. There is no cable-driven shortcut, so the unlock has to be done by hand, through the camera's own on-card service menu.</li>
+            <li data-i="gs-hard2"><b>A deeper, self-healing lock.</b> The firmware is encrypted and signature-checked, and the setting that lets the camera accept an unsigned add-on is kept in protected memory that restores itself to locked. It has to be changed in exactly the right place, or the camera quietly reverts it on the next boot.</li>
+            <li data-i="gs-hard3"><b>No recovery net.</b> The GX80 has a built-in rescue route; the GX9 has none that can be relied on. A firmware flash that goes wrong can leave a black screen with no USB, so every step is proven in a simulator before it ever touches a real camera.</li>
+            <li data-i="gs-hard4"><b>GPU display, and nothing to build on.</b> The menu and film overlay are composited on the GPU across several CPU cores, so drawing safely over live view is far trickier than on the GX80 - and unlike the GX80, the GX9 had no existing mod to start from, so every piece was reverse-engineered from zero.</li>
+          </ul>
+          <p data-i="gs-hard5">That is why NOVAX9 ships one proven, hardened manual path first, and opens up more of the project with each release - the aim is to share it freely, without putting anyone's camera at risk.</p>
+
+          <h2 data-i="gs-h3">The flow at a glance</h2>
+          <ol>
+            <li data-i="gs-f1"><b>Check your camera</b> - confirm it is a GX9 (MC282) on firmware 1.5.</li>
+            <li data-i="gs-f2"><b>Back up</b> - save the camera's factory settings so you can revert.</li>
+            <li data-i="gs-f3"><b>Unlock and flash</b> - run the one-time unlock, then flash the NOVAX9 firmware (it shows as Ver 1.6).</li>
+            <li data-i="gs-f4"><b>Add the card files</b> - copy the NOVAX9 runtime and film pack to the SD card.</li>
+            <li data-i="gs-f5"><b>Cold boot</b> - take the battery out and back in (a normal power-off is not enough); the film look applies in live view.</li>
+            <li data-i="gs-f6"><b>Open the film menu</b> - hold DISP to browse and apply films; in live view, hold AF/AE LOCK to switch looks quickly.</li>
+          </ol>
+
+          <h2 data-i="gs-new-h">New in 0.3.0</h2>
+          <ul>
+            <li data-i="gs-new1"><b>CUSTOM LUTS</b> - your own <code>.cube</code> (renamed <code>.CUB</code>) and <code>.S5L</code> looks from a <code>CUSTLUTS</code> folder on the card. <a href='install.html#custom-luts'>How to name and copy them</a>.</li>
+            <li data-i="gs-new2"><b>Quick switch</b> - hold AF/AE LOCK in live view, turn the rear dial to change the look and the front dial for its strength.</li>
+            <li data-i="gs-new3"><b>Favorites</b> - hold SET on up to 10 films or LUTs; the quick switch steps through them.</li>
+            <li data-i="gs-new4"><b>Recipes</b> - up to 3 colour recipes on top of a look: colour wheel, HSL, curve and white balance.</li>
+            <li data-i="gs-new5"><b>Strength and SETTINGS</b> - each look keeps its own strength, and the chip and the quick switch can be turned off. All the keys: <a href='install.html#controls'>everyday controls</a>.</li>
+          </ul>
+
+          <h2 data-i="gs-dl-h">Downloads - everything you need</h2>
+          <p data-i="gs-dl-p">NOVAX9 comes in two pieces, across two releases. You do the one-time firmware once; after that, updates are card-only, so you just replace the two card files with the newest ones.</p>
+          <ul>
+            <li data-i="gs-dl1"><b>One-time firmware (flash once), from the <a href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 release</a>:</b> the unlock tool (<code>gx9_setpolicy.py</code>) and the firmware package (<code>GX9__V15.bin</code>; on a GX7 Mark III rename it to <code>GX7M3V15.bin</code>). This is the only reflash-level step.</li>
+            <li data-i="gs-dl2"><b>The card runtime (always take the newest), from the <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>0.3.0 release</a> (the latest):</b> <code>GX9LDR.BIN</code> (the engine) and <code>NOVALUTS.BIN</code> (the film pack), with its <code>SHA256SUMS</code>. These go on the SD card root. 0.3.0 is a card-only update over the one-time firmware. If it ever gives you trouble, go back to <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3, the stable version</a>.</li>
+            <li data-i="gs-dl3"><b>Verify before you flash:</b> each release ships a <code>SHA256SUMS</code> file, so you can check your downloads against it.</li>
+          </ul>
+
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="gs-warn"><b>Experimental, GX9 only.</b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>The flash is the one step you cannot undo.</b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.</p></div>
+
+          <div class="cta" style="margin-top:30px">
+            <a class="button primary" href="install.html"><i data-lucide="arrow-right"></i><span data-i="gs-cta">Go to the install steps</span></a>
+            <a class="button ghost" href="pages/safety.html"><i data-lucide="shield-check"></i><span data-i="gs-safety">How we keep your camera safe</span></a>
+          </div>
+
+          <h2 data-i="gs-help-h" style="margin-top:38px">Want to help?</h2>
+          <p data-i="gs-help">NOVAX9 is open and growing, and there is a lot you can do even without touching firmware: testing on your GX9, translating, suggesting films, reporting bugs, or reverse-engineering alongside us. The <a href="pages/contribute.html">Contribute page</a> has the full list and a developer starter kit.</p>
+          <div class="cta" style="margin-top:14px">
+            <a class="button primary" href="pages/contribute.html"><i data-lucide="heart-handshake"></i><span data-i="gs-help-cta">See how to contribute</span></a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">A community film-firmware project for the LUMIX GX9</p>
+          <a class="promo-btn" href="get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Get Started</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Explore</div>
+            <ul class="footer-links">
+              <li><a href="index.html" data-i="nav-home">Home</a></li>
+              <li><a href="get-started.html" data-i="nav-start">Get Started</a></li>
+              <li><a href="install.html" data-i="nav-install">Install</a></li>
+              <li><a href="pages/guide.html" data-i="nav-guide">Guide</a></li>
+              <li><a href="pages/convert.html" data-i="nav-convert">LUT converter</a></li>
+              <li><a href="documentation.html" data-i="nav-docs">Documentation</a></li>
+              <li><a href="faq.html" data-i="nav-faq">FAQ</a></li>
+              <li><a href="pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
+              <li><a href="changelog.html" data-i="nav-changelog">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Project</div>
+            <ul class="footer-links">
+              <li><a href="pages/limitations.html" data-i="nav-limits">Limitations</a></li>
+              <li><a href="pages/safety.html" data-i="nav-safety">Safety</a></li>
+              <li><a href="pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
+              <li><a href="pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Community</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Open Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence"><img src="assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">Inspired by NOVA by frxncyyy. GPLv3, free and never sold.</span>
+        <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+<script>
+  window.I18N = {
+    en:{
+        "meta-title":"Get Started - NOVAX9, the First Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"Get started with NOVAX9 - the first working custom firmware for the Panasonic LUMIX GX9 (GX7 Mark III, MC282): what you need, how the one-time firmware step and the SD-card runtime work, and the install flow at a glance. GX9 only.",
+        "og-title":"Get Started - NOVAX9, the First Custom Firmware for the GX9", "og-desc":"What you need, how it works, and the install flow at a glance for NOVAX9 on the GX9.",
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
+      star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
+      foot:"A community film-firmware project for the LUMIX GX9",
+      cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+      "gs-kicker":"Get Started",
+      "gs-title":"Get started with NOVAX9",
+      "gs-lead":"What you need, how NOVAX9 installs and runs, and the whole flow at a glance before the detailed steps.",
+      "gs-h1":"What you need",
+      "gs-need":"<b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with an SD card reader; and about <b>15 minutes</b>.",
+      "gs-h2":"How it works",
+      "gs-p2":"NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.",
+      "gs-h-hard":"Why the GX9 is harder than the GX80",
+      "gs-hard":"The GX80 can be modified with a desktop app - plug the camera in over USB, click once, and it is done. On the GX9 that is impossible, for specific technical reasons. Here is what is actually different, and why NOVAX9's install has manual on-camera steps instead of a one-click tool:",
+      "gs-hard1":"<b>No one-click USB installer is possible.</b> On the GX80, a one-time region unlock keeps a hidden USB service mode alive on every normal boot, so a computer app can flash the whole mod over the cable. On the GX9 that service link can only read and write the camera's temporary memory - nothing it changes survives a power-off, and it cannot run code. There is no cable-driven shortcut, so the unlock has to be done by hand, through the camera's own on-card service menu.",
+      "gs-hard2":"<b>A deeper, self-healing lock.</b> The firmware is encrypted and signature-checked, and the setting that lets the camera accept an unsigned add-on is kept in protected memory that restores itself to locked. It has to be changed in exactly the right place, or the camera quietly reverts it on the next boot.",
+      "gs-hard3":"<b>No recovery net.</b> The GX80 has a built-in rescue route; the GX9 has none that can be relied on. A firmware flash that goes wrong can leave a black screen with no USB, so every step is proven in a simulator before it ever touches a real camera.",
+      "gs-hard4":"<b>GPU display, and nothing to build on.</b> The menu and film overlay are composited on the GPU across several CPU cores, so drawing safely over live view is far trickier than on the GX80 - and unlike the GX80, the GX9 had no existing mod to start from, so every piece was reverse-engineered from zero.",
+      "gs-hard5":"That is why NOVAX9 ships one proven, hardened manual path first, and opens up more of the project with each release - the aim is to share it freely, without putting anyone's camera at risk.",
+      "gs-h3":"The flow at a glance",
+      "gs-f1":"<b>Check your camera</b> - confirm it is a GX9 (MC282) on firmware 1.5.",
+      "gs-f2":"<b>Back up</b> - save the camera's factory settings so you can revert.",
+      "gs-f3":"<b>Unlock and flash</b> - run the one-time unlock, then flash the NOVAX9 firmware (it shows as Ver 1.6).",
+      "gs-f4":"<b>Add the card files</b> - copy the NOVAX9 runtime and film pack to the SD card.",
+      "gs-f5":"<b>Cold boot</b> - take the battery out and back in (a normal power-off is not enough); the film look applies in live view.",
+      "gs-f6":"<b>Open the film menu</b> - hold DISP to browse and apply films; in live view, hold AF/AE LOCK to switch looks quickly.",
+      "gs-warn":"<b>Experimental, GX9 only.</b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.",
+      "gs-danger":"<b>The flash is the one step you cannot undo.</b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
+      "gs-cta":"Go to the install steps",
+      "gs-safety":"How we keep your camera safe",
+      "gs-get-h":"What you get",
+      "gs-get":"NOVAX9 brings film-look colour and a film menu right into the camera, live as you shoot. You pick from around 96 film looks (colour, slide, black and white and more) in a menu in the viewfinder, and the look is baked into the saved JPEG, not just the preview. Since 0.3.0 you can also load your own LUTs from the card, switch looks in live view with one button, and use favorites and colour recipes. It all runs from the SD card, so card-out puts the GX9 back to stock.",
+      "gs-new-h":"New in 0.3.0",
+      "gs-new1":"<b>CUSTOM LUTS</b> - your own <code>.cube</code> (renamed <code>.CUB</code>) and <code>.S5L</code> looks from a <code>CUSTLUTS</code> folder on the card. <a href='install.html#custom-luts'>How to name and copy them</a>.",
+      "gs-new2":"<b>Quick switch</b> - hold AF/AE LOCK in live view, turn the rear dial to change the look and the front dial for its strength.",
+      "gs-new3":"<b>Favorites</b> - hold SET on up to 10 films or LUTs; the quick switch steps through them.",
+      "gs-new4":"<b>Recipes</b> - up to 3 colour recipes on top of a look: colour wheel, HSL, curve and white balance.",
+      "gs-new5":"<b>Strength and SETTINGS</b> - each look keeps its own strength, and the chip and the quick switch can be turned off. All the keys: <a href='install.html#controls'>everyday controls</a>.",
+      "gs-dl-h":"Downloads - everything you need",
+      "gs-dl-p":"NOVAX9 comes in two pieces, across two releases. You do the one-time firmware once; after that, updates are card-only, so you just replace the two card files with the newest ones.",
+      "gs-dl1":"<b>One-time firmware (flash once), from the <a href=\"https://github.com/hoangphi01/novax9/releases/tag/v0.1.0\" target=\"_blank\" rel=\"noopener\">v0.1.0 release</a>:</b> the unlock tool (<code>gx9_setpolicy.py</code>) and the firmware package (<code>GX9__V15.bin</code>; on a GX7 Mark III rename it to <code>GX7M3V15.bin</code>). This is the only reflash-level step.",
+      "gs-dl2":"<b>The card runtime (always take the newest), from the <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>0.3.0 release</a> (the latest):</b> <code>GX9LDR.BIN</code> (the engine) and <code>NOVALUTS.BIN</code> (the film pack), with its <code>SHA256SUMS</code>. These go on the SD card root. 0.3.0 is a card-only update over the one-time firmware. If it ever gives you trouble, go back to <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3, the stable version</a>.",
+      "gs-dl3":"<b>Verify before you flash:</b> each release ships a <code>SHA256SUMS</code> file, so you can check your downloads against it.",
+      "gs-help-h":"Want to help?",
+      "gs-help":"NOVAX9 is open and growing, and there is a lot you can do even without touching firmware: testing on your GX9, translating, suggesting films, reporting bugs, or reverse-engineering alongside us. The <a href=\"pages/contribute.html\">Contribute page</a> has the full list and a developer starter kit.",
+      "gs-help-cta":"See how to contribute"
+    },
+    vi:{
+        "meta-title":"Bắt đầu - NOVAX9, custom firmware đầu tiên cho Panasonic LUMIX GX9", "meta-desc":"Bắt đầu với NOVAX9 - custom firmware đầu tiên chạy được trên Panasonic LUMIX GX9 (GX7 Mark III, MC282): cần gì, bước nạp firmware một lần và phần chạy từ thẻ SD hoạt động ra sao, và toàn cảnh quy trình cài đặt. Chỉ dành cho GX9.",
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog", "nav-limits":"Giới hạn", "nav-safety":"An toàn", "nav-contribute":"Đóng góp", "nav-tribute":"Tri ân",
+      star:"Star", sponsor:"Ủng hộ", kofi:"Ko-fi",
+      foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
+      cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+      "gs-kicker":"Bắt đầu",
+      "gs-title":"Bắt đầu với NOVAX9",
+      "gs-lead":"Cần những gì, NOVAX9 cài và chạy ra sao, và toàn cảnh quy trình trước khi đi vào các bước chi tiết.",
+      "gs-h1":"Cần những gì",
+      "gs-need":"<b>Danh sách.</b> Một máy Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) chạy firmware <b>1.5</b>; một thẻ SD <b>FAT32</b>; <b>pin đầy</b>; một máy tính kèm đầu đọc thẻ SD; và khoảng <b>15 phút</b>.",
+      "gs-h2":"Cơ chế hoạt động",
+      "gs-p2":"NOVAX9 cài làm hai phần: một <b>bước firmware một lần</b> dạy máy nạp một add-on từ thẻ, và <b>runtime NOVAX9</b> nằm trên thẻ SD, nạp mỗi lần máy cold-boot. Vì phần lõi nằm trên thẻ, máy luôn đảo ngược được: <b>rút thẻ ra là GX9 trở lại nguyên bản</b>.",
+      "gs-h-hard":"Vì sao GX9 khó hơn GX80",
+      "gs-hard":"Dòng GX80 có thể mod bằng một ứng dụng máy tính - cắm cáp USB, bấm một lần là xong. Trên GX9 điều đó là bất khả thi, vì những lý do kỹ thuật cụ thể. Đây là những khác biệt thật sự, và vì sao cách cài NOVAX9 có các bước thủ công trên máy thay vì một công cụ một-bấm:",
+      "gs-hard1":"<b>Không thể có trình cài một-bấm qua USB.</b> Trên GX80, một lần mở khóa vùng (region unlock) giữ cho một chế độ service USB ẩn luôn sống ở mọi lần khởi động bình thường, nên một app trên máy tính có thể nạp trọn bản mod qua cáp. Trên GX9, kết nối service đó chỉ đọc/ghi được bộ nhớ tạm của máy - thứ gì thay đổi cũng mất khi tắt nguồn, và không chạy được mã. Không có lối tắt qua cáp, nên phải mở khóa bằng tay, qua chính menu service trên thẻ của máy.",
+      "gs-hard2":"<b>Khóa sâu hơn và tự lành.</b> Firmware được mã hóa và kiểm chữ ký, còn thiết lập cho phép máy chấp nhận add-on chưa ký được giữ trong vùng nhớ được bảo vệ, tự khôi phục về trạng thái khóa. Phải sửa đúng chỗ, đúng cách, nếu không máy sẽ lặng lẽ đảo ngược lại ở lần khởi động sau.",
+      "gs-hard3":"<b>Không có lưới an toàn để khôi phục.</b> GX80 có sẵn đường cứu hộ; GX9 thì không có đường nào đáng tin. Một lần nạp firmware sai có thể làm máy đen màn, mất USB, nên mọi bước đều được kiểm chứng trong trình giả lập trước khi chạm vào máy thật.",
+      "gs-hard4":"<b>Hiển thị GPU, và không có gì để dựa vào.</b> Menu và lớp phủ phim được dựng trên GPU qua nhiều nhân CPU, nên vẽ an toàn lên live view khó hơn GX80 nhiều - và khác GX80, GX9 chưa hề có bản mod nào để bắt đầu, nên mọi thứ phải dịch ngược từ con số không.",
+      "gs-hard5":"Vì vậy NOVAX9 đưa ra một đường cài thủ công đã được củng cố và kiểm chứng trước, rồi mở thêm dần qua mỗi bản phát hành - mục tiêu là chia sẻ rộng rãi mà không khiến máy của ai gặp rủi ro.",
+      "gs-h3":"Quy trình nhìn tổng quan",
+      "gs-f1":"<b>Kiểm tra máy</b> - xác nhận là GX9 (MC282) chạy firmware 1.5.",
+      "gs-f2":"<b>Sao lưu</b> - lưu lại thiết lập gốc của máy để có thể hoàn nguyên.",
+      "gs-f3":"<b>Mở khóa và nạp</b> - chạy bước mở khóa một lần, rồi nạp firmware NOVAX9 (hiện là Ver 1.6).",
+      "gs-f4":"<b>Thêm file vào thẻ</b> - chép runtime NOVAX9 và gói phim vào thẻ SD.",
+      "gs-f5":"<b>Cold boot</b> - tháo pin ra lắp lại (tắt nguồn thường không đủ); màu phim áp lên live view.",
+      "gs-f6":"<b>Mở menu phim</b> - giữ DISP để duyệt và áp phim; trong live view, giữ AF/AE LOCK để đổi look nhanh.",
+      "gs-warn":"<b>Thử nghiệm, chỉ dành cho GX9.</b> Chỉnh sửa firmware có rủi ro và bạn tự chịu trách nhiệm. NOVAX9 chỉ dành cho GX9 (MC282) - tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II.",
+      "gs-danger":"<b>Bước nạp firmware là bước duy nhất không thể hoàn tác.</b> Làm khi pin đầy, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Mọi thứ còn lại (file trên thẻ, màu) đều đảo ngược được.",
+      "gs-cta":"Tới các bước cài đặt",
+      "gs-safety":"Cách chúng tôi giữ máy bạn an toàn",
+      "gs-get-h":"Bạn nhận được gì",
+      "gs-get":"NOVAX9 mang màu phim và một menu phim vào thẳng trong máy, hiển thị trực tiếp khi bạn chụp. Bạn chọn trong khoảng 96 kiểu phim (màu, slide, đen trắng và hơn nữa) từ một menu trong khung ngắm, và màu được in thẳng vào ảnh JPEG đã lưu, không chỉ ở ảnh xem trước. Từ 0.3.0 bạn còn nạp được LUT của riêng mình từ thẻ, đổi look ngay trong live view bằng một nút, và dùng look Yêu thích cùng công thức màu. Tất cả chạy từ thẻ SD, nên rút thẻ ra là GX9 trở lại nguyên bản.",
+      "gs-new-h":"Mới ở 0.3.0",
+      "gs-new1":"<b>CUSTOM LUTS</b> - look <code>.cube</code> (đổi đuôi thành <code>.CUB</code>) và <code>.S5L</code> của riêng bạn từ thư mục <code>CUSTLUTS</code> trên thẻ. <a href='install.html#custom-luts'>Cách đặt tên và chép vào thẻ</a>.",
+      "gs-new2":"<b>Đổi nhanh (quick switch)</b> - giữ AF/AE LOCK trong live view, xoay dial sau để đổi look và dial trước để chỉnh cường độ.",
+      "gs-new3":"<b>Yêu thích</b> - giữ SET trên tối đa 10 phim hoặc LUT; quick switch đi vòng qua chúng.",
+      "gs-new4":"<b>Công thức màu</b> - tối đa 3 công thức đặt lên một look: bánh xe màu, HSL, đường cong và cân bằng trắng.",
+      "gs-new5":"<b>Cường độ và SETTINGS</b> - mỗi look giữ cường độ riêng, và có thể tắt chip lẫn quick switch. Toàn bộ phím: <a href='install.html#controls'>điều khiển hằng ngày</a>.",
+      "gs-dl-h":"Tải về - mọi thứ bạn cần",
+      "gs-dl-p":"NOVAX9 gồm hai phần, nằm ở hai bản phát hành. Bước firmware một lần bạn chỉ làm một lần; sau đó, cập nhật chỉ qua thẻ, nên bạn chỉ việc thay hai file trên thẻ bằng bản mới nhất.",
+      "gs-dl1":"<b>Firmware một lần (nạp một lần), từ <a href=\"https://github.com/hoangphi01/novax9/releases/tag/v0.1.0\" target=\"_blank\" rel=\"noopener\">bản v0.1.0</a>:</b> công cụ mở khóa (<code>gx9_setpolicy.py</code>) và gói firmware (<code>GX9__V15.bin</code>; với GX7 Mark III đổi tên thành <code>GX7M3V15.bin</code>). Đây là bước duy nhất ở mức nạp lại firmware.",
+      "gs-dl2":"<b>Runtime trên thẻ (luôn lấy bản mới nhất), từ <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>bản 0.3.0</a> (mới nhất):</b> <code>GX9LDR.BIN</code> (phần lõi) và <code>NOVALUTS.BIN</code> (gói phim), kèm <code>SHA256SUMS</code>. Hai file này đặt ở thư mục gốc thẻ SD. 0.3.0 chỉ cập nhật qua thẻ, trên firmware nạp một lần. Nếu có lỗi, hãy quay về <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3, bản ổn định</a>.",
+      "gs-dl3":"<b>Kiểm tra trước khi nạp:</b> mỗi bản phát hành có kèm file <code>SHA256SUMS</code> để bạn đối chiếu file đã tải.",
+      "gs-help-h":"Muốn góp sức?",
+      "gs-help":"NOVAX9 mở và đang lớn dần, và có rất nhiều việc bạn làm được dù không đụng tới firmware: thử trên GX9 của bạn, dịch thuật, gợi ý phim, báo lỗi, hoặc dịch ngược cùng chúng tôi. <a href=\"pages/contribute.html\">Trang Đóng góp</a> có danh sách đầy đủ và một bộ kit khởi đầu cho lập trình viên.",
+      "gs-help-cta":"Xem cách đóng góp"
+    }
+  };
+</script>
+<script src="assets/js/site.js?v=14"></script>
+</body>
+</html>
