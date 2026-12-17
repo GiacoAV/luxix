@@ -10,13 +10,19 @@
   // The language menu (Fotollection's): opens under its button; a pick is remembered for the first-visit redirect.
   var langMenu = document.getElementById('lang-menu');
   if(langMenu){
-    langMenu.addEventListener('beforetoggle', function(e){
-      if(e.newState !== 'open') return;
+    // Place it under its button, kept inside the window: on a phone the button sits at the LEFT of the open nav and
+    // low on the screen, so align to whichever edge fits and open upwards when there is no room below.
+    function place(w, h){
       var b = document.querySelector('[popovertarget="lang-menu"]'); if(!b) return;
       var r = b.getBoundingClientRect();
-      langMenu.style.top = (r.bottom + 8) + 'px';
-      langMenu.style.right = Math.max(16, innerWidth - r.right) + 'px';
-    });
+      var left = Math.min(Math.max(16, r.right - w), innerWidth - w - 16);
+      if(r.left >= 16 && r.left + w <= innerWidth - 16 && r.right - w < 16) left = r.left;
+      var top = r.bottom + 8;
+      if(top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+      langMenu.style.left = Math.max(8, left) + 'px'; langMenu.style.right = 'auto'; langMenu.style.top = top + 'px';
+    }
+    langMenu.addEventListener('beforetoggle', function(e){ if(e.newState === 'open') place(180, 180); });   // estimate first
+    langMenu.addEventListener('toggle', function(e){ if(e.newState === 'open') place(langMenu.offsetWidth, langMenu.offsetHeight); });
     langMenu.addEventListener('click', function(e){
       var a = e.target.closest('a[data-lang]');
       if(a) try{ localStorage.setItem('novax9-lang', a.getAttribute('data-lang')); }catch(err){}
