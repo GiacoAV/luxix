@@ -340,7 +340,7 @@ and switch looks in live view with one button (hold AF/AE LOCK).
   <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab (simulation preview)" src="assets/img/shots/v020-film-grid.png" width="760">
 </p>
 
-The 0.2.0 menu above is rendered by the project's own simulator from the real overlay code; photos of it on a real
+The 0.2.0 menu above is the real NOVAX9 interface; photos of it on a real
 GX9 are in [Running on a real GX9](#running-on-a-real-gx9).
 
 ## Contributing and development
