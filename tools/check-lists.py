@@ -5,7 +5,7 @@ STYLE_RULE SL-21: lists are styled explicitly (`.prose ol` + `::marker`, or a gr
 putting the container class ON the list (`<ol class="prose">`): `.prose ol` only matches a list INSIDE `.prose`, so
 the list silently falls back to the default look. This check reads assets/css/site.css plus each page's own <style>,
 and for every list asks: does some selector whose last part is `ol`/`ul` (or one of the list's own classes) match it,
-given the classes on its ancestors? Run from the site root: python3 tools/check-lists.py
+given the classes on its ancestors? Run from the repo root (after tools/build-site.py): python3 tools/check-lists.py
 """
 import glob, re, sys
 from html.parser import HTMLParser
@@ -64,11 +64,10 @@ class Lists(HTMLParser):
             self.style += d
 
 
-base = selectors(open("assets/css/site.css", encoding="utf-8").read())
+base = selectors(open("site/assets/css/site.css", encoding="utf-8").read())
 bad = 0
-pages = sorted(glob.glob("*.html") + glob.glob("pages/**/*.html", recursive=True) + ["assets/_footer.html"]
-               + glob.glob("_src/**/*.html", recursive=True)  # sources (templates included)
-               + [f for l in ("vi", "ja", "zh") for f in glob.glob(l + "/**/*.html", recursive=True)])  # built languages
+pages = sorted(glob.glob("site/**/*.html", recursive=True) + ["site/assets/_footer.html"]  # sources
+               + glob.glob("_site/**/*.html", recursive=True))  # the built site, every language (build first)
 for f in pages:
     p = Lists(); p.feed(open(f, encoding="utf-8").read())
     sels = base + selectors(p.style)

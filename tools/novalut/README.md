@@ -6,11 +6,11 @@ vectors that keep the two in step. GX9 only (model MC282, NOVAX9 0.3.0 or later)
 | File | What it is |
 |---|---|
 | `s5l.py` | The reference tool. `bake` a `.cube` into an `.S5L` (17 or 33 points), `cub` check and rename a `.cube` for the camera's `.CUB` path, `info` an `.S5L`, `to9` the 9x9x9 table the camera builds from a file. Writes 8.3 names the camera lists. |
-| `lr.py` | Lightroom / Camera Raw presets (`.xmp`, `.lrtemplate`): the parsers and an **approximate** Lightroom-like colour model. `preset_cube()` samples it into a 33-point `.cube`, which then goes through `s5l.py` like any other. The web converter's [`preset.js`](../../assets/js/preset.js) is its JavaScript port. |
+| `lr.py` | Lightroom / Camera Raw presets (`.xmp`, `.lrtemplate`): the parsers and an **approximate** Lightroom-like colour model. `preset_cube()` samples it into a 33-point `.cube`, which then goes through `s5l.py` like any other. The web converter's [`preset.js`](../../site/assets/js/preset.js) is its JavaScript port. |
 | `s5l_slotmap.py` | A data table from [LumiMod/Luminol](https://github.com/LumiMod) (MIT, notice inside), so `.S5L` files also work on a Luminol S5. |
 | `vectors.json.gz` | 195 golden cases: inline `.cube` files and the sets in [`luts/`](../../luts/), with the SHA-256 and 8.3 name of the expected output - or the fact that the camera refuses the file; plus 30 Lightroom preset cases (title, warnings, the model on the 9x9x9 grid, the outputs) - 43 refusals in all. |
 | `test_vectors.py` | Replays every case through `s5l.py` (and `lr.py` for presets). Byte-identical or FAIL. |
-| `test_convert.mjs` | Replays every case through the site's [`convert.js`](../../assets/js/convert.js) and [`preset.js`](../../assets/js/preset.js). Byte-identical or FAIL; a preset's model must match within 2e-6 (float maths), and when its cube text is identical the converted files must be too. |
+| `test_convert.mjs` | Replays every case through the site's [`convert.js`](../../site/assets/js/convert.js) and [`preset.js`](../../site/assets/js/preset.js). Byte-identical or FAIL; a preset's model must match within 2e-6 (float maths), and when its cube text is identical the converted files must be too. |
 
 ## You also need `cube2gx3.py` from the original NOVA
 

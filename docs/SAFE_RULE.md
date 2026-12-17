@@ -18,11 +18,12 @@ place to look before any risky change.
 
 ## 1. Do not break the live site
 
-The site is served by GitHub Pages from `main`, folder `/`. The published URLs (for example
-`install.html`, linked from the release notes) must keep working.
+The site is built from `site/` by GitHub Actions and served by GitHub Pages. The published URLs (for example
+`install.html`, `/ja/install.html`, linked from the release notes) must keep working.
 
-- **Never move or rename a `.html` page, `assets/`, `robots.txt` or `sitemap.xml`.** Moving any of them changes
-  a public URL and breaks every link already shared. They stay at the repo root.
+- **Never move or rename a page or a published path under `site/`** (a `.html` page, `assets/`, `robots.txt`) or
+  one of the copied folders (`demo/`, `luts/`, `docs/`, `code/`, `contrib/`). Moving any of them changes a public URL
+  and breaks every link already shared. (The 2026-12-18 move of the sources into `site/` kept every URL.)
 - **Keep the GitHub-standard files at the root:** `README.md`, `LICENSE`, `CONTRIBUTING.md`. GitHub shows them
   in its own tabs only from the root.
 - **Developer docs live in `docs/`.** This file, `IMPORTANT_NOTICE.md`, `DEVELOPER.md` and `WEB_STATUS.md` are
@@ -46,7 +47,7 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
 
 - **New pages go in `pages/`,** never at the root - the root is only the already-published pages, which never
   move. Copy `pages/_template.html` (or `pages/blog/_post-template.html`). A new page starts `noindex` and out
-  of the sitemap; when it is finished and linked, flip robots to `index, follow`, add it to `sitemap.xml` and the
+  of the sitemap; when it is finished and linked, flip robots to `index, follow`, add it to `PAGES` in `tools/build-site.py` (the sitemap follows) and the
   footer nav, and list it in `DOCS_GUIDE.md`. See `pages/README.md`.
 - **The dangerous blueprint never goes on the site** - the content **key**, the **install/flash/boot** internals
   (the firmware hook site, the loader mechanism), and the **full loader/payload source** stay in the private repo
@@ -55,8 +56,8 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
 
 ## 2. Writing and docs
 
-- **English** for all docs, commits and code. (User-facing site copy is in English, Vietnamese, Japanese and
-  Simplified Chinese through the site's own build, `docs/LOCALIZATION.md`; these repo docs are English.)
+- **English** for all docs, commits and code. (User-facing site copy is in English, German, Vietnamese, Japanese
+  and Simplified Chinese through the site's own build, `docs/LOCALIZATION.md`; these repo docs are English.)
 - **No emoji.** Use GitHub alerts or the site's Lucide icons instead.
 - **Short dash** ` - `, never an em dash.
 - **Mind the disclosure line (it is nuanced, not "all private").** The **colour / develop / capture-path**

@@ -2,7 +2,7 @@
 """Fail on i18n mistakes the build would hide: duplicate keys, a language drifting from English, a data-i key with no
 string, and a translation that changed something it must keep (a command, a file name, a link, a number).
 
-Sources: each page in _src/ defines window.I18N = { en:{...}, vi:{...}, ja:{...}, zh:{...} }; _src/_foot.js holds
+Sources: each page in site/ defines window.I18N = { en:{...}, vi:{...}, ja:{...}, zh:{...} }; site/_foot.js holds
 the shared footer / menu strings. tools/build-site.py renders one copy per language. This check fails on:
   - a key defined twice in one language block (a JS object silently keeps the last one);
   - a key in English but missing in another language (the changelog may be partial: older entries stay English),
@@ -15,7 +15,7 @@ Run from the site root: python3 tools/check-i18n.py
 import glob, json, re, subprocess, sys
 
 LANGS = ("en", "vi", "ja", "zh", "de")
-PARTIAL = {"_src/changelog.html"}
+PARTIAL = {"site/changelog.html"}
 OPTIONAL = {"og-title", "og-desc"}
 
 
@@ -146,8 +146,8 @@ def missing_invariants(en, tr):
 
 
 bad = 0
-foot_lit = literal(open("_src/_foot.js", encoding="utf-8").read(), "FOOT")
-pages = sorted(glob.glob("_src/*.html") + glob.glob("_src/pages/**/*.html", recursive=True))
+foot_lit = literal(open("site/_foot.js", encoding="utf-8").read(), "FOOT")
+pages = sorted(glob.glob("site/*.html") + glob.glob("site/pages/**/*.html", recursive=True))
 lits = {"__foot": foot_lit}
 texts = {}
 for f in pages:
@@ -160,7 +160,7 @@ foot_keys = {l: set(keys_of(b)) for l, b in lang_blocks(foot_lit).items()}
 for l in LANGS[1:]:
     if l in foot_keys:
         for k in sorted(foot_keys["en"] - foot_keys[l]):
-            print("NO STRING %s key %-14s in _src/_foot.js" % (l, k)); bad += 1
+            print("NO STRING %s key %-14s in site/_foot.js" % (l, k)); bad += 1
 
 for f, (text, lit) in texts.items():
     blocks = lang_blocks(lit)

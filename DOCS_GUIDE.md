@@ -28,9 +28,12 @@ publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photo
 | `docs/OPEN-PROBLEMS.md` | The live list of unsolved problems, grouped by no-RE tests / RE wanted / features / the display, each with status and what would move it. Links the open issues. Keep it in step as problems close. |
 | `docs/WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
 
-## The website (served by GitHub Pages)
-Edit pages ONLY in `_src/` (same paths). `python3 tools/build-site.py` renders English at the root and `vi/`, `ja/`,
-`zh/` beside it (menu, hreflang, sitemap, per-language meta / JSON-LD); every published `.html` below is that output.
+## The website (built by GitHub Actions, served by GitHub Pages)
+Edit pages ONLY in `site/` (the paths below are relative to `site/`). `python3 tools/build-site.py` renders English at
+the site root and `de/`, `vi/`, `ja/`, `zh/` beside it into `_site/` (git-ignored), with the menu, hreflang, the
+sitemap and per-language meta / JSON-LD, and copies `demo/`, `luts/`, `docs/`, `code/`, `contrib/` in. On every push
+to `main`, `.github/workflows/pages.yml` runs the checks and the build and publishes `_site/`; the built pages are
+never committed. Preview: `python3 tools/build-site.py && python3 -m http.server -d _site`.
 Languages, rules and the glossary: `docs/LOCALIZATION.md`.
 
 | File | Page / purpose |
@@ -76,17 +79,18 @@ The six pages above are published and must never move (their URLs are shared). A
 | `assets/fonts/be-vietnam-pro/` | The only font: Be Vietnam Pro, self-hosted woff2 (latin / latin-ext / vietnamese subsets; 400-800 + italic 600 / 800) with its SIL OFL licence (`OFL.txt`, keep it beside the files). The `@font-face` rules are at the top of `site.css`; `--serif` and `--sans` both point to it. Never add a Google Fonts `<link>` back: the site must not depend on a third-party font host. |
 | `assets/css/site.css` | One stylesheet for every page (the design system). The `.wall` / `.wall-chip` block is the Tribute wall only (pages/tribute.html); `ul.who` is the credit list inside a `.card`; `.grid.two` = a two-column card grid (one column under 720 px). Bump `?v=` on the pages that use a changed rule. |
 | `assets/js/site.js` | The language menu (popover; a pick is saved as `novax9-lang`), mobile nav, OS tabs, back-to-top. Pages arrive already in their language; scripts that draw text read `window.I18N[NOVA_LANG]`. |
-| `_src/_foot.js` | `FOOT` - the shared footer / menu strings in every language, merged *under* each page's own `window.I18N` by the build. |
+| `_foot.js` | `FOOT` - the shared footer / menu strings in every language, merged *under* each page's own `window.I18N` by the build. |
 | `assets/_footer.html` | **The one footer, for every page.** Edit it here, never inline. `{{ROOT}}` is the relative path back to the site root; the build writes it into every page (sources included). |
-| `tools/build-site.py` | Run from the site root after any change in `_src/`, `assets/_footer.html` or `_src/_foot.js`: renders every page in every language (a new page: add it to `PAGES`), syncs the footer, writes `sitemap.xml`. `--check` fails on stale output, an HTML or JSON-LD that does not parse, an inline script that does not parse, or a relative link that goes nowhere. |
+| `tools/build-site.py` (repo root) | Renders every page in every language from `site/` into `_site/` (a new page: add it to `PAGES`; a new language: `LANGS`), syncs the footer copy inside each source, writes `sitemap.xml` (changefreq / priority in `SITEMAP_META`). `--check` builds in memory and fails on a stale source footer, an HTML or JSON-LD that does not parse, an inline script that does not parse, or a relative link that goes nowhere. |
 | `tools/novalut/` | The custom-LUT tool behind the web converter: `s5l.py` (bake / cub / info / to9), `lr.py` (Lightroom presets -> an approximate `.cube`), `s5l_slotmap.py` (Luminol MIT data), `vectors.json.gz` (195 golden cases), `test_vectors.py` (Python) and `test_convert.mjs` (the site `convert.js` + `preset.js`) - both must print 195/195. `s5l.py`, `lr.py`, `convert.js` and `preset.js` are mirrors of the private masters: change them only together and re-run both tests. `cube2gx3.py` is NOVA code (frxncyyy): linked from the README, git-ignored here, never committed. |
-| `tools/check-i18n.py` | Run from the site root before a push: fails on a key defined twice in one language (a JS object keeps the LAST one silently, so two sections sharing a key show the wrong text), a key English has and another language lacks (the changelog may be partial) or the reverse, a `data-i` key with no string in the page or in `_src/_foot.js`, and a translation that changed a `<code>`, link, file name, version or number. |
-| `tools/check-lists.py` | Run from the site root before a push: fails if any `<ol>`/`<ul>` is not styled by a CSS rule (browser-default indent and markers). `.prose ol` styles a list INSIDE `.prose`; a class on the list itself does not count unless its rule sets the indent or markers. |
-| `tools/check-icons.py` | Run from the site root before a push: fails if any page uses a `data-lucide` icon that `assets/js/icons.js` does not contain (those render as empty boxes). |
+| `tools/check-i18n.py` | Run from the repo root before a push: fails on a key defined twice in one language (a JS object keeps the LAST one silently, so two sections sharing a key show the wrong text), a key English has and another language lacks (the changelog may be partial) or the reverse, a `data-i` key with no string in the page or in `site/_foot.js`, and a translation that changed a `<code>`, link, file name, version or number. |
+| `tools/check-lists.py` | Run from the repo root before a push: fails if any `<ol>`/`<ul>` is not styled by a CSS rule (browser-default indent and markers). `.prose ol` styles a list INSIDE `.prose`; a class on the list itself does not count unless its rule sets the indent or markers. |
+| `tools/check-icons.py` | Run from the repo root before a push: fails if any page uses a `data-lucide` icon that `assets/js/icons.js` does not contain (those render as empty boxes). |
 | `assets/js/icons.js` | The Lucide icons the site uses, served locally (no CDN; same `lucide.createIcons()` API). Load it in `<head>` before `site.js`. A `data-lucide` name that is not in this file renders as an EMPTY box: **first pick a substitute that is already here** (no `sd-card`? use `hard-drive`; no `wrench`? `hammer`); add a new icon only when nothing here fits. Run `python3 tools/check-icons.py` before every push (it fails on a missing icon). |
 | `assets/img/` | Banner, favicons, and the menu/gallery renders of the real interface. `shots/v020-*.png` are the 0.2.0 renders used in the README (the home page uses `assets/img/v030/` and `demo/`): `v020-hero.png` (hero, FILMS shelf, 1080x720), `v020-film-grid.png` (FILMS shelf, COLOUR tab, 720x480), `v020-home.png` (HOME screen), `v020-bw-shelf.png` (B&W tab), `v020-evf.png` (FILMS shelf in the viewfinder, 1280x720). The older 0.1.x renders (`sim_menu.png`, `shots/film-*.png`) stay for old links. Community photos live in `demo/` with the photographer credited in the caption and linked to their original post (e.g. `demo/gx9-jimizhou-four-films.jpg`, @JimiZhou, consent in issue #2); strip EXIF/GPS first. `v030/stage/` holds the tour: `gx9-<screen>.webp` (the owner's GX9 back photo, cut out with a gold outline, with a real NOVAX9 screen composited on the rear LCD; 1200x698) and `real-front.webp` / `real-back.webp` (the owner's photos, cut out, EXIF stripped). These are webp-only (every current browser; the tour is a progressive extra and the static fallback uses the same files). Any other image on the home page has a `.webp` sibling served through `<picture>` (renders lossless, photos q82); keep the PNG/JPG as the fallback and give every `<img>` its `width`/`height`. |
 | `demo/` | Real-hardware photos of NOVAX9 running on a GX9 (shown on the home page and in the README; EXIF stripped). 0.2.0: `gx9-v020-film-grid.jpg` (FILMS shelf) and `gx9-v020-home.jpg` (HOME screen); `gx9-film-menu.jpg` is the previous 0.1.x menu, kept for the home page before/after toggle; `gx9-liveview-portra800.jpg` is a film in live view. |
-| `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
+| `robots.txt` (in `site/`) / `sitemap.xml` (generated) | SEO: the crawler rules and the page list in every language. |
+| `.github/workflows/pages.yml` | The publish pipeline: check-i18n, build, check-icons, check-lists, the converter's golden vectors, then deploy to GitHub Pages. A failing check stops the deploy; the live site stays on the last good build. |
 | `LICENSE` | GPLv3 (use, study, modify, share; forks stay open). NOVAX9's own code; free and never sold; inspired by NOVA by frxncyyy. |
 
 ## Where things live elsewhere
@@ -104,7 +108,7 @@ published, an install step changes - update **every** surface in the **same** ch
 stale remains. Do not fix surfaces one at a time as people spot them.
 
 **Sweep checklist (tick what applies):**
-1. The page that owns the fact, in `_src/`: the **inline HTML** AND its `data-i` entry in **every** language (`en`, `vi`, `ja`, `zh`), then `tools/build-site.py`.
+1. The page that owns the fact, in `site/`: the **inline HTML** AND its `data-i` entry in **every** language (`en`, `de`, `vi`, `ja`, `zh`), then `tools/build-site.py`.
 2. **changelog.html** - a new entry (every language; older releases may stay English in ja / zh) when it ships in a version.
 3. **faq.html** - the Q + answer (every language); the FAQ structured data follows by itself.
 4. **index.html** - the ribbon / tour steps / "What's new" daily log.
@@ -115,7 +119,7 @@ stale remains. Do not fix surfaces one at a time as people spot them.
    **docs/IMPORTANT_NOTICE.md** (do not delete a reference map - mark it "Fixed in x.y.z (kept as reference)").
 9. A release: the **GitHub Release** (assets + SHA256SUMS + notes) and the download links that point at a tag.
 10. A **new contributor** (a merged PR, a test result, a hardware report, an RE finding, a look): add one entry to
-    `CONTRIB` in **pages/tribute.html** (one line per language: en, vi, ja, zh), in the same change that credits them anywhere else - and the same
+    `CONTRIB` in **pages/tribute.html** (one line per language: en, vi, ja, zh, de), in the same change that credits them anywhere else - and the same
     person in that page's two SEO copies: the JSON-LD `ItemList` in `<head>` (bump `numberOfItems`) and the
     `<noscript>` list. Every page footer links Tribute (`nav-tribute`, EN "Tribute" / VI "Tri ân").
 11. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)

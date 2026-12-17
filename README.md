@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="NOVAX9 - Custom Firmware for LUMIX GX9" src="assets/img/banner.png" width="820">
+  <img alt="NOVAX9 - Custom Firmware for LUMIX GX9" src="site/assets/img/banner.png" width="820">
 </p>
 
 <h3 align="center">The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9: film looks, Real-Time LUTs and a film menu, live in the viewfinder</h3>
@@ -303,54 +303,33 @@ share it freely, without putting anyone's camera at risk.
 
 ## Site structure
 
-This repo is the public landing site (served by GitHub Pages from `main`, folder `/`). Downloads live on the
-GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_GUIDE.md).
+This repo holds the sources of the public site and the open tooling. The site is built by GitHub Actions on every
+push to `main` (`.github/workflows/pages.yml` runs `tools/build-site.py` and its checks, then publishes to GitHub
+Pages); the built pages are never committed. Downloads live on the GitHub **Releases** page; a dictionary of every
+file is in [DOCS_GUIDE.md](DOCS_GUIDE.md).
 
 ```
 .
-+- _src/                 THE SOURCES of every page (edit here, then run tools/build-site.py)
-+- vi/  ja/  zh/         The site in Vietnamese, Japanese and Simplified Chinese (built)
-+- index.html            Home (hero, features, gallery, roadmap, licence, credits)
-+- get-started.html      Get Started (what you need, how it installs and runs, the flow)
-+- install.html          Install (full step-by-step, per-OS commands, controls, recovery)
-+- documentation.html    High-level, public-safe project documentation
-+- faq.html              Frequently asked questions (FAQ structured data)
-+- changelog.html        Every release and what changed
-+- pages/                Subpages (root stays clean; published pages never move)
-|  +- guide.html         Guide (how to use NOVAX9 on the camera, screen by screen)
-|  +- convert.html       LUT converter (.cube, or a Lightroom preset approximately, to a camera-ready .CUB / .S5L, in the browser)
-|  +- gallery.html       Gallery (real GX9 photos)
-|  +- limitations.html   Known limitations and issues
-|  +- safety.html        Safety (how NOVAX9 protects your camera)
-|  +- contribute.html    Contribute (tests and reports that help most)
-|  +- tribute.html       Tribute (credits)
-|  +- blog/              Blog posts (the build story, release write-ups) - public-safe only
-+- README.md  CONTRIBUTING.md  DOCS_GUIDE.md
-+- docs/
-|  +- SAFE_RULE.md         Rules that keep the repo + live site healthy (link safety, DANGEROUS rules)
-|  +- IMPORTANT_NOTICE.md  Safety notice + the first shared field notes (GX9 service mode)
-|  +- DEVELOPER.md         A developer's map: how NOVAX9 is built and where to help
-|  +- WEB_STATUS.md        Maintainer tracker for the site
-|  +- OPEN-PROBLEMS.md     Open problems and ideas where help is welcome
-|  +- GX9-MAPPING.md       GX9 address map (incl. the GXLD card payload header)
-|  +- GX9-DISPLAY.md       GX9 display map
-|  +- CAPTURE-LUT-SPEC.md  The capture-LUT interface + the colour convention (which channel is which)
-|  +- LOCALIZATION.md      The site's languages, translation rules and glossary
-+- tools/                Open tooling: gx9_updinfo.py (UPD inspector), novalut/ (s5l.py, lr.py + golden vectors), build-site.py, site checks
++- site/                 THE SOURCES of the website (edit here)
+|  +- index.html  get-started.html  install.html  documentation.html  faq.html  changelog.html
+|  +- pages/             guide, convert (LUT converter), gallery, safety, limitations, contribute, tribute, templates
+|  +- assets/            css/site.css, js/ (site.js, convert.js, preset.js, icons.js), fonts/, img/, _footer.html
+|  +- _foot.js           Shared footer / menu strings in every language
+|  +- robots.txt
++- docs/                 Developer and site docs (DEVELOPER, SAFE_RULE, LOCALIZATION, GX9 maps, CAPTURE-LUT-SPEC ...)
++- tools/                build-site.py (renders every language into _site/), site checks, gx9_updinfo.py,
+|                        novalut/ (s5l.py, lr.py + golden vectors)
 +- code/                 Public capture-path skeleton + the key-free flash-safety verifier
 +- luts/                 Community .cube look sets (credited)
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
-+- assets/
-|  +- css/site.css       Shared design system (one stylesheet for every page)
-|  +- js/site.js         Language menu, mobile nav, OS tabs, back-to-top
-|  +- fonts/             Be Vietnam Pro, self-hosted (SIL OFL)
-|  +- img/               banner, favicons, sim_menu, shots/, gallery/, v030/ (0.3.0 screens on the home page)
-+- robots.txt  sitemap.xml  LICENSE
++- contrib/              Contributor material
++- .github/workflows/    pages.yml: build, check and publish the site
++- README.md  CONTRIBUTING.md  DOCS_GUIDE.md  LICENSE
 ```
 
-Every page shares the same header, footer, fonts and CSS variables. Each page in `_src/` carries its text in every
-language (`data-i` attributes + one `I18N` dictionary); `tools/build-site.py` renders English at the root and
-`/vi/`, `/ja/`, `/zh/` beside it (see [docs/LOCALIZATION.md](docs/LOCALIZATION.md)).
+Each page in `site/` carries its text in every language (`data-i` attributes + one `I18N` dictionary);
+`tools/build-site.py` renders English at the site root and `/de/`, `/vi/`, `/ja/`, `/zh/` beside it (see
+[docs/LOCALIZATION.md](docs/LOCALIZATION.md)). Preview locally: `python3 tools/build-site.py && python3 -m http.server -d _site`.
 
 ## The look NOVAX9 brings
 
@@ -359,7 +338,7 @@ menu - on both the rear screen and the electronic viewfinder. Since 0.3.0 you ca
 and switch looks in live view with one button (hold AF/AE LOCK).
 
 <p align="center">
-  <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab" src="assets/img/shots/v020-film-grid.png" width="760">
+  <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab" src="site/assets/img/shots/v020-film-grid.png" width="760">
 </p>
 
 The 0.2.0 menu above is the real NOVAX9 interface; photos of it on a real

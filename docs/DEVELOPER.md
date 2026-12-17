@@ -293,12 +293,13 @@ you pick up an issue, say so on the tracker so efforts don't collide, and link a
 
 ## Working on the site
 
-The site is plain static files built by one script: edit a page in `_src/`, run `python3 tools/build-site.py`
-(Python 3 + Node), then open the built `.html` in a browser.
+The site is plain static files built by one script: edit a page in `site/`, run `python3 tools/build-site.py`
+(Python 3 + Node), then preview `_site/` (`python3 -m http.server -d _site`). GitHub Actions builds and publishes it on
+every push.
 
 - Every page shares the header, footer, `assets/css/site.css` and `assets/js/site.js`. Text carries a `data-i` key
-  and comes from the page's `window.I18N = { en:{...}, vi:{...}, ja:{...}, zh:{...} }`; the build renders English at
-  the root and `/vi/`, `/ja/`, `/zh/`. Change the inline HTML and every language's entry together
+  and comes from the page's `window.I18N = { en:{...}, vi:{...}, ja:{...}, zh:{...}, de:{...} }`; the build renders English
+  at the root and `/de/`, `/vi/`, `/ja/`, `/zh/`. Change the inline HTML and every language's entry together
   (`docs/LOCALIZATION.md`).
 - Reuse the existing design-system classes (`.callout`, `.button`, `.card`, `.badge`, `.prose`, `.spec`, ...)
   rather than inventing new ones. Callouts are full-border boxes: `.callout` (info), `.callout.warn` (amber),

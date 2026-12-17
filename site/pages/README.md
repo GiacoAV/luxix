@@ -12,19 +12,19 @@ instead, where it has no published URL yet and nothing breaks.
 
 ## How to add a page
 
-1. Copy `_src/pages/_template.html` to `_src/pages/<your-page>.html` (or a blog post: `_src/pages/blog/_post-template.html`
-   to `_src/pages/blog/<slug>.html`), and add it to `PAGES` in `tools/build-site.py`.
+1. Copy `site/pages/_template.html` to `site/pages/<your-page>.html` (or a blog post: `site/pages/blog/_post-template.html`
+   to `site/pages/blog/<slug>.html`), and add it to `PAGES` (and `SITEMAP_META`) in `tools/build-site.py`.
 2. Fill in the title, description, canonical URL, and the content. Reuse the existing CSS classes - do not invent
    new ones (see `../docs/SAFE_RULE.md`).
 3. Keep **every language** in step: the inline HTML and the matching `data-i` entry in each dictionary (`en`, `vi`,
-   `ja`, `zh`), then run `tools/build-site.py` (rules: `../docs/LOCALIZATION.md`).
+   `ja`, `zh`, `de`), then run `tools/build-site.py` (rules: `../docs/LOCALIZATION.md`).
 4. **Paths:** a page in `pages/` reaches assets and the main pages with `../`; a blog post in `pages/blog/` uses
    `../../`. The templates are already wired this way.
 5. **Nav:** give the header link of the page you are on `class="nav-link active"` (gold). A page that is not in the
    nav marks its parent instead (Tribute marks Contribute). Keep the nav labels the same as the root pages in both
    dictionaries (VI: Bắt đầu / Cài đặt / Hướng dẫn / Đóng góp / Hỏi đáp).
 6. While it is a draft it stays `noindex` and out of `PAGES`. When it is finished and linked, flip robots to
-   `index, follow`, add it to `PAGES` (the build writes it into `../sitemap.xml` in every language), and link it from
+   `index, follow`, add it to `PAGES` (the build writes it into the sitemap in every language), and link it from
    the nav or a parent page.
 
 The served URL is the path: `pages/<name>.html` -> `https://hoangphi01.github.io/novax9/pages/<name>.html`.

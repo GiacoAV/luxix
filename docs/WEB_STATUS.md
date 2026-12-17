@@ -36,7 +36,8 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 ## Hosting
 
-- GitHub Pages, source = branch `main`, folder `/` (legacy build, not Actions).
+- GitHub Pages, source = **GitHub Actions** (`.github/workflows/pages.yml`, since 2026-12-18): every push to `main`
+  runs the checks, builds `site/` into `_site/` (every language) and deploys it. Built pages are never committed.
 - Custom domain: none. HTTPS enforced.
 - `index.html` is the home; the other root pages and the subpages under `pages/` share the header, footer, CSS and
   i18n. Published pages never move (their URLs are shared).
@@ -65,7 +66,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   `--line`, `--brand #c98a52`, `--accent #e3a067`, `--radius 18px`); 3D "lip" buttons; radial glow; Lucide icons.
   Callouts/notes model Fotollection: full-border state boxes (red=danger, amber=warn, green=prep) + grid-aligned
   icons. In `assets/css/site.css`.
-- **i18n**: English at `/`, Vietnamese `/vi/`, Japanese `/ja/`, Simplified Chinese `/zh/`, built from `_src/` by
+- **i18n**: English at `/`, German `/de/`, Vietnamese `/vi/`, Japanese `/ja/`, Simplified Chinese `/zh/`, built from `site/` by
   `tools/build-site.py` (one dictionary per page, every language; hreflang + sitemap alternates; JA / ZH use system
   CJK fonts). The English home sends a first visit to the reader's saved or browser language; the menu choice and the
   install-guide OS tab are remembered in `localStorage`. Rules + glossary: `docs/LOCALIZATION.md`.
@@ -78,9 +79,9 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   with numbered dots and the step list. Screen images after the first load on first scroll (`data-src`).
 - **SEO / social**: per-page title/description/canonical/OG/Twitter/theme-color. `WebSite` JSON-LD on home,
   `SoftwareApplication` JSON-LD on home (0.3.0), `FAQPage` JSON-LD on the FAQ (generated from the visible Q&A, per language).
-  `robots.txt` + `sitemap.xml` (13 pages x 4 languages, with `xhtml:link` alternates); `hreflang` on every page.
+  `robots.txt` + a generated `sitemap.xml` (13 pages x 5 languages, with `xhtml:link` alternates); `hreflang` on every page.
 - **Analytics**: GA4 tag `G-6S9X5DN7GL` on every page.
-- **Structure**: media under `assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
+- **Structure**: media under `site/assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
   and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in
   `assets/js/icons.js`).
 - **"Why the GX9 is harder" explainer** (get-started, mirrored in README): the concrete GX80-vs-GX9 difference

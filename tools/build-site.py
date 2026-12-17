@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the published site from _src/: English at the root, every other language in its own folder.
+"""Build the published site from site/: English at the root, every other language in its own folder.
 
-Single source: each page in _src/ carries its text in an inline window.I18N = { en:{...}, vi:{...}, ja:{...},
+Single source: each page in site/ carries its text in an inline window.I18N = { en:{...}, vi:{...}, ja:{...},
 zh:{...} } next to the markup (one fact in every language, edited in one place). This script renders each page once
 per language, the Fotollection way (one template, one folder per language):
 
@@ -20,7 +20,7 @@ What a render does:
   - JSON-LD: inLanguage + url per language, the WebSite block only on the English home, the FAQPage rebuilt from the
     rendered questions so it always matches the page;
   - the language menu (<!--lang-menu--> marker) linking this page in every language;
-  - the shared footer (assets/_footer.html, {{ROOT}} = the path back to the site root) and its strings (_src/_foot.js);
+  - the shared footer (site/assets/_footer.html, {{ROOT}} = the path back to the site root) and its strings (site/_foot.js);
   - in a language folder, relative links to assets and other non-page files get one more "../"; links between
     pages stay as written, so a reader stays in their language;
   - the page keeps only its own language's dictionary (+ English as the fallback) for the strings scripts draw.
@@ -29,21 +29,34 @@ Then sitemap.xml with xhtml:link alternates.
 A language is built when every built page has its dictionary. The changelog may be partial (older entries stay in
 English, marked lang="en"); every other page must define every key.
 
-Run from the site root:  python3 tools/build-site.py [--check]
---check builds in memory and fails when a published file differs from _src (someone edited the output, or forgot to
-build), when a page parses badly, a JSON-LD block does not parse, or a relative link points nowhere.
+Run from the repo root:  python3 tools/build-site.py [--check]
+Sources live in site/; the result goes to _site/ (git-ignored; GitHub Actions builds and publishes it on every push).
+--check builds in memory and writes nothing: it fails when a page parses badly, a JSON-LD block or an inline script
+does not parse, a relative link points nowhere, or the footer copy inside a source is stale.
+Preview: python3 tools/build-site.py && python3 -m http.server -d _site
 """
 import html as htmlmod
 import json
 import os
 import posixpath
 import re
+import shutil
 import subprocess
 import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "_src")
+SRC = os.path.join(ROOT, "site")                  # the sources: pages, assets/, robots.txt, _foot.js
+OUT = os.path.join(ROOT, "_site")                 # the published site (never committed; GitHub Actions builds it)
+# repo folders the pages link to, copied into the output as they are
+COPY_DIRS = ["demo", "luts", "docs", "code", "contrib"]
+TODAY = __import__("datetime").date.today().isoformat()
+SITEMAP_META = {"index.html": ("weekly", "1.0"), "get-started.html": ("weekly", "0.9"), "install.html": ("weekly", "0.9"),
+                "faq.html": ("weekly", "0.8"), "documentation.html": ("weekly", "0.8"), "changelog.html": ("weekly", "0.6"),
+                "pages/guide.html": ("monthly", "0.8"), "pages/convert.html": ("monthly", "0.7"),
+                "pages/gallery.html": ("monthly", "0.7"), "pages/safety.html": ("monthly", "0.7"),
+                "pages/limitations.html": ("weekly", "0.6"), "pages/contribute.html": ("monthly", "0.7"),
+                "pages/tribute.html": ("monthly", "0.6")}
 SITE_URL = "https://hoangphi01.github.io/novax9/"
 
 LANGS = [  # order = the menu order (English first, then by the language's own name as Fotollection does)
@@ -58,7 +71,7 @@ PAGES = [
     "pages/guide.html", "pages/convert.html", "pages/gallery.html", "pages/safety.html", "pages/limitations.html",
     "pages/contribute.html", "pages/tribute.html",
 ]
-TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in _src, never published
+TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in site/, never published
 # (the old tools/build-footer.py is folded in here: the footer is assets/_footer.html, {{ROOT}} = path to the site root)
 PARTIAL = {"changelog.html"}  # may fall back to English per key
 OPTIONAL = {"og-title", "og-desc"}  # a language may leave these out (falls back to meta-title / meta-desc)
@@ -396,7 +409,7 @@ def check_scripts(outputs, problems):
     was blank because of NOVAX9's inside a '...' string, 2026-12-17)."""
     jobs = {}
     for rel, text in outputs.items():
-        if not rel.endswith(".html") or rel.startswith("_src/"):
+        if not rel.endswith(".html") or rel.startswith("site/"):
             continue
         for n, m in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*ld\+json)([^>]*)>(.*?)</script>", text, re.S)):
             jobs["%s#%d" % (rel, n + 1)] = ["module" in m.group(1), m.group(2)]
@@ -421,16 +434,17 @@ def check_output(rel, text, problems):
         if re.match(r"^[a-z][a-z0-9+.-]*:", u, re.I) or u.startswith(("/", "{")):
             continue
         t = posixpath.normpath(posixpath.join(base, u))
-        if not os.path.exists(os.path.join(ROOT, t)) and t not in OUT_PATHS:
+        if t not in OUT_PATHS and not any(t == d or t.startswith(d + "/") for d in OUT_DIRS) and not os.path.exists(os.path.join(SRC, t)):
             problems.append("%s: link to %s goes nowhere" % (rel, u))
 
 
 OUT_PATHS = set()
+OUT_DIRS = set()
 
 
 def main():
     check = "--check" in sys.argv
-    footer_tpl = open(os.path.join(ROOT, "assets", "_footer.html"), encoding="utf-8").read()
+    footer_tpl = open(os.path.join(SRC, "assets", "_footer.html"), encoding="utf-8").read()
     foot_src = open(os.path.join(SRC, "_foot.js"), encoding="utf-8").read()
     srcs, lits = {}, {"__foot": foot_src[slice(*find_dict(foot_src, "FOOT"))]}
     for page in PAGES:
@@ -445,6 +459,7 @@ def main():
     built = [l for l in LANGS if all(l["code"] in ev[p] for p in PAGES)]
     problems = []
     outputs = {}
+    OUT_DIRS.update(COPY_DIRS)
     for l in built:
         OUT_PATHS.add(l["dir"].rstrip("/") or ".")
         for page in PAGES:
@@ -455,15 +470,15 @@ def main():
             outputs[l["dir"] + page] = render(page, srcs[page], l, ev[page], foot, footer_tpl, built, problems)
     # templates: footer only, in place
     tpl_out = {}
-    for t in TEMPLATES + PAGES:  # keep the footer copy inside each source in step too (one look at _src = the truth)
+    for t in TEMPLATES + PAGES:  # keep the footer copy inside each source in step too (one look at site/ = the truth)
         p = os.path.join(SRC, t)
         s = open(p, encoding="utf-8").read()
-        tpl_out["_src/" + t] = re.sub(r"<!-- footer:start.*?<!-- footer:end -->",
+        tpl_out["site/" + t] = re.sub(r"<!-- footer:start.*?<!-- footer:end -->",
                                       lambda _: footer_tpl.replace("{{ROOT}}", "../" * t.count("/")).rstrip("\n"), s, count=1, flags=re.S)
     outputs.update(tpl_out)
     outputs["sitemap.xml"] = sitemap(built)
     for rel, text in outputs.items():
-        if rel.endswith(".html") and not rel.startswith("_src/"):
+        if rel.endswith(".html") and not rel.startswith("site/"):
             check_output(rel, text, problems)
             for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
                 try:
@@ -471,43 +486,50 @@ def main():
                 except ValueError as e:
                     problems.append("%s: JSON-LD does not parse (%s)" % (rel, e))
     check_scripts(outputs, problems)
-    changed = []
-    for rel, text in outputs.items():
-        path = os.path.join(ROOT, rel)
-        old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
-        if old != text:
-            changed.append(rel)
-            if not check:
-                os.makedirs(os.path.dirname(path), exist_ok=True)
-                with open(path, "w", encoding="utf-8") as f:
-                    f.write(text)
     for p in problems:
         print("PROBLEM", p)
     langs = ", ".join(l["code"] for l in built)
+    # the footer copy inside the sources must be current (a stale one means someone skipped the build)
+    stale = [rel for rel, text in outputs.items() if rel.startswith("site/")
+             and open(os.path.join(ROOT, rel), encoding="utf-8").read() != text]
     if check:
-        print(("STALE (run tools/build-site.py): " + ", ".join(changed)) if changed else "site up to date (%s)" % langs)
-        sys.exit(1 if changed or problems else 0)
-    print("built %d files in %s; changed: %s" % (len(outputs), langs, ", ".join(changed) if changed else "(none)"))
+        print(("STALE footer in: " + ", ".join(stale)) if stale else "site builds clean (%s)" % langs)
+        sys.exit(1 if stale or problems else 0)
+    for rel in stale:
+        with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
+            f.write(outputs[rel])
+    # write the published tree fresh: static files from site/, the repo folders the pages link to, then the pages
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    shutil.copytree(SRC, OUT, ignore=lambda d, names: [n for n in names if n.startswith("_") or n.endswith(".html") or n == "README.md"
+                                                       or (os.path.relpath(d, SRC) == "." and n in ("pages",))])
+    shutil.copytree(os.path.join(SRC, "pages"), os.path.join(OUT, "pages"),
+                    ignore=lambda d, names: [n for n in names if n.endswith((".html", ".md")) or n.startswith("_")], dirs_exist_ok=True)
+    for d in COPY_DIRS:
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(OUT, d), dirs_exist_ok=True)
+    n = 0
+    for rel, text in outputs.items():
+        if rel.startswith("site/"):
+            continue
+        path = os.path.join(OUT, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        n += 1
+    print("built %d pages in %s -> _site/%s" % (n, langs, ("; footer synced in: " + ", ".join(stale)) if stale else ""))
     sys.exit(1 if problems else 0)
 
 
 def sitemap(built):
-    """Every page in every language, each listing all its versions; lastmod / changefreq / priority are kept from the
-    English entry already in sitemap.xml (edit them there)."""
-    meta = {}
-    try:
-        cur = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
-        for m in re.finditer(r"<url>\s*<loc>([^<]*)</loc>(.*?)</url>", cur, re.S):
-            extra = "".join("\n    " + x for x in re.findall(r"<(?:lastmod|changefreq|priority)>[^<]*</(?:lastmod|changefreq|priority)>", m.group(2)))
-            meta[m.group(1)] = extra
-    except OSError:
-        pass
+    """Every page in every language, each listing all its versions (changefreq / priority: SITEMAP_META)."""
+    meta = {p: "\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>" % (TODAY, cf, pr)
+            for p, (cf, pr) in SITEMAP_META.items()}
     rows = []
     for page in PAGES:
         for l in built:
             alts = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (a["tag"], url_of(a, page)) for a in built)
             alts += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url_of(LANGS[0], page)
-            rows.append("  <url>\n    <loc>%s</loc>%s%s\n  </url>" % (url_of(l, page), meta.get(url_of(LANGS[0], page), ""), alts))
+            rows.append("  <url>\n    <loc>%s</loc>%s%s\n  </url>" % (url_of(l, page), meta.get(page, ""), alts))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(rows) + "\n</urlset>\n")
