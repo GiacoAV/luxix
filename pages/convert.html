@@ -37,6 +37,7 @@
 <style>
   /* LUT converter (0.3.0; owner-approved page CSS, 2026-12-17): a drop zone, the file rows, the format pills reuse .ostab-btn */
   .cv-drop{display:grid;place-items:center;gap:10px;text-align:center;padding:44px 20px;border:2px dashed var(--line);border-radius:var(--radius);background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+  .callout[hidden]{display:none}     /* .callout sets display:flex, which beats the hidden attribute */
   .cv-drop:hover,.cv-drop.over{border-color:var(--brand);background:var(--surface-2)}
   .cv-drop svg{width:34px;height:34px;color:var(--brand)}
   .cv-drop b{font-size:18px;color:var(--ink)} .cv-drop span{color:var(--muted);font-size:14px}
