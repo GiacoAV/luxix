@@ -46,7 +46,7 @@ The site is built from `site/` by GitHub Actions and served by GitHub Pages. The
   ```
 
 - **New pages go in `pages/`,** never at the root - the root is only the already-published pages, which never
-  move. Copy `pages/_template.html` (or `pages/blog/_post-template.html`). A new page starts `noindex` and out
+  move. Copy `site/pages/_template.html` (or `site/pages/blog/_post-template.html`). A new page starts `noindex` and out
   of the sitemap; when it is finished and linked, flip robots to `index, follow`, add it to `PAGES` in `tools/build-site.py` (the sitemap follows) and the
   footer nav, and list it in `DOCS_GUIDE.md`. See `pages/README.md`.
 - **The dangerous blueprint never goes on the site** - the content **key**, the **install/flash/boot** internals

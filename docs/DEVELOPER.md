@@ -88,7 +88,7 @@ The current unsolved problems, with where each stands and what would move it, ar
 | Area | What that looks like |
 |---|---|
 | **The website** (this repo) | Copy, design, accessibility, SEO, bug fixes. Static HTML/CSS/JS - no build step. |
-| **Translations** | Add a language to the per-page `window.I18N` dictionaries (currently EN + VI). |
+| **Translations** | Improve a translation or add a language: the per-page `window.I18N` dictionaries in `site/` (EN, DE, VI, JA, ZH today; rules and glossary in [LOCALIZATION.md](LOCALIZATION.md)). |
 | **Docs + guides** | Clarify the install guide, FAQ, or field notes; fix mistakes. |
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
