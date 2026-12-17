@@ -11,7 +11,7 @@
   gtag('config', 'G-6S9X5DN7GL');
 </script>
 <title>Chuyển đổi LUT - NOVAX9</title>
-<meta name="description" content="Chuẩn bị file .cube cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề đầy đủ, .CUB hoặc .S5L. Chạy ngay trong trình duyệt - không tải gì lên." />
+<meta name="description" content="Chuẩn bị file .cube hoặc preset Lightroom cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề đầy đủ, .CUB hoặc .S5L. Chạy ngay trong trình duyệt - không tải gì lên." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/pages/convert.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/convert.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/convert.html" />
@@ -24,7 +24,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="Chuyển đổi LUT - NOVAX9" />
-<meta property="og:description" content="Chuẩn bị file .cube cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề đầy đủ, .CUB hoặc .S5L. Chạy ngay trong trình duyệt - không tải gì lên." />
+<meta property="og:description" content="Chuẩn bị file .cube hoặc preset Lightroom cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề đầy đủ, .CUB hoặc .S5L. Chạy ngay trong trình duyệt - không tải gì lên." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/pages/convert.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
@@ -87,7 +87,7 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="sparkles"></i><span data-i="pg-kicker">Công cụ</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="pg-title">Chuyển đổi LUT</h1>
-        <p class="lead" data-i="pg-lead">Chuẩn bị LUT .cube cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.</p>
+        <p class="lead" data-i="pg-lead">Chuẩn bị LUT .cube, hoặc preset Lightroom, cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.</p>
       </div>
     </section>
 
@@ -97,9 +97,9 @@
 
         <label class="cv-drop" id="cv-drop" for="cv-file">
           <i data-lucide="upload"></i>
-          <b data-i="cv-drop">Thả file .cube vào đây, hoặc bấm để chọn</b>
-          <span data-i="cv-drop2">Chỉ nhận file .cube - .CUB từ 2 đến 33 điểm, tối đa 2 MB; LUT lớn hơn: chọn .S5L</span>
-          <input id="cv-file" type="file" accept=".cube,.CUBE,.cub,.CUB" multiple hidden>
+          <b data-i="cv-drop">Thả file .cube hoặc preset Lightroom vào đây, hoặc bấm để chọn</b>
+          <span data-i="cv-drop2">.cube, .xmp hoặc .lrtemplate - .CUB từ 2 đến 33 điểm, tối đa 2 MB; LUT lớn hơn: chọn .S5L</span>
+          <input id="cv-file" type="file" accept=".cube,.CUBE,.cub,.CUB,.xmp,.XMP,.lrtemplate" multiple hidden>
         </label>
 
         <div class="callout warn" id="cv-skip" hidden><i data-lucide="triangle-alert"></i><p></p></div>
@@ -111,6 +111,7 @@
           <button type="button" class="ostab-btn" data-fmt="s5l33" aria-pressed="false" data-i="cv-s33">.S5L 33 điểm</button>
         </div>
         <p class="small" style="color:var(--muted)" data-i="cv-fmt-note">.CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Preset Lightroom (.xmp, .lrtemplate) được chuyển gần đúng.</b> Adobe không công bố cách các thanh trượt hoạt động, nên NOVAX9 dựng lại từng thiết lập theo đúng mục đích của nó: look ra gần giống, không giống hệt. Clarity, texture, dehaze, grain, vignette, độ nét và camera profile không thể thành LUT; danh sách bên dưới ghi rõ preset dùng những cái nào. File .cube thì được chuyển chính xác.</p>
 
         <div class="cv-list" id="cv-list"></div>
         <div class="callout warn" id="cv-many" hidden><i data-lucide="triangle-alert"></i><p></p></div>
@@ -201,7 +202,7 @@
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "LUT converter - NOVAX9",
-  "meta-desc": "Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded.",
+  "meta-desc": "Prepare your .cube LUTs or Lightroom presets for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded.",
   "og-title": "LUT converter - NOVAX9",
   "og-desc": "Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS - in your browser, nothing is uploaded.",
   "nav-home": "Home",
@@ -221,15 +222,16 @@
   "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
   "pg-kicker": "Tool",
   "pg-title": "LUT converter",
-  "pg-lead": "Get your .cube LUTs ready for CUSTOM LUTS: a name the camera can list, your full title on screen, as .CUB or .S5L.",
+  "pg-lead": "Get your .cube LUTs, or a Lightroom preset, ready for CUSTOM LUTS: a name the camera can list, the full title on screen, as .CUB or .S5L.",
   "cv-private": "<b>Your files never leave your browser.<\/b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
-  "cv-drop": "Drop .cube files here, or click to choose",
-  "cv-drop2": ".cube files only - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
+  "cv-drop": "Drop .cube files or Lightroom presets here, or click to choose",
+  "cv-drop2": ".cube, .xmp or .lrtemplate - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
   "cv-fmt": "Save as",
   "cv-cub": ".CUB (recommended)",
   "cv-s17": ".S5L 17-point",
   "cv-s33": ".S5L 33-point",
   "cv-fmt-note": ".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).",
+  "cv-approx": "<b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.<\/b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube is converted exactly.",
   "cv-dl": "Download",
   "cv-clear": "Clear",
   "cv-h-next": "Then, on the card",
@@ -238,7 +240,7 @@
   "cv-n3": "On the camera: HOME, then CUSTOM LUTS. Your full title is shown on screen.",
   "cv-more": "More in the install guide: <a href=\"../install.html#custom-luts\">Custom LUTs<\/a>.",
   "sk-head": "Skipped:",
-  "sk-type": "not a .cube file",
+  "sk-type": "not a .cube or Lightroom preset file",
   "sk-big": "larger than 16 MB",
   "sk-empty": "empty file",
   "sk-dup": "already in the list",
@@ -252,6 +254,13 @@
   "e-domain": "DOMAIN_MAX must be greater than DOMAIN_MIN on every channel - the camera refuses this file.",
   "e-data": "The colour lines do not match LUT_3D_SIZE (cut short, extra lines or unreadable numbers).",
   "e-other": "This file cannot be converted.",
+  "e-preset": "This preset cannot be read (not a Lightroom .xmp / .lrtemplate with develop settings).",
+  "wp-spatial": "Not applied, a LUT cannot do it:",
+  "wp-abs-wb": "Absolute white balance needs the raw file, not applied (use Temp / Tint as a shift):",
+  "wp-table": "Embedded profile or look table, not applied:",
+  "wp-profile": "Camera profile, not applied (the GX9 picture style is the base):",
+  "wp-unknown": "Settings the converter does not know, ignored:",
+  "wp-bw-hsl": "HSL colour changes are ignored in black and white, as in Lightroom; the B&W mix is used.",
   "cv-name": "Name on screen",
   "cv-saveas": "Saved as",
   "cv-ok": "Ready",
@@ -274,7 +283,7 @@
   "to-top": "Lên đầu trang",
   "foot-lic": "Giấy phép GPLv3",
   "meta-title": "Chuyển đổi LUT - NOVAX9",
-  "meta-desc": "Chuẩn bị file .cube cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề đầy đủ, .CUB hoặc .S5L. Chạy ngay trong trình duyệt - không tải gì lên.",
+  "meta-desc": "Chuẩn bị file .cube hoặc preset Lightroom cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề đầy đủ, .CUB hoặc .S5L. Chạy ngay trong trình duyệt - không tải gì lên.",
   "nav-home": "Trang chủ",
   "nav-start": "Bắt đầu",
   "nav-install": "Cài đặt",
@@ -292,15 +301,16 @@
   "cr5": "Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
   "pg-kicker": "Công cụ",
   "pg-title": "Chuyển đổi LUT",
-  "pg-lead": "Chuẩn bị LUT .cube cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.",
+  "pg-lead": "Chuẩn bị LUT .cube, hoặc preset Lightroom, cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.",
   "cv-private": "<b>File của bạn không rời trình duyệt.<\/b> Công cụ chạy ngay trên trang này, trên máy tính của bạn: không tải lên, không lưu lại gì.",
-  "cv-drop": "Thả file .cube vào đây, hoặc bấm để chọn",
-  "cv-drop2": "Chỉ nhận file .cube - .CUB từ 2 đến 33 điểm, tối đa 2 MB; LUT lớn hơn: chọn .S5L",
+  "cv-drop": "Thả file .cube hoặc preset Lightroom vào đây, hoặc bấm để chọn",
+  "cv-drop2": ".cube, .xmp hoặc .lrtemplate - .CUB từ 2 đến 33 điểm, tối đa 2 MB; LUT lớn hơn: chọn .S5L",
   "cv-fmt": "Lưu dạng",
   "cv-cub": ".CUB (khuyên dùng)",
   "cv-s17": ".S5L 17 điểm",
   "cv-s33": ".S5L 33 điểm",
   "cv-fmt-note": ".CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).",
+  "cv-approx": "<b>Preset Lightroom (.xmp, .lrtemplate) được chuyển gần đúng.<\/b> Adobe không công bố cách các thanh trượt hoạt động, nên NOVAX9 dựng lại từng thiết lập theo đúng mục đích của nó: look ra gần giống, không giống hệt. Clarity, texture, dehaze, grain, vignette, độ nét và camera profile không thể thành LUT; danh sách bên dưới ghi rõ preset dùng những cái nào. File .cube thì được chuyển chính xác.",
   "cv-dl": "Tải về",
   "cv-clear": "Xóa",
   "cv-h-next": "Sau đó, trên thẻ",
@@ -309,7 +319,7 @@
   "cv-n3": "Trên máy: HOME, rồi CUSTOM LUTS. Tên đầy đủ hiện trên màn hình.",
   "cv-more": "Xem thêm trong hướng dẫn cài đặt: <a href=\"../install.html#custom-luts\">Custom LUTs<\/a>.",
   "sk-head": "Bỏ qua:",
-  "sk-type": "không phải file .cube",
+  "sk-type": "không phải file .cube hay preset Lightroom",
   "sk-big": "lớn hơn 16 MB",
   "sk-empty": "file rỗng",
   "sk-dup": "đã có trong danh sách",
@@ -323,6 +333,13 @@
   "e-domain": "DOMAIN_MAX phải lớn hơn DOMAIN_MIN ở mọi kênh - máy sẽ từ chối file này.",
   "e-data": "Số dòng màu không khớp LUT_3D_SIZE (file bị cắt, thừa dòng hoặc số không đọc được).",
   "e-other": "Không chuyển được file này.",
+  "e-preset": "Không đọc được preset này (không phải .xmp / .lrtemplate của Lightroom có thiết lập chỉnh màu).",
+  "wp-spatial": "Không áp dụng, LUT không làm được:",
+  "wp-abs-wb": "Cân bằng trắng tuyệt đối cần file raw, không áp dụng (dùng Temp / Tint dạng dịch chuyển):",
+  "wp-table": "Bảng profile hoặc look nhúng sẵn, không áp dụng:",
+  "wp-profile": "Camera profile, không áp dụng (nền là picture style của GX9):",
+  "wp-unknown": "Thiết lập công cụ chưa biết, bỏ qua:",
+  "wp-bw-hsl": "Chỉnh màu HSL bị bỏ qua ở chế độ đen trắng, như trong Lightroom; dùng phần trộn đen trắng.",
   "cv-name": "Tên trên màn hình",
   "cv-saveas": "Lưu thành",
   "cv-ok": "Sẵn sàng",
@@ -337,6 +354,7 @@
   <script src="../../assets/js/site.js?v=14"></script>
   <script type="module">
     import { convert, crc32 } from "../../assets/js/convert.js?v=2";
+    import { presetCube, isPreset } from "../../assets/js/preset.js?v=1";   // Lightroom presets -> an approximate .cube
     const $ = (s) => document.querySelector(s);
     const T = (k) => { const L = (window.I18N && (window.I18N[window.NOVA_LANG || "en"] || window.I18N.en)) || {}; return L[k] || window.I18N.en[k] || k; };
     let fmt = "cub", items = [];                       // {file, bytes, title, res, err}
@@ -354,7 +372,7 @@
     async function add(files) {                       // check BEFORE reading: the accept= attribute does not cover drag and drop
       skipped = [];
       for (const f of files) {
-        const why = !/\.(cube|cub)$/i.test(f.name) ? "sk-type"
+        const why = !/\.(cube|cub|xmp|lrtemplate)$/i.test(f.name) ? "sk-type"
           : f.size === 0 ? "sk-empty" : f.size > MAX_IN ? "sk-big"
           : items.some((it) => it.file.name === f.name && it.file.size === f.size && it.file.lastModified === f.lastModified) ? "sk-dup"
           : items.length >= MAX_ITEMS ? "sk-max" : null;
@@ -364,7 +382,7 @@
       input.value = ""; run();
     }
     function errText(m) {                              // engine message (English) -> the page language, detail kept small
-      const k = /LUT_3D_SIZE line|no LUT_3D_SIZE|bad LUT_3D_SIZE/.test(m) ? "e-notcube" : /1D/.test(m) ? "e-1d"
+      const k = /^(xmp|lrtemplate|preset|unknown preset)/.test(m) ? "e-preset" : /LUT_3D_SIZE line|no LUT_3D_SIZE|bad LUT_3D_SIZE/.test(m) ? "e-notcube" : /1D/.test(m) ? "e-1d"
         : /use 33 points/.test(m) ? "e-size" : /2 MiB/.test(m) ? "e-big" : /at least 2 points/.test(m) ? "e-tiny"
         : /DOMAIN/.test(m) ? "e-domain" : /entries|fewer than 3 numbers/.test(m) ? "e-data" : "e-other";
       return T(k) + ' <span class="small">(' + esc(m) + ')</span>';
@@ -373,17 +391,29 @@
       const used = new Set();
       const opt = fmt === "cub" ? { format: "cub" } : { format: "s5l", size: fmt === "s5l33" ? 33 : 17 };
       for (const it of items) {
-        try { it.res = convert(it.bytes, it.file.name, { ...opt, title: it.title, used }); it.err = null; if (it.title === null) it.title = it.res.title; }
+        try {
+          let bytes = it.bytes, name = it.file.name;
+          if (isPreset(name)) { it.preset = it.preset || presetCube(it.bytes, name); bytes = it.preset.cube; name = it.preset.title + ".cube"; }
+          it.res = convert(bytes, name, { ...opt, title: it.title, used }); it.err = null; if (it.title === null) it.title = it.res.title;
+        }
         catch (e) { it.res = null; it.err = e.message || String(e); }
       }
       draw();
+    }
+    function presetWarn(p) {                           // what a preset uses that no LUT can do, grouped (never dropped silently)
+      if (!p) return "";
+      return ["spatial", "abs-wb", "table", "profile", "unknown", "bw-hsl"].map((code) => {
+        const keys = p.warnings.filter((w) => w[0] === code).map((w) => w[1]);
+        const t = T("wp-" + code), cjk = /[\u3000-\u9fff\uff00-\uffef]$/.test(t);   // full-width colon: no space, a CJK full stop
+        return keys.length ? t + (code === "bw-hsl" ? "" : (cjk ? "" : " ") + keys.join(", ") + (cjk ? "。" : ".")) : "";
+      }).filter(Boolean).join(" ");
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
     function draw() {
       const list = $("#cv-list"); list.innerHTML = "";
       items.forEach((it, i) => {
         const row = document.createElement("div"); row.className = "cv-row";
-        const warn = it.res ? it.res.warnings.map((w) => T("w-" + w)).join(" ") : "";
+        const warn = it.res ? [...it.res.warnings.map((w) => T("w-" + w)), presetWarn(it.preset)].filter(Boolean).join(" ") : "";
         row.innerHTML = '<div class="src">' + esc(it.file.name) + '</div>' +
           '<label><span class="small" style="color:var(--muted)">' + T("cv-name") + '</span><input type="text" maxlength="60" value="' + esc(it.title || "") + '"' + (it.err ? " disabled" : "") + '></label>' +
           '<div><span class="small" style="color:var(--muted)">' + T("cv-saveas") + '</span><div class="out">' + (it.res ? esc(it.res.name) : "-") + '</div></div>' +

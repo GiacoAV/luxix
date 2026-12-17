@@ -3,7 +3,8 @@
 
 The vectors are what the in-browser converter (convert.js) is checked against: every case is a .cube input (inline,
 or a file under luts/), the options, and either the SHA-256 + 8.3 name of the expected output or the fact that the
-camera refuses the file. This script proves the Python tool still produces exactly those bytes; test_convert.mjs
+camera refuses the file. Lightroom preset cases (kind "preset") go through lr.py (preset -> approximate .cube) and
+then the same conversion; preset.js is checked against them by test_convert.mjs. This script proves the Python tool still produces exactly those bytes; test_convert.mjs
 proves the same for the JavaScript. Needs numpy and cube2gx3.py beside s5l.py (see s5l.py).
 
   python3 test_vectors.py [vectors.json | vectors.json.gz]
@@ -19,6 +20,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import s5l as S                                            # noqa: E402
+import lr                                                  # noqa: E402
 
 
 def load(path):
@@ -52,6 +54,30 @@ def run(c, tmpdir):
     return out, S.name83(S.display_title(S.cube_meta(tmp)['title'], tmp), used) + '.S5L'
 
 
+def run_preset(c, tmpdir):
+    """one preset case through lr.py: refusal, title, warnings, the cube bytes and both conversions -> 0 ok / 1 bad"""
+    data = base64.b64decode(c['b64'])
+    try:
+        cube, title, codes = lr.preset_cube(data, c['file'])
+    except (lr.PresetError, ValueError, TypeError) as e:
+        if 'expect_refuse' in c:
+            return 0
+        print('FAIL (refused, reference accepted)', c['name'], '-', str(e)[:100]); return 1
+    if 'expect_refuse' in c:
+        print('FAIL (accepted, reference refused)', c['name'], '-', c['expect_refuse']); return 1
+    if title != c['expect_title'] or [list(x) for x in codes] != c['expect_warnings'] or \
+            hashlib.sha256(cube).hexdigest() != c['expect_cube_sha']:
+        print('FAIL', c['name'], 'title / warnings / cube'); return 1
+    tmp = os.path.join(tempfile.mkdtemp(dir=tmpdir), title.replace('/', '_') + '.cube')
+    open(tmp, 'wb').write(cube)
+    for fmt, (nm, sha) in c['expect_out'].items():
+        out, name = run(dict(path=None, b64=base64.b64encode(cube).decode(), file=os.path.basename(tmp),
+                             format='cub' if fmt == 'cub' else 's5l', size=17, clip=False), tmpdir)
+        if name != nm or hashlib.sha256(out).hexdigest() != sha:
+            print('FAIL', c['name'], fmt, name, 'vs', nm); return 1
+    return 0
+
+
 def main():
     cands = sys.argv[1:] or [os.path.join(HERE, 'vectors.json.gz'), os.path.join(HERE, 'web', 'vectors.json')]
     path = next(p for p in cands if os.path.exists(p))
@@ -59,6 +85,9 @@ def main():
     bad = refused = 0
     with tempfile.TemporaryDirectory() as tmpdir:
         for c in cases:
+            if c.get('kind') == 'preset':
+                bad += run_preset(c, tmpdir); refused += 'expect_refuse' in c
+                continue
             try:
                 out, name = run(c, tmpdir)
             except (S.S5LError, SystemExit, ValueError) as e:

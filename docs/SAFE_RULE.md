@@ -64,7 +64,7 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
   **install/boot loader MAP** (the policy byte, the `0x0407d06a` loader shim, the card-load flow + `GXLD`/entry
   ABI) - both are owner-approved and are already derivable from the shipped binaries (testers have published
   them). Since 2026-12-15 the **display map** ([GX9-DISPLAY.md](GX9-DISPLAY.md)) is public too, and since 2026-12-17 the
-  **host-side LUT tool** (`tools/novalut/`: `s5l.py` + golden vectors) and the **colour convention**
+  **host-side LUT tool** (`tools/novalut/`: `s5l.py`, the approximate Lightroom preset model `lr.py`, golden vectors) and the **colour convention**
   ([CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) section 4.1). Never copy NOVA code (frxncyyy) into this repo - link it
   (`cube2gx3.py` is git-ignored in `tools/novalut/`). But **never publish**
   the recovered content **key**, the **firmware-signing private key**, or the

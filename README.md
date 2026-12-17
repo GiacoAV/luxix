@@ -318,7 +318,7 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 +- changelog.html        Every release and what changed
 +- pages/                Subpages (root stays clean; published pages never move)
 |  +- guide.html         Guide (how to use NOVAX9 on the camera, screen by screen)
-|  +- convert.html       LUT converter (.cube to a camera-ready .CUB / .S5L, in the browser)
+|  +- convert.html       LUT converter (.cube, or a Lightroom preset approximately, to a camera-ready .CUB / .S5L, in the browser)
 |  +- gallery.html       Gallery (real GX9 photos)
 |  +- limitations.html   Known limitations and issues
 |  +- safety.html        Safety (how NOVAX9 protects your camera)
@@ -336,7 +336,7 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 |  +- GX9-DISPLAY.md       GX9 display map
 |  +- CAPTURE-LUT-SPEC.md  The capture-LUT interface + the colour convention (which channel is which)
 |  +- LOCALIZATION.md      The site's languages, translation rules and glossary
-+- tools/                Open tooling: gx9_updinfo.py (UPD inspector), novalut/ (s5l.py + golden vectors), build-site.py, site checks
++- tools/                Open tooling: gx9_updinfo.py (UPD inspector), novalut/ (s5l.py, lr.py + golden vectors), build-site.py, site checks
 +- code/                 Public capture-path skeleton + the key-free flash-safety verifier
 +- luts/                 Community .cube look sets (credited)
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)

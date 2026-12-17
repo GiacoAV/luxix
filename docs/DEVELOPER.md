@@ -41,9 +41,9 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
 the components of a Panasonic UPD firmware package (offsets, sizes, load destinations, encryption flags, CBC IVs)
 for any `UPD\0` image - it inspects the container only and does **not** decrypt (that needs the content key, which
 is not included). [`tools/novalut/`](../tools/novalut/) (2026-12-17) is the custom-LUT tool behind the web converter:
-`s5l.py` bakes / checks / inspects `.S5L` and `.CUB` files, and 165 golden vectors (`test_vectors.py`,
-`test_convert.mjs`) prove the Python tool and the site's `convert.js` produce byte-identical files and refuse the
-same broken ones. It uses `cube2gx3.py` from [NOVA by frxncyyy](https://github.com/frxncyyy/nova), which is linked,
+`s5l.py` bakes / checks / inspects `.S5L` and `.CUB` files, `lr.py` turns a Lightroom preset into an approximate
+`.cube`, and 195 golden vectors (`test_vectors.py`, `test_convert.mjs`) prove the Python tools and the site's
+`convert.js` / `preset.js` agree and refuse the same broken files. It uses `cube2gx3.py` from [NOVA by frxncyyy](https://github.com/frxncyyy/nova), which is linked,
 not copied (NOVA keeps its own licence). More tooling opens up in stages; see the Changelog.
 
 ## How NOVAX9 loads (install / boot map)
