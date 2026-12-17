@@ -41,8 +41,12 @@ addresses), the [developer guide](DEVELOPER.md), and
 - **Disable in-camera noise reduction ([#8](https://github.com/hoangphi01/novax9/issues/8)).** A requested option;
   needs the NR control located.
 - **Quick presses can be missed while the menu redraws.** Improving, not gone.
-- **Custom `.cube` LUTs from the card.** The on-card LUT format and the host-side tooling are designed; the in-camera
-  reader is the next step.
+- **Custom LUTs from the card - done in 0.3.0.** Up to 16 `.S5L` + 16 `.CUB` files load from `A:\CUSTLUTS` (names of
+  at most 8 letters; see the [install guide](https://hoangphi01.github.io/novax9/install.html#custom-luts)). Kept here
+  as a record.
+- **Save favorites, recipes and settings to the card.** In 0.3.0 they live in memory only: kept over the power
+  switch, cleared when the battery comes out. Writing to the card is the riskiest thing a mod can do, so it gets its
+  own safety programme (a simulator, an independent review, spare-card tests) before it ships. No date yet.
 
 ## The hardest part: the display
 

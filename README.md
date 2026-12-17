@@ -8,20 +8,21 @@
 
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
-  <img alt="Latest release: 0.2.3 (stable)" src="https://img.shields.io/badge/release-0.2.3_stable-3fb950?style=flat-square">
-  <img alt="Released 16 Dec 2026" src="https://img.shields.io/badge/released-16%20Dec%202026-c98a52?style=flat-square">
+  <img alt="Latest release: 0.3.0" src="https://img.shields.io/badge/latest-0.3.0-3fae6e?style=flat-square">
+  <img alt="Stable release: 0.2.3" src="https://img.shields.io/badge/stable-0.2.3-3fb950?style=flat-square">
+  <img alt="Released 17 Dec 2026" src="https://img.shields.io/badge/released-17%20Dec%202026-c98a52?style=flat-square">
   <img alt="Based on NOVA by frxncyyy" src="https://img.shields.io/badge/based%20on-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: GPLv3" src="https://img.shields.io/badge/licence-GPLv3-blue?style=flat-square">
 </p>
 
 ---
 
-> **NOVAX9 0.2.3 (Stable) is out** - the menu opens and closes without the camera's own menu flashing in between, the
-> rear screen stays steady while you move around the menu, every film applies quickly, the battery icon is real, and
-> there is an About page. It is a card-only update for 0.1.x and 0.2.x (replace `GX9LDR.BIN`, then cold boot); a fresh
-> install still flashes the firmware once (see the install guide). **0.2.3 is the stable version** - if a later build
-> gives you trouble, come back to it.
-> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.2.3)** and follow the
+> **NOVAX9 0.3.0 is out** - the major update: your own LUTs from the card (`A:\CUSTLUTS`), a quick switch in live
+> view (hold AF/AE LOCK), up to 10 favorites, colour recipes, a strength for every look and a SETTINGS screen. It is a
+> card-only update for 0.1.x and 0.2.x (replace `GX9LDR.BIN`, then cold boot); a fresh install still flashes the
+> firmware once (see the install guide). **0.2.3 stays the stable version** - if 0.3.0 gives you trouble, come back
+> to it.
+> **[Download 0.3.0 from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.3.0)** and follow the
 > **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
 > released binaries and the one-time unlock tool. NOVAX9 will be fully open-sourced; it opens up in stages for
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
@@ -33,6 +34,14 @@ A short daily log of what's happening (updated as we go). Full history:
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
 [Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
 
+- **2026-12-17 - [0.3.0 released](https://github.com/hoangphi01/novax9/releases/tag/v0.3.0): your own looks, one press away.** CUSTOM LUTS: up to 16 `.S5L` +
+  16 `.CUB` files from a `CUSTLUTS` folder on the card, names of at most 8 letters (rename `.cube` to `.CUB`), each
+  shown by its title, on live view and saved photos. A quick switch in live view: hold AF/AE LOCK, the rear dial
+  changes the look, the front dial its strength. FAVORITES (up to 10), RECIPES (wheel, HSL, curve, WB), a strength
+  for every look (the HOME bar), and SETTINGS (chip and quick switch on/off, reset). Opening the menu from the quick
+  switch shows no camera menu in between. Everything you change lives in memory - 0.3.0 never writes to the card
+  ([how 0.3.0 protects your camera](https://hoangphi01.github.io/novax9/pages/safety.html#v030)). Card-only;
+  **0.2.3 stays the stable version**. See the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
 - **2026-12-16 - [0.2.3 (Stable) released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.3): the menu opens
   instantly, and the screen stays steady.** Holding DISP opens NOVAX9 straight away and closing goes straight back to
   live view - the camera's own menu no longer shows in between. Moving around the menu no longer dims or flickers the
@@ -155,7 +164,7 @@ the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com
 > and an About page. Card out = stock GX9.
 > This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
 
-## Status (updated 2026-12-16)
+## Status (updated 2026-12-17)
 
 What works today and what is next. (Feature-level; the project opens up in stages for safety - the GX9 is far riskier to modify than the GX80.)
 
@@ -184,8 +193,14 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Rear screen dims or flickers while moving in the menu (bright light, Monitor Luminance AUTO) | ![fixed in 0.2.3](https://img.shields.io/badge/fixed-0.2.3-3fae6e?style=flat-square) | The screen stays steady (verified on hardware) |
 | About page | ![new in 0.2.3](https://img.shields.io/badge/new-0.2.3-3fae6e?style=flat-square) | HOME, last tile: version and build date, camera firmware, film pack, credits, support |
 | Garbled screen after using the menu from the control panel | ![fixed in 0.2.2](https://img.shields.io/badge/fixed-0.2.2-3fae6e?style=flat-square) | Opening and closing NOVAX9 from the control panel now leaves the screen clean |
-| User .cube LUTs (Real-Time LUT) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Load your own .cube files from the card |
-| Colour recipes (deep colour editor) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Per-colour hue/saturation + tone curve, tuned live and saved as your own recipe (not a copy of any one camera) |
+| Your own LUTs (CUSTOM LUTS) | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 16 `.S5L` + 16 `.CUB` from `A:\CUSTLUTS`, names of at most 8 letters (rename `.cube` to `.CUB`), 2-33 points, shown by their title; live view and saved photos |
+| Quick switch in live view | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Hold AF/AE LOCK: rear dial / Left-Right change the look, front dial the strength; SET or half-press keeps, Q.MENU puts back. A short press stays the camera's AF/AE LOCK |
+| Favorites | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 10 films and custom LUTs (hold SET); the quick switch steps through them |
+| Strength for every look | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Each look keeps its own strength, 10 % steps; the HOME bar is the strength of the look in use; LUT ON / LUT OFF pill |
+| Settings | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Status chip On/Off, quick switch On/Off (gives AF/AE LOCK back), reset; Language soon |
+| Camera menu showing for a moment when opening the menu from the quick switch | ![fixed in 0.3.0](https://img.shields.io/badge/fixed-0.3.0-3fae6e?style=flat-square) | One way into the menu: DISP or Down from the quick switch opens with nothing in between |
+| Favorites, recipes and settings kept over a battery pull | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | 0.3.0 keeps them in memory only (kept over the power switch); saving to the card comes with its own safety checks |
+| Colour recipes | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 3 recipes on a look: WHEEL (12 hues), HSL (8 colours), CURVE (RGB/R/G/B), WB (warmth/tint); live view and saved photos |
 | Film detail / tone-curve preview | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
@@ -211,8 +226,8 @@ What works today and what is next. (Feature-level; the project opens up in stage
 
 1. **Download** - the one-time firmware `GX9__V15.bin` and the unlock tool `gx9_setpolicy.py` from
    **[0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)**, and the latest card files `GX9LDR.BIN` +
-   `NOVALUTS.BIN` from **[0.2.3, the stable version](https://github.com/hoangphi01/novax9/releases/tag/v0.2.3)** (each release has its
-   own `SHA256SUMS`). Already installed? Just replace `GX9LDR.BIN` - no re-flash.
+   `NOVALUTS.BIN` from **[0.3.0, the latest](https://github.com/hoangphi01/novax9/releases/tag/v0.3.0)**, or **[0.2.3, the stable version](https://github.com/hoangphi01/novax9/releases/tag/v0.2.3)**
+   to roll back (each release has its own `SHA256SUMS`). Already installed? Just replace `GX9LDR.BIN` - no re-flash.
 2. Read the **[install guide](https://hoangphi01.github.io/novax9/install.html)** fully, then:
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
 3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.
@@ -318,7 +333,8 @@ Every page shares the same header, footer, fonts, CSS variables and EN/VI i18n p
 ## The look NOVAX9 brings
 
 Real-time film-emulation looks applied live to the image you frame and shoot, chosen from a full-screen film
-menu - on both the rear screen and the electronic viewfinder.
+menu - on both the rear screen and the electronic viewfinder. Since 0.3.0 you can add your own LUTs from the card
+and switch looks in live view with one button (hold AF/AE LOCK).
 
 <p align="center">
   <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab (simulation preview)" src="assets/img/shots/v020-film-grid.png" width="760">

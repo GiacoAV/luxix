@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/css/site.css?v=15" />
+<link rel="stylesheet" href="../assets/css/site.css?v=16" />
 <script src="../assets/js/icons.js?v=1"></script>
 </head>
 <body>
@@ -73,6 +73,52 @@
     <section class="block" style="padding-top:28px">
       <div class="wrap">
         <div class="prose">
+          <h2 id="v030" data-i="sf-v030-h">How 0.3.0 protects your camera</h2>
+          <p data-i="sf-v030-p">0.3.0 is the biggest NOVAX9 update so far - your own LUTs, the quick switch, favorites and recipes - so it carries the most safety work too. This is what it does to protect your camera.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="hard-drive"></i></div>
+            <h3 data-i="sf-v1t">Card out = a stock GX9</h3>
+            <p data-i="sf-v1p">Take the card out and the camera starts as a plain GX9. Recovery never depends on NOVAX9: every way back works with NOVAX9 gone.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="shield-check"></i></div>
+            <h3 data-i="sf-v2t">Nothing is written</h3>
+            <p data-i="sf-v2p">0.3.0 never writes to the card or to the camera's settings. Favorites, recipes, strengths and settings live in memory: kept over a power-off with the switch, cleared when the battery comes out. Saving to the card waits for its own safety programme: a simulator, an independent review and tests on spare cards.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="file-check-2"></i></div>
+            <h3 data-i="sf-v3t">Every LUT file is checked</h3>
+            <p data-i="sf-v3p">Before a file is used, its format, size, grid and, where the format has one, its checksum are checked. A damaged, cut-short or foreign file is refused with a message and your previous look stays, so a bad file never becomes a garbled picture. The film pack is used only if it is NOVAX9's own. Files are read in the background, one step at a time, never while a freshly inserted card is settling or the card is busy.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="cpu"></i></div>
+            <h3 data-i="sf-v4t">A fixed memory budget</h3>
+            <p data-i="sf-v4p">NOVAX9 has a fixed space in the camera's memory, checked on every build: the build refuses to finish if NOVAX9 would outgrow it, and reports the margin. Every buffer is sized for its largest user and checked. 0.3.0 keeps about 24 KB in reserve.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="monitor-dot"></i></div>
+            <h3 data-i="sf-v5t">Hands off the risky display parts</h3>
+            <p data-i="sf-v5p">The parts of the camera's display system that can crash the camera are never written. A simulator check enforces this on every build.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="monitor-check"></i></div>
+            <h3 data-i="sf-v6t">Nothing reaches a card untested</h3>
+            <p data-i="sf-v6p">Every candidate build passes 77 automated simulator checks: the real code runs in an emulator, and the rear-screen (LCD) and viewfinder (EVF) screens are compared pixel by pixel with the design. Mutation tests break the code on purpose to prove the checks catch it, and every build option is compiled.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="eye"></i></div>
+            <h3 data-i="sf-v7t">Reviewed, then tested on a real GX9</h3>
+            <p data-i="sf-v7p">New features go through independent closed-room safety and design reviews before they ship, and every change is tested on a real GX9 by the maintainer before release. 0.2.3 stays the stable version to fall back to.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top:22px">
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="sf-v030-prep"><b>Before you update to 0.3.0.</b> Keep a copy of the 0.2.3 <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code>, check the new files against <code>SHA256SUMS</code>, keep only NOVAX9's files on the card, then pull the battery and cold boot.</p></div>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="sf-v030-warn"><b>Your changes live in memory.</b> Favorites, recipes, strengths and settings are cleared when the battery comes out or after a card update. That is the price of never writing to the card, for now.</p></div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
           <h2 data-i="sf-h1">Reversible by design</h2>
           <p data-i="sf-p1">Nothing NOVAX9 does is one-way on the card side. The film engine loads from the SD card every boot, so you are always one step from stock.</p>
         </div>
@@ -211,6 +257,24 @@
         "sf-kicker":"Safety",
         "sf-title":"Safety & anti-brick",
         "sf-lead":"Modifying firmware carries real risk, so NOVAX9 is built to be reversible and to change as little as possible - and to let you check that for yourself. Here is everything we do to keep your camera safe. GX9 (MC282) only.",
+        "sf-v030-h":"How 0.3.0 protects your camera",
+        "sf-v030-p":"0.3.0 is the biggest NOVAX9 update so far - your own LUTs, the quick switch, favorites and recipes - so it carries the most safety work too. This is what it does to protect your camera.",
+        "sf-v1t":"Card out = a stock GX9",
+        "sf-v1p":"Take the card out and the camera starts as a plain GX9. Recovery never depends on NOVAX9: every way back works with NOVAX9 gone.",
+        "sf-v2t":"Nothing is written",
+        "sf-v2p":"0.3.0 never writes to the card or to the camera's settings. Favorites, recipes, strengths and settings live in memory: kept over a power-off with the switch, cleared when the battery comes out. Saving to the card waits for its own safety programme: a simulator, an independent review and tests on spare cards.",
+        "sf-v3t":"Every LUT file is checked",
+        "sf-v3p":"Before a file is used, its format, size, grid and, where the format has one, its checksum are checked. A damaged, cut-short or foreign file is refused with a message and your previous look stays, so a bad file never becomes a garbled picture. The film pack is used only if it is NOVAX9's own. Files are read in the background, one step at a time, never while a freshly inserted card is settling or the card is busy.",
+        "sf-v4t":"A fixed memory budget",
+        "sf-v4p":"NOVAX9 has a fixed space in the camera's memory, checked on every build: the build refuses to finish if NOVAX9 would outgrow it, and reports the margin. Every buffer is sized for its largest user and checked. 0.3.0 keeps about 24 KB in reserve.",
+        "sf-v5t":"Hands off the risky display parts",
+        "sf-v5p":"The parts of the camera's display system that can crash the camera are never written. A simulator check enforces this on every build.",
+        "sf-v6t":"Nothing reaches a card untested",
+        "sf-v6p":"Every candidate build passes 77 automated simulator checks: the real code runs in an emulator, and the rear-screen (LCD) and viewfinder (EVF) screens are compared pixel by pixel with the design. Mutation tests break the code on purpose to prove the checks catch it, and every build option is compiled.",
+        "sf-v7t":"Reviewed, then tested on a real GX9",
+        "sf-v7p":"New features go through independent closed-room safety and design reviews before they ship, and every change is tested on a real GX9 by the maintainer before release. 0.2.3 stays the stable version to fall back to.",
+        "sf-v030-prep":"<b>Before you update to 0.3.0.</b> Keep a copy of the 0.2.3 <code>GX9LDR.BIN</code> and <code>NOVALUTS.BIN</code>, check the new files against <code>SHA256SUMS</code>, keep only NOVAX9's files on the card, then pull the battery and cold boot.",
+        "sf-v030-warn":"<b>Your changes live in memory.</b> Favorites, recipes, strengths and settings are cleared when the battery comes out or after a card update. That is the price of never writing to the card, for now.",
         "sf-h1":"Reversible by design",
         "sf-p1":"Nothing NOVAX9 does is one-way on the card side. The film engine loads from the SD card every boot, so you are always one step from stock.",
         "sf-r1t":"Card out = stock",
@@ -246,6 +310,24 @@
         "sf-kicker":"An toàn",
         "sf-title":"An toàn & chống brick",
         "sf-lead":"Chỉnh sửa firmware có rủi ro thật, nên NOVAX9 được làm để đảo ngược được và đổi càng ít càng tốt - và để chính bạn tự kiểm chứng. Đây là mọi thứ chúng tôi làm để giữ máy bạn an toàn. Chỉ dành cho GX9 (MC282).",
+        "sf-v030-h":"0.3.0 bảo vệ máy của bạn thế nào",
+        "sf-v030-p":"0.3.0 là bản cập nhật lớn nhất của NOVAX9 tới nay - LUT riêng, quick switch, Yêu thích và công thức màu - nên cũng mang nhiều công sức an toàn nhất. Đây là những gì nó làm để bảo vệ máy của bạn.",
+        "sf-v1t":"Rút thẻ = GX9 nguyên bản",
+        "sf-v1p":"Rút thẻ ra là máy khởi động như một GX9 bình thường. Việc khôi phục không bao giờ phụ thuộc vào NOVAX9: mọi đường quay về đều dùng được khi không có NOVAX9.",
+        "sf-v2t":"Không ghi gì cả",
+        "sf-v2p":"0.3.0 không bao giờ ghi vào thẻ hay vào cài đặt của máy. Yêu thích, công thức màu, cường độ và cài đặt nằm trong bộ nhớ: còn nguyên khi tắt bằng công tắc, bị xoá khi tháo pin. Việc lưu ra thẻ phải chờ chương trình an toàn riêng: trình giả lập, một lượt review độc lập và thử trên thẻ dự phòng.",
+        "sf-v3t":"Mọi file LUT đều được kiểm",
+        "sf-v3p":"Trước khi dùng một file, định dạng, kích thước, lưới điểm và (nếu định dạng có) checksum của nó đều được kiểm. File hỏng, bị cắt ngắn hoặc không đúng loại bị từ chối kèm thông báo và look trước đó vẫn giữ, nên một file lỗi không bao giờ thành một bức ảnh bị nhiễu. Gói phim chỉ được dùng nếu đúng là gói của NOVAX9. File được đọc ngầm, từng bước một, không bao giờ trong lúc thẻ vừa cắm vào còn đang ổn định hay khi thẻ đang bận.",
+        "sf-v4t":"Ngân sách bộ nhớ cố định",
+        "sf-v4p":"NOVAX9 có một vùng cố định trong bộ nhớ máy, được kiểm ở mỗi bản build: bản build từ chối hoàn tất nếu NOVAX9 vượt quá vùng đó, và báo phần còn dư. Mỗi bộ đệm được định cỡ theo thứ dùng nó nhiều nhất và được kiểm. 0.3.0 chừa lại khoảng 24 KB dự phòng.",
+        "sf-v5t":"Không đụng phần hiển thị nguy hiểm",
+        "sf-v5p":"Những phần của hệ thống hiển thị có thể làm máy treo không bao giờ bị ghi vào. Một bài kiểm trên trình giả lập bắt buộc điều này ở mỗi bản build.",
+        "sf-v6t":"Không có gì lên thẻ mà chưa được kiểm",
+        "sf-v6p":"Mỗi bản build ứng viên phải qua 77 bài kiểm tự động trên trình giả lập: mã thật chạy trong emulator, và màn hình sau (LCD) cùng khung ngắm (EVF) được so từng điểm ảnh với bản thiết kế. Các bài kiểm đột biến cố ý làm hỏng mã để chứng minh bộ kiểm bắt được lỗi, và mọi tuỳ chọn build đều được biên dịch.",
+        "sf-v7t":"Được review, rồi thử trên GX9 thật",
+        "sf-v7p":"Tính năng mới phải qua các lượt review an toàn và thiết kế độc lập, kín, trước khi phát hành, và mọi thay đổi đều được người duy trì thử trên một chiếc GX9 thật trước khi ra mắt. 0.2.3 vẫn là bản ổn định để quay về.",
+        "sf-v030-prep":"<b>Trước khi cập nhật lên 0.3.0.</b> Giữ một bản <code>GX9LDR.BIN</code> và <code>NOVALUTS.BIN</code> của 0.2.3, đối chiếu file mới với <code>SHA256SUMS</code>, chỉ để file của NOVAX9 trên thẻ, rồi tháo pin và cold boot.",
+        "sf-v030-warn":"<b>Thay đổi của bạn nằm trong bộ nhớ.</b> Yêu thích, công thức màu, cường độ và cài đặt bị xoá khi tháo pin hoặc sau một lần cập nhật thẻ. Đó là cái giá của việc không bao giờ ghi vào thẻ, ở thời điểm này.",
         "sf-h1":"Thiết kế để đảo ngược",
         "sf-p1":"Phía thẻ nhớ, không có thao tác nào của NOVAX9 là một chiều. Engine phim nạp từ thẻ SD mỗi lần khởi động, nên bạn luôn cách bản gốc đúng một bước.",
         "sf-r1t":"Rút thẻ = bản gốc",

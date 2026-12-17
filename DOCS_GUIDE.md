@@ -1,7 +1,13 @@
 # DOCS_GUIDE - what is in this repository
 
 A quick dictionary of every file here, so you can find the right one fast. This repo is the public NOVAX9
-landing site plus the release materials (latest: 0.2.3, the stable version). GX9 only (model MC282).
+landing site plus the release materials (latest: 0.3.0, prepared locally and unpublished; stable: 0.2.3). GX9 only
+(model MC282).
+
+**0.3.0 sweep (2026-12-17, published with v0.3.0 the same day):** changelog, install (controls + the CUSTOM LUTS section
+`#custom-luts`), get-started, FAQ (+ JSON-LD), safety ("How 0.3.0 protects your camera", `#v030`), documentation,
+limitations, README, luts/README and OPEN-PROBLEMS are swept for 0.3.0. The `publish with v0.3.0` markers were resolved at
+publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photos). Open items: `docs/WEB_STATUS.md`.
 
 ## Start here (repo root)
 | File | What it is |
@@ -25,8 +31,8 @@ landing site plus the release materials (latest: 0.2.3, the stable version). GX9
 | File | Page / purpose |
 |---|---|
 | `index.html` | Home - hero, what NOVAX9 does, the film-menu gallery, roadmap, licence, credits. |
-| `get-started.html` | Get Started - what you get, what you need, how it installs and runs, why the GX9 is harder, the flow at a glance, a **Downloads** section (one-time firmware from the `v0.1.0` release + the card runtime from the latest release + `SHA256SUMS`), and a **Want to help?** block that leads to Contribute. Keep the Downloads release links in step when releases change. |
-| `install.html` | Install - the full step-by-step install, with per-OS commands and the controls table. |
+| `get-started.html` | Get Started - what you get, what you need, how it installs and runs, why the GX9 is harder, the flow at a glance, a **Downloads** section (one-time firmware from the `v0.1.0` release + the card runtime from the `v0.3.0` release, with `v0.2.3` as the stable rollback, + `SHA256SUMS`), a "New in 0.3.0" list, and a **Want to help?** block that leads to Contribute. Keep the Downloads release links in step when releases change. |
+| `install.html` | Install - the full step-by-step install, with per-OS commands, the controls table (`#controls`, incl. the 0.3.0 quick switch, favorites, recipes, strength, settings) and the CUSTOM LUTS section (`#custom-luts`: folder, 8.3 names, limits, titles; shown in both the fresh and the update tab). |
 | `documentation.html` | Documentation - what the GX9 is, why a community mod, what NOVAX9 is/does, how it loads, the licence. |
 | `faq.html` | FAQ - common questions, in English and Vietnamese, with FAQ structured data. |
 | `changelog.html` | Changelog - every release and what changed, starting with 0.1.0. |
@@ -37,8 +43,9 @@ The six pages above are published and must never move (their URLs are shared). A
 | File | What it is |
 |---|---|
 | `pages/limitations.html` | Limitations & known issues - what is reported, by whom, the status, and which version fixed it. |
-| `pages/safety.html` | Safety & anti-brick - reversible by design, minimal-diff builds, the key-free verifier, recovery that is never gated, offline testing. |
+| `pages/safety.html` | Safety & anti-brick - "How 0.3.0 protects your camera" (`#v030`: no writes, checked LUT files, memory budget, display hands-off, tests and reviews), reversible by design, minimal-diff builds, the key-free verifier, recovery that is never gated, offline testing. The FAQ "Is NOVAX9 safe for my camera?" links here. |
 | `pages/contribute.html` | Contribute - the ways to help and the "get-started package" of public toolkits (code/, DEVELOPER.md incl. the input/dial map, CAPTURE-LUT-SPEC, contrib/, the tracker, NOVA upstream, `tools/` open tooling, and the IMPORTANT_NOTICE field notes). Get Started's "Want to help?" block leads here. Add a card when a new public toolkit/doc ships. |
+| `pages/convert.html` | LUT converter (0.3.0): drop .cube files, set the full title, get 8.3-named .CUB / .S5L files (single download or a store-only zip). Runs in the browser with `assets/js/convert.js` (a byte-exact port of the private s5l.py, 130 golden vectors); nothing is uploaded, no analytics events carry file data. Page-scoped CSS (owner OK 2026-12-17). `noindex` until the 0.3.0 release. |
 | `pages/_template.html` | Copy-me skeleton for a new subpage (nav/footer/i18n wired, `noindex` until done). |
 | `pages/tribute.html` | Tribute / Tri ân - the wall of everyone who helped (drifting name chips + "Who did what" cards). ONE list, `CONTRIB` in the page script, drives both: to credit someone, add one entry there (login, group, short wall line and longer credit, EN + VI). Linked from the Contribute page head ("Wall of thanks", gold primary button). Reduced motion = a static wrap. Head badges: contributors = `CONTRIB.length`; issues (GitHub search API, issues only) and commits (public repo `main`, from the commits API `Link` last page) load live on each visit; the numbers in the HTML are the fallback if the API is rate-limited (60/h per visitor) - refresh them now and then. |
 | `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
@@ -52,11 +59,13 @@ The six pages above are published and must never move (their URLs are shared). A
 | `code/emu/sim_check.py` | Pure-Python offline invariant check (the capture-path freeze). |
 | `code/verify/` | **Key-free flash-safety verifier**: `verify_flash_safety.py` + `stock_partitions.json` - checks a `GX9__V15.bin` only changes the allowed partitions and leaves every locked one byte-identical to Panasonic stock. No content key needed. |
 | `contrib/README.md` | Where the community shares work back: one folder per handle (`contrib/<handle>/`), PR into `main`. |
-| `luts/README.md` | Community film looks as `.cube` LUT sets: one folder per handle (`luts/<handle>/<set>/`), the index table of sets, the contribution rules, and the in-camera status (not loadable on 0.2.1). Add a row to its table for every merged set. First set: @zctorbuildsthing (#13). |
+| `luts/README.md` | Community film looks as `.cube` LUT sets: one folder per handle (`luts/<handle>/<set>/`), the index table of sets, the contribution rules, and the in-camera status (loadable since 0.3.0 through `A:\CUSTLUTS`, renamed to 8.3 `.CUB`). Add a row to its table for every merged set. First set: @zctorbuildsthing (#13). |
 
 ## Shared assets + config
 | File | What it is |
 |---|---|
+| `assets/js/carousel.js` | The home page carousel (from Fotollection, GPL-3.0): prev / next buttons over a scroll-snap track; works without the script. |
+| `assets/img/v030/` | The 0.3.0 home-page pictures: simulator renders of the real code (menu screens: png + webp) and the live-view chip / quick-switch bar composited over the owner's GX9 photos (jpg + webp). Re-rendered from the final build by the private `site_shots.py`. |
 | `assets/css/site.css` | One stylesheet for every page (the design system). The `.wall` / `.wall-chip` block is the Tribute wall only (pages/tribute.html); `ul.who` is the credit list inside a `.card`; `.grid.two` = a two-column card grid (one column under 720 px). Bump `?v=` on the pages that use a changed rule. |
 | `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. Also holds `FOOT` - the shared footer strings, merged *under* each page's own `window.I18N` so every footer renders the same. |
 | `assets/_footer.html` | **The one footer, for every page.** Edit it here, never inline. `{{ROOT}}` is the relative path back to the site root. |
