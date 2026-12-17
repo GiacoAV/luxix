@@ -81,10 +81,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/site.css?v=16" />
+<link rel="stylesheet" href="assets/css/site.css?v=17" />
 <style>
   /* release announcement ribbon (0.3.0) - sticks just BELOW the 66px nav (nav stays on top), dismissible, compact on mobile */
-  .rel-ribbon{position:sticky;top:66px;z-index:20;background:linear-gradient(90deg,#1f3a2a,#24503a);border-bottom:1px solid #2f6b4a}
+  .rel-ribbon{position:relative;z-index:20;background:linear-gradient(90deg,#1f3a2a,#24503a);border-bottom:1px solid #2f6b4a}
   .rel-ribbon .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:40px;padding:6px 46px 6px 20px;position:relative}
   .rel-ribbon .rr-tag{background:#3fae6e;color:#07130c;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
   .rel-ribbon .rr-link{color:#eafff2;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:10px}
@@ -115,10 +115,88 @@
     .rel-ribbon .rr-link{font-size:14px}
     .rel-ribbon.rb-danger .rr-text{display:inline;font-size:13px;line-height:1.3}   /* a safety notice keeps its words on a phone */
   }
+
+  /* ---- 0.3.0 home: the camera tour (owner request 2026-12-17; notes A + B in the private work/site-mockups/home-v2).
+     Desktop >= 900 px with JS and no reduced motion: a pinned stage, one scroll variable --p drives transform/opacity only.
+     Everyone else: .tour-static (flat camera, numbered controls). ---- */
+  body{overflow-x:clip}
+  .tour,.tour-static{display:none}
+  .tour-static{display:block}
+  @media (min-width:900px) and (prefers-reduced-motion:no-preference){ html.js .tour{display:block} html.js .tour-static{display:none} }
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip:focus{position:fixed;left:12px;top:78px;width:auto;height:auto;clip:auto;z-index:99;background:var(--surface);padding:8px 12px;border-radius:8px}
+  .tour{position:relative;height:calc(380vh + 100svh)}
+  .stage{position:sticky;top:66px;height:calc(100svh - 66px);overflow:hidden;perspective:1800px;--p:0;
+    --t:clamp(0, calc(var(--p) / .26), 1);--e:calc(var(--t) * var(--t) * (3 - 2 * var(--t)))}
+  .stage .tour-text{position:absolute;inset:3vh 0 auto;z-index:3;opacity:calc(1 - var(--p) * 12);transform:translateY(calc(var(--p) * -160px))}
+  .stage.past .tour-text{visibility:hidden}
+  .tour-text{text-align:center}
+  .tour-pill{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--ink-2);margin-bottom:14px}
+  .tour-pill b{color:var(--brand)}
+  .tour-text h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;margin:0}
+  .tour-text h1 em{color:var(--brand);white-space:nowrap}
+  .tour-text .lead{max-width:34em;margin:14px auto 0}
+  .tour-text .cta{justify-content:center;margin-top:20px}
+  .tour-risk{margin-top:12px;font-size:13px;color:var(--muted)}
+  .tour-risk a{color:var(--ink-2);text-decoration:underline}
+  .cam-wrap{position:absolute;left:50%;top:74%;width:min(62vw,1000px);aspect-ratio:1200/698;z-index:2;
+    transform:translate(calc(-50% - var(--e) * 13vw), calc(-50% - var(--e) * 42% + (1 - var(--e)) * var(--dy,0px)))}
+  .cam-float{position:absolute;inset:0;animation:camfloat 6s ease-in-out infinite}
+  @keyframes camfloat{50%{transform:translateY(-6px)}}
+  .stage.moving .cam-float{animation:none}
+  .cam{position:absolute;inset:0;transform-style:preserve-3d;
+    transform:scale(calc(.78 + .12 * var(--e))) rotateY(calc(30deg * (1 - var(--e)))) rotateX(calc(12deg * (1 - var(--e)))) rotateZ(calc(-4deg * (1 - var(--e))))}
+  .cam img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .28s ease}
+  .cam img.off{opacity:0}
+  .slab{position:absolute;border-radius:6px}
+  .slab.left{left:6%;top:15%;height:78%;width:7%;transform-origin:left center;transform:rotateY(90deg);background:linear-gradient(90deg,#060505,#15120f 55%,#0a0908)}
+  .cam-shadow{position:absolute;left:10%;right:10%;bottom:calc(-1 * (140px - var(--e) * 116px));height:38px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);transform:scaleX(calc(.8 + .2 * var(--e)));opacity:calc(.55 - .23 * var(--e))}
+  .callouts{position:absolute;inset:0;opacity:calc((var(--e) - .96) * 25);pointer-events:none;transform:scale(calc(.78 + .12 * var(--e)))}
+  .ring{position:absolute;width:5.2%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;border:2px solid var(--brand);
+    box-shadow:0 0 18px color-mix(in srgb,var(--brand) 65%,transparent);opacity:0;transition:opacity .24s}
+  .ring.on{opacity:1;animation:ringpulse .6s ease-out 1}
+  @keyframes ringpulse{50%{scale:1.15}}
+  .ring.big{width:8%}
+  .tour-panel{position:absolute;right:max(4vw,24px);top:50%;translate:0 -50%;width:min(28vw,360px);z-index:3;opacity:calc((var(--e) - .9) * 10)}
+  .tour-panel h2{font-size:clamp(26px,2.6vw,36px);margin:0 0 18px;text-wrap:balance}
+  .tstep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tstep.on{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;animation:stepin .32s cubic-bezier(.2,.7,.2,1)}
+  @keyframes stepin{from{opacity:0;translate:0 8px}}
+  .tstep .lbl{font-weight:600;font-size:17px;color:var(--ink)}
+  .tstep .lbl b{color:var(--brand)}
+  .tstep p{font-size:15px;line-height:1.45;color:var(--ink-2);margin:.4em 0 0;max-width:22em}
+  .tstep ul,.ctl-more{margin:.6em 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .tstep ul li,.ctl-more li{display:grid;grid-template-columns:14px 1fr;align-items:baseline}
+  .tstep ul li::before,.ctl-more li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);translate:0 -2px}
+  .tstep a:not(.button){color:var(--brand)}
+  .tstep .cta{margin-top:18px}
+  .tdots{position:absolute;right:16px;top:50%;translate:0 -50%;display:grid;gap:10px;z-index:4;opacity:calc((var(--e) - .9) * 10)}
+  .tdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink-2) 35%,transparent);cursor:pointer}
+  .tdots button.on{background:var(--brand)}
+  .tdots button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+  .tour-cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:var(--muted);z-index:3;opacity:calc((var(--e) - .9) * 10)}
+  .tour-cap span{display:none}
+  .tour-cap span.on{display:inline}
+  .tour-static .tour-text{padding:36px 0 8px}
+  .cam-flat{max-width:1000px;margin:18px auto 0}
+  .cam-flat figcaption{text-align:center;color:var(--muted);margin-top:8px}
+  .cam-box{position:relative}
+  .cam-box img{display:block;width:100%;height:auto}
+  .num{position:absolute;translate:-50% -50%;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#1c1712;font:700 12px/22px var(--font,inherit);text-align:center}
+  ol.controls{max-width:640px;margin:22px auto 0;padding:0;list-style:none;counter-reset:c}
+  ol.controls li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:baseline;margin-top:12px;counter-increment:c;font-size:15.5px;color:var(--ink-2)}
+  ol.controls li::before{content:counter(c);width:22px;height:22px;border-radius:50%;background:var(--brand);color:#1c1712;font:700 12px/22px var(--font,inherit);text-align:center}
+  ol.controls b{color:var(--ink);font-weight:700}
+  .ctl-more,.ctl-guide{max-width:640px;margin:16px auto 0;padding-left:34px}
+  .ctl-guide a{color:var(--brand)}
+  .yc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:34px;align-items:end}
+  .shot.yc img{border:0;box-shadow:none;background:none;border-radius:0}
 </style>
 <script src="assets/js/icons.js?v=1"></script>
 </head>
 <body>
+  <script>document.documentElement.classList.add('js')</script>
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
@@ -151,34 +229,68 @@
       </span>
     </div>
     <script>(function(){var r=document.getElementById('mix-ribbon');if(!r)return;try{if(localStorage.getItem('rbmix1')==='1')r.classList.add('rb-hidden');}catch(e){}var x=r.querySelector('.rr-x');if(x)x.addEventListener('click',function(){r.classList.add('rb-hidden');try{localStorage.setItem('rbmix1','1');}catch(e){}});})();</script>
-    <div class="rel-ribbon">
-      <span class="wrap">
-        <strong class="rr-tag" data-i="rr-tag">0.3.0 LATEST</strong>
-        <a class="rr-link" href="changelog.html#v030"><span class="rr-text" data-i="rr-text">Your own LUTs, a quick switch in live view, recipes and strength everywhere</span> <span class="rr-cta" data-i="rr-cta">See what's new &rarr;</span></a>
-        <button class="rr-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
-      </span>
-    </div>
-    <script>(function(){var r=document.querySelector('.rel-ribbon:not(.rb-danger)');if(!r)return;try{if(localStorage.getItem('rb030')==='1')r.classList.add('rb-hidden');}catch(e){}var x=r.querySelector('.rr-x');if(x)x.addEventListener('click',function(){r.classList.add('rb-hidden');try{localStorage.setItem('rb030','1');}catch(e){}});})();</script>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="badges">
-            <span class="badge"><i data-lucide="film"></i><span data-i="badge">Community firmware mod</span></span>
-            <span class="badge brand"><i data-lucide="camera"></i>LUMIX DC-GX9</span>
-            <span class="badge brand"><i data-lucide="award"></i><span data-i="first">FIRST working firmware for the GX9</span></span>
-          </p>
+    <section class="tour" id="tour" aria-labelledby="tour-h2">
+      <a class="skip" href="#gx9" data-i="st-skip">Skip the camera tour</a>
+      <div class="stage" id="stage">
+        <div class="tour-text">
+          <a class="tour-pill" href="changelog.html#v030"><span data-i="st-pill"><b>New</b> 0.3.0 - your own LUTs, a quick switch, recipes</span></a>
           <h1><span data-i="h1a">Film looks,</span> <em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
-          <p class="hook" data-i="hook">The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9 - now with your own LUTs.</p>
-          <p class="lead" data-i="lead">Film looks, your own LUTs and recipes, live in the viewfinder. Switch looks without leaving live view. No computer, no cable.</p>
-          <div class="cta">
-            <a class="button primary" href="install.html"><i data-lucide="book-open"></i><span data-i="cta">Install guide</span></a>
-            <a class="button ghost" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a>
-          </div>
-          <p class="works"><i data-lucide="unlock"></i><span data-i="works">Free &amp; open source · GX9 only</span></p>
-          <span class="date"><i data-lucide="sparkles"></i><span data-i="date030">0.3.0 · 17 Dec 2026 · the biggest update yet</span></span>
-          <span class="date"><i data-lucide="calendar-check"></i><span data-i="date">Launched v0.1.0 · 10 Dec 2026</span></span>
+          <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
+          <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><a class="button ghost" href="changelog.html#v030"><span data-i="st-new">What's new in 0.3.0</span></a></div>
+          <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
         </div>
-        <figure class="shot hero-shot"><picture><source type="image/webp" srcset="assets/img/v030/hero.webp"><img src="assets/img/v030/hero.jpg" alt="The NOVAX9 quick switch on a GX9 rear screen: the PORTRA 400 name bar with its strength fill and FAV 2/10 at 80 %, over a night photo of a Christmas market stall" width="1440" height="960" fetchpriority="high"></picture><figcaption><span data-i="cap">The quick switch over live view</span></figcaption></figure>
+        <div class="cam-wrap"><div class="cam-float">
+          <div class="cam" id="cam">
+            <div class="slab left"></div>
+            <img src="assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="A LUMIX GX9 from the back with NOVAX9 on its rear screen">
+            <img class="off" data-src="assets/img/v030/stage/gx9-home.webp" data-s="home" width="1200" height="698" alt="">
+            <img class="off" data-src="assets/img/v030/stage/gx9-custluts.webp" data-s="custluts" width="1200" height="698" alt="">
+            <img class="off" data-src="assets/img/v030/stage/gx9-homebar.webp" data-s="homebar" width="1200" height="698" alt="">
+            <img class="off" data-src="assets/img/v030/stage/gx9-qs.webp" data-s="qs" width="1200" height="698" alt="">
+            <img class="off" data-src="assets/img/v030/stage/gx9-chip.webp" data-s="chip" width="1200" height="698" alt="">
+          </div>
+          <div class="cam-shadow"></div>
+          <div class="callouts" aria-hidden="true"><span class="ring" data-k="disp" style="left:84.4%;top:88.9%"></span><span class="ring" data-k="aeaf" style="left:73.7%;top:28.6%"></span><span class="ring big" data-k="rear" style="left:87.7%;top:31.5%"></span><span class="ring big" data-k="pad" style="left:80.0%;top:73.9%"></span><span class="ring" data-k="front" style="left:75.0%;top:4.5%"></span><span class="ring" data-k="play" style="left:85.3%;top:58.7%"></span><span class="ring" data-k="qmenu" style="left:75.1%;top:88.6%"></span></div>
+        </div></div>
+        <div class="tour-panel">
+          <div class="kicker"><i data-lucide="camera"></i><span data-i="st-kick">How it works</span></div>
+          <h2 id="tour-h2" data-i="st-h2">A few buttons. That's all.</h2>
+          <div class="tstep" id="ts1" data-n="1" data-s="home" data-rings="disp"><div class="lbl" id="tl1" data-i="s1l"><b>Hold DISP</b> - open NOVAX9</div><p data-i="ts1p">HOME: your active look, its strength, and six tiles.</p></div>
+          <div class="tstep" id="ts2" data-n="2" data-s="custluts" data-rings="rear pad"><div class="lbl" id="tl2" data-i="s2l"><b>Rear dial</b> - change tab<br><b>Arrows + SET</b> - pick</div><p data-i="ts2p">96 film looks and up to 32 of your own LUTs, each by its name.</p></div>
+          <div class="tstep" id="ts3" data-n="3" data-s="homebar" data-rings="pad front rear"><div class="lbl" id="tl3" data-i="s3l"><b>UP, then a dial</b> - strength</div><p data-i="ts3p">On HOME the top bar is the strength of the look in use. Every look keeps its own, 10 % a step.</p></div>
+          <div class="tstep" id="ts4" data-n="4" data-s="qs" data-rings="aeaf"><div class="lbl" id="tl4" data-i="s4l"><b>Hold AF/AE LOCK</b> - quick switch</div><p data-i="ts4p">Change the look and its strength without leaving live view: the front dial sets the strength.</p></div>
+          <div class="tstep" id="ts5" data-n="5" data-s="chip" data-rings="disp aeaf rear pad front play qmenu"><div class="lbl" id="tl5" data-i="s5l">Everything else</div>
+            <ul><li><span data-i="s5a"><b>Q.MENU</b> - back, hold to close</span></li><li><span data-i="s5b"><b>PLAY</b> - a look's options</span></li><li><span data-i="s5c"><b>Half-press</b> - close and shoot</span></li></ul>
+            <p data-i="s5d"><a href='pages/guide.html'>The full guide</a></p><div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a></div></div>
+        </div>
+        <div class="tdots"><button type="button" data-n="1" aria-labelledby="tl1"></button><button type="button" data-n="2" aria-labelledby="tl2"></button><button type="button" data-n="3" aria-labelledby="tl3"></button><button type="button" data-n="4" aria-labelledby="tl4"></button><button type="button" data-n="5" aria-labelledby="tl5"></button></div>
+        <p class="tour-cap"><span data-c="creative" class="on" data-i="cap-creative">FILMS - the CREATIVE tab</span><span data-c="home" data-i="cap-home">HOME</span><span data-c="custluts" data-i="cap-custluts">CUSTOM LUTS</span><span data-c="homebar" data-i="cap-homebar">HOME - the strength bar</span><span data-c="qs" data-i="cap-qs">Quick switch, over live view</span><span data-c="chip" data-i="cap-chip">Live view - the name chip of the look in use</span></p>
+      </div>
+    </section>
+    <section class="tour-static wrap">
+      <div class="tour-text">
+        <a class="tour-pill" href="changelog.html#v030"><span data-i="st-pill"><b>New</b> 0.3.0 - your own LUTs, a quick switch, recipes</span></a>
+        <h1><span data-i="h1a">Film looks,</span> <em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
+        <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
+        <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><a class="button ghost" href="changelog.html#v030"><span data-i="st-new">What's new in 0.3.0</span></a></div>
+        <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
+      </div>
+      <figure class="cam-flat"><div class="cam-box"><img src="assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the NOVAX9 film menu on its screen"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
+        <figcaption class="small" data-i="cap-creative">FILMS - the CREATIVE tab</figcaption></figure>
+      <ol class="controls"><li><span data-i="s1l"><b>Hold DISP</b> - open NOVAX9</span></li><li><span data-i="s2l"><b>Rear dial</b> - change tab<br><b>Arrows + SET</b> - pick</span></li><li><span data-i="s3l"><b>UP, then a dial</b> - strength</span></li><li><span data-i="s4l"><b>Hold AF/AE LOCK</b> - quick switch</span></li></ol>
+      <ul class="ctl-more"><li><span data-i="s5a"><b>Q.MENU</b> - back, hold to close</span></li><li><span data-i="s5b"><b>PLAY</b> - a look's options</span></li><li><span data-i="s5c"><b>Half-press</b> - close and shoot</span></li></ul>
+      <p class="ctl-guide" data-i="s5d"><a href='pages/guide.html'>The full guide</a></p>
+    </section>
+
+    <section class="section" id="gx9">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="camera"></i><span data-i="yc-kick">Is this your camera?</span></div>
+        <h2 data-i="yc-h2">The LUMIX GX9. Real photos, real screen.</h2>
+        <p class="lead narrow" data-i="yc-lead">NOVAX9 runs on the Panasonic LUMIX GX9 only - sold in Japan as the GX7 Mark III (model MC282). Not on the GX80, GX85 or GX7 Mark II.</p>
+        <div class="yc-grid">
+          <figure class="shot yc"><img src="assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="A silver LUMIX GX9 from the front with a small manual lens"><figcaption data-i="yc-f">Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.</figcaption></figure>
+          <figure class="shot yc"><img src="assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen"><figcaption data-i="yc-b">Back - NOVAX9 on the rear screen, photographed on the maintainer's GX9.</figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -366,6 +478,37 @@
 <script>
   window.I18N = {
     en:{
+      "st-skip":"Skip the camera tour",
+      "st-pill":"<b>New</b> 0.3.0 - your own LUTs, a quick switch, recipes",
+      "st-lead":"A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.",
+      "st-new":"What's new in 0.3.0",
+      "st-risk":"GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.",
+      "st-kick":"How it works",
+      "st-h2":"A few buttons. That's all.",
+      "s1l":"<b>Hold DISP</b> - open NOVAX9",
+      "ts1p":"HOME: your active look, its strength, and six tiles.",
+      "s2l":"<b>Rear dial</b> - change tab<br><b>Arrows + SET</b> - pick",
+      "ts2p":"96 film looks and up to 32 of your own LUTs, each by its name.",
+      "s3l":"<b>UP, then a dial</b> - strength",
+      "ts3p":"On HOME the top bar is the strength of the look in use. Every look keeps its own, 10 % a step.",
+      "s4l":"<b>Hold AF/AE LOCK</b> - quick switch",
+      "ts4p":"Change the look and its strength without leaving live view: the front dial sets the strength.",
+      "s5l":"Everything else",
+      "s5a":"<b>Q.MENU</b> - back, hold to close",
+      "s5b":"<b>PLAY</b> - a look's options",
+      "s5c":"<b>Half-press</b> - close and shoot",
+      "s5d":"<a href='pages/guide.html'>The full guide</a>",
+      "cap-creative":"FILMS - the CREATIVE tab",
+      "cap-home":"HOME",
+      "cap-custluts":"CUSTOM LUTS",
+      "cap-homebar":"HOME - the strength bar",
+      "cap-qs":"Quick switch, over live view",
+      "cap-chip":"Live view - the name chip of the look in use",
+      "yc-kick":"Is this your camera?",
+      "yc-h2":"The LUMIX GX9. Real photos, real screen.",
+      "yc-lead":"NOVAX9 runs on the Panasonic LUMIX GX9 only - sold in Japan as the GX7 Mark III (model MC282). Not on the GX80, GX85 or GX7 Mark II.",
+      "yc-f":"Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.",
+      "yc-b":"Back - NOVAX9 on the rear screen, photographed on the maintainer's GX9.",
       "nav-home":"Home",
       "nav-start":"Get Started",
       "nav-install":"Install",
@@ -379,18 +522,12 @@
       "star":"Star",
       "sponsor":"Sponsor",
       "kofi":"Ko-fi",
-      "badge":"Community firmware mod",
-      "first":"FIRST working firmware for the GX9",
-      "date":"Launched v0.1.0 · 10 Dec 2026",
       "mx-tag":"SAFETY",
       "mx-text":"One project per card: several GX9 mods use the same GX9LDR.BIN name. Keep one package's files and check SHA256SUMS",
       "mx-cta":"Why →",
-      "rr-cta":"See what's new →",
       "h1a":"Film looks,",
       "h1b":"live",
       "h1c":".",
-      "cta":"Install guide",
-      "works":"Free & open source · GX9 only",
       "note":"<b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental; modifying camera firmware carries risk and is entirely at your own responsibility.",
       "foot":"A community film-firmware project for the LUMIX GX9",
       "cr-title":"Credits & licence",
@@ -418,13 +555,7 @@
       "gift-lead":"A gift to the community",
       "gift1":"NOVAX9 is its own film-look firmware for the Lumix GX9 (also sold as the GX7 Mark III) - inspired by NOVA for the GX80, and built on public GX9 research shared by the community. It is open-source and free - and licensed to stay that way.",
       "gift2":"NOVAX9 is licensed under GPLv3: you may use, study, modify and share it, and any fork stays open under the same licence. NOVAX9 is free and we never sell it. It is open source, opening up in stages for safety - the GX9 is far riskier to modify than the GX80 - so the starter code and the developer and contributor guides are public now, with more to follow as it becomes safe to share (the sensitive key material stays private). It is inspired by NOVA by frxncyyy. The photos you make with it are yours, for personal or commercial use. Bundled third-party data and fonts keep their own licences.",
-      "hook":"The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9 - now with your own LUTs.",
-      "lead":"Film looks, your own LUTs and recipes, live in the viewfinder. Switch looks without leaving live view. No computer, no cable.",
       "cta2":"Get started",
-      "date030":"0.3.0 · 17 Dec 2026 · the biggest update yet",
-      "cap":"The quick switch over live view",
-      "rr-tag":"0.3.0 LATEST",
-      "rr-text":"Your own LUTs, a quick switch in live view, recipes and strength everywhere",
       "sc-kicker":"New in 0.3.0",
       "sc-title":"The biggest update yet",
       "sc-lead":"Everything below runs on the camera - these are the real NOVAX9 0.3.0 screens.",
@@ -465,6 +596,37 @@
       "road-line":"What comes next - film details, fine-tune, languages and more: see the <a href=\"changelog.html\">changelog</a> and the <a href=\"https://github.com/hoangphi01/novax9\">project</a>.",
     },
     vi:{
+      "st-skip":"Bỏ qua phần giới thiệu máy",
+      "st-pill":"<b>Mới</b> 0.3.0 - LUT của riêng bạn, quick switch, recipe",
+      "st-lead":"Mod màu phim miễn phí, chỉ dành cho LUMIX GX9: 96 màu phim và LUT của riêng bạn, thấy ngay trong khung ngắm và trong mọi ảnh JPEG. Rút thẻ ra là máy về nguyên bản.",
+      "st-new":"Có gì mới ở 0.3.0",
+      "st-risk":"Chỉ dành cho GX9. Cài đặt sẽ flash firmware của máy - hãy đọc <a href='pages/safety.html'>ghi chú an toàn</a> trước.",
+      "st-kick":"Cách dùng",
+      "st-h2":"Vài nút bấm. Chỉ vậy thôi.",
+      "s1l":"<b>Giữ DISP</b> - mở NOVAX9",
+      "ts1p":"HOME: look đang dùng, strength của nó, và sáu ô.",
+      "s2l":"<b>Dial sau</b> - đổi tab<br><b>Mũi tên + SET</b> - chọn",
+      "ts2p":"96 màu phim và tối đa 32 LUT của riêng bạn, mỗi cái hiện đúng tên.",
+      "s3l":"<b>UP, rồi xoay dial</b> - strength",
+      "ts3p":"Ở HOME, thanh trên cùng là strength của look đang dùng. Mỗi look giữ strength riêng, mỗi nấc 10 %.",
+      "s4l":"<b>Giữ AF/AE LOCK</b> - quick switch",
+      "ts4p":"Đổi look và strength mà không rời live view: dial trước chỉnh strength.",
+      "s5l":"Còn lại",
+      "s5a":"<b>Q.MENU</b> - quay lại, giữ để đóng",
+      "s5b":"<b>PLAY</b> - tuỳ chọn của look",
+      "s5c":"<b>Nhấn nửa cò</b> - đóng và chụp",
+      "s5d":"<a href='pages/guide.html'>Hướng dẫn đầy đủ</a>",
+      "cap-creative":"FILMS - tab CREATIVE",
+      "cap-home":"HOME",
+      "cap-custluts":"CUSTOM LUTS",
+      "cap-homebar":"HOME - thanh strength",
+      "cap-qs":"Quick switch, trên live view",
+      "cap-chip":"Live view - nhãn tên của look đang dùng",
+      "yc-kick":"Đây có phải máy của bạn?",
+      "yc-h2":"LUMIX GX9. Ảnh thật, màn hình thật.",
+      "yc-lead":"NOVAX9 chỉ chạy trên Panasonic LUMIX GX9 - ở Nhật bán với tên GX7 Mark III (model MC282). Không dùng cho GX80, GX85 hay GX7 Mark II.",
+      "yc-f":"Mặt trước - nóc máy phẳng, logo LUMIX, và núm chế độ chồng trên núm bù sáng, phía trên báng cầm.",
+      "yc-b":"Mặt sau - NOVAX9 trên màn hình sau, ảnh chụp chính chiếc GX9 của người phát triển.",
       "nav-home":"Trang chủ",
       "nav-start":"Bắt đầu",
       "nav-install":"Cài đặt",
@@ -478,18 +640,12 @@
       "star":"Star",
       "sponsor":"Ủng hộ",
       "kofi":"Ko-fi",
-      "badge":"Bản mod firmware cộng đồng",
-      "first":"Firmware chạy được ĐẦU TIÊN cho GX9",
-      "date":"Ra mắt v0.1.0 · 10 Thg 12 2026",
       "mx-tag":"AN TOÀN",
       "mx-text":"Mỗi thẻ một dự án: nhiều bản mod GX9 dùng chung tên GX9LDR.BIN. Chỉ để file của một gói và kiểm tra SHA256SUMS",
       "mx-cta":"Vì sao →",
-      "rr-cta":"Xem có gì mới →",
       "h1a":"Màu phim,",
       "h1b":"trực tiếp",
       "h1c":".",
-      "cta":"Hướng dẫn cài đặt",
-      "works":"Miễn phí & mã nguồn mở · Chỉ dành cho GX9",
       "note":"<b>Không liên kết, không được Panasonic cấp phép hay chứng thực.</b> NOVAX9 là dự án cộng đồng độc lập, chỉ dành cho Panasonic LUMIX DC-GX9. Dự án mang tính thử nghiệm; việc chỉnh sửa firmware có rủi ro và bạn hoàn toàn tự chịu trách nhiệm.",
       "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
       "cr-title":"Ghi công & giấy phép",
@@ -517,13 +673,7 @@
       "gift-lead":"Món quà cho cộng đồng",
       "gift1":"NOVAX9 là firmware màu phim riêng cho Lumix GX9 (bán ra với tên GX7 Mark III) - lấy cảm hứng từ NOVA cho GX80, và dựa trên nghiên cứu GX9 công khai do cộng đồng chia sẻ. Mã nguồn mở và miễn phí - và giấy phép bảo đảm luôn như vậy.",
       "gift2":"NOVAX9 theo giấy phép GPLv3: được dùng, nghiên cứu, sửa và chia sẻ, và mọi bản fork phải giữ mở theo cùng giấy phép. NOVAX9 miễn phí và chúng tôi không bán. Dự án đã mở source, mở dần theo từng bước vì an toàn - mod GX9 khó và rủi ro hơn GX80 rất nhiều - nên code khởi đầu cùng tài liệu cho developer và người đóng góp đã public, và sẽ còn tiếp khi đủ an toàn (phần key nhạy cảm vẫn giữ private). Dự án lấy cảm hứng từ NOVA của frxncyyy. Ảnh bạn tạo ra là của bạn, cho mục đích cá nhân hay thương mại. Dữ liệu và font bên thứ ba giữ giấy phép riêng.",
-      "hook":"Firmware tùy biến <b>ĐẦU TIÊN</b> chạy được trên Panasonic LUMIX GX9 - giờ dùng được cả LUT của bạn.",
-      "lead":"Màu phim, LUT riêng và recipe, hiện trực tiếp trong khung ngắm. Đổi look ngay trên live view. Không cần máy tính, không cần cáp.",
       "cta2":"Bắt đầu",
-      "date030":"0.3.0 · 17 Thg 12 2026 · bản cập nhật lớn nhất",
-      "cap":"Quick switch trên live view",
-      "rr-tag":"0.3.0 MỚI NHẤT",
-      "rr-text":"LUT của bạn, quick switch trên live view, recipe và strength ở mọi nơi",
       "sc-kicker":"Mới trong 0.3.0",
       "sc-title":"Bản cập nhật lớn nhất",
       "sc-lead":"Mọi thứ dưới đây chạy trên máy ảnh - đây là giao diện thật của NOVAX9 0.3.0.",
@@ -565,7 +715,58 @@
     }
   };
 </script>
-<script src="assets/js/site.js?v=11"></script>
+  <script>
+  (function(){                                       /* camera tour: one passive scroll listener + rAF; reads first, then writes */
+    var tour=document.getElementById('tour'), stage=document.getElementById('stage');
+    if(!tour||!stage||!window.matchMedia) return;
+    var mq=matchMedia('(min-width:900px) and (prefers-reduced-motion:no-preference)');
+    var $=function(q){ return [].slice.call(stage.querySelectorAll(q)); };
+    var imgs=$('.cam img'), steps=$('.tstep'), rings=$('.ring'), dots=$('.tdots button'), caps=$('.tour-cap span'),
+        text=stage.querySelector('.tour-text'), wrap=stage.querySelector('.cam-wrap');
+    var MID=[0,.34,.49,.63,.77,.92], len=1, stick=0, cur=-1, ticking=false, loaded=false, want='creative';
+    function load(){ if(loaded) return; loaded=true; imgs.forEach(function(i){ if(i.dataset.src) i.src=i.dataset.src; }); }
+    function ready(i){ return i.complete && i.naturalWidth>0; }
+    function show(s){                                  // swap only to a decoded image: the camera never blinks out
+      want=s; var t=imgs.filter(function(i){ return i.dataset.s===s; })[0]; if(!t) return;
+      if(!ready(t)){ load(); t.addEventListener('load',function(){ if(want===s) show(s); },{once:true}); return; }
+      imgs.forEach(function(i){ i.classList.toggle('off', i!==t); });
+      caps.forEach(function(c){ c.classList.toggle('on', c.dataset.c===s); });
+    }
+    function setStep(n){
+      if(n===cur) return; cur=n;
+      steps.forEach(function(st){ st.classList.toggle('on', +st.dataset.n===n); });
+      dots.forEach(function(d,i){ d.classList.toggle('on', i===n-1); });
+      var st=steps[n-1], on=st? st.dataset.rings.split(' '):[];
+      rings.forEach(function(r){ r.classList.remove('on'); if(on.indexOf(r.dataset.k)>=0){ void r.offsetWidth; r.classList.add('on'); } });
+      show(st? st.dataset.s : 'creative');
+    }
+    function go(n){                                    // scroll to the middle of step n (0 = the start)
+      var r=tour.getBoundingClientRect(); scrollTo(0, r.top+scrollY-stick+MID[n]*len);
+    }
+    function frame(){
+      ticking=false; if(!mq.matches) return;
+      // reads (layout is fresh: ribbon dismissed, language switched, fonts loaded)
+      var r=tour.getBoundingClientRect(); stick=parseFloat(getComputedStyle(stage).top)||0;
+      len=Math.max(1,tour.offsetHeight-stage.offsetHeight);
+      var tb=text.offsetTop+text.offsetHeight, h=wrap.offsetWidth*698/1200, camTop=stage.clientHeight*.74-h/2+h*.11;
+      var p=Math.min(1,Math.max(0,(stick-r.top)/len));
+      // writes
+      stage.style.setProperty('--p',p.toFixed(4)); stage.style.setProperty('--dy',Math.max(0,Math.round(tb+16-camTop))+'px');
+      stage.classList.toggle('moving',p>0); stage.classList.toggle('past',p>.12); if(p>0) load();
+      setStep(p<.27?0: p<.415?1: p<.56?2: p<.70?3: p<.84?4:5);
+    }
+    function tick(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+    addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick);
+    if(mq.addEventListener) mq.addEventListener('change',tick); else if(mq.addListener) mq.addListener(tick);
+    addEventListener('load',function(){ if(mq.matches) setTimeout(load,300); tick(); });
+    dots.forEach(function(d){ d.addEventListener('click',function(){ go(+d.dataset.n); }); });
+    stage.addEventListener('focusin',function(e){       // a keyboard user lands on a step: bring it on screen
+      var st=e.target.closest && e.target.closest('.tstep'); if(st && +st.dataset.n!==cur) go(+st.dataset.n);
+    });
+    tick();
+  })();
+  </script>
+  <script src="assets/js/site.js?v=12"></script>
 <script src="assets/js/carousel.js?v=1" defer></script>
 </body>
 </html>

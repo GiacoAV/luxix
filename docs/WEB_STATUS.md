@@ -45,11 +45,11 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 | Page | Purpose | Status |
 |---|---|---|
-| `index.html` | Home (0.3.0): release ribbon, hero, "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (real GX9 photos + Gallery button), Open & free, credits | Live |
+| `index.html` | Home (0.3.0): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
 | `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance, Downloads, "New in 0.3.0", Want to help? | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
 | `documentation.html` | Public-safe docs: the GX9, why a community mod, what NOVAX9 is/does, how it loads, compatibility, licence | Live |
-| `faq.html` | 24 public-safe Q&A (EN/VI) with `FAQPage` structured data (24 = 24) | Live |
+| `faq.html` | 25 public-safe Q&A (EN/VI) with `FAQPage` structured data (25 = 25) | Live |
 | `changelog.html` | Every release and what changed (0.3.0 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
 | `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser) | Live |
@@ -70,11 +70,15 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 - **Navbar**: logo + Get Started + Install + Guide + Contribute + FAQ + Star + Sponsor + Ko-fi + EN/VI (Gallery and
   Documentation in the footer). Collapses to a hamburger at <=860px.
 - **Mobile**: responsive at <=820px (hero stacks), <=860px (nav collapses), <=480px (tighter, full-width buttons).
+- **Home tour**: one sticky stage driven by a single CSS variable `--p` (scroll progress, set in a rAF loop by the
+  page script); the camera tilts in 3D and turns flat, then 5 steps swap the screen image and ring the buttons. It
+  runs only with JS, at >=900px and without `prefers-reduced-motion`; otherwise `.tour-static` shows the flat camera
+  with numbered dots and the step list. Screen images after the first load on first scroll (`data-src`).
 - **SEO / social**: per-page title/description/canonical/OG/Twitter/theme-color. `WebSite` JSON-LD on home,
-  `SoftwareApplication` JSON-LD on home (0.3.0), `FAQPage` JSON-LD on the FAQ (matches the 24 visible Q&A).
+  `SoftwareApplication` JSON-LD on home (0.3.0), `FAQPage` JSON-LD on the FAQ (matches the 25 visible Q&A).
   `robots.txt` + `sitemap.xml` (13 URLs).
 - **Analytics**: GA4 tag `G-6S9X5DN7GL` on every page.
-- **Structure**: media under `assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `gallery/`, `shots/`)
+- **Structure**: media under `assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
   and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in
   `assets/js/icons.js`).
 - **"Why the GX9 is harder" explainer** (get-started, mirrored in README): the concrete GX80-vs-GX9 difference
