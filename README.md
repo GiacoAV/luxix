@@ -156,12 +156,12 @@ the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com
 > filename has two underscores (`GX9__V15.bin`) - Panasonic's exact format, type it exactly.
 
 > [!NOTE]
-> **0.2.3 (stable) runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
-> boot, with a full-screen film menu that redraws 2.4x faster (a HOME screen with the active look, and a FILMS shelf of
-> film boxes in 6 tabs with a process + description line), a live-view film-name chip, a status-bar clock, and button
-> input (hold DISP to open, arrows and either dial to browse, SET to apply, half-press to exit), with no camera focus
-> frame, level gauge or histogram drawn over the menu, no camera menu flashing on open or close, a real battery level
-> and an About page. Card out = stock GX9.
+> **0.3.0 (latest) runs on a real GX9; 0.2.3 stays the stable version.** A card-side payload applies real film /
+> Real-Time LUTs to live view and saved photos on every cold boot, with a full-screen film menu (a HOME screen with the
+> active look, and a FILMS shelf of film boxes in 6 tabs), a live-view film-name chip, a status-bar clock, a real
+> battery level and an About page. New in 0.3.0: your own LUTs (CUSTOM LUTS), a quick switch in live view (hold
+> AF/AE LOCK), favorites, colour recipes, a strength for every look, and settings. With an autofocus lens the camera's
+> menu may still show for a moment on open. Card out = stock GX9.
 > This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
 
 ## Status (updated 2026-12-17)
@@ -179,7 +179,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Viewfinder (EVF) view | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Bringing your eye to the viewfinder no longer loses the view (regression since 0.1.2) |
 | Freeze on autofocus half-press | ![fixed in 0.2.0](https://img.shields.io/badge/fixed-0.2.0-3fae6e?style=flat-square) | Tester-confirmed on 0.1.3FIXFREEZE; included in 0.2.0 |
 | Menu frozen under white stripes after a quick off/on ([#7](https://github.com/hoangphi01/novax9/issues/7)) | ![fixed in 0.2.3](https://img.shields.io/badge/fixed-0.2.3-3fae6e?style=flat-square) | 0.2.3 detects every new power-on: switching off and on with the menu open returns to a clean live view (verified on hardware) |
-| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, and a new report shows it with the Panasonic Leica 12-60mm mostly when handheld, so retests on 0.2.3 help most |
+| Olympus lenses: menu freeze / AF stretch ([#9](https://github.com/hoangphi01/novax9/issues/9), [#5](https://github.com/hoangphi01/novax9/issues/5)) | ![open](https://img.shields.io/badge/open-6b7280?style=flat-square) | Still open; recovery: power off, or battery + card out together for ~20 s. Lens reports help; the stretch also happens with no film selected, and a new report shows it with the Panasonic Leica 12-60mm mostly when handheld, so retests on 0.3.0 help most |
 | Film look after a restart without changing film ([#12](https://github.com/hoangphi01/novax9/issues/12)) | ![fixed in 0.2.1](https://img.shields.io/badge/fixed-0.2.1-3fae6e?style=flat-square) | Tested fine on 0.2.0; 0.2.1 marks every power-on as new, so the camera always reloads the film you pick |
 | A quick button press in the menu is sometimes ignored | ![improved in 0.2.1](https://img.shields.io/badge/improved-0.2.1-c98a52?style=flat-square) | The camera does not read the buttons while the menu redraws; 0.2.1 redraws 2.4x faster so it is much rarer. If a press is missed, press again or a little slower |
 | Films far down the list take a little longer to apply | ![fixed in 0.2.3](https://img.shields.io/badge/fixed-0.2.3-3fae6e?style=flat-square) | Was up to about 0.6 s longer from the later tabs; 0.2.3 jumps straight to the film |
@@ -197,11 +197,11 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Quick switch in live view | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Hold AF/AE LOCK: rear dial / Left-Right change the look, front dial the strength; SET or half-press keeps, Q.MENU puts back. A short press stays the camera's AF/AE LOCK |
 | Favorites | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 10 films and custom LUTs (hold SET); the quick switch steps through them |
 | Strength for every look | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Each look keeps its own strength, 10 % steps; the HOME bar is the strength of the look in use; LUT ON / LUT OFF pill |
-| Settings | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Status chip On/Off, quick switch On/Off (gives AF/AE LOCK back), reset; Language soon |
+| Settings | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Status chip On/Off, quick switch On/Off (gives AF/AE LOCK back), reset; Language arrives in 0.3.1 |
 | Camera menu showing for a moment when opening the menu from the quick switch | ![fixed in 0.3.0](https://img.shields.io/badge/fixed-0.3.0-3fae6e?style=flat-square) | One way into the menu: DISP or Down from the quick switch opens with nothing in between |
 | Favorites, recipes and settings kept over a battery pull | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | 0.3.0 keeps them in memory only (kept over the power switch); saving to the card comes with its own safety checks |
 | Colour recipes | ![new in 0.3.0](https://img.shields.io/badge/new-0.3.0-3fae6e?style=flat-square) | Up to 3 recipes on a look: WHEEL (12 hues), HSL (8 colours), CURVE (RGB/R/G/B), WB (warmth/tint); live view and saved photos |
-| Film detail / tone-curve preview | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
+| Next - 0.3.1 | ![next](https://img.shields.io/badge/next-0.3.1-c98a52?style=flat-square) | Film DETAIL screen + FINE-TUNE (contrast/highlight/shadow/saturation) + Language |
 | V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | S9-style menu + touch | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
@@ -310,7 +310,14 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 +- documentation.html    High-level, public-safe project documentation
 +- faq.html              Frequently asked questions (EN/VI, FAQ structured data)
 +- changelog.html        Every release and what changed
-+- pages/                Future subpages go here (root stays clean; published pages never move)
++- pages/                Subpages (root stays clean; published pages never move)
+|  +- guide.html         Guide (how to use NOVAX9 on the camera, screen by screen)
+|  +- convert.html       LUT converter (.cube to a camera-ready .CUB / .S5L, in the browser)
+|  +- gallery.html       Gallery (real GX9 photos)
+|  +- limitations.html   Known limitations and issues
+|  +- safety.html        Safety (how NOVAX9 protects your camera)
+|  +- contribute.html    Contribute (tests and reports that help most)
+|  +- tribute.html       Tribute (credits)
 |  +- _template.html     Copy-me skeleton for a new subpage
 |  +- blog/              Blog posts (the build story, release write-ups) - public-safe only
 +- README.md  CONTRIBUTING.md  DOCS_GUIDE.md
@@ -319,11 +326,14 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 |  +- IMPORTANT_NOTICE.md  Safety notice + the first shared field notes (GX9 service mode)
 |  +- DEVELOPER.md         A developer's map: how NOVAX9 is built and where to help
 |  +- WEB_STATUS.md        Maintainer tracker for the site
+|  +- OPEN-PROBLEMS.md     Open problems and ideas where help is welcome
+|  +- GX9-MAPPING.md       GX9 address map (incl. the GXLD card payload header)
+|  +- GX9-DISPLAY.md       GX9 display map
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
 +- assets/
 |  +- css/site.css       Shared design system (one stylesheet for every page)
 |  +- js/site.js         Shared EN/VI i18n, mobile nav, OS tabs, back-to-top
-|  +- img/               banner, favicons, sim_menu, shots/ (all media)
+|  +- img/               banner, favicons, sim_menu, shots/, gallery/, v030/ (0.3.0 screens on the home page)
 +- robots.txt  sitemap.xml  LICENSE
 ```
 
@@ -337,7 +347,7 @@ menu - on both the rear screen and the electronic viewfinder. Since 0.3.0 you ca
 and switch looks in live view with one button (hold AF/AE LOCK).
 
 <p align="center">
-  <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab (simulation preview)" src="assets/img/shots/v020-film-grid.png" width="760">
+  <img alt="NOVAX9 0.2.0 film menu - the FILMS shelf, COLOUR tab" src="assets/img/shots/v020-film-grid.png" width="760">
 </p>
 
 The 0.2.0 menu above is the real NOVAX9 interface; photos of it on a real

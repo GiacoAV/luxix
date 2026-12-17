@@ -9,7 +9,8 @@ also work in desktop editors (Lightroom, Capture One, DaVinci Resolve, Premiere)
 **Load a set on your GX9 (0.3.0 and later):**
 1. Make a folder called `CUSTLUTS` at the root of the SD card (FAT32), next to `GX9LDR.BIN`.
 
-The easiest way to prepare a set: the [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) gives each file an 8-letter name and sets its full title, in your browser (nothing is uploaded).
+   The easiest way to prepare a set: the [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) gives
+   each file an 8-letter name and sets its full title, in your browser (nothing is uploaded).
 2. Copy the `.cube` files you want into it and **rename each one to at most 8 letters or digits with the ending
    `.CUB`** - for example `Leica_Classic_Color.cube` -> `LEICACC.CUB`, `Ricoh_Kodak_Chrome.cube` -> `RKCHROME.CUB`.
    The camera skips longer names and the four-letter `.cube` ending.

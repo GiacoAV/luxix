@@ -1,7 +1,7 @@
 # DOCS_GUIDE - what is in this repository
 
 A quick dictionary of every file here, so you can find the right one fast. This repo is the public NOVAX9
-landing site plus the release materials (latest: 0.3.0, prepared locally and unpublished; stable: 0.2.3). GX9 only
+landing site plus the release materials (latest: 0.3.0, released 17 Dec 2026; stable: 0.2.3). GX9 only
 (model MC282).
 
 **0.3.0 sweep (2026-12-17, published with v0.3.0 the same day):** changelog, install (controls + the CUSTOM LUTS section
@@ -30,23 +30,24 @@ publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photo
 ## The website (served by GitHub Pages)
 | File | Page / purpose |
 |---|---|
-| `index.html` | Home - hero, what NOVAX9 does, the film-menu gallery, roadmap, licence, credits. |
+| `index.html` | Home (0.3.0) - the release ribbon, the hero, the "New in 0.3.0" showcase, the "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (real GX9 photos + the Gallery button), Open & free (licence), credits. |
 | `get-started.html` | Get Started - what you get, what you need, how it installs and runs, why the GX9 is harder, the flow at a glance, a **Downloads** section (one-time firmware from the `v0.1.0` release + the card runtime from the `v0.3.0` release, with `v0.2.3` as the stable rollback, + `SHA256SUMS`), a "New in 0.3.0" list, and a **Want to help?** block that leads to Contribute. Keep the Downloads release links in step when releases change. |
 | `install.html` | Install - the full step-by-step install, with per-OS commands, the controls table (`#controls`, incl. the 0.3.0 quick switch, favorites, recipes, strength, settings) and the CUSTOM LUTS section (`#custom-luts`: folder, 8.3 names, limits, titles; shown in both the fresh and the update tab). |
 | `documentation.html` | Documentation - what the GX9 is, why a community mod, what NOVAX9 is/does, how it loads, the licence. |
 | `faq.html` | FAQ - common questions, in English and Vietnamese, with FAQ structured data. |
 | `changelog.html` | Changelog - every release and what changed, starting with 0.1.0. |
 
-## Future subpages (`pages/`)
+## Subpages (`pages/`)
 The six pages above are published and must never move (their URLs are shared). Anything *new* goes under
-`pages/` instead, so the root stays clean and nothing breaks. See `pages/README.md`.
+`pages/` instead, so the root stays clean and nothing breaks. Published subpages below must not move either. See
+`pages/README.md`.
 | File | What it is |
 |---|---|
 | `pages/limitations.html` | Limitations & known issues - what is reported, by whom, the status, and which version fixed it. |
 | `pages/safety.html` | Safety & anti-brick - "How 0.3.0 protects your camera" (`#v030`: no writes, checked LUT files, memory budget, display hands-off, tests and reviews), reversible by design, minimal-diff builds, the key-free verifier, recovery that is never gated, offline testing. The FAQ "Is NOVAX9 safe for my camera?" links here. |
 | `pages/contribute.html` | Contribute - the ways to help and the "get-started package" of public toolkits (code/, DEVELOPER.md incl. the input/dial map, CAPTURE-LUT-SPEC, contrib/, the tracker, NOVA upstream, `tools/` open tooling, and the IMPORTANT_NOTICE field notes). Get Started's "Want to help?" block leads here. Add a card when a new public toolkit/doc ships. |
 | `pages/convert.html` | LUT converter (0.3.0): drop .cube files, set the full title, get 8.3-named .CUB / .S5L files (single download or a store-only zip). Runs in the browser with `assets/js/convert.js` (a byte-exact port of the private s5l.py: 165 golden vectors, 35 of them shared refusals); nothing is uploaded, no analytics events carry file data. Intake (audit 2026-12-17): only `.cube` / `.cub` names, empty files, files over 16 MB, duplicates and more than 64 at once are skipped BEFORE reading (the `accept=` attribute does not cover drag and drop); engine errors are shown in the page language; more than 16 ready files shows the camera's 16-per-type limit. The engine refuses what the camera's parser refuses (DOMAIN_MAX <= DOMAIN_MIN, fewer than 2 points). Page-scoped CSS (owner OK 2026-12-17). Indexed since 0.3.0. |
-| `pages/guide.html` | Guide (0.3.0, in the nav): the electronic user guide, screen by screen - open, films, quick switch, strength, custom LUTs, recipes, settings, chip / EVF / About - each with a simulator render of the real code (`assets/img/v030/`). Task-oriented; the full key table stays in `install.html#controls` (link, do not copy). Built by a private generator so the inline EN text and both dictionaries stay in step. Update it in the same sweep as the controls table. |
+| `pages/guide.html` | Guide (0.3.0, in the nav): the electronic user guide, screen by screen - open, films, quick switch, strength, custom LUTs, recipes, settings, chip / EVF / About - each with a render of the real interface (`assets/img/v030/`). Task-oriented; the full key table stays in `install.html#controls` (link, do not copy). Built by a private generator so the inline EN text and both dictionaries stay in step. Update it in the same sweep as the controls table. |
 | `pages/_template.html` | Copy-me skeleton for a new subpage (nav/footer/i18n wired, `noindex` until done). |
 | `pages/tribute.html` | Tribute / Tri ân - the wall of everyone who helped (drifting name chips + "Who did what" cards). ONE list, `CONTRIB` in the page script, drives both: to credit someone, add one entry there (login, group, short wall line and longer credit, EN + VI). Linked from the Contribute page head ("Wall of thanks", gold primary button). Reduced motion = a static wrap. Head badges: contributors = `CONTRIB.length`; issues (GitHub search API, issues only) and commits (public repo `main`, from the commits API `Link` last page) load live on each visit; the numbers in the HTML are the fallback if the API is rate-limited (60/h per visitor) - refresh them now and then. |
 | `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
@@ -66,14 +67,14 @@ The six pages above are published and must never move (their URLs are shared). A
 | File | What it is |
 |---|---|
 | `assets/js/carousel.js` | The home page carousel (from Fotollection, GPL-3.0): prev / next buttons over a scroll-snap track; works without the script. |
-| `assets/img/v030/` | The 0.3.0 home-page pictures: simulator renders of the real code (menu screens: png + webp) and the live-view chip / quick-switch bar composited over the owner's GX9 photos (jpg + webp). Re-rendered from the final build by the private `site_shots.py`. |
+| `assets/img/v030/` | The 0.3.0 home-page pictures: renders of the real interface (menu screens: png + webp) and the live-view chip / quick-switch bar composited over the owner's GX9 photos (jpg + webp). Re-rendered from the final build by the private `site_shots.py`. |
 | `assets/css/site.css` | One stylesheet for every page (the design system). The `.wall` / `.wall-chip` block is the Tribute wall only (pages/tribute.html); `ul.who` is the credit list inside a `.card`; `.grid.two` = a two-column card grid (one column under 720 px). Bump `?v=` on the pages that use a changed rule. |
 | `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. Also holds `FOOT` - the shared footer strings, merged *under* each page's own `window.I18N` so every footer renders the same. |
 | `assets/_footer.html` | **The one footer, for every page.** Edit it here, never inline. `{{ROOT}}` is the relative path back to the site root. |
 | `tools/build-footer.py` | Run from the site root after editing `assets/_footer.html`: it rewrites the `<footer>` (the `footer:start`..`footer:end` block) in every page listed in its `PAGES` (add a new page there) with the right `{{ROOT}}` per depth. `--check` reports drift without writing. |
 | `tools/check-icons.py` | Run from the site root before a push: fails if any page uses a `data-lucide` icon that `assets/js/icons.js` does not contain (those render as empty boxes). |
 | `assets/js/icons.js` | The Lucide icons the site uses, served locally (no CDN; same `lucide.createIcons()` API). Load it in `<head>` before `site.js`. A `data-lucide` name that is not in this file renders as an EMPTY box: **first pick a substitute that is already here** (no `sd-card`? use `hard-drive`; no `wrench`? `hammer`); add a new icon only when nothing here fits. Run `python3 tools/check-icons.py` before every push (it fails on a missing icon). |
-| `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. `shots/v020-*.png` are the 0.2.0 renders used on the home page and README: `v020-hero.png` (hero, FILMS shelf, 1080x720), `v020-film-grid.png` (FILMS shelf, COLOUR tab, 720x480), `v020-home.png` (HOME screen), `v020-bw-shelf.png` (B&W tab), `v020-evf.png` (FILMS shelf in the viewfinder, 1280x720). The older 0.1.x renders (`sim_menu.png`, `shots/film-*.png`) stay for old links. Community photos live in `demo/` with the photographer credited in the caption and linked to their original post (e.g. `demo/gx9-jimizhou-four-films.jpg`, @JimiZhou, consent in issue #2); strip EXIF/GPS first. Every image on the home page has a `.webp` sibling served through `<picture>` (renders lossless, photos q82); keep the PNG/JPG as the fallback and give every `<img>` its `width`/`height`. |
+| `assets/img/` | Banner, favicons, and the menu/gallery renders of the real interface. `shots/v020-*.png` are the 0.2.0 renders used in the README (the home page uses `assets/img/v030/` and `demo/`): `v020-hero.png` (hero, FILMS shelf, 1080x720), `v020-film-grid.png` (FILMS shelf, COLOUR tab, 720x480), `v020-home.png` (HOME screen), `v020-bw-shelf.png` (B&W tab), `v020-evf.png` (FILMS shelf in the viewfinder, 1280x720). The older 0.1.x renders (`sim_menu.png`, `shots/film-*.png`) stay for old links. Community photos live in `demo/` with the photographer credited in the caption and linked to their original post (e.g. `demo/gx9-jimizhou-four-films.jpg`, @JimiZhou, consent in issue #2); strip EXIF/GPS first. Every image on the home page has a `.webp` sibling served through `<picture>` (renders lossless, photos q82); keep the PNG/JPG as the fallback and give every `<img>` its `width`/`height`. |
 | `demo/` | Real-hardware photos of NOVAX9 running on a GX9 (shown on the home page and in the README; EXIF stripped). 0.2.0: `gx9-v020-film-grid.jpg` (FILMS shelf) and `gx9-v020-home.jpg` (HOME screen); `gx9-film-menu.jpg` is the previous 0.1.x menu, kept for the home page before/after toggle; `gx9-liveview-portra800.jpg` is a film in live view. |
 | `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
 | `LICENSE` | GPLv3 (use, modify, share, port; forks stay open). NOVAX9's own code; free and never sold; inspired by NOVA by frxncyyy. |

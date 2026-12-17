@@ -1,6 +1,7 @@
-# pages/ - future subpages
+# pages/ - subpages
 
-New subpages live here, so the repo root stays clean and the already-published pages never move.
+Subpages live here, so the repo root stays clean and the already-published pages never move. A subpage that is
+published here (guide, convert, gallery, limitations, safety, contribute, tribute) must not move either.
 
 ## Why this folder exists
 
@@ -21,7 +22,7 @@ instead, where it has no published URL yet and nothing breaks.
    `../../`. The templates are already wired this way.
 5. **Nav:** give the header link of the page you are on `class="nav-link active"` (gold). A page that is not in the
    nav marks its parent instead (Tribute marks Contribute). Keep the nav labels the same as the root pages in both
-   dictionaries (VI: Bắt đầu / Cài đặt / Đóng góp / Hỏi đáp).
+   dictionaries (VI: Bắt đầu / Cài đặt / Hướng dẫn / Đóng góp / Hỏi đáp).
 6. While it is a draft it stays `noindex` and out of `sitemap.xml`. When it is finished and linked, flip robots
    to `index, follow`, add the URL to `../sitemap.xml`, and link it from the nav or a parent page.
 

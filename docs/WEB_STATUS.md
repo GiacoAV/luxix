@@ -1,12 +1,15 @@
 # WEB_STATUS - NOVAX9 public landing site
 
 Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
-<https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the 0.1.0 release binaries.
+<https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
 **Last updated:** 2026-12-17
 
-## 0.3.0 sweep (prepared locally 2026-12-17, NOT published)
+**Current versions:** latest **0.3.0** (released 17 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
+stays in the 0.1.0 release.
+
+## 0.3.0 sweep (published 2026-12-17)
 
 Swept for 0.3.0 (EN + VI in step): `changelog.html` (0.3.0 Latest entry; 0.2.3 stays Stable), `install.html`
 (new-in callout, update steps, 8 new control rows, the CUSTOM LUTS section `#custom-luts`), `get-started.html`
@@ -19,38 +22,42 @@ no new rows), `README.md` (badges, headline, What's new, Status rows), `luts/REA
 Published 2026-12-17 (0.3.0): markers resolved, release date set, converter indexed + in the sitemap, home page
 redesigned. Remaining items below are post-0.3.0.
 
-Pending before publishing (owner) [historical, 0.3.0 pre-publish]:
-- [ ] Create the GitHub release **v0.3.0** (GX9LDR.BIN + NOVALUTS.BIN + SHA256SUMS + notes). Then
-      `grep -rn "publish with v0.3.0" .` and resolve every comment: the release date (changelog heading "Dec 2026",
-      README What's new "2026-12", the README "Released" badge), the v0.3.0 links.
-- [ ] RECIPES: every recipes line is marked `publish with v0.3.0: ... only if RECIPES ships`. Remove those lines if
-      RECIPES does not pass its release gates.
-- [ ] **Converter page** (online .cube -> .S5L / rename tool): not on the site yet. A new page under `pages/` needs a
-      little CSS of its own - owner OK first (site rule: no invented CSS). Then link it from install `#custom-luts`,
-      the FAQ custom-LUT answers and luts/README.
-- [ ] `index.html` is not swept on purpose: the home page is being redesigned separately (it still reads 0.2.3).
-- [ ] Older stale lines in `docs/OPEN-PROBLEMS.md` (from before 0.3.0): the battery-address item (#11, fixed in
-      0.2.3), the "new power-on signal" item (#7, fixed in 0.2.3) and the "rear-LCD backlight dip" in the display
-      section (fixed in 0.2.3) - owner call.
-- [ ] Release-time checks: html.parser over every page, FAQ JSON-LD count = visible Q&A, `tools/check-icons.py`,
+Pre-publish checklist [historical, 0.3.0 - all done]:
+- [x] GitHub release **v0.3.0** created (GX9LDR.BIN + NOVALUTS.BIN + SHA256SUMS + notes); every `publish with v0.3.0`
+      marker resolved (release date, v0.3.0 links).
+- [x] RECIPES shipped in 0.3.0; the recipes lines stay.
+- [x] **Converter page** live at `pages/convert.html` (page-scoped CSS, owner OK), indexed and in the sitemap, linked
+      from install `#custom-luts`, the FAQ custom-LUT answers and luts/README.
+- [x] `index.html` swept: the 0.3.0 home page.
+- [x] `docs/OPEN-PROBLEMS.md` stale lines closed: #11 battery address and #7 power-on signal marked done (0.2.3),
+      #12 restart test done (0.2.1), display section lists only what is open now.
+- [x] Release-time checks: html.parser over every page, FAQ JSON-LD count = visible Q&A, `tools/check-icons.py`,
       `tools/build-footer.py --check`, no emoji / em dash.
 
 ## Hosting
 
 - GitHub Pages, source = branch `main`, folder `/` (legacy build, not Actions).
 - Custom domain: none. HTTPS enforced.
-- `index.html` is the home; `get-started.html`, `install.html`, `documentation.html` and `faq.html` are
-  standalone pages sharing the header, footer, CSS and i18n.
+- `index.html` is the home; the other root pages and the subpages under `pages/` share the header, footer, CSS and
+  i18n. Published pages never move (their URLs are shared).
 
 ## Pages
 
 | Page | Purpose | Status |
 |---|---|---|
-| `index.html` | Home: hero (Download 0.1.0), "what it does", NOVAX9 sim gallery, roadmap, open/free, disclaimer, credits, Fotollection promo | Live |
-| `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance | Live |
-| `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, controls, recovery | Live |
+| `index.html` | Home (0.3.0): release ribbon, hero, "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (real GX9 photos + Gallery button), Open & free, credits | Live |
+| `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance, Downloads, "New in 0.3.0", Want to help? | Live |
+| `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
 | `documentation.html` | Public-safe docs: the GX9, why a community mod, what NOVAX9 is/does, how it loads, compatibility, licence | Live |
-| `faq.html` | 24 public-safe Q&A (EN/VI) with `FAQPage` structured data (0.3.0 sweep: 24 = 24) | Live |
+| `faq.html` | 24 public-safe Q&A (EN/VI) with `FAQPage` structured data (24 = 24) | Live |
+| `changelog.html` | Every release and what changed (0.3.0 Latest, 0.2.3 Stable) | Live |
+| `pages/guide.html` | The user guide, screen by screen | Live |
+| `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser) | Live |
+| `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
+| `pages/limitations.html` | Known limitations and issues, with status and fixed-in version | Live |
+| `pages/safety.html` | Safety and anti-brick, incl. "How 0.3.0 protects your camera" | Live |
+| `pages/contribute.html` | Ways to help and the public toolkits | Live |
+| `pages/tribute.html` | Tribute wall of everyone who helped | Live |
 
 ## What the site has
 
@@ -60,14 +67,16 @@ Pending before publishing (owner) [historical, 0.3.0 pre-publish]:
   icons. In `assets/css/site.css`.
 - **i18n**: EN + VI for every string via `data-i` + `I18N` dict + `setLang()` in `assets/js/site.js`. Language and
   the install-guide OS tab are remembered in `localStorage` and auto-picked (browser lang / OS) on first visit.
-- **Navbar**: logo + Get Started + Install + Documentation + FAQ + Sponsor + Ko-fi + EN/VI. Collapses to a
-  hamburger at <=860px.
+- **Navbar**: logo + Get Started + Install + Guide + Contribute + FAQ + Star + Sponsor + Ko-fi + EN/VI (Gallery and
+  Documentation in the footer). Collapses to a hamburger at <=860px.
 - **Mobile**: responsive at <=820px (hero stacks), <=860px (nav collapses), <=480px (tighter, full-width buttons).
 - **SEO / social**: per-page title/description/canonical/OG/Twitter/theme-color. `WebSite` JSON-LD on home,
-  `FAQPage` JSON-LD on the FAQ (matches the 24 visible Q&A). `robots.txt` + `sitemap.xml` (all five pages).
-- **Analytics**: GA4 tag `G-6S9X5DN7GL` on all five pages.
-- **Structure**: media under `assets/img/` (`banner.png`, favicons, `sim_menu.png`, `shots/`); shared CSS/JS
-  under `assets/css` + `assets/js`.
+  `SoftwareApplication` JSON-LD on home (0.3.0), `FAQPage` JSON-LD on the FAQ (matches the 24 visible Q&A).
+  `robots.txt` + `sitemap.xml` (13 URLs).
+- **Analytics**: GA4 tag `G-6S9X5DN7GL` on every page.
+- **Structure**: media under `assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `gallery/`, `shots/`)
+  and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in
+  `assets/js/icons.js`).
 - **"Why the GX9 is harder" explainer** (get-started, mirrored in README): the concrete GX80-vs-GX9 difference
   at story level - GX80 one-click USB installer vs GX9's manual on-card unlock - no addresses or mechanism.
 - **Install-flow diagram**: one 6-step flow in two renderings - a mermaid flowchart in the README, and an inline
@@ -76,24 +85,21 @@ Pending before publishing (owner) [historical, 0.3.0 pre-publish]:
 
 ## Honesty guardrails (keep)
 
-- 0.1.0 is released (pre-release): download + install guide are live; experimental; firmware flashing can brick
+- 0.3.0 is the latest release (0.2.3 stays the stable version): download + install guide are live; experimental; firmware flashing can brick
   a camera; at your own risk.
 - GX9 only (MC282 / GX7 Mark III); explicitly NOT for GX80 / GX85 / GX7 Mark II.
 - Not affiliated with / endorsed by Panasonic. No warranty.
-- The gallery + menu preview are NOVAX9 simulator renders (the project's own overlay code), not on-camera GX9
-  captures; stated on the pages that show them.
-- Licence: GPLv3. Full SOURCE is not public yet - it opens up as the project matures (the 0.1.0
-  release ships the firmware + the unlock tool, not the source). Keep this wording consistent everywhere.
+- Screens show the real NOVAX9 interface; captions name the screen only.
+- Licence: GPLv3. The starter code and the developer and contributor guides are public; the full source opens up in
+  stages, for safety. Keep this wording consistent everywhere.
 - Last official GX9 firmware fact: Version 1.5, July 2020.
 
 ## NEXT / TODO
 
-- [ ] Replace the simulator menu/gallery renders with **real GX9 captures** once convenient.
-- [ ] Changelog / release-notes page as versions accumulate (0.1.1, ...).
-- [ ] Self-host the Lucide script and pin a version (currently `lucide@latest` via unpkg) for resilience.
 - [ ] A tiny "watch / notify" call-to-action.
-- [x] Download/release live (GitHub Releases v0.1.0, linked from hero + install).
-- [x] Gallery switched to NOVAX9 sim renders (GX80 photos dropped).
+- [ ] 0.3.1 sweep (film DETAIL screen + FINE-TUNE + Language) when it ships.
+- [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.0 latest, 0.2.3 stable).
+- [x] Gallery is real GX9 photos (`pages/gallery.html`).
 - [x] Get Started + Install pages + OS tabs.
 
 ## Do NOT publish here (secrecy)
