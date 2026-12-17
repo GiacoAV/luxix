@@ -159,6 +159,8 @@ export function readCube(bytes) {                              /* = cube2gx3.rea
   if (size === null || !Number.isFinite(size)) throw new ConvertError("no LUT_3D_SIZE");
   if (data.length !== size ** 3 * 3) throw new ConvertError("expected " + size ** 3 + " entries, got " + data.length / 3);
   if ([...dmin, ...dmax].some((v) => !Number.isFinite(v))) throw new ConvertError("bad DOMAIN line");
+  if (size < 2) throw new ConvertError(size + "-point LUT - a LUT needs at least 2 points");
+  if ([0, 1, 2].some((c) => !(dmax[c] > dmin[c]))) throw new ConvertError("DOMAIN_MAX must be greater than DOMAIN_MIN");   /* = the camera's cube.c (CUBE_E_DOMAIN) */
   return { n: size, data: Float64Array.from(data), dmin, dmax };
 }
 

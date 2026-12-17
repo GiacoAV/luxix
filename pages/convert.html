@@ -96,9 +96,11 @@
         <label class="cv-drop" id="cv-drop" for="cv-file">
           <i data-lucide="upload"></i>
           <b data-i="cv-drop">Drop .cube files here, or click to choose</b>
-          <span data-i="cv-drop2">2 to 33 points, up to 2 MB each - one file or many</span>
+          <span data-i="cv-drop2">.cube files only - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L</span>
           <input id="cv-file" type="file" accept=".cube,.CUBE,.cub,.CUB" multiple hidden>
         </label>
+
+        <div class="callout warn" id="cv-skip" hidden><i data-lucide="triangle-alert"></i><p></p></div>
 
         <div class="cv-opts" role="group" aria-label="Format">
           <span class="lbl" data-i="cv-fmt">Save as</span>
@@ -109,6 +111,7 @@
         <p class="small" style="color:var(--muted)" data-i="cv-fmt-note">.CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).</p>
 
         <div class="cv-list" id="cv-list"></div>
+        <div class="callout warn" id="cv-many" hidden><i data-lucide="triangle-alert"></i><p></p></div>
         <div class="cv-actions" id="cv-actions" hidden>
           <button type="button" class="button primary" id="cv-dl"><i data-lucide="download"></i><span data-i="cv-dl">Download</span></button>
           <button type="button" class="button ghost" id="cv-clear"><i data-lucide="x"></i><span data-i="cv-clear">Clear</span></button>
@@ -188,7 +191,7 @@
         "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
         "pg-kicker":"Tool", "pg-title":"LUT converter", "pg-lead":"Get your .cube LUTs ready for CUSTOM LUTS: a name the camera can list, your full title on screen, as .CUB or .S5L.",
         "cv-private":"<b>Your files never leave your browser.</b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
-        "cv-drop":"Drop .cube files here, or click to choose", "cv-drop2":"2 to 33 points, up to 2 MB each - one file or many",
+        "cv-drop":"Drop .cube files here, or click to choose", "cv-drop2":".cube files only - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
         "cv-fmt":"Save as", "cv-cub":".CUB (recommended)", "cv-s17":".S5L 17-point", "cv-s33":".S5L 33-point",
         "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).",
         "cv-dl":"Download", "cv-clear":"Clear", "cv-h-next":"Then, on the card",
@@ -196,6 +199,12 @@
         "cv-n2":"Copy the files in <b>with the names given here</b> - 8 letters or digits, then <code>.CUB</code> or <code>.S5L</code>. Up to 16 of each.",
         "cv-n3":"On the camera: HOME, then CUSTOM LUTS. Your full title is shown on screen.",
         "cv-more":"More in the install guide: <a href=\"../install.html#custom-luts\">Custom LUTs</a>.",
+        "sk-head":"Skipped:", "sk-type":"not a .cube file", "sk-big":"larger than 16 MB", "sk-empty":"empty file", "sk-dup":"already in the list", "sk-max":"more than 64 files at once",
+        "many":"The camera reads up to 16 files of each type from CUSTLUTS. You have {n} ready - keep the 16 you want most.",
+        "e-notcube":"Not a 3D .cube LUT (no LUT_3D_SIZE line).", "e-1d":"1D / shaper LUTs are not supported - use a 3D LUT.",
+        "e-size":"The camera's .CUB takes 2 to 33 points - choose .S5L to bake this LUT.", "e-big":"Over the 2 MB the camera reads for a .CUB - choose .S5L to bake it.",
+        "e-tiny":"A LUT needs at least 2 points.", "e-domain":"DOMAIN_MAX must be greater than DOMAIN_MIN on every channel - the camera refuses this file.",
+        "e-data":"The colour lines do not match LUT_3D_SIZE (cut short, extra lines or unreadable numbers).", "e-other":"This file cannot be converted.",
         "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
         "w-non-ascii":"Letters outside A-Z show as ? on the camera.", "w-long-title":"Longer than 23 bytes: the camera shortens it.", "w-title-not-in-first-512":"The title line could not be placed at the top of the file."
       },
@@ -205,7 +214,7 @@
         "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
         "pg-kicker":"Công cụ", "pg-title":"Chuyển đổi LUT", "pg-lead":"Chuẩn bị LUT .cube cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.",
         "cv-private":"<b>File của bạn không rời trình duyệt.</b> Công cụ chạy ngay trên trang này, trên máy tính của bạn: không tải lên, không lưu lại gì.",
-        "cv-drop":"Thả file .cube vào đây, hoặc bấm để chọn", "cv-drop2":"Từ 2 đến 33 điểm, mỗi file tối đa 2 MB - một hay nhiều file",
+        "cv-drop":"Thả file .cube vào đây, hoặc bấm để chọn", "cv-drop2":"Chỉ nhận file .cube - .CUB từ 2 đến 33 điểm, tối đa 2 MB; LUT lớn hơn: chọn .S5L",
         "cv-fmt":"Lưu dạng", "cv-cub":".CUB (khuyên dùng)", "cv-s17":".S5L 17 điểm", "cv-s33":".S5L 33 điểm",
         "cv-fmt-note":".CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).",
         "cv-dl":"Tải về", "cv-clear":"Xóa", "cv-h-next":"Sau đó, trên thẻ",
@@ -213,6 +222,12 @@
         "cv-n2":"Chép file vào <b>giữ đúng tên ở đây</b> - 8 chữ hoặc số, rồi <code>.CUB</code> hoặc <code>.S5L</code>. Tối đa 16 file mỗi loại.",
         "cv-n3":"Trên máy: HOME, rồi CUSTOM LUTS. Tên đầy đủ hiện trên màn hình.",
         "cv-more":"Xem thêm trong hướng dẫn cài đặt: <a href=\"../install.html#custom-luts\">Custom LUTs</a>.",
+        "sk-head":"Bỏ qua:", "sk-type":"không phải file .cube", "sk-big":"lớn hơn 16 MB", "sk-empty":"file rỗng", "sk-dup":"đã có trong danh sách", "sk-max":"quá 64 file một lần",
+        "many":"Máy đọc tối đa 16 file mỗi loại trong CUSTLUTS. Bạn đang có {n} file sẵn sàng - hãy giữ 16 file bạn muốn nhất.",
+        "e-notcube":"Không phải LUT 3D dạng .cube (không có dòng LUT_3D_SIZE).", "e-1d":"Không hỗ trợ LUT 1D / shaper - hãy dùng LUT 3D.",
+        "e-size":".CUB của máy nhận từ 2 đến 33 điểm - chọn .S5L để chuyển LUT này.", "e-big":"Vượt 2 MB mà máy đọc cho .CUB - chọn .S5L để chuyển.",
+        "e-tiny":"LUT cần ít nhất 2 điểm.", "e-domain":"DOMAIN_MAX phải lớn hơn DOMAIN_MIN ở mọi kênh - máy sẽ từ chối file này.",
+        "e-data":"Số dòng màu không khớp LUT_3D_SIZE (file bị cắt, thừa dòng hoặc số không đọc được).", "e-other":"Không chuyển được file này.",
         "cv-name":"Tên trên màn hình", "cv-saveas":"Lưu thành", "cv-ok":"Sẵn sàng", "cv-err":"Không chuyển được", "cv-zip":"Tải tất cả (.zip)",
         "w-non-ascii":"Chữ ngoài A-Z hiện thành ? trên máy.", "w-long-title":"Dài hơn 23 byte: máy sẽ rút gọn.", "w-title-not-in-first-512":"Không đặt được dòng tên ở đầu file."
       }
@@ -220,8 +235,7 @@
   </script>
   <script src="../assets/js/site.js?v=11"></script>
   <script type="module">
-    import { convert } from "../assets/js/convert.js?v=1";
-    import { crc32 } from "../assets/js/convert.js?v=1";
+    import { convert, crc32 } from "../assets/js/convert.js?v=2";
     const $ = (s) => document.querySelector(s);
     const T = (k) => { const L = (window.I18N && (window.I18N[document.documentElement.lang] || window.I18N.en)) || {}; return L[k] || window.I18N.en[k] || k; };
     let fmt = "cub", items = [];                       // {file, bytes, title, res, err}
@@ -234,9 +248,25 @@
     ["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
     ["dragleave", "drop"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove("over"); }));
     drop.addEventListener("drop", (ev) => add(ev.dataTransfer.files));
-    async function add(files) {
-      for (const f of files) items.push({ file: f, bytes: new Uint8Array(await f.arrayBuffer()), title: null });
+    const MAX_IN = 16 * 1024 * 1024, MAX_ITEMS = 64;    // read nothing bigger (a 65-point .cube is ~7 MB); the page stays light
+    let skipped = [];                                  // [name, reason key] of the last drop / choice
+    async function add(files) {                       // check BEFORE reading: the accept= attribute does not cover drag and drop
+      skipped = [];
+      for (const f of files) {
+        const why = !/\.(cube|cub)$/i.test(f.name) ? "sk-type"
+          : f.size === 0 ? "sk-empty" : f.size > MAX_IN ? "sk-big"
+          : items.some((it) => it.file.name === f.name && it.file.size === f.size && it.file.lastModified === f.lastModified) ? "sk-dup"
+          : items.length >= MAX_ITEMS ? "sk-max" : null;
+        if (why) { skipped.push([f.name, why]); continue; }
+        items.push({ file: f, bytes: new Uint8Array(await f.arrayBuffer()), title: null });
+      }
       input.value = ""; run();
+    }
+    function errText(m) {                              // engine message (English) -> the page language, detail kept small
+      const k = /LUT_3D_SIZE line|no LUT_3D_SIZE|bad LUT_3D_SIZE/.test(m) ? "e-notcube" : /1D/.test(m) ? "e-1d"
+        : /use 33 points/.test(m) ? "e-size" : /2 MiB/.test(m) ? "e-big" : /at least 2 points/.test(m) ? "e-tiny"
+        : /DOMAIN/.test(m) ? "e-domain" : /entries|fewer than 3 numbers/.test(m) ? "e-data" : "e-other";
+      return T(k) + ' <span class="small">(' + esc(m) + ')</span>';
     }
     function run() {                                   // convert everything again (names stay unique across the set)
       const used = new Set();
@@ -256,12 +286,16 @@
         row.innerHTML = '<div class="src">' + esc(it.file.name) + '</div>' +
           '<label><span class="small" style="color:var(--muted)">' + T("cv-name") + '</span><input type="text" maxlength="60" value="' + esc(it.title || "") + '"' + (it.err ? " disabled" : "") + '></label>' +
           '<div><span class="small" style="color:var(--muted)">' + T("cv-saveas") + '</span><div class="out">' + (it.res ? esc(it.res.name) : "-") + '</div></div>' +
-          '<div class="msg ' + (it.err ? "err" : warn ? "warn" : "") + '">' + (it.err ? T("cv-err") + ": " + esc(it.err) : warn ? esc(warn) : T("cv-ok")) + '</div>';
+          '<div class="msg ' + (it.err ? "err" : warn ? "warn" : "") + '">' + (it.err ? T("cv-err") + ": " + errText(it.err) : warn ? esc(warn) : T("cv-ok")) + '</div>';
         const inp = row.querySelector("input");
         inp.addEventListener("change", () => { it.title = inp.value; run(); });
         list.appendChild(row);
       });
       const ok = items.filter((it) => it.res);
+      const sk = $("#cv-skip"); sk.hidden = skipped.length === 0;
+      sk.querySelector("p").innerHTML = "<b>" + T("sk-head") + "</b> " + skipped.map(([n, w]) => esc(n) + " - " + T(w)).join("; ");
+      const many = $("#cv-many"); many.hidden = ok.length <= 16;
+      many.querySelector("p").textContent = T("many").replace("{n}", ok.length);
       $("#cv-actions").hidden = items.length === 0;
       $("#cv-dl").disabled = ok.length === 0;
       $("#cv-dl").querySelector("span").textContent = ok.length > 1 ? T("cv-zip") : T("cv-dl");
@@ -289,7 +323,7 @@
       if (ok.length === 1) save(ok[0].name, ok[0].bytes);
       else if (ok.length > 1) { const a = document.createElement("a"); a.href = URL.createObjectURL(zip(ok)); a.download = "CUSTLUTS.zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
     });
-    $("#cv-clear").addEventListener("click", () => { items = []; draw(); });
+    $("#cv-clear").addEventListener("click", () => { items = []; skipped = []; draw(); });
     document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(draw, 0)));
   </script>
 </body>
