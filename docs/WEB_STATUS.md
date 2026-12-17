@@ -61,7 +61,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 ## What the site has
 
-- **Design system**: fonts Bitter + Be Vietnam Pro; CSS vars (`--bg #1c1712`, `--surface`, `--ink`, `--muted`,
+- **Design system**: one font, Be Vietnam Pro (headings and text; owner 2026-12-17), self-hosted in `assets/fonts/be-vietnam-pro/` (no Google Fonts request, so type survives where Google is blocked); CSS vars (`--bg #1c1712`, `--surface`, `--ink`, `--muted`,
   `--line`, `--brand #c98a52`, `--accent #e3a067`, `--radius 18px`); 3D "lip" buttons; radial glow; Lucide icons.
   Callouts/notes model Fotollection: full-border state boxes (red=danger, amber=warn, green=prep) + grid-aligned
   icons. In `assets/css/site.css`.
