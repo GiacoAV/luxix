@@ -4,7 +4,7 @@ The rules that keep this repository and its live site healthy. Follow them for e
 (model MC282). For firmware and service-mode risk, read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) first.
 
 This file starts with the rules that stop the public site from breaking. The hardware-side DANGEROUS rules -
-the operations that can brick a camera - are ported in here in stages, as the project opens up, so there is one
+the operations that can brick a camera - are added here in stages, as the project opens up, so there is one
 place to look before any risky change.
 
 ## 0. Read `DOCS_GUIDE.md` first, and keep docs current
@@ -79,7 +79,7 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
 
 ## 4. DANGEROUS rules (hardware)
 
-These are the operations that can brick a camera or damage hardware. They are ported here in stages, from the
+These are the operations that can brick a camera or damage hardware. They are added here in stages, from the
 private firmware project, as each becomes safe to share.
 
 - Never flash without a full battery and owner approval - a half-flash can brick the camera.
@@ -90,7 +90,7 @@ private firmware project, as each becomes safe to share.
   for good. Pull the battery and the SD card out together at once, wait ~20 seconds, then reinsert only the
   battery. Never knowingly ship a card build that can trip this.
 
-_More DANGEROUS rules are ported in with each release._
+_More DANGEROUS rules are added with each release._
 
 ## 5. For contributors and testers (keep your camera - and others' - safe)
 

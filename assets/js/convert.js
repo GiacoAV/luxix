@@ -1,4 +1,4 @@
-/* convert.js - NOVAX9 custom LUT converter (client-side, no upload). A byte-exact port of developer/tools/novalut/s5l.py
+/* convert.js - NOVAX9 custom LUT converter (client-side, no upload). A byte-exact JavaScript version of developer/tools/novalut/s5l.py
  * (bake / cub) + cube2gx3.read_cube / apply_cube. Every arithmetic step keeps numpy's operation order so the float64
  * results - and the output bytes - match the Python tool (checked by test_convert.mjs against vectors.json).
  *

@@ -335,7 +335,7 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:720px){.grid.two{grid-template-columns:1fr}}
 
-/* ===== 0.3.0 landing page (owner 2026-12-17: "lot xac", after Apple + Fotollection). Ported from Fotollection's own
+/* ===== 0.3.0 landing page (owner 2026-12-17: "lot xac", after Apple + Fotollection). Adapted from Fotollection's own
    design system (same tokens; STYLE_RULE SL-21): sections, the framed hero shot, showcase rows that alternate sides,
    the stats band and the sideways carousel (assets/js/carousel.js; scroll-snap, works without the script). ===== */
 .section{padding:64px 0}

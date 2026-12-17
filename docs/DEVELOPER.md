@@ -88,7 +88,7 @@ The current unsolved problems, with where each stands and what would move it, ar
 | **Docs + guides** | Clarify the install guide, FAQ, or field notes; fix mistakes. |
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
-| **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other ports. |
+| **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other projects. |
 | **Quick hardware tests (no RE)** | Two open asks anyone with a GX9 can do: on 0.3.0, check the menu's battery level against the camera's own icon with a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); retest the autofocus stretch / menu freeze on 0.3.0 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). (The white-stripes case, [#7](https://github.com/hoangphi01/novax9/issues/7), is fixed in 0.2.3.) |
 | **Firmware RE: the status bar** | The menu clock is live, and since 0.2.3 so is the **battery level** (the camera's live battery voltage). The earlier leads are kept as a record - see [The status bar: clock and battery](#the-status-bar-clock-and-battery-11) below. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
@@ -108,7 +108,7 @@ capture-path bug, link your PR from the pinned help-wanted issue.
 
 > **Resolved in [0.1.3](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3)** (verified on real hardware).
 > Nothing below is deleted - the whole map, the dead ends, and the solution are kept here as a reference for anyone
-> porting NOVA to another body or studying the GX9 capture path. The grading contract is written up in
+> bringing film looks to another Panasonic body or studying the GX9 capture path. The grading contract is written up in
 > [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md). Huge thanks to [@Muyky](https://github.com/Muyky) and
 > [@FuchaZ](https://github.com/FuchaZ), whose hardware-verified findings converged on the fix.
 
@@ -124,7 +124,7 @@ engine - the public capture-path slice only.
 The grading contract itself is written up as a standalone spec: [**CAPTURE-LUT-SPEC.md**](CAPTURE-LUT-SPEC.md) -
 the single apply funnel, the two apply callers (`0x0403f31e` live+capture, `0x0403f7b6` playback), the `sec`
 fields, the `0x07` vs `0x05` luma flag, the `+0xb70` signature byte layout, and the HOT rule. No key, no source -
-an interface an independent port can build against.
+an interface an independent project can build against.
 
 > **Community lead - hardware-verified (credit: [@Muyky](https://github.com/Muyky) and
 > [@FuchaZ](https://github.com/FuchaZ)).** Independent reverse-engineers have verified a fix for this exact bug
@@ -136,7 +136,7 @@ an interface an independent port can build against.
 > committer compares it per unit and re-uploads the table when it differs). This is the strongest current lead -
 > read it first:
 > - [@Muyky](https://github.com/Muyky)'s write-up on the pinned issue (the funnel address, the apply flag, the
->   signature, SMP I-cache notes) and their open RAM-only port
+>   signature, SMP I-cache notes) and their open RAM-only build
 >   **[Muyky/gx9-film-test](https://github.com/Muyky/gx9-film-test)** (`poc/gx9_tramp.S`, `poc/gx9_ldr.c`).
 > - **[FuchaZ/gx9-firmware-lab#1](https://github.com/FuchaZ/gx9-firmware-lab/issues/1)** - independent HW verification.
 >
@@ -197,7 +197,10 @@ develop hook, so the remaining work is finding the **non-hot** inject point on t
 
 ### Reference: the original GX80 NOVA source
 
-NOVAX9 is a port of the NOVA firmware mod from the Lumix GX80 to the GX9, so the **GX80 source is the best
+NOVAX9 is its own film-look firmware for the GX9 - inspired by the NOVA firmware mod for the Lumix GX80, and built on
+public GX9 research shared by the community ([flickering-star](https://github.com/flickering-star/lumix-firmware-research),
+[@Muyky](https://github.com/Muyky), [@FuchaZ](https://github.com/FuchaZ), [@xwx-maker](https://github.com/xwx-maker),
+[@angelevil-code](https://github.com/angelevil-code) and others). For the NOVA side, the **GX80 source is the best
 reference** for how this is meant to work - you can read it here: **[github.com/frxncyyy/nova](https://github.com/frxncyyy/nova)**.
 It is a different camera (addresses do not carry over), but the *approach* does. For the saved-photo bug in
 particular, GX80 grades **both live view and the saved file from one image-type-agnostic hook** on the register

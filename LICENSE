@@ -3,9 +3,23 @@ Copyright (C) 2026 hoangphi01 and the NOVAX9 contributors
 
 NOVAX9 is free software, licensed under the GNU General Public License v3.0
 (GPLv3). It is free and always will be; the project never sells it. NOVAX9 is
-inspired by NOVA (https://github.com/frxncyyy/nova) by frxncyyy - credit and
-thanks to frxncyyy and the NOVA contributors. Bundled third-party data and
-fonts keep their own licences.
+its own film-look firmware for the LUMIX GX9, inspired by NOVA
+(https://github.com/frxncyyy/nova) by frxncyyy and built on public GX9 research
+shared by the community (flickering-star, Muyky, FuchaZ, xwx-maker,
+angelevil-code and others) - credit and thanks to all of them. Bundled
+third-party data and fonts keep their own licences.
+
+DESIGN AND BRAND
+The NOVAX9 interface design, its design system and the NOVAX9 website were
+designed by hoangphi01. Copyright (C) 2026 hoangphi01.
+
+- The source code - including the code that draws the interface - is licensed
+  under the GPLv3 below: you may use, study, modify and share it on its terms.
+- NOT licensed under the GPL, all rights reserved by hoangphi01: the NOVAX9
+  name and logo, the artwork and photographs, and the website's text, images
+  and visual identity. A modified or forked version must use a different name
+  and logo and must not present itself as NOVAX9 or as made by hoangphi01.
+  "Based on NOVAX9 by hoangphi01" is a welcome way to give credit.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software

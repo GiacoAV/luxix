@@ -210,7 +210,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 > and froze on the first film after a switch) is fixed and verified on hardware. The colour/capture-path
 > reverse-engineering - the mapped addresses, the pipeline, every dead end, and the solution - is kept as a reference
 > in [docs/DEVELOPER.md](docs/DEVELOPER.md#the-saved-photo-capture-path-bug---fixed-in-013-kept-as-a-reference-map)
-> and written up as [CAPTURE-LUT-SPEC.md](docs/CAPTURE-LUT-SPEC.md) for anyone porting NOVA to another body. (The
+> and written up as [CAPTURE-LUT-SPEC.md](docs/CAPTURE-LUT-SPEC.md) for anyone bringing film looks to another Panasonic body. (The
 > install/flash internals, the content key, and the full loader source stay private - they carry brick/safety risk.)
 
 ## Download & install
@@ -264,9 +264,13 @@ editable draw.io diagram, is in [docs/install-flow.drawio](docs/install-flow.dra
 
 ## What this is
 
-A port of **NOVA** - film simulations, Real-Time LUTs and extra video/exposure tools - from the Lumix GX80
-family to the **GX9**. The GX9 runs the same Panasonic firmware code base as the GX80 (same RTOS, same display
-stack, same Photo Style menu), which is what makes the port feasible: finished NOVA on the GX80 is the template.
+NOVAX9 is its own film-look firmware for the LUMIX **GX9** - inspired by **NOVA** for the GX80 (film simulations,
+Real-Time LUTs and extra video/exposure tools), and built on public GX9 research shared by the community:
+[flickering-star](https://github.com/flickering-star/lumix-firmware-research), [@Muyky](https://github.com/Muyky),
+[@FuchaZ](https://github.com/FuchaZ), [@xwx-maker](https://github.com/xwx-maker),
+[@angelevil-code](https://github.com/angelevil-code) and others. It has its own interface and its own features.
+The GX9 runs the same Panasonic firmware code base as the GX80 (same RTOS, same display stack, same Photo Style
+menu), which is what made NOVAX9 feasible.
 
 - **Landing page:** [hoangphi01.github.io/novax9](https://hoangphi01.github.io/novax9/)
 - **Get Started:** [get-started.html](https://hoangphi01.github.io/novax9/get-started.html) - what you need and the flow at a glance.
@@ -368,17 +372,23 @@ opens up with each release.
 
 ## Credits and licence
 
-- **GX9 port and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** - the work of bringing
-  NOVA to the GX9 (MC282): the firmware reverse-engineering and the GX9 port.
-- Based on the original **NOVA** by **[frxncyyy](https://github.com/frxncyyy/nova)** (GX80 / GX85 / GX7 Mark II)
-  - the template this port follows.
-- GX9 firmware reverse-engineering references: the Panasonic Lumix firmware research community, including
-  `flickering-star/lumix-firmware-research` and `iampaulc/open-camera-firmware`, and the fellow GX9
-  reverse-engineers [@Muyky](https://github.com/Muyky) and [@FuchaZ](https://github.com/FuchaZ), whose
-  independent, hardware-verified work on the GX9 capture path helped this port.
+- **Design, NOVAX9 and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** - the NOVAX9 interface
+  design, design system and website, and NOVAX9 for the GX9 (MC282): the firmware reverse-engineering and the code.
+- Inspired by the original **NOVA** by **[frxncyyy](https://github.com/frxncyyy/nova)** (GX80 / GX85 / GX7 Mark II),
+  where the idea began.
+- Built on public GX9 research shared by the community:
+  [flickering-star/lumix-firmware-research](https://github.com/flickering-star/lumix-firmware-research) (the GX9
+  native LUT table walk that NOVAX9's LUT converter follows); the fellow GX9 reverse-engineers
+  [@Muyky](https://github.com/Muyky) and [@FuchaZ](https://github.com/FuchaZ), whose independent, hardware-verified
+  work on the GX9 capture path helped NOVAX9; [@xwx-maker](https://github.com/xwx-maker),
+  [@angelevil-code](https://github.com/angelevil-code) and others; and `iampaulc/open-camera-firmware` as a reference.
 - Community film looks: [@zctorbuildsthing](https://github.com/zctorbuildsthing) - the first `.cube` look sets
   (Ricoh GR Street Collection recipes and a Leica-style homage) in [`luts/`](luts/).
-- Licence: **GPLv3** (free to use, modify, share and port; forks stay open). NOVAX9 is free and never sold. Inspired by NOVA by frxncyyy.
+- Licence: the code is **GPLv3** (free to use, study, modify and share; forks stay open). NOVAX9 is free and never sold.
   Third-party data and fonts keep their own licences.
+- **Design and brand:** the NOVAX9 interface design, design system and website are designed by hoangphi01
+  (Copyright 2026 hoangphi01). The NOVAX9 name and logo, the artwork and photographs, and the website's text, images and
+  visual identity are not covered by the GPL - all rights reserved. A fork must use its own name and logo; "Based on
+  NOVAX9 by hoangphi01" is a welcome credit. See [LICENSE](LICENSE).
 
 <p align="center"><sub>Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</sub></p>

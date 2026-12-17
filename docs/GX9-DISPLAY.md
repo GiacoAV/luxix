@@ -152,4 +152,4 @@ If a test ever makes the camera click and restart over and over: take the batter
 The display work was measured on hardware by the maintainer and by testers @kaweewattt, @Ameridru, @zctorbuildsthing,
 @hxhc and @plasmasd. Cache-coherency and barrier findings that made the colour side safe came from @Muyky, @FuchaZ and
 @angelevil-code. NOVA itself is by frxncyyy (GX80); GX80 NOVA's "draw band by band, outside the display path" is
-the model the GX9 port is moving back toward.
+the model NOVAX9 is moving back toward.

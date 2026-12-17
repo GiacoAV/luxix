@@ -7,7 +7,7 @@ code. All addresses are in the decrypted `program` region (load base `0x03e80000
 `0x03e80000`). Verify against your own disassembly before use.
 
 This consolidates what the GX9 reverse-engineering community (NOVAX9, [@Muyky](https://github.com/Muyky),
-[@FuchaZ](https://github.com/FuchaZ)) has independently converged on, so an independent port has one place to read
+[@FuchaZ](https://github.com/FuchaZ)) has independently converged on, so an independent project has one place to read
 it. If it disagrees with your own hardware measurement, trust the hardware.
 
 ## 1. One funnel for both live view and the saved JPEG
