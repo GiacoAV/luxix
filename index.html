@@ -92,6 +92,7 @@
   .rel-ribbon .rr-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#bfe9cf;font-size:21px;line-height:1;cursor:pointer;padding:3px 9px;border-radius:8px}
   .rel-ribbon .rr-x:hover{background:rgba(255,255,255,.14);color:#fff}
   .rel-ribbon.rb-hidden{display:none}
+  .safe-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}   /* the six protections as 3 + 3 on a wide screen (page-only, SL-22) */
   /* safety ribbon (2026-12-15) - the release ribbon's layout in the danger red (site.css .callout.danger #ff6467); it sits
      ABOVE the release ribbon and scrolls away (only the release ribbon sticks), dismissible like it */
   .rel-ribbon.rb-danger{position:relative;top:auto;z-index:19;background:linear-gradient(90deg,#3a1d1f,#52242a);border-bottom:1px solid #7a2f36}
@@ -228,14 +229,21 @@
     <section class="section">
       <div class="wrap">
         <div class="kicker"><i data-lucide="shield-check"></i><span data-i="safe-kicker">Built safe</span></div>
-        <h2 data-i="safe-title">Built to keep your camera safe</h2>
+        <h2 data-i="safe-title">How NOVAX9 0.3.0 protects your camera</h2>
         <div class="stats">
           <div class="stat"><strong>0</strong><span data-i="st1">writes to your card or the camera's settings in 0.3.0</span></div>
-          <div class="stat"><strong>77</strong><span data-i="st2">automated checks of the real code before every card build</span></div>
+          <div class="stat"><strong>78</strong><span data-i="st2">automated checks of the real code before every card build</span></div>
           <div class="stat"><strong>32</strong><span data-i="st3">custom LUTs from your card, each checked before it is used</span></div>
         </div>
-        <p class="lead narrow" data-i="safe-lead">Take the card out and the GX9 is stock again. NOVAX9 never writes to your card or the camera's settings, refuses a damaged LUT instead of showing it, stays inside a fixed memory budget checked on every build, and never touches the parts of the display system that can crash the camera.</p>
-        <div class="cta"><a class="button primary" href="pages/safety.html#v030"><i data-lucide="shield-check"></i><span data-i="safe-cta">How 0.3.0 protects your camera</span></a></div>
+        <div class="grid safe-grid">
+          <div class="card"><div class="ic"><i data-lucide="hard-drive"></i></div><h3 data-i="sv1t">Card out = a stock GX9</h3><p data-i="sv1p">Take the card out and the camera starts as a plain GX9. Every way back works with NOVAX9 gone.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="shield-check"></i></div><h3 data-i="sv2t">Nothing is written</h3><p data-i="sv2p">0.3.0 never writes to your card or the camera's settings. Favorites, recipes and strengths live in memory.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="file-check-2"></i></div><h3 data-i="sv3t">Every LUT file is checked</h3><p data-i="sv3p">Format, size, grid and checksum are checked first. A damaged file is refused with a message and your look stays.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="cpu"></i></div><h3 data-i="sv4t">A fixed memory budget</h3><p data-i="sv4p">NOVAX9 has a fixed space in the camera's memory. The build refuses to finish if it would outgrow it.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="monitor-dot"></i></div><h3 data-i="sv5t">Hands off the risky display parts</h3><p data-i="sv5p">The parts of the display system that can crash the camera are never written - a simulator check enforces it.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="monitor-check"></i></div><h3 data-i="sv6t">Tested before it reaches you</h3><p data-i="sv6p">78 automated checks of the real code on every build, then a real GX9 before release. 0.2.3 stays the stable fallback.</p></div>
+        </div>
+        <div class="cta"><a class="button primary" href="pages/safety.html#v030"><i data-lucide="shield-check"></i><span data-i="safe-cta">Read the details</span></a></div>
       </div>
     </section>
 
@@ -434,12 +442,23 @@
       "c5":"<strong>About.</strong> The version, the film pack and the custom LUTs found - everything a bug report needs, on one screen.",
       "c6":"<strong>In the viewfinder.</strong> Every screen is drawn for the EVF too, at its own shape.",
       "safe-kicker":"Built safe",
-      "safe-title":"Built to keep your camera safe",
+      "safe-title":"How NOVAX9 0.3.0 protects your camera",
       "st1":"writes to your card or the camera's settings in 0.3.0",
       "st2":"automated checks of the real code before every card build",
       "st3":"custom LUTs from your card, each checked before it is used",
-      "safe-lead":"Take the card out and the GX9 is stock again. NOVAX9 never writes to your card or the camera's settings, refuses a damaged LUT instead of showing it, stays inside a fixed memory budget checked on every build, and never touches the parts of the display system that can crash the camera.",
-      "safe-cta":"How 0.3.0 protects your camera",
+      "safe-cta":"Read the details",
+      "sv1t":"Card out = a stock GX9",
+      "sv1p":"Take the card out and the camera starts as a plain GX9. Every way back works with NOVAX9 gone.",
+      "sv2t":"Nothing is written",
+      "sv2p":"0.3.0 never writes to your card or the camera's settings. Favorites, recipes and strengths live in memory.",
+      "sv3t":"Every LUT file is checked",
+      "sv3p":"Format, size, grid and checksum are checked first. A damaged file is refused with a message and your look stays.",
+      "sv4t":"A fixed memory budget",
+      "sv4p":"NOVAX9 has a fixed space in the camera's memory. The build refuses to finish if it would outgrow it.",
+      "sv5t":"Hands off the risky display parts",
+      "sv5p":"The parts of the display system that can crash the camera are never written - a simulator check enforces it.",
+      "sv6t":"Tested before it reaches you",
+      "sv6p":"78 automated checks of the real code on every build, then a real GX9 before release. 0.2.3 stays the stable fallback.",
       "road-line":"What comes next - film details, fine-tune, languages and more: see the <a href=\"changelog.html\">changelog</a> and the <a href=\"https://github.com/hoangphi01/novax9\">project</a>.",
     },
     vi:{
@@ -521,12 +540,23 @@
       "c5":"<strong>About.</strong> Phiên bản, gói film và các LUT tìm thấy - mọi thứ cần cho một báo lỗi, trên một màn hình.",
       "c6":"<strong>Trong khung ngắm.</strong> Mọi màn hình đều được vẽ cho EVF, đúng tỷ lệ của nó.",
       "safe-kicker":"An toàn từ thiết kế",
-      "safe-title":"Làm ra để giữ máy của bạn an toàn",
+      "safe-title":"NOVAX9 0.3.0 bảo vệ máy của bạn thế nào",
       "st1":"lần ghi vào thẻ hay settings của máy trong 0.3.0",
       "st2":"bài kiểm tự động chạy đúng code trước mỗi bản build lên thẻ",
       "st3":"LUT riêng từ thẻ, mỗi file đều được kiểm trước khi dùng",
-      "safe-lead":"Rút thẻ ra là GX9 về nguyên bản. NOVAX9 không ghi gì vào thẻ hay settings của máy, từ chối LUT hỏng thay vì hiển thị nó, nằm gọn trong ngân sách bộ nhớ cố định được kiểm ở mỗi lần build, và không bao giờ chạm vào phần hệ thống hiển thị có thể làm treo máy.",
-      "safe-cta":"0.3.0 bảo vệ máy của bạn thế nào",
+      "safe-cta":"Xem chi tiết",
+      "sv1t":"Rút thẻ = GX9 nguyên bản",
+      "sv1p":"Rút thẻ ra là máy khởi động như một GX9 bình thường. Mọi cách quay lại đều chạy được khi không có NOVAX9.",
+      "sv2t":"Không ghi gì cả",
+      "sv2p":"0.3.0 không bao giờ ghi vào thẻ hay settings của máy. Favorites, recipe và strength nằm trong bộ nhớ.",
+      "sv3t":"Mọi file LUT đều được kiểm",
+      "sv3p":"Định dạng, kích thước, lưới và checksum được kiểm trước. File hỏng bị từ chối kèm thông báo, look của bạn giữ nguyên.",
+      "sv4t":"Ngân sách bộ nhớ cố định",
+      "sv4p":"NOVAX9 có một vùng nhớ cố định trong máy. Bản build sẽ không hoàn tất nếu vượt quá vùng đó.",
+      "sv5t":"Không đụng phần hiển thị nguy hiểm",
+      "sv5p":"Phần hệ thống hiển thị có thể làm treo máy không bao giờ bị ghi - một bài kiểm trên trình giả lập bắt buộc điều đó.",
+      "sv6t":"Được kiểm trước khi đến tay bạn",
+      "sv6p":"78 bài kiểm tự động trên mã thật ở mỗi bản build, rồi thử trên GX9 thật trước khi phát hành. 0.2.3 vẫn là bản ổn định để quay lại.",
       "road-line":"Sắp tới - chi tiết film, fine-tune, ngôn ngữ và hơn nữa: xem <a href=\"changelog.html\">changelog</a> và <a href=\"https://github.com/hoangphi01/novax9\">dự án</a>.",
     }
   };
