@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>LUT converter - NOVAX9</title>
+<meta name="description" content="Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded." />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/convert.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="LUT converter - NOVAX9" />
+<meta property="og:description" content="Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS - in your browser, nothing is uploaded." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/pages/convert.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="../assets/img/favicon-256.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/site.css?v=16" />
+<script src="../assets/js/icons.js?v=2"></script>
+<style>
+  /* LUT converter (0.3.0; owner-approved page CSS, 2026-12-17): a drop zone, the file rows, the format pills reuse .ostab-btn */
+  .cv-drop{display:grid;place-items:center;gap:10px;text-align:center;padding:44px 20px;border:2px dashed var(--line);border-radius:var(--radius);background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+  .cv-drop:hover,.cv-drop.over{border-color:var(--brand);background:var(--surface-2)}
+  .cv-drop svg{width:34px;height:34px;color:var(--brand)}
+  .cv-drop b{font-size:18px;color:var(--ink)} .cv-drop span{color:var(--muted);font-size:14px}
+  .cv-opts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 6px}
+  .cv-opts .lbl{color:var(--ink-2);font-weight:600;margin-right:4px}
+  .ostab-btn.on{color:var(--brand-ink);background:var(--brand);border-color:var(--brand)}
+  .cv-list{display:grid;gap:12px;margin-top:20px}
+  .cv-row{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  .cv-row .src{grid-column:1/-1;color:var(--muted);font-size:13px;word-break:break-all}
+  .cv-row input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .cv-row input:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .cv-row .out{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--brand);white-space:nowrap}
+  .cv-row .msg{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
+  .cv-row .msg.err{color:#ff6467} .cv-row .msg.warn{color:#e3a067}
+  .cv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  @media (max-width:520px){.cv-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link" href="../install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="contribute.html" data-i="nav-contribute">Contribute</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-link" href="../pages/gallery.html" data-i="nav-gallery">Gallery</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button id="en" type="button" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
+          <button id="vi" type="button" aria-pressed="false" onclick="setLang('vi')">VI</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="sparkles"></i><span data-i="pg-kicker">Tool</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="pg-title">LUT converter</h1>
+        <p class="lead" data-i="pg-lead">Get your .cube LUTs ready for CUSTOM LUTS: a name the camera can list, your full title on screen, as .CUB or .S5L.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="callout ok"><i data-lucide="shield-check"></i><p data-i="cv-private"><b>Your files never leave your browser.</b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.</p></div>
+
+        <label class="cv-drop" id="cv-drop" for="cv-file">
+          <i data-lucide="upload"></i>
+          <b data-i="cv-drop">Drop .cube files here, or click to choose</b>
+          <span data-i="cv-drop2">2 to 33 points, up to 2 MB each - one file or many</span>
+          <input id="cv-file" type="file" accept=".cube,.CUBE,.cub,.CUB" multiple hidden>
+        </label>
+
+        <div class="cv-opts" role="group" aria-label="Format">
+          <span class="lbl" data-i="cv-fmt">Save as</span>
+          <button type="button" class="ostab-btn on" data-fmt="cub" aria-pressed="true" data-i="cv-cub">.CUB (recommended)</button>
+          <button type="button" class="ostab-btn" data-fmt="s5l17" aria-pressed="false" data-i="cv-s17">.S5L 17-point</button>
+          <button type="button" class="ostab-btn" data-fmt="s5l33" aria-pressed="false" data-i="cv-s33">.S5L 33-point</button>
+        </div>
+        <p class="small" style="color:var(--muted)" data-i="cv-fmt-note">.CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).</p>
+
+        <div class="cv-list" id="cv-list"></div>
+        <div class="cv-actions" id="cv-actions" hidden>
+          <button type="button" class="button primary" id="cv-dl"><i data-lucide="download"></i><span data-i="cv-dl">Download</span></button>
+          <button type="button" class="button ghost" id="cv-clear"><i data-lucide="x"></i><span data-i="cv-clear">Clear</span></button>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="cv-h-next">Then, on the card</h2>
+          <ol>
+            <li data-i="cv-n1">Make a folder named <code>CUSTLUTS</code> at the top of the SD card (next to <code>GX9LDR.BIN</code>).</li>
+            <li data-i="cv-n2">Copy the files in <b>with the names given here</b> - 8 letters or digits, then <code>.CUB</code> or <code>.S5L</code>. Up to 16 of each.</li>
+            <li data-i="cv-n3">On the camera: HOME, then CUSTOM LUTS. Your full title is shown on screen.</li>
+          </ol>
+          <p data-i="cv-more">More in the install guide: <a href="../install.html#custom-luts">Custom LUTs</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">A community film-firmware project for the LUMIX GX9</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Get Started</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Explore</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">Home</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">Get Started</a></li>
+              <li><a href="../install.html" data-i="nav-install">Install</a></li>
+              <li><a href="../documentation.html" data-i="nav-docs">Documentation</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">FAQ</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Project</div>
+            <ul class="footer-links">
+              <li><a href="../pages/limitations.html" data-i="nav-limits">Limitations</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">Safety</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Community</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Open Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">Inspired by NOVA by frxncyyy. GPLv3, free and never sold.</span>
+        <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    window.I18N = {
+      en: {
+        "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
+        "star":"Star", "sponsor":"Sponsor", "kofi":"Ko-fi", "foot":"A community film-firmware project for the LUMIX GX9",
+        "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+        "pg-kicker":"Tool", "pg-title":"LUT converter", "pg-lead":"Get your .cube LUTs ready for CUSTOM LUTS: a name the camera can list, your full title on screen, as .CUB or .S5L.",
+        "cv-private":"<b>Your files never leave your browser.</b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
+        "cv-drop":"Drop .cube files here, or click to choose", "cv-drop2":"2 to 33 points, up to 2 MB each - one file or many",
+        "cv-fmt":"Save as", "cv-cub":".CUB (recommended)", "cv-s17":".S5L 17-point", "cv-s33":".S5L 33-point",
+        "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).",
+        "cv-dl":"Download", "cv-clear":"Clear", "cv-h-next":"Then, on the card",
+        "cv-n1":"Make a folder named <code>CUSTLUTS</code> at the top of the SD card (next to <code>GX9LDR.BIN</code>).",
+        "cv-n2":"Copy the files in <b>with the names given here</b> - 8 letters or digits, then <code>.CUB</code> or <code>.S5L</code>. Up to 16 of each.",
+        "cv-n3":"On the camera: HOME, then CUSTOM LUTS. Your full title is shown on screen.",
+        "cv-more":"More in the install guide: <a href=\"../install.html#custom-luts\">Custom LUTs</a>.",
+        "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
+        "w-non-ascii":"Letters outside A-Z show as ? on the camera.", "w-long-title":"Longer than 23 bytes: the camera shortens it.", "w-title-not-in-first-512":"The title line could not be placed at the top of the file."
+      },
+      vi: {
+        "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog", "nav-limits":"Giới hạn", "nav-safety":"An toàn", "nav-contribute":"Đóng góp", "nav-tribute":"Tri ân",
+        "star":"Star", "sponsor":"Ủng hộ", "kofi":"Ko-fi", "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
+        "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+        "pg-kicker":"Công cụ", "pg-title":"Chuyển đổi LUT", "pg-lead":"Chuẩn bị LUT .cube cho CUSTOM LUTS: tên máy liệt kê được, tên đầy đủ hiện trên màn hình, dạng .CUB hoặc .S5L.",
+        "cv-private":"<b>File của bạn không rời trình duyệt.</b> Công cụ chạy ngay trên trang này, trên máy tính của bạn: không tải lên, không lưu lại gì.",
+        "cv-drop":"Thả file .cube vào đây, hoặc bấm để chọn", "cv-drop2":"Từ 2 đến 33 điểm, mỗi file tối đa 2 MB - một hay nhiều file",
+        "cv-fmt":"Lưu dạng", "cv-cub":".CUB (khuyên dùng)", "cv-s17":".S5L 17 điểm", "cv-s33":".S5L 33 điểm",
+        "cv-fmt-note":".CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).",
+        "cv-dl":"Tải về", "cv-clear":"Xóa", "cv-h-next":"Sau đó, trên thẻ",
+        "cv-n1":"Tạo thư mục <code>CUSTLUTS</code> ở gốc thẻ SD (cạnh <code>GX9LDR.BIN</code>).",
+        "cv-n2":"Chép file vào <b>giữ đúng tên ở đây</b> - 8 chữ hoặc số, rồi <code>.CUB</code> hoặc <code>.S5L</code>. Tối đa 16 file mỗi loại.",
+        "cv-n3":"Trên máy: HOME, rồi CUSTOM LUTS. Tên đầy đủ hiện trên màn hình.",
+        "cv-more":"Xem thêm trong hướng dẫn cài đặt: <a href=\"../install.html#custom-luts\">Custom LUTs</a>.",
+        "cv-name":"Tên trên màn hình", "cv-saveas":"Lưu thành", "cv-ok":"Sẵn sàng", "cv-err":"Không chuyển được", "cv-zip":"Tải tất cả (.zip)",
+        "w-non-ascii":"Chữ ngoài A-Z hiện thành ? trên máy.", "w-long-title":"Dài hơn 23 byte: máy sẽ rút gọn.", "w-title-not-in-first-512":"Không đặt được dòng tên ở đầu file."
+      }
+    };
+  </script>
+  <script src="../assets/js/site.js?v=10"></script>
+  <script type="module">
+    import { convert } from "../assets/js/convert.js?v=1";
+    import { crc32 } from "../assets/js/convert.js?v=1";
+    const $ = (s) => document.querySelector(s);
+    const T = (k) => { const L = (window.I18N && (window.I18N[document.documentElement.lang] || window.I18N.en)) || {}; return L[k] || window.I18N.en[k] || k; };
+    let fmt = "cub", items = [];                       // {file, bytes, title, res, err}
+    document.querySelectorAll(".cv-opts .ostab-btn").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".cv-opts .ostab-btn").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      fmt = b.dataset.fmt; run();
+    }));
+    const drop = $("#cv-drop"), input = $("#cv-file");
+    input.addEventListener("change", () => add(input.files));
+    ["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", (ev) => add(ev.dataTransfer.files));
+    async function add(files) {
+      for (const f of files) items.push({ file: f, bytes: new Uint8Array(await f.arrayBuffer()), title: null });
+      input.value = ""; run();
+    }
+    function run() {                                   // convert everything again (names stay unique across the set)
+      const used = new Set();
+      const opt = fmt === "cub" ? { format: "cub" } : { format: "s5l", size: fmt === "s5l33" ? 33 : 17 };
+      for (const it of items) {
+        try { it.res = convert(it.bytes, it.file.name, { ...opt, title: it.title, used }); it.err = null; if (it.title === null) it.title = it.res.title; }
+        catch (e) { it.res = null; it.err = e.message || String(e); }
+      }
+      draw();
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    function draw() {
+      const list = $("#cv-list"); list.innerHTML = "";
+      items.forEach((it, i) => {
+        const row = document.createElement("div"); row.className = "cv-row";
+        const warn = it.res ? it.res.warnings.map((w) => T("w-" + w)).join(" ") : "";
+        row.innerHTML = '<div class="src">' + esc(it.file.name) + '</div>' +
+          '<label><span class="small" style="color:var(--muted)">' + T("cv-name") + '</span><input type="text" maxlength="60" value="' + esc(it.title || "") + '"' + (it.err ? " disabled" : "") + '></label>' +
+          '<div><span class="small" style="color:var(--muted)">' + T("cv-saveas") + '</span><div class="out">' + (it.res ? esc(it.res.name) : "-") + '</div></div>' +
+          '<div class="msg ' + (it.err ? "err" : warn ? "warn" : "") + '">' + (it.err ? T("cv-err") + ": " + esc(it.err) : warn ? esc(warn) : T("cv-ok")) + '</div>';
+        const inp = row.querySelector("input");
+        inp.addEventListener("change", () => { it.title = inp.value; run(); });
+        list.appendChild(row);
+      });
+      const ok = items.filter((it) => it.res);
+      $("#cv-actions").hidden = items.length === 0;
+      $("#cv-dl").disabled = ok.length === 0;
+      $("#cv-dl").querySelector("span").textContent = ok.length > 1 ? T("cv-zip") : T("cv-dl");
+    }
+    function save(name, bytes) {                       // octet-stream: the browser never renames the extension
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+      a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+    function zip(files) {                              // store-only zip: one download, no "(1)" renames by the browser
+      const enc = new TextEncoder(), parts = [], dir = []; let off = 0;
+      const u16 = (v) => [v & 255, (v >> 8) & 255], u32 = (v) => [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255];
+      for (const f of files) {
+        const nm = enc.encode(f.name), c = crc32(f.bytes), n = f.bytes.length;
+        const head = Uint8Array.from([...u32(0x04034b50), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(n), ...u32(n), ...u16(nm.length), ...u16(0)]);
+        parts.push(head, nm, f.bytes);
+        dir.push(Uint8Array.from([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(n), ...u32(n), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+        off += head.length + nm.length + n;
+      }
+      const dsz = dir.reduce((a, p) => a + p.length, 0);
+      const end = Uint8Array.from([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(dsz), ...u32(off), ...u16(0)]);
+      return new Blob([...parts, ...dir, end], { type: "application/octet-stream" });
+    }
+    $("#cv-dl").addEventListener("click", () => {
+      const ok = items.filter((it) => it.res).map((it) => ({ name: it.res.name, bytes: it.res.bytes }));
+      if (ok.length === 1) save(ok[0].name, ok[0].bytes);
+      else if (ok.length > 1) { const a = document.createElement("a"); a.href = URL.createObjectURL(zip(ok)); a.download = "CUSTLUTS.zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+    });
+    $("#cv-clear").addEventListener("click", () => { items = []; draw(); });
+    document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(draw, 0)));
+  </script>
+</body>
+</html>
