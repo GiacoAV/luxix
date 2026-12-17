@@ -76,10 +76,10 @@
         <div class="prose">
 
           <h2 data-i="gs-get-h">您将获得什么</h2>
-          <p data-i="gs-get">NOVAX9 将胶片风格的色彩和胶片菜单直接带进相机，拍摄时实时呈现。您可以在取景器中的菜单里，从大约 96 种胶片风格（彩色、反转片、黑白等）中选择，风格会写入保存的 JPEG，而不只是作用于预览。从 0.3.0 起，您还可以从卡上加载自己的 LUT，在实时取景中一键切换风格，并使用收藏和色彩配方。一切都从 SD 卡运行，因此拔卡即可让 GX9 恢复原厂状态。</p>
+          <p data-i="gs-get">NOVAX9 将胶片风格的色彩和胶卷菜单直接带进相机，拍摄时实时呈现。您可以在取景器中的菜单里，从大约 96 种胶片风格（彩色、反转片、黑白等）中选择，风格会写入保存的 JPEG，而不只是作用于预览。从 0.3.0 起，您还可以从卡上加载自己的 LUT，在实时取景中一键切换风格，并使用收藏和色彩配方。一切都从 SD 卡运行，因此拔卡即可让 GX9 恢复原厂状态。</p>
 
           <h2 data-i="gs-h1">所需物品</h2>
-          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="gs-need"><b>清单。</b>一台固件版本为 <b>1.5</b> 的松下 LUMIX <b>GX9</b>（GX7 Mark III，型号 <b>MC282</b>）；一张 <b>FAT32</b> 格式的 SD 卡；<b>充满电的电池</b>；一台带 SD 读卡器的电脑；以及大约 <b>15 分钟</b>时间。</p></div>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="gs-need"><b>清单。</b>一台固件版本为 <b>1.5</b> 的松下 LUMIX <b>GX9</b>（日本称 GX7 Mark III，型号 DC-GX7MK3；内部型号 <b>MC282</b>）；一张 <b>FAT32</b> 格式的 SD 卡；<b>充满电的电池</b>；一台带 SD 读卡器的电脑；以及大约 <b>15 分钟</b>时间。</p></div>
 
           <h2 data-i="gs-h2">工作原理</h2>
           <p data-i="gs-p2">NOVAX9 的安装分为两部分：<b>仅需一次的固件更新</b>，让相机学会从卡上加载扩展；以及 <b>NOVAX9 运行时</b>，它存放在 SD 卡上，每次相机冷启动时加载。由于引擎在卡上，相机始终可以恢复原状：<b>拔卡后，GX9 即恢复原厂状态</b>。</p>
@@ -101,7 +101,7 @@
             <li data-i="gs-f3"><b>解锁并刷写</b>：运行一次性解锁，然后刷入 NOVAX9 固件（显示为 Ver 1.6）。</li>
             <li data-i="gs-f4"><b>添加卡文件</b>：将 NOVAX9 运行时和胶卷包复制到 SD 卡。</li>
             <li data-i="gs-f5"><b>冷启动</b>：取出电池再装回（普通关机不够）；胶片风格会在实时取景中生效。</li>
-            <li data-i="gs-f6"><b>打开胶片菜单</b>：按住 DISP 浏览并应用胶卷；在实时取景中，按住 AF/AE LOCK 可快速切换风格。</li>
+            <li data-i="gs-f6"><b>打开胶卷菜单</b>：按住 DISP 浏览并应用胶卷；在实时取景中，按住 AF/AE LOCK 可快速切换风格。</li>
           </ol>
 
           <h2 data-i="gs-new-h">0.3.0 新功能</h2>
@@ -116,7 +116,7 @@
           <h2 data-i="gs-dl-h">下载：所需的一切</h2>
           <p data-i="gs-dl-p">NOVAX9 分为两部分，分布在两个发布版本中。仅需一次的固件更新只做一次；之后的更新只涉及卡文件，您只需将两个卡文件替换为最新版本。</p>
           <ul>
-            <li data-i="gs-dl1"><b>仅需一次的固件（只刷一次），来自 <a href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 发布版本</a>：</b>解锁工具（<code>gx9_setpolicy.py</code>）和固件包（<code>GX9__V15.bin</code>；在 GX7 Mark III 上请将其改名为 <code>GX7M3V15.bin</code>）。这是唯一需要重新刷写固件的步骤。</li>
+            <li data-i="gs-dl1"><b>仅需一次的固件（只刷一次），来自 <a href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 发布版本</a>：</b>解锁工具（<code>gx9_setpolicy.py</code>）和固件包（<code>GX9__V15.bin</code>；在 GX7 Mark III 上请将其改名为 <code>GX7M3V15.bin</code>）。这是唯一涉及刷写固件的步骤。</li>
             <li data-i="gs-dl2"><b>卡运行时（请始终使用最新版本），来自 <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>0.3.0 发布版本</a>（最新版）：</b><code>GX9LDR.BIN</code>（引擎）和 <code>NOVALUTS.BIN</code>（胶卷包），以及对应的 <code>SHA256SUMS</code>。这些文件放在 SD 卡根目录。0.3.0 是在仅需一次的固件之上的纯卡文件更新。如果它给您带来问题，请退回 <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>稳定版本 0.2.3</a>。</li>
             <li data-i="gs-dl3"><b>刷写前请校验：</b>每个发布版本都附带 <code>SHA256SUMS</code> 文件，您可以用它核对下载的文件。</li>
           </ul>
@@ -187,7 +187,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下（Panasonic）无关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -299,12 +299,12 @@
   "sponsor": "赞助",
   "kofi": "Ko-fi",
   "foot": "面向 LUMIX GX9 的社区胶片固件项目",
-  "cr5": "非官方社区项目。与松下（Panasonic）无关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
+  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
   "gs-kicker": "快速上手",
   "gs-title": "NOVAX9 快速上手",
   "gs-lead": "在详细步骤之前，先了解所需物品、NOVAX9 的安装与运行方式，以及整个流程概览。",
   "gs-h1": "所需物品",
-  "gs-need": "<b>清单。<\/b>一台固件版本为 <b>1.5<\/b> 的松下 LUMIX <b>GX9<\/b>（GX7 Mark III，型号 <b>MC282<\/b>）；一张 <b>FAT32<\/b> 格式的 SD 卡；<b>充满电的电池<\/b>；一台带 SD 读卡器的电脑；以及大约 <b>15 分钟<\/b>时间。",
+  "gs-need": "<b>清单。<\/b>一台固件版本为 <b>1.5<\/b> 的松下 LUMIX <b>GX9<\/b>（日本称 GX7 Mark III，型号 DC-GX7MK3；内部型号 <b>MC282<\/b>）；一张 <b>FAT32<\/b> 格式的 SD 卡；<b>充满电的电池<\/b>；一台带 SD 读卡器的电脑；以及大约 <b>15 分钟<\/b>时间。",
   "gs-h2": "工作原理",
   "gs-p2": "NOVAX9 的安装分为两部分：<b>仅需一次的固件更新<\/b>，让相机学会从卡上加载扩展；以及 <b>NOVAX9 运行时<\/b>，它存放在 SD 卡上，每次相机冷启动时加载。由于引擎在卡上，相机始终可以恢复原状：<b>拔卡后，GX9 即恢复原厂状态<\/b>。",
   "gs-h-hard": "为什么 GX9 比 GX80 更难",
@@ -320,13 +320,13 @@
   "gs-f3": "<b>解锁并刷写<\/b>：运行一次性解锁，然后刷入 NOVAX9 固件（显示为 Ver 1.6）。",
   "gs-f4": "<b>添加卡文件<\/b>：将 NOVAX9 运行时和胶卷包复制到 SD 卡。",
   "gs-f5": "<b>冷启动<\/b>：取出电池再装回（普通关机不够）；胶片风格会在实时取景中生效。",
-  "gs-f6": "<b>打开胶片菜单<\/b>：按住 DISP 浏览并应用胶卷；在实时取景中，按住 AF/AE LOCK 可快速切换风格。",
+  "gs-f6": "<b>打开胶卷菜单<\/b>：按住 DISP 浏览并应用胶卷；在实时取景中，按住 AF/AE LOCK 可快速切换风格。",
   "gs-warn": "<b>实验性质，仅限 GX9。<\/b>修改固件存在风险，后果由您自行承担。NOVAX9 仅适用于 GX9（MC282），切勿将其安装到 GX80 / GX85 / GX7 Mark II 上。",
   "gs-danger": "<b>刷写是唯一无法撤销的步骤。<\/b>请在电池充满电时进行，切勿中断，更新过程中切勿取出 SD 卡。其他一切（卡文件、风格）都可以撤销。",
   "gs-cta": "前往安装步骤",
   "gs-safety": "我们如何保护您的相机",
   "gs-get-h": "您将获得什么",
-  "gs-get": "NOVAX9 将胶片风格的色彩和胶片菜单直接带进相机，拍摄时实时呈现。您可以在取景器中的菜单里，从大约 96 种胶片风格（彩色、反转片、黑白等）中选择，风格会写入保存的 JPEG，而不只是作用于预览。从 0.3.0 起，您还可以从卡上加载自己的 LUT，在实时取景中一键切换风格，并使用收藏和色彩配方。一切都从 SD 卡运行，因此拔卡即可让 GX9 恢复原厂状态。",
+  "gs-get": "NOVAX9 将胶片风格的色彩和胶卷菜单直接带进相机，拍摄时实时呈现。您可以在取景器中的菜单里，从大约 96 种胶片风格（彩色、反转片、黑白等）中选择，风格会写入保存的 JPEG，而不只是作用于预览。从 0.3.0 起，您还可以从卡上加载自己的 LUT，在实时取景中一键切换风格，并使用收藏和色彩配方。一切都从 SD 卡运行，因此拔卡即可让 GX9 恢复原厂状态。",
   "gs-new-h": "0.3.0 新功能",
   "gs-new1": "<b>CUSTOM LUTS<\/b>：从卡上的 <code>CUSTLUTS<\/code> 文件夹加载您自己的 <code>.cube<\/code>（改名为 <code>.CUB<\/code>）和 <code>.S5L<\/code> 风格。<a href='install.html#custom-luts'>如何命名和复制<\/a>。",
   "gs-new2": "<b>快速切换<\/b>：在实时取景中按住 AF/AE LOCK，转动后转盘更换风格，转动前转盘调节其浓度。",
@@ -335,7 +335,7 @@
   "gs-new5": "<b>浓度与 SETTINGS<\/b>：每种风格各自保存浓度，名称标签和快速切换均可关闭。全部按键请见：<a href='install.html#controls'>日常操作<\/a>。",
   "gs-dl-h": "下载：所需的一切",
   "gs-dl-p": "NOVAX9 分为两部分，分布在两个发布版本中。仅需一次的固件更新只做一次；之后的更新只涉及卡文件，您只需将两个卡文件替换为最新版本。",
-  "gs-dl1": "<b>仅需一次的固件（只刷一次），来自 <a href=\"https://github.com/hoangphi01/novax9/releases/tag/v0.1.0\" target=\"_blank\" rel=\"noopener\">v0.1.0 发布版本<\/a>：<\/b>解锁工具（<code>gx9_setpolicy.py<\/code>）和固件包（<code>GX9__V15.bin<\/code>；在 GX7 Mark III 上请将其改名为 <code>GX7M3V15.bin<\/code>）。这是唯一需要重新刷写固件的步骤。",
+  "gs-dl1": "<b>仅需一次的固件（只刷一次），来自 <a href=\"https://github.com/hoangphi01/novax9/releases/tag/v0.1.0\" target=\"_blank\" rel=\"noopener\">v0.1.0 发布版本<\/a>：<\/b>解锁工具（<code>gx9_setpolicy.py<\/code>）和固件包（<code>GX9__V15.bin<\/code>；在 GX7 Mark III 上请将其改名为 <code>GX7M3V15.bin<\/code>）。这是唯一涉及刷写固件的步骤。",
   "gs-dl2": "<b>卡运行时（请始终使用最新版本），来自 <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>0.3.0 发布版本<\/a>（最新版）：<\/b><code>GX9LDR.BIN<\/code>（引擎）和 <code>NOVALUTS.BIN<\/code>（胶卷包），以及对应的 <code>SHA256SUMS<\/code>。这些文件放在 SD 卡根目录。0.3.0 是在仅需一次的固件之上的纯卡文件更新。如果它给您带来问题，请退回 <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>稳定版本 0.2.3<\/a>。",
   "gs-dl3": "<b>刷写前请校验：<\/b>每个发布版本都附带 <code>SHA256SUMS<\/code> 文件，您可以用它核对下载的文件。",
   "gs-help-h": "想帮忙吗？",

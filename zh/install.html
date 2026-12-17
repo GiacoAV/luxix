@@ -77,7 +77,7 @@
 
           <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="in-workaround"><b>0.3.0 新增：从卡上加载您自己的 LUT、实时取景中的快速切换、收藏、配方、每种风格均可调的浓度，以及 SETTINGS 界面。</b>0.2.3 的全部功能均已包含（自 0.1.3 起，保存的 JPEG 也会带上所选胶卷的效果）。如果您使用的是旧版本，请将 <code>GX9LDR.BIN</code> 更新到 0.3.0（只需更换卡上文件；<code>NOVALUTS.BIN</code> 不变）。每次更新卡上文件后，请取出电池约 30 秒再装回，进行冷启动，以加载新版本。如需回退，<b>0.2.3 仍是稳定版本</b>。操作方法见下方<a href='#controls'>日常操作</a>，自定义 LUT 见下方 <a href='#custom-luts'>CUSTOM LUTS</a>；另请参阅<a href='pages/limitations.html'>已知问题</a>。</p></div>
 
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>请先阅读：刷写固件可能导致相机变砖。</b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（MC282）</b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆</b>的：请在<b>电池电量充满</b>时操作，切勿中断，更新过程中切勿取出卡。无任何担保，使用风险完全由您自行承担。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>请先阅读：刷写固件可能导致相机变砖。</b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（MC282）</b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆</b>的：请在<b>电池电量充满</b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。</p></div>
 
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code> 不是松下的原厂固件。</b>它是修改过的 NOVAX9 版本。您必须<b>先设置策略（第 3 步）</b>：在未解锁的相机上刷写它，可能会失败或报错。请务必按顺序操作：先解锁，再刷写。（文件名中有<b>两个下划线</b>：<code>GX9__V15.bin</code>，这是松下的标准格式，不是笔误。）</p></div>
 
@@ -137,7 +137,7 @@
           <h2 data-i="in-dl-h">下载</h2>
           <p data-i="in-dl-p">请从 GitHub 发布页获取软件包，刷写之前请用 <b>SHA256SUMS</b> 校验每个文件。</p>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">下载一次性固件（0.1.0）</span></a></p>
-          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">一次性固件（<code>GX9__V15.bin</code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）</a>中。之后的每个新版本只发布修正后的卡上运行时。因此，要安装<b>最新</b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）</a>中的 <code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code> 和 <code>SHA256SUMS</code>。已经安装过？只需换上新的 <code>GX9LDR.BIN</code>，无需重新刷写（见<b>更新 NOVAX9</b> 选项卡）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> 仍是稳定版本。</p></div>
+          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">一次性固件（<code>GX9__V15.bin</code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）</a>中。之后的每个新版本只发布修正后的卡上运行时。因此，要安装<b>最新</b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）</a>中的 <code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code> 和 <code>SHA256SUMS</code>。已经安装过？只需换上新的 <code>GX9LDR.BIN</code>，无需重新刷写（见<b>更新 NOVAX9</b> 标签页）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> 仍是稳定版本。</p></div>
           <div class="spec" style="margin-top:22px">
             <div class="row"><div class="k">GX9__V15.bin</div><div class="v" data-i="in-f1">NOVAX9 固件：复制到 SD 卡根目录（第 4 步）</div></div>
             <div class="row"><div class="k">GX9LDR.BIN</div><div class="v" data-i="in-f2">运行时：放在 SD 卡根目录</div></div>
@@ -158,7 +158,7 @@
           <h2 data-i="in-h2">第 2 步：进入工程模式并备份</h2>
           <p data-i="in-p2">请将一张 FAT32 格式的 SD 卡<b>插入相机</b>（卡上没有 <code>.upd</code> 文件），驱动模式设为<b>单张</b>，模式转盘设为 <b>P</b>，并使用充满电的电池（无需连接 USB，转储会写到卡上）：按住 <b>Right（WB）+ 回放 + AF</b> 的同时将相机开关拨到 <b>ON</b>，然后按 <b>AF + SET + Left（&#9664;）</b>。在工程菜单中执行 <b>ROM BACKUP（DSC &rarr; SD）</b>，它会把 <b>GX9F.TXT</b>、<b>GX9A.TXT</b> 和 <b>GX9U.TXT</b> 写到卡上。请将这三个文件全部复制到电脑。</p>
           <figure class="shotcard" style="margin:18px 0;max-width:640px"><picture><source type="image/webp" srcset="../demo/gx9-back-buttons.webp"><img src="../demo/gx9-back-buttons.jpg" alt="The back of the Panasonic LUMIX GX9 with its buttons" width="1910" height="1278" loading="lazy"></picture><figcaption data-i="in-btnmap"><b>GX9 背面的按钮。</b><b>回放（&#9654;）</b>按钮位于光标按钮正上方；光标按钮中，<b>Up</b> = ISO，<b>Right</b> = WB，<b>Down</b> = 4K/自拍定时器，<b>Left</b> = 对焦区域，中间是 <b>MENU/SET</b>。<b>AF/AE LOCK</b> 位于右上方；<b>DISP</b> 和<b>删除</b>按钮位于底部。工程模式和胶卷菜单的步骤都会用到这些按键。</figcaption></figure>
-          <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>转储会生成三个文件：GX9F.TXT、GX9A.TXT 和 GX9U.TXT。请将这三个文件全部保存在安全的地方，不要只留在用于刷写的卡上。</b>它们合在一起是您恢复原厂设置的唯一途径，也是日后重新安装或恢复的依据，所以千万不要丢失。其中 GX9F.TXT 尤其重要，它保存着您的策略和校准数据。</p></div>
+          <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>转储会生成三个文件：GX9F.TXT、GX9A.TXT 和 GX9U.TXT。请将这三个文件全部保存到刷写用的卡以外的安全位置。</b>它们合在一起是您恢复原厂设置的唯一途径，也是日后重新安装或恢复的依据，所以千万不要丢失。其中 GX9F.TXT 尤其重要，它保存着您的策略和校准数据。</p></div>
 
           <h2 data-i="in-h3">第 3 步：设置策略（一次性解锁）</h2>
           <p data-i="in-p3">为了让相机接受 NOVAX9 固件，请用 <b>gx9_setpolicy.py</b> 修改您自己备份中的一个 EEPROM 字节。请将 <b>GX9F.TXT</b>（第 2 步得到）和 <b>gx9_setpolicy.py</b> 放在同一个文件夹中，然后按您的系统操作：</p>
@@ -215,17 +215,17 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           <h2 id="controls" data-i="ctrl-h">使用 NOVAX9：日常操作</h2>
           <div class="spec" style="margin-top:18px">
             <div class="row"><div class="k" data-i="ctrl-1k">打开胶卷菜单</div><div class="v" data-i="ctrl-1v"><b>按住 DISP</b>：打开 HOME 并选中 FILMS；按 <b>SET</b> 打开胶卷架</div></div>
-            <div class="row"><div class="k" data-i="ctrl-2k">浏览胶卷</div><div class="v" data-i="ctrl-2v"><b>光标按钮</b>：在胶卷方格中移动；到达边缘时会继续进入下一个 / 上一个选项卡，因此按住 <b>Right</b> 可依次浏览所有胶卷</div></div>
-            <div class="row"><div class="k" data-i="ctrl-3k">切换胶卷系列</div><div class="v" data-i="ctrl-3v"><b>转动任一转盘</b>：每个选项卡都会记住您的位置；在 NONE 上按 <b>Left</b>，或在最后一个胶卷上按 <b>Right</b>，也会进入相邻的选项卡</div></div>
+            <div class="row"><div class="k" data-i="ctrl-2k">浏览胶卷</div><div class="v" data-i="ctrl-2v"><b>光标按钮</b>：在胶卷方格中移动；到达边缘时会继续进入下一个 / 上一个标签页，因此按住 <b>Right</b> 可依次浏览所有胶卷</div></div>
+            <div class="row"><div class="k" data-i="ctrl-3k">切换胶卷系列</div><div class="v" data-i="ctrl-3v"><b>转动任一转盘</b>：每个标签页都会记住您的位置；在 NONE 上按 <b>Left</b>，或在最后一个胶卷上按 <b>Right</b>，也会进入相邻的标签页</div></div>
             <div class="row"><div class="k" data-i="ctrl-4k">应用胶卷</div><div class="v" data-i="ctrl-4v"><b>SET</b>：应用并返回实时取景</div></div>
-            <div class="row"><div class="k" data-i="ctrl-5k">关闭风格效果</div><div class="v" data-i="ctrl-5v">打开胶卷架，选择 <b>NONE</b>（任一选项卡的第一个方格），然后按 <b>SET</b></div></div>
+            <div class="row"><div class="k" data-i="ctrl-5k">关闭风格效果</div><div class="v" data-i="ctrl-5v">打开胶卷架，选择 <b>NONE</b>（任一标签页的第一个方格），然后按 <b>SET</b></div></div>
             <div class="row"><div class="k" data-i="ctrl-6k">不做任何更改，直接关闭菜单</div><div class="v" data-i="ctrl-6v">在任何界面<b>半按快门钮</b>（这次按下只会关闭菜单，不会对焦），或<b>按住 Q.MENU</b>（删除按钮）</div></div>
             <div class="row"><div class="k" data-i="ctrl-9k">返回上一步</div><div class="v" data-i="ctrl-9v"><b>短按 Q.MENU</b>（删除按钮）：在胶卷架中会返回 HOME；在 HOME 中则关闭菜单</div></div>
             <div class="row"><div class="k" data-i="ctrl-10k">回到上次的位置</div><div class="v" data-i="ctrl-10v">再次<b>按住 DISP</b>：菜单会在您上次所在的胶卷方格处重新打开</div></div>
             <div class="row"><div class="k" data-i="ctrl-7k">查看当前 LUT</div><div class="v" data-i="ctrl-7v">实时取景画面顶部中央的标签会显示其名称</div></div>
             <div class="row"><div class="k" data-i="ctrl-11k">实时取景中快速切换</div><div class="v" data-i="ctrl-11v"><b>按住 AF/AE LOCK</b>（约 0.35 秒）：名称栏会显示当前风格；短按仍是相机自身的 AF/AE LOCK 功能</div></div>
             <div class="row"><div class="k" data-i="ctrl-12k">更换风格（快速切换）</div><div class="v" data-i="ctrl-12v"><b>Left / Right</b> 或<b>后转盘</b>：切换到上一个 / 下一个风格，实时显示效果；依次切换您的收藏，或最近使用的 8 个风格</div></div>
-            <div class="row"><div class="k" data-i="ctrl-13k">浓度（快速切换）</div><div class="v" data-i="ctrl-13v"><b>前转盘</b>：以 10% 为步进调整，显示在名称栏下方</div></div>
+            <div class="row"><div class="k" data-i="ctrl-13k">浓度（快速切换）</div><div class="v" data-i="ctrl-13v"><b>前转盘</b>：以 10% 为一档调整，显示在名称栏下方</div></div>
             <div class="row"><div class="k" data-i="ctrl-14k">保留或还原（快速切换）</div><div class="v" data-i="ctrl-14v"><b>SET</b> 或<b>半按</b>快门钮保留该风格；<b>Q.MENU</b> 恢复原来的风格；<b>DISP</b> 打开完整列表；<b>Down</b> 打开该风格的选项</div></div>
             <div class="row"><div class="k" data-i="ctrl-15k">添加或移除收藏</div><div class="v" data-i="ctrl-15v">在胶卷或自定义 LUT 上<b>按住 SET</b>（最多 10 个）；HOME -> FAVORITES 中会列出它们</div></div>
             <div class="row"><div class="k" data-i="ctrl-16k">当前风格的浓度</div><div class="v" data-i="ctrl-16v">在 HOME 中按 <b>Up</b> 移到顶部的调节条，然后按 <b>Left / Right</b> 或转动<b>转盘</b>；对于自定义 LUT，在 CUSTOM LUTS 中按 <b>PLAY</b> 也可打开其选项</div></div>
@@ -237,7 +237,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           <h2 data-i="in-h7">如果相机无法启动</h2>
           <p data-i="in-p7">首先，请<b>取出 SD 卡，并取出电池再装回</b>：相机会以原厂 GX9 启动，因为 NOVAX9 只从卡上运行。如需在使用该卡的情况下恢复：请先不插卡启动，等待进入实时取景，在启动画面出现时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。</p>
           <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>保持冷静，保持电池电量充足。</b>拔卡后总能以原厂状态启动，因此有问题的卡文件绝不会让您失去一台可用的相机。切勿中断恢复用的更新。</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>如果相机反复重启，并且您听到咔嗒声或撞击声，请立即停止。</b>机身内部反复发出咔嗒声，说明电源在一次又一次地驱动 <b>IBIS</b>（机身图像稳定器）执行器；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡</b>，等待约 <b>20 秒</b>，然后<b>只装回电池</b>（不插卡）。不要让它继续循环重启。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>如果相机反复重启，并且您听到咔嗒声或撞击声，请立即停止。</b>机身内部反复发出咔嗒声，说明 <b>IBIS</b>（传感器防抖）执行器正在被一次又一次地通电、断电；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡</b>，等待约 <b>20 秒</b>，然后<b>只装回电池</b>（不插卡）。不要让它继续循环重启。</p></div>
           </div>
 
           <h2 id="custom-luts" data-i="cu-h">您自己的 LUT：CUSTOM LUTS</h2>
@@ -254,19 +254,19 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
             <div class="row"><div class="k" data-i="cu-3k">数量</div><div class="v" data-i="cu-3v">最多 <b>16 个 .S5L + 16 个 .CUB</b>，按 A 到 Z 排列</div></div>
             <div class="row"><div class="k" data-i="cu-4k">支持的格式</div><div class="v" data-i="cu-4v">2 到 33 点的 <code>.cube</code> 3D LUT（65 点文件会被拒绝，请导出 33 点）；<code>.S5L</code> 文件（Luminol 格式，17 或 33 点），加载更快</div></div>
             <div class="row"><div class="k" data-i="cu-5k">显示的名称</div><div class="v" data-i="cu-5v">文件内的 <code>TITLE</code> 行（通常是 <code>.cube</code> 的第一行，例如 <code>TITLE "Teal Flat"</code>）：修改它即可重命名该风格；过长的标题会被缩短以适应显示。如果没有标题，或标题是 LUMIX Lab 导出文件中的“Generated by Resolve”，则显示文件名</div></div>
-            <div class="row"><div class="k" data-i="cu-6k">浓度与选项</div><div class="v" data-i="cu-6v">在 LUT 上按 <b>PLAY</b> 打开其选项：浓度以 10% 为步进。损坏的文件会显示为灰色，并说明原因</div></div>
+            <div class="row"><div class="k" data-i="cu-6k">浓度与选项</div><div class="v" data-i="cu-6v">在 LUT 上按 <b>PLAY</b> 打开其选项：浓度以 10% 为一档。损坏的文件会显示为灰色，并说明原因</div></div>
           </div>
           <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="cu-prep"><b>复制之前。</b>请将每个文件重命名为最多 8 个字母或数字，扩展名为 <code>.CUB</code> 或 <code>.S5L</code>；使用 <b>FAT32</b> 格式的卡（与安装时相同）；并在卡的根目录创建 <code>CUSTLUTS</code> 文件夹。还没有 LUT？CUSTOM LUTS 中有一个 SHOW GUIDE 按钮，可在相机内查看这些步骤。</p></div>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="cu-warn"><b>LUT 没有显示？</b>请先检查文件名：<code>Teal Flat.cube</code> 和 <code>TEALFLAT.cube</code> 会被跳过，<code>TEALFLAT.CUB</code> 可以使用。然后检查：文件夹是否位于卡的根目录、文件是否不超过 33 点、每种类型是否不超过 16 个。</p></div>
 
           <h2 id="uninstall" data-i="in-h8">卸载与还原</h2>
-          <p data-i="in-p8">取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的、不活动的 loader，没有卡时它什么也不做。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT</b>，这正是第 2 步备份的重要所在。</p>
+          <p data-i="in-p8">取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的、惰性的 loader，没有卡时它什么也不做。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT</b>，这正是第 2 步备份的重要所在。</p>
 
           <p style="margin-top:34px"><a class="button ghost" href="faq.html"><i data-lucide="help-circle"></i> <span data-i="in-faq">还有疑问？请阅读常见问题</span></a></p>
 
           <div class="callout" style="margin-top:44px">
             <i data-lucide="info"></i>
-            <p data-i="in-note"><b>刷写之前，请用 SHA256SUMS 校验每个文件。</b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无关，也未获松下认可。无任何担保，使用风险由您自行承担。</p>
+            <p data-i="in-note"><b>刷写之前，请用 SHA256SUMS 校验每个文件。</b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无关，亦未获松下认可。不提供任何担保，使用风险由您自行承担。</p>
           </div>
 
         </div>
@@ -321,7 +321,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关，也未获松下认可。无任何担保。使用风险由您自行承担。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -513,12 +513,12 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "sponsor": "赞助",
   "kofi": "Ko-fi",
   "foot": "面向 LUMIX GX9 的社区胶片固件项目",
-  "cr5": "非官方社区项目。与松下无关，也未获松下认可。无任何担保。使用风险由您自行承担。",
+  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
   "in-kicker": "安装",
   "in-title": "安装 NOVAX9",
   "in-workaround": "<b>0.3.0 新增：从卡上加载您自己的 LUT、实时取景中的快速切换、收藏、配方、每种风格均可调的浓度，以及 SETTINGS 界面。<\/b>0.2.3 的全部功能均已包含（自 0.1.3 起，保存的 JPEG 也会带上所选胶卷的效果）。如果您使用的是旧版本，请将 <code>GX9LDR.BIN<\/code> 更新到 0.3.0（只需更换卡上文件；<code>NOVALUTS.BIN<\/code> 不变）。每次更新卡上文件后，请取出电池约 30 秒再装回，进行冷启动，以加载新版本。如需回退，<b>0.2.3 仍是稳定版本<\/b>。操作方法见下方<a href='#controls'>日常操作<\/a>，自定义 LUT 见下方 <a href='#custom-luts'>CUSTOM LUTS<\/a>；另请参阅<a href='pages/limitations.html'>已知问题<\/a>。",
   "in-lead": "仅适用于 GX9 的完整安装步骤。开始之前，请先从头到尾阅读一遍。",
-  "in-warn": "<b>请先阅读：刷写固件可能导致相机变砖。<\/b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（MC282）<\/b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆<\/b>的：请在<b>电池电量充满<\/b>时操作，切勿中断，更新过程中切勿取出卡。无任何担保，使用风险完全由您自行承担。",
+  "in-warn": "<b>请先阅读：刷写固件可能导致相机变砖。<\/b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（MC282）<\/b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆<\/b>的：请在<b>电池电量充满<\/b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。",
   "in-notstock": "<b><code>GX9__V15.bin<\/code> 不是松下的原厂固件。<\/b>它是修改过的 NOVAX9 版本。您必须<b>先设置策略（第 3 步）<\/b>：在未解锁的相机上刷写它，可能会失败或报错。请务必按顺序操作：先解锁，再刷写。（文件名中有<b>两个下划线<\/b>：<code>GX9__V15.bin<\/code>，这是松下的标准格式，不是笔误。）",
   "in-mix": "<b>一张卡只放一个项目，请勿与其他 GX9 项目混用。<\/b>有几个 GX9 MOD（其中一些基于 NOVAX9 自己的 loader）使用相同的卡文件名：<code>GX9LDR.BIN<\/code> 和 <code>NOVALUTS.BIN<\/code>。把不同软件包的文件混放在同一张卡上，或在并非为其构建的固件上运行某个卡文件，都可能使相机陷入反复重启。卡上只保留一个软件包的文件，请使用 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9 发布页<\/a>中的文件，并且正如我们每次发布时都会强调的，在复制或刷写之前，请用 <b>SHA256SUMS<\/b> 校验每个文件。要更换项目？请先删除另一个软件包的全部文件，然后冷启动（普通关机可能会让旧的载荷继续运行）；如要换用其他固件，请先按<a href='#uninstall'>卸载与还原<\/a>中的说明卸载 NOVAX9。",
   "in-mode-fresh": "全新安装",
@@ -535,7 +535,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-flow-cap": "<b>NOVAX9 安装流程。<\/b>琥珀色 = 两个不可逆步骤（请在电池充满时操作，切勿中断）。绿色 = 每次冷启动后的结果；取出卡，GX9 即恢复原厂状态。可编辑的源文件：<a href='../docs/install-flow.drawio'>install-flow.drawio<\/a>（可在 draw.io / diagrams.net 中打开）。",
   "in-dl-h": "下载",
   "in-dl-p": "请从 GitHub 发布页获取软件包，刷写之前请用 <b>SHA256SUMS<\/b> 校验每个文件。",
-  "in-dl-latest": "一次性固件（<code>GX9__V15.bin<\/code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）<\/a>中。之后的每个新版本只发布修正后的卡上运行时。因此，要安装<b>最新<\/b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）<\/a>中的 <code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code> 和 <code>SHA256SUMS<\/code>。已经安装过？只需换上新的 <code>GX9LDR.BIN<\/code>，无需重新刷写（见<b>更新 NOVAX9<\/b> 选项卡）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3<\/a> 仍是稳定版本。",
+  "in-dl-latest": "一次性固件（<code>GX9__V15.bin<\/code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）<\/a>中。之后的每个新版本只发布修正后的卡上运行时。因此，要安装<b>最新<\/b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）<\/a>中的 <code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code> 和 <code>SHA256SUMS<\/code>。已经安装过？只需换上新的 <code>GX9LDR.BIN<\/code>，无需重新刷写（见<b>更新 NOVAX9<\/b> 标签页）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3<\/a> 仍是稳定版本。",
   "in-dl-btn": "下载一次性固件（0.1.0）",
   "in-f1": "NOVAX9 固件：复制到 SD 卡根目录（第 4 步）",
   "in-f2": "运行时：放在 SD 卡根目录",
@@ -548,7 +548,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-h2": "第 2 步：进入工程模式并备份",
   "in-p2": "请将一张 FAT32 格式的 SD 卡<b>插入相机<\/b>（卡上没有 <code>.upd<\/code> 文件），驱动模式设为<b>单张<\/b>，模式转盘设为 <b>P<\/b>，并使用充满电的电池（无需连接 USB，转储会写到卡上）：按住 <b>Right（WB）+ 回放 + AF<\/b> 的同时将相机开关拨到 <b>ON<\/b>，然后按 <b>AF + SET + Left（&#9664;）<\/b>。在工程菜单中执行 <b>ROM BACKUP（DSC &rarr; SD）<\/b>，它会把 <b>GX9F.TXT<\/b>、<b>GX9A.TXT<\/b> 和 <b>GX9U.TXT<\/b> 写到卡上。请将这三个文件全部复制到电脑。",
   "in-btnmap": "<b>GX9 背面的按钮。<\/b><b>回放（&#9654;）<\/b>按钮位于光标按钮正上方；光标按钮中，<b>Up<\/b> = ISO，<b>Right<\/b> = WB，<b>Down<\/b> = 4K/自拍定时器，<b>Left<\/b> = 对焦区域，中间是 <b>MENU/SET<\/b>。<b>AF/AE LOCK<\/b> 位于右上方；<b>DISP<\/b> 和<b>删除<\/b>按钮位于底部。工程模式和胶卷菜单的步骤都会用到这些按键。",
-  "in-c2": "<b>转储会生成三个文件：GX9F.TXT、GX9A.TXT 和 GX9U.TXT。请将这三个文件全部保存在安全的地方，不要只留在用于刷写的卡上。<\/b>它们合在一起是您恢复原厂设置的唯一途径，也是日后重新安装或恢复的依据，所以千万不要丢失。其中 GX9F.TXT 尤其重要，它保存着您的策略和校准数据。",
+  "in-c2": "<b>转储会生成三个文件：GX9F.TXT、GX9A.TXT 和 GX9U.TXT。请将这三个文件全部保存到刷写用的卡以外的安全位置。<\/b>它们合在一起是您恢复原厂设置的唯一途径，也是日后重新安装或恢复的依据，所以千万不要丢失。其中 GX9F.TXT 尤其重要，它保存着您的策略和校准数据。",
   "in-h3": "第 3 步：设置策略（一次性解锁）",
   "in-p3": "为了让相机接受 NOVAX9 固件，请用 <b>gx9_setpolicy.py<\/b> 修改您自己备份中的一个 EEPROM 字节。请将 <b>GX9F.TXT<\/b>（第 2 步得到）和 <b>gx9_setpolicy.py<\/b> 放在同一个文件夹中，然后按您的系统操作：",
   "os-win1": "请从 <b>python.org<\/b> 安装 <b>Python 3<\/b>，安装时勾选 <b>Add python.exe to PATH<\/b>。",
@@ -578,13 +578,13 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-1k": "打开胶卷菜单",
   "ctrl-1v": "<b>按住 DISP<\/b>：打开 HOME 并选中 FILMS；按 <b>SET<\/b> 打开胶卷架",
   "ctrl-2k": "浏览胶卷",
-  "ctrl-2v": "<b>光标按钮<\/b>：在胶卷方格中移动；到达边缘时会继续进入下一个 / 上一个选项卡，因此按住 <b>Right<\/b> 可依次浏览所有胶卷",
+  "ctrl-2v": "<b>光标按钮<\/b>：在胶卷方格中移动；到达边缘时会继续进入下一个 / 上一个标签页，因此按住 <b>Right<\/b> 可依次浏览所有胶卷",
   "ctrl-3k": "切换胶卷系列",
-  "ctrl-3v": "<b>转动任一转盘<\/b>：每个选项卡都会记住您的位置；在 NONE 上按 <b>Left<\/b>，或在最后一个胶卷上按 <b>Right<\/b>，也会进入相邻的选项卡",
+  "ctrl-3v": "<b>转动任一转盘<\/b>：每个标签页都会记住您的位置；在 NONE 上按 <b>Left<\/b>，或在最后一个胶卷上按 <b>Right<\/b>，也会进入相邻的标签页",
   "ctrl-4k": "应用胶卷",
   "ctrl-4v": "<b>SET<\/b>：应用并返回实时取景",
   "ctrl-5k": "关闭风格效果",
-  "ctrl-5v": "打开胶卷架，选择 <b>NONE<\/b>（任一选项卡的第一个方格），然后按 <b>SET<\/b>",
+  "ctrl-5v": "打开胶卷架，选择 <b>NONE<\/b>（任一标签页的第一个方格），然后按 <b>SET<\/b>",
   "ctrl-6k": "不做任何更改，直接关闭菜单",
   "ctrl-6v": "在任何界面<b>半按快门钮<\/b>（这次按下只会关闭菜单，不会对焦），或<b>按住 Q.MENU<\/b>（删除按钮）",
   "ctrl-9k": "返回上一步",
@@ -598,7 +598,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-12k": "更换风格（快速切换）",
   "ctrl-12v": "<b>Left / Right<\/b> 或<b>后转盘<\/b>：切换到上一个 / 下一个风格，实时显示效果；依次切换您的收藏，或最近使用的 8 个风格",
   "ctrl-13k": "浓度（快速切换）",
-  "ctrl-13v": "<b>前转盘<\/b>：以 10% 为步进调整，显示在名称栏下方",
+  "ctrl-13v": "<b>前转盘<\/b>：以 10% 为一档调整，显示在名称栏下方",
   "ctrl-14k": "保留或还原（快速切换）",
   "ctrl-14v": "<b>SET<\/b> 或<b>半按<\/b>快门钮保留该风格；<b>Q.MENU<\/b> 恢复原来的风格；<b>DISP<\/b> 打开完整列表；<b>Down<\/b> 打开该风格的选项",
   "ctrl-15k": "添加或移除收藏",
@@ -614,7 +614,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-h7": "如果相机无法启动",
   "in-p7": "首先，请<b>取出 SD 卡，并取出电池再装回<\/b>：相机会以原厂 GX9 启动，因为 NOVAX9 只从卡上运行。如需在使用该卡的情况下恢复：请先不插卡启动，等待进入实时取景，在启动画面出现时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。",
   "in-c6": "<b>保持冷静，保持电池电量充足。<\/b>拔卡后总能以原厂状态启动，因此有问题的卡文件绝不会让您失去一台可用的相机。切勿中断恢复用的更新。",
-  "in-ibis": "<b>如果相机反复重启，并且您听到咔嗒声或撞击声，请立即停止。<\/b>机身内部反复发出咔嗒声，说明电源在一次又一次地驱动 <b>IBIS<\/b>（机身图像稳定器）执行器；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡<\/b>，等待约 <b>20 秒<\/b>，然后<b>只装回电池<\/b>（不插卡）。不要让它继续循环重启。",
+  "in-ibis": "<b>如果相机反复重启，并且您听到咔嗒声或撞击声，请立即停止。<\/b>机身内部反复发出咔嗒声，说明 <b>IBIS<\/b>（传感器防抖）执行器正在被一次又一次地通电、断电；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡<\/b>，等待约 <b>20 秒<\/b>，然后<b>只装回电池<\/b>（不插卡）。不要让它继续循环重启。",
   "cu-h": "您自己的 LUT：CUSTOM LUTS",
   "cu-p1": "自 0.3.0 起，NOVAX9 还能从卡上加载您自己的风格：<code>.cube<\/code> LUT（重命名为 <code>.CUB<\/code>）和 <code>.S5L<\/code> 文件。请将它们放在 SD 卡根目录下名为 <b>CUSTLUTS<\/b> 的文件夹中，把卡插回相机，然后打开 <b>HOME -> CUSTOM LUTS<\/b>。它们与胶卷一样，作用于实时取景和保存的照片。最简单的方法：<a href='pages/convert.html'>LUT 转换器<\/a>会直接在您的浏览器中为文件正确命名并设置标题。",
   "cu-1k": "文件夹",
@@ -628,13 +628,13 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "cu-5k": "显示的名称",
   "cu-5v": "文件内的 <code>TITLE<\/code> 行（通常是 <code>.cube<\/code> 的第一行，例如 <code>TITLE \"Teal Flat\"<\/code>）：修改它即可重命名该风格；过长的标题会被缩短以适应显示。如果没有标题，或标题是 LUMIX Lab 导出文件中的“Generated by Resolve”，则显示文件名",
   "cu-6k": "浓度与选项",
-  "cu-6v": "在 LUT 上按 <b>PLAY<\/b> 打开其选项：浓度以 10% 为步进。损坏的文件会显示为灰色，并说明原因",
+  "cu-6v": "在 LUT 上按 <b>PLAY<\/b> 打开其选项：浓度以 10% 为一档。损坏的文件会显示为灰色，并说明原因",
   "cu-prep": "<b>复制之前。<\/b>请将每个文件重命名为最多 8 个字母或数字，扩展名为 <code>.CUB<\/code> 或 <code>.S5L<\/code>；使用 <b>FAT32<\/b> 格式的卡（与安装时相同）；并在卡的根目录创建 <code>CUSTLUTS<\/code> 文件夹。还没有 LUT？CUSTOM LUTS 中有一个 SHOW GUIDE 按钮，可在相机内查看这些步骤。",
   "cu-warn": "<b>LUT 没有显示？<\/b>请先检查文件名：<code>Teal Flat.cube<\/code> 和 <code>TEALFLAT.cube<\/code> 会被跳过，<code>TEALFLAT.CUB<\/code> 可以使用。然后检查：文件夹是否位于卡的根目录、文件是否不超过 33 点、每种类型是否不超过 16 个。",
   "in-h8": "卸载与还原",
-  "in-p8": "取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的、不活动的 loader，没有卡时它什么也不做。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT<\/b>，这正是第 2 步备份的重要所在。",
+  "in-p8": "取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的、惰性的 loader，没有卡时它什么也不做。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT<\/b>，这正是第 2 步备份的重要所在。",
   "in-faq": "还有疑问？请阅读常见问题",
-  "in-note": "<b>刷写之前，请用 SHA256SUMS 校验每个文件。<\/b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无关，也未获松下认可。无任何担保，使用风险由您自行承担。"
+  "in-note": "<b>刷写之前，请用 SHA256SUMS 校验每个文件。<\/b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无关，亦未获松下认可。不提供任何担保，使用风险由您自行承担。"
  }
 };
 </script>

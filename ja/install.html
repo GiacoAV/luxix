@@ -75,13 +75,13 @@
       <div class="wrap">
         <div class="prose">
 
-          <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="in-workaround"><b>新機能（0.3.0）：カードから読み込む自分のLUT、ライブビューでのクイック切り換え、お気に入り、レシピ、すべてのルックに設定できる濃度、SETTINGS画面。</b>「0.2.3」の内容はすべて含まれています（保存されるJPEGにも選んだフィルムが反映されるのは「0.1.3」以降です）。古いビルドをお使いの場合は、<code>GX9LDR.BIN</code>を「0.3.0」に更新してください（カードのみの更新です。<code>NOVALUTS.BIN</code>は変更ありません）。カードを更新したあとは、バッテリーを抜いて約30秒待ち、コールドブートして新しいビルドを読み込ませてください。元に戻す必要がある場合は、<b>「0.2.3」が引き続き安定版</b>です。操作方法は下の<a href='#controls'>日常の操作</a>、自分のLUTは<a href='#custom-luts'>CUSTOM LUTS</a>をご覧ください。<a href='pages/limitations.html'>既知の問題</a>もあわせてご覧ください。</p></div>
+          <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="in-workaround"><b>0.3.0の新機能：カードから読み込む自分のLUT、ライブビューでのクイック切り換え、お気に入り、レシピ、すべてのルックに設定できる濃度、SETTINGS画面。</b>0.2.3の内容はすべて含まれています（保存されるJPEGにも選んだフィルムが反映されるのは0.1.3以降です）。古いビルドをお使いの場合は、<code>GX9LDR.BIN</code>を0.3.0に更新してください（カードのみの更新です。<code>NOVALUTS.BIN</code>は変更ありません）。カードを更新したあとは、バッテリーを抜いて約30秒待ち、コールドブートして新しいビルドを読み込ませてください。元に戻す必要がある場合は、<b>0.2.3が引き続き安定版</b>です。操作方法は下の<a href='#controls'>日常の操作</a>、自分のLUTは<a href='#custom-luts'>CUSTOM LUTS</a>をご覧ください。<a href='pages/limitations.html'>既知の問題</a>もあわせてご覧ください。</p></div>
 
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>最初にお読みください：ファームウェアの書き込みでカメラが文鎮化するおそれがあります。</b>NOVAX9は実験的なもので、<b>GX9（MC282）専用</b>です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。EEPROMの書き込み（ステップ3）とファームウェアの書き込み（ステップ4）は<b>元に戻せません</b>。必ず<b>満充電のバッテリー</b>で行い、絶対に中断せず、アップデート中にカードを抜かないでください。保証はありません。すべて自己責任でご使用ください。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>最初にお読みください：ファームウェアの書き込みでカメラが文鎮化するおそれがあります。</b>NOVAX9は実験的なもので、<b>GX9（MC282）専用</b>です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。EEPROMの書き込み（ステップ3）とファームウェアの書き込み（ステップ4）は<b>元に戻せません</b>。必ず<b>満充電のバッテリー</b>で行い、絶対に中断せず、アップデート中は絶対にカードを抜かないでください。保証はありません。すべて自己責任でご使用ください。</p></div>
 
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code>はパナソニック純正のファームウェアではありません。</b>改変されたNOVAX9のビルドです。必ず<b>先にポリシーを設定（ステップ3）</b>してください。ロック解除していないカメラに書き込むと、失敗したりエラーが出たりすることがあります。手順は必ず順番どおりに、ロック解除してから書き込みです。（ファイル名の<b>アンダースコアは2つ</b>です：<code>GX9__V15.bin</code>。パナソニックの正式な形式で、誤字ではありません。）</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code>はパナソニック純正のファームウェアではありません。</b>改変されたNOVAX9のビルドです。必ず<b>先にポリシーを設定（ステップ3）</b>してください。ロック解除していないカメラに書き込むと、失敗したりエラーが出たりすることがあります。手順は必ず順番どおりに、ロック解除してから書き込んでください。（ファイル名の<b>アンダースコアは2つ</b>です：<code>GX9__V15.bin</code>。パナソニックの正式な形式で、誤字ではありません。）</p></div>
 
-          <div class="callout danger" id="mix"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>1枚のカードには1つのプロジェクトだけ。GX9向けのプロジェクトを混在させないでください。</b>GX9向けのMOD（SDカードから読み込む拡張）のいくつか（NOVAX9自身のローダーをもとにしたものもあります）は、同じカードファイル名<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>を使っています。異なるパッケージのファイルを1枚のカードに混在させたり、対応していないファームウェアでカードファイルを動かしたりすると、カメラが再起動を繰り返す状態になることがあります。カードには1つのパッケージのファイルだけを置き、<a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9のリリース</a>のファイルを使ってください。また、リリースのたびにお伝えしているとおり、コピーや書き込みの前にすべてのファイルを<b>SHA256SUMS</b>と照合してください。プロジェクトを切り換える場合は、まず他のパッケージのファイルをすべて削除してから、コールドブートしてください（通常の電源オフでは、古いペイロードが動き続けることがあります）。別のファームウェアにする場合は、<a href='#uninstall'>アンインストールと元に戻す方法</a>のとおり、先にNOVAX9をアンインストールしてください。</p></div>
+          <div class="callout danger" id="mix"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>1枚のカードには1つのプロジェクトだけ。GX9向けのプロジェクトを混在させないでください。</b>GX9向けのMOD（SDカードから読み込む拡張）には、同じカードファイル名<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>を使うものが複数あります（NOVAX9自身のローダーをもとにしたものもあります）。異なるパッケージのファイルを1枚のカードに混在させたり、対応していないファームウェアでカードファイルを動かしたりすると、カメラが再起動を繰り返す状態になることがあります。カードには1つのパッケージのファイルだけを置き、<a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9のリリース</a>のファイルを使ってください。また、リリースのたびにお伝えしているとおり、コピーや書き込みの前にすべてのファイルを<b>SHA256SUMS</b>と照合してください。プロジェクトを切り換える場合は、まず他のパッケージのファイルをすべて削除してから、コールドブートしてください（通常の電源オフでは、古いペイロードが動き続けることがあります）。別のファームウェアにする場合は、<a href='#uninstall'>アンインストールと元に戻す方法</a>のとおり、先にNOVAX9をアンインストールしてください。</p></div>
 
           <div style="display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap" role="tablist" aria-label="Install type">
             <button type="button" id="itab-fresh" class="button primary" role="tab" aria-selected="true" onclick="setInstallMode('fresh')"><i data-lucide="sparkles"></i> <span data-i="in-mode-fresh">新規インストール</span></button>
@@ -94,10 +94,10 @@
             <ol>
               <li data-i="in-upd-1"><a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>GitHubのリリースページ</a>から<b>最新リリースをダウンロード</b>してください。</li>
               <li data-i="in-upd-2"><b>新しいカードファイルをSDカードのルートにコピー</b>し、古いファイルを置き換えます：<code>GX9LDR.BIN</code>（ランタイム）と、リリースに含まれている場合は<code>NOVALUTS.BIN</code>（フィルムパック）。上書きを確認されたら上書きしてください。自分のLUTを入れた<code>CUSTLUTS</code>フォルダーがすでにある場合は、そのままにしておいてください。</li>
-              <li data-i="in-upd-3"><b>コールドブート</b>：バッテリーを抜いて入れ直します。新しいバージョンが読み込まれ、HOME → ABOUTにバージョン（例：「NOVAX9 0.3.0」）が表示されるので、どのビルドを使っているか確認できます。「0.3.0」で問題が起きた場合は、安定版の「0.2.3」に戻してください。</li>
+              <li data-i="in-upd-3"><b>コールドブート</b>：バッテリーを抜いて入れ直します。新しいバージョンが読み込まれ、HOME → ABOUTにバージョン（例：「NOVAX9 0.3.0」）が表示されるので、どのビルドを使っているか確認できます。0.3.0で問題が起きた場合は、安定版の0.2.3に戻してください。</li>
             </ol>
             <div class="callout"><i data-lucide="info"></i><p data-i="in-upd-note"><b>アップデートには、再書き込みもポリシー設定もサービスモードも必要ありません。</b>これらは、最初のインストールで済ませた初回のみのファームウェア手順です。今後のリリースで新たにファームウェアの書き込みが必要になる場合は、そのリリースノートに明記します。</p></div>
-            <p data-i="in-upd-cust"><b>新機能（0.3.0）：自分のLUT。</b>ファイル名の付け方とコピーの方法は、下の<a href='#custom-luts'>CUSTOM LUTS</a>をご覧ください。</p>
+            <p data-i="in-upd-cust"><b>0.3.0の新機能：自分のLUT。</b>ファイル名の付け方とコピーの方法は、下の<a href='#custom-luts'>CUSTOM LUTS</a>をご覧ください。</p>
           </div>
 
           <div id="freshflow">
@@ -137,7 +137,7 @@
           <h2 data-i="in-dl-h">ダウンロード</h2>
           <p data-i="in-dl-p">GitHubのリリースからパッケージを入手し、書き込む前にすべてのファイルを<b>SHA256SUMS</b>と照合してください。</p>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">初回のみのファームウェア（0.1.0）をダウンロード</span></a></p>
-          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">初回のみのファームウェア（<code>GX9__V15.bin</code>）は今後も変わりません。<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>最初のリリース（0.1.0）</a>に含まれています。新しいリリースで配布されるのは、修正されたカード用ランタイムだけです。つまり<b>最新</b>バージョンをインストールするには、「0.1.0」のファームウェアを一度だけ書き込み、そのあと<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新リリース（0.3.0）</a>の<code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code>、<code>SHA256SUMS</code>を使います。インストール済みの場合は、新しい<code>GX9LDR.BIN</code>に入れ替えるだけで、再書き込みは不要です（<b>NOVAX9のアップデート</b>タブを参照）。「0.3.0」で問題が起きた場合は、<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a>が引き続き安定版です。</p></div>
+          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">初回のみのファームウェア（<code>GX9__V15.bin</code>）は今後も変わりません。<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>最初のリリース（0.1.0）</a>に含まれています。新しいリリースで配布されるのは、修正されたカード用ランタイムだけです。つまり<b>最新</b>バージョンをインストールするには、0.1.0のファームウェアを一度だけ書き込み、そのあと<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新リリース（0.3.0）</a>の<code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code>、<code>SHA256SUMS</code>を使います。インストール済みの場合は、新しい<code>GX9LDR.BIN</code>に入れ替えるだけで、再書き込みは不要です（<b>NOVAX9のアップデート</b>タブを参照）。0.3.0で問題が起きた場合は、<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a>が引き続き安定版です。</p></div>
           <div class="spec" style="margin-top:22px">
             <div class="row"><div class="k">GX9__V15.bin</div><div class="v" data-i="in-f1">NOVAX9のファームウェア。SDカードのルートにコピーします（ステップ4）</div></div>
             <div class="row"><div class="k">GX9LDR.BIN</div><div class="v" data-i="in-f2">ランタイム。SDカードのルートに置きます</div></div>
@@ -153,7 +153,7 @@
           <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>始める前に。</b>ファームウェア<b>1.5</b>のGX9（MC282）、<b>満充電のバッテリー</b>、<b>FAT32</b>のSDカード、Python 3が使えるパソコンとSDカードリーダーを用意してください。ステップ2でバックアップを行い、大切に保管してください。</p></div>
 
           <h2 data-i="in-h1">ステップ1：カメラの確認</h2>
-          <p data-i="in-p1">お使いのカメラが、パナソニックのLUMIX <b>GX9（日本名 DC-GX7MK3、型番MC282）</b>で、ファームウェアが<b>Ver.1.5</b>であることを確認してください（［セットアップ］メニュー &rarr; ［バージョン表示］）。NOVAX9は、この機種とこのファームウェアにしかインストールできません。</p>
+          <p data-i="in-p1">お使いのカメラが、パナソニックのLUMIX <b>GX9（日本名 DC-GX7MK3、機種コードMC282）</b>で、ファームウェアが<b>Ver.1.5</b>であることを確認してください（［セットアップ］メニュー &rarr; ［バージョン表示］）。NOVAX9は、この機種とこのファームウェアにしかインストールできません。</p>
 
           <h2 data-i="in-h2">ステップ2：サービスモードに入ってバックアップ</h2>
           <p data-i="in-p2">FAT32のSDカードを<b>カメラに入れた状態</b>（<code>.upd</code>ファイルは置かない）で、ドライブモードを<b>単写</b>、モードダイヤルを<b>P</b>にし、満充電のバッテリーを使います（ダンプはカードに書き出されるので、USBは不要です）。<b>Right（WB）＋再生＋AF</b>を押したまま電源を<b>ON</b>にし、続けて<b>AF＋SET＋Left（&#9664;）</b>を押します。サービスメニューで<b>ROM BACKUP（DSC &rarr; SD）</b>を実行すると、カードに<b>GX9F.TXT</b>、<b>GX9A.TXT</b>、<b>GX9U.TXT</b>が書き出されます。3つともパソコンにコピーしてください。</p>
@@ -197,15 +197,15 @@
           <h2 data-i="in-h4">ステップ4：NOVAX9ファームウェアの書き込み</h2>
           <p data-i="in-p4"><b>GX9__V15.bin</b>を<b>SDカードのルート</b>にコピーします。これが、カメラのアップデート機能が読み込む正確なファイル名です（<code>GX9</code>と<code>V15</code>の間に<b>アンダースコアが2つ</b>あります。パナソニックの形式どおりで誤字ではないので、正確に入力してください）。カードを入れて電源を入れ、<b>再生（&#9654;）</b>ボタンを押すと、<b>Version up?（Ver 1.6、Yes / No）</b>と表示されます。<b>Yes</b>を選び、完了するまで待ちます。</p>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4-gx7"><b>日本で販売されているDC-GX7MK3（GX9の日本名）をお使いの場合</b>：アップデート機能が探すファイル名が異なります。同じファイルをコピーして、ファイル名を<code>GX7M3V15.bin</code>（アンダースコアなし）に変更してください。中身は同一なので、ほかにダウンロードするものはありません。このステップ以降のファイル名はそのままです（<code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code>）。DC-GX7MK3でこの方法を見つけて検証してくれた<a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio</a>さんに感謝します（<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4</a>）。</p></div>
-          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4b"><b>「Ver 1.6」と表示されることを確認してください。</b>確認画面は、<b>再生</b>ボタンを押したときにだけ表示されます。「1.6」ではなく<b>古い</b>バージョンが表示される場合は、カメラが<b>以前の</b>ファームウェアファイルを読み込んでいます。カードからほかの<code>.upd</code>／<code>.bin</code>ファームウェアファイルをすべて削除し、新しいファイルを<b>GX9__V15.bin</b>として再度コピーしてから、やり直してください。<b>1.6</b>と表示されれば、新しいビルドが読み込まれたことがわかります。</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>これは取り消しのきかない手順です。</b>満充電のバッテリーで行い、アップデートを絶対に中断せず、実行中にカードを抜いたり電源を切ったりしないでください。書き込みが中断されると、カメラが文鎮化するおそれがあります。</p></div>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4b"><b>「Ver 1.6」と表示されることを確認してください。</b>確認画面は、<b>再生</b>ボタンを押したときにだけ表示されます。1.6ではなく<b>古い</b>バージョンが表示される場合は、カメラが<b>以前の</b>ファームウェアファイルを読み込んでいます。カードからほかの<code>.upd</code>／<code>.bin</code>ファームウェアファイルをすべて削除し、新しいファイルを<b>GX9__V15.bin</b>として再度コピーしてから、やり直してください。<b>1.6</b>と表示されれば、新しいビルドが読み込まれたことがわかります。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>これは取り消しのきかない手順です。</b>満充電のバッテリーで行い、アップデートを絶対に中断せず、実行中は絶対にカードを抜いたり電源を切ったりしないでください。書き込みが中断されると、カメラが文鎮化するおそれがあります。</p></div>
 
           <h2 data-i="in-h5">ステップ5：カードファイルの追加</h2>
           <p data-i="in-p5"><b>GX9LDR.BIN</b>と<b>NOVALUTS.BIN</b>を<b>SDカードのルート</b>にコピーします（サブフォルダーではなく、2つを並べて置きます）。これでフィルムルックと画面上のメニューが使えるようになります。完全に元に戻すことができ、ファイルまたはカードを取り除けば、カメラは純正状態に戻ります。</p>
           <pre class="filetree">DCIM\          <b>your photos and videos</b>
 GX9LDR.BIN     <b>the NOVAX9 runtime</b>
 NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
-          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p5-latest"><b>「0.1.0」に含まれるものではなく、最新のカードファイルを使ってください。</b>「0.1.0」のリリースは初回のみのファームウェア（<code>GX9__V15.bin</code>）のためだけのもので、そこに含まれる<code>GX9LDR.BIN</code>は古いバージョンです。最新リリースから<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>をダウンロードし、それをカードにコピーしてください。</p></div>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p5-latest"><b>0.1.0に含まれるものではなく、最新のカードファイルを使ってください。</b>0.1.0のリリースは初回のみのファームウェア（<code>GX9__V15.bin</code>）のためだけのもので、そこに含まれる<code>GX9LDR.BIN</code>は古いバージョンです。最新リリースから<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>をダウンロードし、それをカードにコピーしてください。</p></div>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/latest" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-p5-btn">最新のカードファイルを入手</span></a></p>
 
           <h2 data-i="in-h6">ステップ6：コールドブートして撮影</h2>
@@ -214,23 +214,23 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
 
           <h2 id="controls" data-i="ctrl-h">NOVAX9の使い方：日常の操作</h2>
           <div class="spec" style="margin-top:18px">
-            <div class="row"><div class="k" data-i="ctrl-1k">フィルムメニューの表示</div><div class="v" data-i="ctrl-1v"><b>DISPを長押し</b>：FILMSが選ばれた状態でHOMEが開きます。<b>SET</b>を押すとフィルム一覧が開きます</div></div>
-            <div class="row"><div class="k" data-i="ctrl-2k">フィルムの選択</div><div class="v" data-i="ctrl-2v"><b>カーソルボタン</b>：フィルムの枠が並ぶグリッド内を移動します。端まで行くと次／前のタブに続くので、<b>Right</b>を押し続けるとすべてのフィルムを順に見られます</div></div>
-            <div class="row"><div class="k" data-i="ctrl-3k">フィルムファミリーの切り換え</div><div class="v" data-i="ctrl-3v"><b>どちらかのダイヤルを回す</b>：タブごとに位置が記憶されます。NONEで<b>Left</b>、最後のフィルムで<b>Right</b>を押しても隣のタブに移ります</div></div>
+            <div class="row"><div class="k" data-i="ctrl-1k">フィルムメニューの表示</div><div class="v" data-i="ctrl-1v"><b>DISPを長押し</b>：FILMSが選ばれた状態でHOMEが開きます。<b>SET</b>を押すとフィルムの棚が開きます</div></div>
+            <div class="row"><div class="k" data-i="ctrl-2k">フィルムの選択</div><div class="v" data-i="ctrl-2v"><b>カーソルボタン</b>：フィルム箱が並ぶグリッド内を移動します。端まで行くと次／前のタブに続くので、<b>Right</b>を押し続けるとすべてのフィルムを順に見られます</div></div>
+            <div class="row"><div class="k" data-i="ctrl-3k">フィルムの系統の切り換え</div><div class="v" data-i="ctrl-3v"><b>どちらかのダイヤルを回す</b>：タブごとに位置が記憶されます。NONEで<b>Left</b>、最後のフィルムで<b>Right</b>を押しても隣のタブに移ります</div></div>
             <div class="row"><div class="k" data-i="ctrl-4k">フィルムの適用</div><div class="v" data-i="ctrl-4v"><b>SET</b>：フィルムを適用してライブビューに戻ります</div></div>
-            <div class="row"><div class="k" data-i="ctrl-5k">ルックのオフ</div><div class="v" data-i="ctrl-5v">フィルム一覧を開き、<b>NONE</b>（どのタブでも最初の枠）を選んで<b>SET</b>を押します</div></div>
+            <div class="row"><div class="k" data-i="ctrl-5k">ルックのオフ</div><div class="v" data-i="ctrl-5v">フィルムの棚を開き、<b>NONE</b>（どのタブでも最初の箱）を選んで<b>SET</b>を押します</div></div>
             <div class="row"><div class="k" data-i="ctrl-6k">何も変更せずにメニューを閉じる操作</div><div class="v" data-i="ctrl-6v">どこからでも<b>シャッターボタンを半押し</b>（この半押しはメニューを閉じるだけで、ピント合わせはしません）、または<b>Q.MENUを長押し</b>（消去ボタン）</div></div>
-            <div class="row"><div class="k" data-i="ctrl-9k">1つ前の画面への移動</div><div class="v" data-i="ctrl-9v"><b>Q.MENUを短く押す</b>（消去ボタン）：フィルム一覧からはHOMEに戻り、HOMEからはメニューを閉じます</div></div>
+            <div class="row"><div class="k" data-i="ctrl-9k">1つ前の画面への移動</div><div class="v" data-i="ctrl-9v"><b>Q.MENUを短く押す</b>（消去ボタン）：フィルムの棚からはHOMEに戻り、HOMEからはメニューを閉じます</div></div>
             <div class="row"><div class="k" data-i="ctrl-10k">前回の位置での再表示</div><div class="v" data-i="ctrl-10v">もう一度<b>DISPを長押し</b>：最後に開いていたフィルムのグリッドでメニューが開きます</div></div>
             <div class="row"><div class="k" data-i="ctrl-7k">使用中のLUTの確認</div><div class="v" data-i="ctrl-7v">ライブビューの上部中央にある表示（チップ）に名前が出ます</div></div>
-            <div class="row"><div class="k" data-i="ctrl-11k">ライブビューでのクイック切り換え</div><div class="v" data-i="ctrl-11v"><b>AF/AE LOCKを長押し</b>（0.35 s程度）：名前バーにルックが表示されます。短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます</div></div>
+            <div class="row"><div class="k" data-i="ctrl-11k">ライブビューでのクイック切り換え</div><div class="v" data-i="ctrl-11v"><b>AF/AE LOCKを長押し</b>（約0.35秒）：名前バーにルックが表示されます。短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます</div></div>
             <div class="row"><div class="k" data-i="ctrl-12k">ルックの変更（クイック切り換え）</div><div class="v" data-i="ctrl-12v"><b>Left／Right</b>または<b>後ダイヤル</b>：前／次のルックに切り換わり、ライブで反映されます。お気に入り、または直近に使った8つのルックを順に切り換えます</div></div>
             <div class="row"><div class="k" data-i="ctrl-13k">濃度（クイック切り換え）</div><div class="v" data-i="ctrl-13v"><b>前ダイヤル</b>：10%刻みで調整し、名前バーの下に表示されます</div></div>
             <div class="row"><div class="k" data-i="ctrl-14k">確定または取り消し（クイック切り換え）</div><div class="v" data-i="ctrl-14v"><b>SET</b>または<b>半押し</b>でルックを確定、<b>Q.MENU</b>で元のルックに戻し、<b>DISP</b>で一覧全体を開き、<b>Down</b>でそのルックのオプションを開きます</div></div>
             <div class="row"><div class="k" data-i="ctrl-15k">お気に入りの追加・削除</div><div class="v" data-i="ctrl-15v">フィルムまたはカスタムLUTの上で<b>SETを長押し</b>（最大10個）。HOME → FAVORITESに一覧が表示されます</div></div>
             <div class="row"><div class="k" data-i="ctrl-16k">使用中のルックの濃度</div><div class="v" data-i="ctrl-16v">HOMEで<b>Up</b>を押して上部のバーに移動し、<b>Left／Right</b>または<b>ダイヤル</b>で調整します。カスタムLUTの場合は、CUSTOM LUTSで<b>PLAY</b>を押してもオプションが開きます</div></div>
             <div class="row"><div class="k" data-i="ctrl-17k">レシピ</div><div class="v" data-i="ctrl-17v">HOME → <b>RECIPES</b>：NEWで<b>SET</b>を押すと現在のルックから新規作成、<b>PLAY</b>で編集、<b>SET</b>で適用、<b>SETを長押し</b>で削除します。エディターではダイヤルでパネルを切り換え、<b>SET</b>で保持、<b>Q.MENU</b>でキャンセルします</div></div>
-            <div class="row"><div class="k" data-i="ctrl-18k">設定</div><div class="v" data-i="ctrl-18v">HOME → <b>SETTINGS</b>：ステータス表示のOn/Off、クイック切り換えのOn/Off（OffにするとAF/AE LOCKがカメラ本来の機能に戻ります）、リセット</div></div>
+            <div class="row"><div class="k" data-i="ctrl-18k">設定</div><div class="v" data-i="ctrl-18v">HOME → <b>SETTINGS</b>：ステータスチップのOn/Off、クイック切り換えのOn/Off（OffにするとAF/AE LOCKがカメラ本来の機能に戻ります）、リセット</div></div>
             <div class="row"><div class="k" data-i="ctrl-8k">純正状態への復帰</div><div class="v" data-i="ctrl-8v">SDカードを抜きます</div></div>
           </div>
 
@@ -241,7 +241,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           </div>
 
           <h2 id="custom-luts" data-i="cu-h">自分のLUT：CUSTOM LUTS</h2>
-          <p data-i="cu-p1">「0.3.0」から、NOVAX9はカードから自分のルックも読み込めます：<code>.cube</code>形式のLUT（<code>.CUB</code>に名前を変更）と<code>.S5L</code>ファイルです。SDカードのルートに<b>CUSTLUTS</b>というフォルダーを作ってそこに入れ、カードをカメラに戻してから<b>HOME → CUSTOM LUTS</b>を開いてください。フィルムと同じように、ライブビューと保存される写真に適用されます。いちばん簡単なのは<a href='pages/convert.html'>LUTコンバーター</a>を使う方法で、ブラウザー上でファイル名とタイトルを正しく付けられます。</p>
+          <p data-i="cu-p1">0.3.0から、NOVAX9はカードから自分のルックも読み込めます：<code>.cube</code>形式のLUT（<code>.CUB</code>に名前を変更）と<code>.S5L</code>ファイルです。SDカードのルートに<b>CUSTLUTS</b>というフォルダーを作ってそこに入れ、カードをカメラに戻してから<b>HOME → CUSTOM LUTS</b>を開いてください。フィルムと同じように、ライブビューと保存される写真に適用されます。いちばん簡単なのは<a href='pages/convert.html'>LUTコンバーター</a>を使う方法で、ブラウザー上でファイル名とタイトルを正しく付けられます。</p>
           <pre class="filetree">DCIM\          <b>your photos and videos</b>
 CUSTLUTS\      <b>your own LUTs</b>
   TEALFLAT.CUB <b>a .cube, renamed</b>
@@ -280,7 +280,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       <div class="footer-row">
         <div class="footer-brand">
           <div class="logo"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
-          <p class="footer-tag" data-i="foot">LUMIX GX9のためのコミュニティによるフィルムファームウェアプロジェクト</p>
+          <p class="footer-tag" data-i="foot">LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト</p>
           <a class="promo-btn" href="get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">はじめに</span></a>
         </div>
         <div class="footer-cols">
@@ -319,9 +319,9 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
         </div>
       </div>
       <div class="footer-base">
-        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 ライセンス" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3ライセンス" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
-        <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは無関係であり、パナソニックの承認を受けたものではありません。保証はありません。自己責任でご使用ください。</span>
+        <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -494,7 +494,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
   "lang-menu": "言語",
   "to-top": "ページの先頭へ",
-  "foot-lic": "GPLv3 ライセンス",
+  "foot-lic": "GPLv3ライセンス",
   "meta-title": "インストール｜NOVAX9：パナソニックのLUMIX GX9用カスタムファームウェア",
   "meta-desc": "パナソニックのLUMIX GX9（日本名 DC-GX7MK3、MC282）にNOVAX9をインストールする方法：ファイルのダウンロード、バックアップ、gx9_setpolicy.pyでのポリシー設定、ファームウェア（GX9__V15.bin）の書き込み、GX9LDR.BINとNOVALUTS.BINの追加、コールドブート。GX9専用です。",
   "og-title": "インストール｜パナソニックのLUMIX GX9用NOVAX9",
@@ -512,30 +512,30 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "star": "スター",
   "sponsor": "スポンサー",
   "kofi": "Ko-fi",
-  "foot": "LUMIX GX9のためのコミュニティによるフィルムファームウェアプロジェクト",
-  "cr5": "非公式のコミュニティプロジェクトです。パナソニックとは無関係であり、パナソニックの承認を受けたものではありません。保証はありません。自己責任でご使用ください。",
+  "foot": "LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト",
+  "cr5": "非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。",
   "in-kicker": "インストール",
   "in-title": "NOVAX9のインストール",
-  "in-workaround": "<b>新機能（0.3.0）：カードから読み込む自分のLUT、ライブビューでのクイック切り換え、お気に入り、レシピ、すべてのルックに設定できる濃度、SETTINGS画面。<\/b>「0.2.3」の内容はすべて含まれています（保存されるJPEGにも選んだフィルムが反映されるのは「0.1.3」以降です）。古いビルドをお使いの場合は、<code>GX9LDR.BIN<\/code>を「0.3.0」に更新してください（カードのみの更新です。<code>NOVALUTS.BIN<\/code>は変更ありません）。カードを更新したあとは、バッテリーを抜いて約30秒待ち、コールドブートして新しいビルドを読み込ませてください。元に戻す必要がある場合は、<b>「0.2.3」が引き続き安定版<\/b>です。操作方法は下の<a href='#controls'>日常の操作<\/a>、自分のLUTは<a href='#custom-luts'>CUSTOM LUTS<\/a>をご覧ください。<a href='pages/limitations.html'>既知の問題<\/a>もあわせてご覧ください。",
+  "in-workaround": "<b>0.3.0の新機能：カードから読み込む自分のLUT、ライブビューでのクイック切り換え、お気に入り、レシピ、すべてのルックに設定できる濃度、SETTINGS画面。<\/b>0.2.3の内容はすべて含まれています（保存されるJPEGにも選んだフィルムが反映されるのは0.1.3以降です）。古いビルドをお使いの場合は、<code>GX9LDR.BIN<\/code>を0.3.0に更新してください（カードのみの更新です。<code>NOVALUTS.BIN<\/code>は変更ありません）。カードを更新したあとは、バッテリーを抜いて約30秒待ち、コールドブートして新しいビルドを読み込ませてください。元に戻す必要がある場合は、<b>0.2.3が引き続き安定版<\/b>です。操作方法は下の<a href='#controls'>日常の操作<\/a>、自分のLUTは<a href='#custom-luts'>CUSTOM LUTS<\/a>をご覧ください。<a href='pages/limitations.html'>既知の問題<\/a>もあわせてご覧ください。",
   "in-lead": "GX9専用のインストール手順を、最初から最後まで順に説明します。始める前に、一度最後まで読んでください。",
-  "in-warn": "<b>最初にお読みください：ファームウェアの書き込みでカメラが文鎮化するおそれがあります。<\/b>NOVAX9は実験的なもので、<b>GX9（MC282）専用<\/b>です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。EEPROMの書き込み（ステップ3）とファームウェアの書き込み（ステップ4）は<b>元に戻せません<\/b>。必ず<b>満充電のバッテリー<\/b>で行い、絶対に中断せず、アップデート中にカードを抜かないでください。保証はありません。すべて自己責任でご使用ください。",
-  "in-notstock": "<b><code>GX9__V15.bin<\/code>はパナソニック純正のファームウェアではありません。<\/b>改変されたNOVAX9のビルドです。必ず<b>先にポリシーを設定（ステップ3）<\/b>してください。ロック解除していないカメラに書き込むと、失敗したりエラーが出たりすることがあります。手順は必ず順番どおりに、ロック解除してから書き込みです。（ファイル名の<b>アンダースコアは2つ<\/b>です：<code>GX9__V15.bin<\/code>。パナソニックの正式な形式で、誤字ではありません。）",
-  "in-mix": "<b>1枚のカードには1つのプロジェクトだけ。GX9向けのプロジェクトを混在させないでください。<\/b>GX9向けのMOD（SDカードから読み込む拡張）のいくつか（NOVAX9自身のローダーをもとにしたものもあります）は、同じカードファイル名<code>GX9LDR.BIN<\/code>と<code>NOVALUTS.BIN<\/code>を使っています。異なるパッケージのファイルを1枚のカードに混在させたり、対応していないファームウェアでカードファイルを動かしたりすると、カメラが再起動を繰り返す状態になることがあります。カードには1つのパッケージのファイルだけを置き、<a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9のリリース<\/a>のファイルを使ってください。また、リリースのたびにお伝えしているとおり、コピーや書き込みの前にすべてのファイルを<b>SHA256SUMS<\/b>と照合してください。プロジェクトを切り換える場合は、まず他のパッケージのファイルをすべて削除してから、コールドブートしてください（通常の電源オフでは、古いペイロードが動き続けることがあります）。別のファームウェアにする場合は、<a href='#uninstall'>アンインストールと元に戻す方法<\/a>のとおり、先にNOVAX9をアンインストールしてください。",
+  "in-warn": "<b>最初にお読みください：ファームウェアの書き込みでカメラが文鎮化するおそれがあります。<\/b>NOVAX9は実験的なもので、<b>GX9（MC282）専用<\/b>です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。EEPROMの書き込み（ステップ3）とファームウェアの書き込み（ステップ4）は<b>元に戻せません<\/b>。必ず<b>満充電のバッテリー<\/b>で行い、絶対に中断せず、アップデート中は絶対にカードを抜かないでください。保証はありません。すべて自己責任でご使用ください。",
+  "in-notstock": "<b><code>GX9__V15.bin<\/code>はパナソニック純正のファームウェアではありません。<\/b>改変されたNOVAX9のビルドです。必ず<b>先にポリシーを設定（ステップ3）<\/b>してください。ロック解除していないカメラに書き込むと、失敗したりエラーが出たりすることがあります。手順は必ず順番どおりに、ロック解除してから書き込んでください。（ファイル名の<b>アンダースコアは2つ<\/b>です：<code>GX9__V15.bin<\/code>。パナソニックの正式な形式で、誤字ではありません。）",
+  "in-mix": "<b>1枚のカードには1つのプロジェクトだけ。GX9向けのプロジェクトを混在させないでください。<\/b>GX9向けのMOD（SDカードから読み込む拡張）には、同じカードファイル名<code>GX9LDR.BIN<\/code>と<code>NOVALUTS.BIN<\/code>を使うものが複数あります（NOVAX9自身のローダーをもとにしたものもあります）。異なるパッケージのファイルを1枚のカードに混在させたり、対応していないファームウェアでカードファイルを動かしたりすると、カメラが再起動を繰り返す状態になることがあります。カードには1つのパッケージのファイルだけを置き、<a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9のリリース<\/a>のファイルを使ってください。また、リリースのたびにお伝えしているとおり、コピーや書き込みの前にすべてのファイルを<b>SHA256SUMS<\/b>と照合してください。プロジェクトを切り換える場合は、まず他のパッケージのファイルをすべて削除してから、コールドブートしてください（通常の電源オフでは、古いペイロードが動き続けることがあります）。別のファームウェアにする場合は、<a href='#uninstall'>アンインストールと元に戻す方法<\/a>のとおり、先にNOVAX9をアンインストールしてください。",
   "in-mode-fresh": "新規インストール",
   "in-mode-update": "NOVAX9のアップデート",
   "in-upd-intro": "<b>NOVAX9をインストール済みですか？アップデートは簡単で、再書き込みは不要です。<\/b>ファームウェアの手順は初回のみです。新しいバージョンはカードファイルとして配布されるので、SDカード上のファイルを置き換えるだけです。カードを抜けば、これまでどおり純正状態のGX9に戻ります。",
   "in-upd-h": "最新のNOVAX9へのアップデート",
   "in-upd-1": "<a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>GitHubのリリースページ<\/a>から<b>最新リリースをダウンロード<\/b>してください。",
   "in-upd-2": "<b>新しいカードファイルをSDカードのルートにコピー<\/b>し、古いファイルを置き換えます：<code>GX9LDR.BIN<\/code>（ランタイム）と、リリースに含まれている場合は<code>NOVALUTS.BIN<\/code>（フィルムパック）。上書きを確認されたら上書きしてください。自分のLUTを入れた<code>CUSTLUTS<\/code>フォルダーがすでにある場合は、そのままにしておいてください。",
-  "in-upd-3": "<b>コールドブート<\/b>：バッテリーを抜いて入れ直します。新しいバージョンが読み込まれ、HOME → ABOUTにバージョン（例：「NOVAX9 0.3.0」）が表示されるので、どのビルドを使っているか確認できます。「0.3.0」で問題が起きた場合は、安定版の「0.2.3」に戻してください。",
-  "in-upd-cust": "<b>新機能（0.3.0）：自分のLUT。<\/b>ファイル名の付け方とコピーの方法は、下の<a href='#custom-luts'>CUSTOM LUTS<\/a>をご覧ください。",
+  "in-upd-3": "<b>コールドブート<\/b>：バッテリーを抜いて入れ直します。新しいバージョンが読み込まれ、HOME → ABOUTにバージョン（例：「NOVAX9 0.3.0」）が表示されるので、どのビルドを使っているか確認できます。0.3.0で問題が起きた場合は、安定版の0.2.3に戻してください。",
+  "in-upd-cust": "<b>0.3.0の新機能：自分のLUT。<\/b>ファイル名の付け方とコピーの方法は、下の<a href='#custom-luts'>CUSTOM LUTS<\/a>をご覧ください。",
   "in-upd-note": "<b>アップデートには、再書き込みもポリシー設定もサービスモードも必要ありません。<\/b>これらは、最初のインストールで済ませた初回のみのファームウェア手順です。今後のリリースで新たにファームウェアの書き込みが必要になる場合は、そのリリースノートに明記します。",
   "in-flow-h": "インストールの流れの全体像",
   "in-flow-p": "全体の流れを1ページにまとめました。琥珀色の2つのステップ、<b>Unlock<\/b>（ロック解除）と<b>Flash<\/b>（書き込み）が元に戻せない手順です。それ以外はすべて元に戻せます（カードを抜けば純正状態）。詳しい手順は下に続きます。",
   "in-flow-cap": "<b>NOVAX9のインストールの流れ。<\/b>琥珀色は元に戻せない2つのステップです（満充電のバッテリーで行い、絶対に中断しないでください）。緑は毎回のコールドブートで得られる結果です。カードを抜けばGX9は純正状態に戻ります。編集可能な元データ：<a href='../docs/install-flow.drawio'>install-flow.drawio<\/a>（draw.io／diagrams.netで開けます）。",
   "in-dl-h": "ダウンロード",
   "in-dl-p": "GitHubのリリースからパッケージを入手し、書き込む前にすべてのファイルを<b>SHA256SUMS<\/b>と照合してください。",
-  "in-dl-latest": "初回のみのファームウェア（<code>GX9__V15.bin<\/code>）は今後も変わりません。<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>最初のリリース（0.1.0）<\/a>に含まれています。新しいリリースで配布されるのは、修正されたカード用ランタイムだけです。つまり<b>最新<\/b>バージョンをインストールするには、「0.1.0」のファームウェアを一度だけ書き込み、そのあと<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新リリース（0.3.0）<\/a>の<code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code>、<code>SHA256SUMS<\/code>を使います。インストール済みの場合は、新しい<code>GX9LDR.BIN<\/code>に入れ替えるだけで、再書き込みは不要です（<b>NOVAX9のアップデート<\/b>タブを参照）。「0.3.0」で問題が起きた場合は、<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3<\/a>が引き続き安定版です。",
+  "in-dl-latest": "初回のみのファームウェア（<code>GX9__V15.bin<\/code>）は今後も変わりません。<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>最初のリリース（0.1.0）<\/a>に含まれています。新しいリリースで配布されるのは、修正されたカード用ランタイムだけです。つまり<b>最新<\/b>バージョンをインストールするには、0.1.0のファームウェアを一度だけ書き込み、そのあと<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新リリース（0.3.0）<\/a>の<code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code>、<code>SHA256SUMS<\/code>を使います。インストール済みの場合は、新しい<code>GX9LDR.BIN<\/code>に入れ替えるだけで、再書き込みは不要です（<b>NOVAX9のアップデート<\/b>タブを参照）。0.3.0で問題が起きた場合は、<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3<\/a>が引き続き安定版です。",
   "in-dl-btn": "初回のみのファームウェア（0.1.0）をダウンロード",
   "in-f1": "NOVAX9のファームウェア。SDカードのルートにコピーします（ステップ4）",
   "in-f2": "ランタイム。SDカードのルートに置きます",
@@ -544,7 +544,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-f5": "チェックサム。書き込む前にすべてのファイルを照合します",
   "in-prep": "<b>始める前に。<\/b>ファームウェア<b>1.5<\/b>のGX9（MC282）、<b>満充電のバッテリー<\/b>、<b>FAT32<\/b>のSDカード、Python 3が使えるパソコンとSDカードリーダーを用意してください。ステップ2でバックアップを行い、大切に保管してください。",
   "in-h1": "ステップ1：カメラの確認",
-  "in-p1": "お使いのカメラが、パナソニックのLUMIX <b>GX9（日本名 DC-GX7MK3、型番MC282）<\/b>で、ファームウェアが<b>Ver.1.5<\/b>であることを確認してください（［セットアップ］メニュー &rarr; ［バージョン表示］）。NOVAX9は、この機種とこのファームウェアにしかインストールできません。",
+  "in-p1": "お使いのカメラが、パナソニックのLUMIX <b>GX9（日本名 DC-GX7MK3、機種コードMC282）<\/b>で、ファームウェアが<b>Ver.1.5<\/b>であることを確認してください（［セットアップ］メニュー &rarr; ［バージョン表示］）。NOVAX9は、この機種とこのファームウェアにしかインストールできません。",
   "in-h2": "ステップ2：サービスモードに入ってバックアップ",
   "in-p2": "FAT32のSDカードを<b>カメラに入れた状態<\/b>（<code>.upd<\/code>ファイルは置かない）で、ドライブモードを<b>単写<\/b>、モードダイヤルを<b>P<\/b>にし、満充電のバッテリーを使います（ダンプはカードに書き出されるので、USBは不要です）。<b>Right（WB）＋再生＋AF<\/b>を押したまま電源を<b>ON<\/b>にし、続けて<b>AF＋SET＋Left（&#9664;）<\/b>を押します。サービスメニューで<b>ROM BACKUP（DSC &rarr; SD）<\/b>を実行すると、カードに<b>GX9F.TXT<\/b>、<b>GX9A.TXT<\/b>、<b>GX9U.TXT<\/b>が書き出されます。3つともパソコンにコピーしてください。",
   "in-btnmap": "<b>GX9背面のボタン。<\/b><b>再生（&#9654;）<\/b>ボタンはカーソルボタンのすぐ上にあります。カーソルボタンは<b>Up<\/b>＝ISO、<b>Right<\/b>＝WB、<b>Down<\/b>＝4K／セルフタイマー、<b>Left<\/b>＝フォーカスエリアで、中央が<b>MENU/SET<\/b>です。<b>AF/AE LOCK<\/b>は右上、<b>DISP<\/b>と<b>消去<\/b>ボタンは下にあります。サービスモードとフィルムメニューの手順では、これらのボタンを使います。",
@@ -565,10 +565,10 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-h4": "ステップ4：NOVAX9ファームウェアの書き込み",
   "in-p4": "<b>GX9__V15.bin<\/b>を<b>SDカードのルート<\/b>にコピーします。これが、カメラのアップデート機能が読み込む正確なファイル名です（<code>GX9<\/code>と<code>V15<\/code>の間に<b>アンダースコアが2つ<\/b>あります。パナソニックの形式どおりで誤字ではないので、正確に入力してください）。カードを入れて電源を入れ、<b>再生（&#9654;）<\/b>ボタンを押すと、<b>Version up?（Ver 1.6、Yes / No）<\/b>と表示されます。<b>Yes<\/b>を選び、完了するまで待ちます。",
   "in-p4-gx7": "<b>日本で販売されているDC-GX7MK3（GX9の日本名）をお使いの場合<\/b>：アップデート機能が探すファイル名が異なります。同じファイルをコピーして、ファイル名を<code>GX7M3V15.bin<\/code>（アンダースコアなし）に変更してください。中身は同一なので、ほかにダウンロードするものはありません。このステップ以降のファイル名はそのままです（<code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code>）。DC-GX7MK3でこの方法を見つけて検証してくれた<a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio<\/a>さんに感謝します（<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4<\/a>）。",
-  "in-p4b": "<b>「Ver 1.6」と表示されることを確認してください。<\/b>確認画面は、<b>再生<\/b>ボタンを押したときにだけ表示されます。「1.6」ではなく<b>古い<\/b>バージョンが表示される場合は、カメラが<b>以前の<\/b>ファームウェアファイルを読み込んでいます。カードからほかの<code>.upd<\/code>／<code>.bin<\/code>ファームウェアファイルをすべて削除し、新しいファイルを<b>GX9__V15.bin<\/b>として再度コピーしてから、やり直してください。<b>1.6<\/b>と表示されれば、新しいビルドが読み込まれたことがわかります。",
-  "in-danger2": "<b>これは取り消しのきかない手順です。<\/b>満充電のバッテリーで行い、アップデートを絶対に中断せず、実行中にカードを抜いたり電源を切ったりしないでください。書き込みが中断されると、カメラが文鎮化するおそれがあります。",
+  "in-p4b": "<b>「Ver 1.6」と表示されることを確認してください。<\/b>確認画面は、<b>再生<\/b>ボタンを押したときにだけ表示されます。1.6ではなく<b>古い<\/b>バージョンが表示される場合は、カメラが<b>以前の<\/b>ファームウェアファイルを読み込んでいます。カードからほかの<code>.upd<\/code>／<code>.bin<\/code>ファームウェアファイルをすべて削除し、新しいファイルを<b>GX9__V15.bin<\/b>として再度コピーしてから、やり直してください。<b>1.6<\/b>と表示されれば、新しいビルドが読み込まれたことがわかります。",
+  "in-danger2": "<b>これは取り消しのきかない手順です。<\/b>満充電のバッテリーで行い、アップデートを絶対に中断せず、実行中は絶対にカードを抜いたり電源を切ったりしないでください。書き込みが中断されると、カメラが文鎮化するおそれがあります。",
   "in-h5": "ステップ5：カードファイルの追加",
-  "in-p5-latest": "<b>「0.1.0」に含まれるものではなく、最新のカードファイルを使ってください。<\/b>「0.1.0」のリリースは初回のみのファームウェア（<code>GX9__V15.bin<\/code>）のためだけのもので、そこに含まれる<code>GX9LDR.BIN<\/code>は古いバージョンです。最新リリースから<code>GX9LDR.BIN<\/code>と<code>NOVALUTS.BIN<\/code>をダウンロードし、それをカードにコピーしてください。",
+  "in-p5-latest": "<b>0.1.0に含まれるものではなく、最新のカードファイルを使ってください。<\/b>0.1.0のリリースは初回のみのファームウェア（<code>GX9__V15.bin<\/code>）のためだけのもので、そこに含まれる<code>GX9LDR.BIN<\/code>は古いバージョンです。最新リリースから<code>GX9LDR.BIN<\/code>と<code>NOVALUTS.BIN<\/code>をダウンロードし、それをカードにコピーしてください。",
   "in-p5-btn": "最新のカードファイルを入手",
   "in-p5": "<b>GX9LDR.BIN<\/b>と<b>NOVALUTS.BIN<\/b>を<b>SDカードのルート<\/b>にコピーします（サブフォルダーではなく、2つを並べて置きます）。これでフィルムルックと画面上のメニューが使えるようになります。完全に元に戻すことができ、ファイルまたはカードを取り除けば、カメラは純正状態に戻ります。",
   "in-h6": "ステップ6：コールドブートして撮影",
@@ -576,25 +576,25 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-c5": "<b>スリープ復帰ではなく、コールドブート。<\/b>NOVAX9は完全な起動のときに読み込まれます。スリープからの復帰（ウォームブート）では読み込み直されないので、長時間スタンバイしたあとは、もう一度コールドブートしてください。",
   "ctrl-h": "NOVAX9の使い方：日常の操作",
   "ctrl-1k": "フィルムメニューの表示",
-  "ctrl-1v": "<b>DISPを長押し<\/b>：FILMSが選ばれた状態でHOMEが開きます。<b>SET<\/b>を押すとフィルム一覧が開きます",
+  "ctrl-1v": "<b>DISPを長押し<\/b>：FILMSが選ばれた状態でHOMEが開きます。<b>SET<\/b>を押すとフィルムの棚が開きます",
   "ctrl-2k": "フィルムの選択",
-  "ctrl-2v": "<b>カーソルボタン<\/b>：フィルムの枠が並ぶグリッド内を移動します。端まで行くと次／前のタブに続くので、<b>Right<\/b>を押し続けるとすべてのフィルムを順に見られます",
-  "ctrl-3k": "フィルムファミリーの切り換え",
+  "ctrl-2v": "<b>カーソルボタン<\/b>：フィルム箱が並ぶグリッド内を移動します。端まで行くと次／前のタブに続くので、<b>Right<\/b>を押し続けるとすべてのフィルムを順に見られます",
+  "ctrl-3k": "フィルムの系統の切り換え",
   "ctrl-3v": "<b>どちらかのダイヤルを回す<\/b>：タブごとに位置が記憶されます。NONEで<b>Left<\/b>、最後のフィルムで<b>Right<\/b>を押しても隣のタブに移ります",
   "ctrl-4k": "フィルムの適用",
   "ctrl-4v": "<b>SET<\/b>：フィルムを適用してライブビューに戻ります",
   "ctrl-5k": "ルックのオフ",
-  "ctrl-5v": "フィルム一覧を開き、<b>NONE<\/b>（どのタブでも最初の枠）を選んで<b>SET<\/b>を押します",
+  "ctrl-5v": "フィルムの棚を開き、<b>NONE<\/b>（どのタブでも最初の箱）を選んで<b>SET<\/b>を押します",
   "ctrl-6k": "何も変更せずにメニューを閉じる操作",
   "ctrl-6v": "どこからでも<b>シャッターボタンを半押し<\/b>（この半押しはメニューを閉じるだけで、ピント合わせはしません）、または<b>Q.MENUを長押し<\/b>（消去ボタン）",
   "ctrl-9k": "1つ前の画面への移動",
-  "ctrl-9v": "<b>Q.MENUを短く押す<\/b>（消去ボタン）：フィルム一覧からはHOMEに戻り、HOMEからはメニューを閉じます",
+  "ctrl-9v": "<b>Q.MENUを短く押す<\/b>（消去ボタン）：フィルムの棚からはHOMEに戻り、HOMEからはメニューを閉じます",
   "ctrl-10k": "前回の位置での再表示",
   "ctrl-10v": "もう一度<b>DISPを長押し<\/b>：最後に開いていたフィルムのグリッドでメニューが開きます",
   "ctrl-7k": "使用中のLUTの確認",
   "ctrl-7v": "ライブビューの上部中央にある表示（チップ）に名前が出ます",
   "ctrl-11k": "ライブビューでのクイック切り換え",
-  "ctrl-11v": "<b>AF/AE LOCKを長押し<\/b>（0.35 s程度）：名前バーにルックが表示されます。短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます",
+  "ctrl-11v": "<b>AF/AE LOCKを長押し<\/b>（約0.35秒）：名前バーにルックが表示されます。短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます",
   "ctrl-12k": "ルックの変更（クイック切り換え）",
   "ctrl-12v": "<b>Left／Right<\/b>または<b>後ダイヤル<\/b>：前／次のルックに切り換わり、ライブで反映されます。お気に入り、または直近に使った8つのルックを順に切り換えます",
   "ctrl-13k": "濃度（クイック切り換え）",
@@ -608,7 +608,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-17k": "レシピ",
   "ctrl-17v": "HOME → <b>RECIPES<\/b>：NEWで<b>SET<\/b>を押すと現在のルックから新規作成、<b>PLAY<\/b>で編集、<b>SET<\/b>で適用、<b>SETを長押し<\/b>で削除します。エディターではダイヤルでパネルを切り換え、<b>SET<\/b>で保持、<b>Q.MENU<\/b>でキャンセルします",
   "ctrl-18k": "設定",
-  "ctrl-18v": "HOME → <b>SETTINGS<\/b>：ステータス表示のOn/Off、クイック切り換えのOn/Off（OffにするとAF/AE LOCKがカメラ本来の機能に戻ります）、リセット",
+  "ctrl-18v": "HOME → <b>SETTINGS<\/b>：ステータスチップのOn/Off、クイック切り換えのOn/Off（OffにするとAF/AE LOCKがカメラ本来の機能に戻ります）、リセット",
   "ctrl-8k": "純正状態への復帰",
   "ctrl-8v": "SDカードを抜きます",
   "in-h7": "カメラが起動しない場合",
@@ -616,7 +616,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-c6": "<b>落ち着いて、バッテリーは満充電に。<\/b>カードを抜けば必ず純正状態で起動するので、カードファイルに問題があっても、カメラが使えなくなることはありません。復旧のためのアップデートは、絶対に中断しないでください。",
   "in-ibis": "<b>再起動を繰り返し、カチカチ、ガタガタという音がしたら、すぐに止めてください。<\/b>カメラ内部から繰り返しクリック音がするのは、<b>IBIS<\/b>（ボディ内手ブレ補正）のアクチュエーターへの電源が何度も入ったり切れたりしている状態です。そのまま続けると、ハードウェアが恒久的に損傷するおそれがあります。<b>すぐにバッテリーとSDカードを同時に抜き<\/b>、約<b>20秒<\/b>待ってから、<b>バッテリーだけ<\/b>を入れ直してください（カードは入れません）。ループを続けさせないでください。",
   "cu-h": "自分のLUT：CUSTOM LUTS",
-  "cu-p1": "「0.3.0」から、NOVAX9はカードから自分のルックも読み込めます：<code>.cube<\/code>形式のLUT（<code>.CUB<\/code>に名前を変更）と<code>.S5L<\/code>ファイルです。SDカードのルートに<b>CUSTLUTS<\/b>というフォルダーを作ってそこに入れ、カードをカメラに戻してから<b>HOME → CUSTOM LUTS<\/b>を開いてください。フィルムと同じように、ライブビューと保存される写真に適用されます。いちばん簡単なのは<a href='pages/convert.html'>LUTコンバーター<\/a>を使う方法で、ブラウザー上でファイル名とタイトルを正しく付けられます。",
+  "cu-p1": "0.3.0から、NOVAX9はカードから自分のルックも読み込めます：<code>.cube<\/code>形式のLUT（<code>.CUB<\/code>に名前を変更）と<code>.S5L<\/code>ファイルです。SDカードのルートに<b>CUSTLUTS<\/b>というフォルダーを作ってそこに入れ、カードをカメラに戻してから<b>HOME → CUSTOM LUTS<\/b>を開いてください。フィルムと同じように、ライブビューと保存される写真に適用されます。いちばん簡単なのは<a href='pages/convert.html'>LUTコンバーター<\/a>を使う方法で、ブラウザー上でファイル名とタイトルを正しく付けられます。",
   "cu-1k": "フォルダー",
   "cu-1v": "カードのルートに、<code>GX9LDR.BIN<\/code>と並べて<code>CUSTLUTS<\/code>を作成（ABOUTには<code>A:\\CUSTLUTS<\/code>と表示されます）",
   "cu-2k": "ファイル名",

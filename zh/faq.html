@@ -64,7 +64,7 @@
       "name": "NOVAX9 对我的相机安全吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NOVAX9 的设计首先是保护相机。拔卡即原厂 GX9，而且恢复从不依赖 NOVAX9。0.3.0 从不写入卡或相机设置：您所做的更改只保存在内存中。每个 LUT 文件在使用前都会经过检查，损坏的或来路不明的文件会被拒绝并显示提示，同时保留您之前的风格。显示系统中可能导致相机崩溃的部分从不写入，每个候选版本在真机 GX9 上测试之前，都要通过 78 项自动模拟器检查。它仍处于实验阶段，使用风险自负。完整列表见安全页面。"
+        "text": "NOVAX9 的设计首先是保护相机。拔卡即原厂 GX9，而且恢复从不依赖 NOVAX9。0.3.0 从不写入卡或相机设置：您所做的更改只保存在内存中。每个 LUT 文件在使用前都会经过检查，损坏的或外来的文件会被拒绝并显示提示，同时保留您之前的风格。显示系统中可能导致相机崩溃的部分从不写入，每个候选版本在真机 GX9 上测试之前，都要通过 78 项自动模拟器检查。它仍处于实验阶段，使用风险由您自行承担。完整列表见安全页面。"
       }
     },
     {
@@ -112,7 +112,7 @@
       "name": "它与松下有关联吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "没有。NOVAX9 是一个独立的社区项目。它与松下无关，未获松下授权或认可，且不提供任何保证。"
+        "text": "没有。NOVAX9 是一个独立的社区项目。它与松下无关联，亦未获松下授权或认可，且不提供任何担保。"
       }
     },
     {
@@ -160,7 +160,7 @@
       "name": "相机提示“记忆卡已满”，但卡上还有空间。哪里出了问题？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "这通常说明卡是在电脑上格式化的（例如在 macOS 上格式化为 exFAT 的卡）。请改为在相机中格式化记忆卡：GX9 会写入自己的结构，错误随即消失。对于容量大于 32 GB 的卡，这是可靠的解决方法：请使用由相机格式化的卡（安装指南要求 FAT32），而不是在电脑上格式化的卡。感谢 JimiZhou 在一张 64 GB exFAT 卡上报告了这个问题。"
+        "text": "这通常说明卡是在电脑上格式化的（例如在 macOS 上格式化为 exFAT 的卡）。请改为在相机中格式化这张卡：GX9 会写入自己的结构，错误随即消失。对于容量大于 32 GB 的卡，这是可靠的解决方法：请使用由相机格式化的卡（安装指南要求 FAT32），而不是在电脑上格式化的卡。感谢 JimiZhou 在一张 64 GB exFAT 卡上报告了这个问题。"
       }
     },
     {
@@ -184,7 +184,7 @@
       "name": "相机无法启动，或者循环重启，该怎么办？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "首先，请取出 SD 卡，并取出电池约 5 秒。之后相机会以原厂 GX9 的状态启动，因为 NOVAX9 只从卡中运行。如果要在使用该卡的情况下恢复：请不插卡启动相机，等它进入实时取景，在开机画面时插入卡，下一次启动就会进入回放；从那里可以通过卡进行更新，重新写入修正后的版本。请保持电池电量充足，切勿中断更新。 如果循环重启时伴有咔哒声或撞击声，请立即停止。相机内部反复发出咔哒声，说明电源在一次又一次地开关 IBIS（传感器防抖）驱动器，这可能对硬件造成永久损坏。请立即同时取出电池和 SD 卡，等待约 20 秒，然后只装回电池。不要让它继续循环。"
+        "text": "首先，请取出 SD 卡，并取出电池约 5 秒。之后相机会以原厂 GX9 的状态启动，因为 NOVAX9 只从卡中运行。如果要在使用该卡的情况下恢复：请不插卡启动相机，等它进入实时取景，在开机画面时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。请保持电池电量充足，切勿中断更新。 如果循环重启时伴有咔嗒声或撞击声，请立即停止。相机内部反复发出咔嗒声，说明 IBIS（传感器防抖）执行器正在被一次又一次地通电、断电，这可能对硬件造成永久损坏。请立即同时取出电池和 SD 卡，等待约 20 秒，然后只装回电池。不要让它继续循环。"
       }
     },
     {
@@ -200,7 +200,7 @@
       "name": "我可以加载自己的 LUT 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，从 0.3.0 起支持。请在卡的根目录创建名为 CUSTLUTS 的文件夹，并在其中放入最多 16 个 .CUB 文件（由 .cube 文件改名而来，2 到 33 个格点）和 16 个 .S5L 文件，每个文件名最多 8 个字母或数字，例如 TEALFLAT.CUB。请从 HOME -> CUSTOM LUTS 打开它们；在某个 LUT 上按 PLAY 可打开其浓度设置。每个 LUT 以文件内的 TITLE 行显示名称，若没有则显示文件名。仓库中 luts 文件夹里的社区 LUT 套装也可以这样加载。详情见：CUSTOM LUTS。LUT 转换器可以在您的浏览器中为您准备好这些文件。"
+        "text": "可以，从 0.3.0 起支持。请在卡的根目录创建名为 CUSTLUTS 的文件夹，并在其中放入最多 16 个 .CUB 文件（由 .cube 文件改名而来，2 到 33 点）和 16 个 .S5L 文件，每个文件名最多 8 个字母或数字，例如 TEALFLAT.CUB。请从 HOME -> CUSTOM LUTS 打开它们；在某个 LUT 上按 PLAY 可打开其浓度设置。每个 LUT 以文件内的 TITLE 行显示名称，若没有则显示文件名。仓库中 luts 文件夹里的社区 LUT 套装也可以这样加载。详情见：CUSTOM LUTS。LUT 转换器可以在您的浏览器中为您准备好这些文件。"
       }
     },
     {
@@ -208,7 +208,7 @@
       "name": "我的 LUT 没有出现在 CUSTOM LUTS 中，为什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "几乎都是文件名的问题。相机只列出名称最多 8 个字母或数字、扩展名为三个字母的 .CUB 或 .S5L 的文件；名称更长的文件会被跳过，.cube（四个字母）也是如此。请把 Teal Flat-S.cube 改名为 TEALFLAT.CUB。另外请检查：文件夹是否为卡根目录下的 CUSTLUTS（不在 DCIM 内）；.cube 是否最多 33 个格点（请导出 33 而不是 65）；每种类型的文件是否不超过 16 个；卡是否为 FAT32 格式。损坏的文件仍会显示，但呈灰色，并附有说明问题所在的提示。"
+        "text": "几乎都是文件名的问题。相机只列出名称最多 8 个字母或数字、扩展名为三个字母的 .CUB 或 .S5L 的文件；名称更长的文件会被跳过，.cube（四个字母）也是如此。请把 Teal Flat-S.cube 改名为 TEALFLAT.CUB。另外请检查：文件夹是否为卡根目录下的 CUSTLUTS（不在 DCIM 内）；.cube 是否最多 33 点（请导出 33 而不是 65）；每种类型的文件是否不超过 16 个；卡是否为 FAT32 格式。损坏的文件仍会显示，但呈灰色，并附有说明问题所在的提示。"
       }
     },
     {
@@ -224,7 +224,7 @@
       "name": "我的收藏、配方和设置会被保存吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "它们保存在相机的内存中，而不是卡上。用电源开关关机时会保留，取出电池后会被清除；更新卡上文件后也会如此，因此更新后请重新添加。0.3.0 有意从不写入卡：保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅安全页面）。"
+        "text": "它们保存在相机的内存中，而不是卡上。用电源开关关机时会保留，取出电池后会被清除；更新卡上文件后也会如此，因此更新后请重新添加。0.3.0 刻意不向卡写入任何内容：保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅安全页面）。"
       }
     },
     {
@@ -281,7 +281,7 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="help-circle"></i><span data-i="fq-kicker">常见问题</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="fq-title">常见问题</h1>
-        <p class="lead" data-i="fq-lead">GX9 用户关于 NOVAX9 问得最多的问题。如果没有找到您的问题，请在 GitHub 上提交 issue。</p>
+        <p class="lead" data-i="fq-lead">GX9 用户关于 NOVAX9 问得最多的问题。如果没有找到您的问题，请在 GitHub 上提交 Issue。</p>
       </div>
     </section>
 
@@ -299,7 +299,7 @@
           </details>
           <details class="qa">
             <summary><span data-i="q-safe">NOVAX9 对我的相机安全吗？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a-safe">NOVAX9 的设计首先是保护相机。<b>拔卡即原厂 GX9</b>，而且恢复从不依赖 NOVAX9。<b>0.3.0 从不写入卡或相机设置</b>：您所做的更改只保存在内存中。每个 LUT 文件在<b>使用前都会经过检查</b>，损坏的或来路不明的文件会被拒绝并显示提示，同时保留您之前的风格。显示系统中可能导致相机崩溃的部分从不写入，每个候选版本在真机 GX9 上测试之前，都要通过 78 项自动模拟器检查。它仍处于实验阶段，使用风险自负。完整列表见<a href='pages/safety.html#v030'>安全页面</a>。</p></div>
+            <div class="ans"><p data-i="a-safe">NOVAX9 的设计首先是保护相机。<b>拔卡即原厂 GX9</b>，而且恢复从不依赖 NOVAX9。<b>0.3.0 从不写入卡或相机设置</b>：您所做的更改只保存在内存中。每个 LUT 文件在<b>使用前都会经过检查</b>，损坏的或外来的文件会被拒绝并显示提示，同时保留您之前的风格。显示系统中可能导致相机崩溃的部分从不写入，每个候选版本在真机 GX9 上测试之前，都要通过 78 项自动模拟器检查。它仍处于实验阶段，使用风险由您自行承担。完整列表见<a href='pages/safety.html#v030'>安全页面</a>。</p></div>
           </details>
           <details class="qa">
             <summary><span data-i="q7">包含哪些胶卷和风格？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
@@ -323,7 +323,7 @@
           </details>
           <details class="qa">
             <summary><span data-i="q10">它与松下有关联吗？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a10">没有。NOVAX9 是一个<b>独立的社区项目</b>。它与松下无关，未获松下授权或认可，且不提供任何保证。</p></div>
+            <div class="ans"><p data-i="a10">没有。NOVAX9 是一个<b>独立的社区项目</b>。它与松下无关联，亦未获松下授权或认可，且不提供任何担保。</p></div>
           </details>
         </div>
 
@@ -351,7 +351,7 @@
           </details>
           <details class="qa">
             <summary><span data-i="q-cardfull">相机提示“记忆卡已满”，但卡上还有空间。哪里出了问题？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a-cardfull">这通常说明卡是在电脑上格式化的（例如在 macOS 上格式化为 exFAT 的卡）。<b>请改为在相机中格式化记忆卡</b>：GX9 会写入自己的结构，错误随即消失。对于容量大于 32 GB 的卡，这是可靠的解决方法：请使用由相机格式化的卡（安装指南要求 <b>FAT32</b>），而不是在电脑上格式化的卡。感谢 <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>JimiZhou</a> 在一张 64 GB exFAT 卡上报告了这个问题。</p></div>
+            <div class="ans"><p data-i="a-cardfull">这通常说明卡是在电脑上格式化的（例如在 macOS 上格式化为 exFAT 的卡）。<b>请改为在相机中格式化这张卡</b>：GX9 会写入自己的结构，错误随即消失。对于容量大于 32 GB 的卡，这是可靠的解决方法：请使用由相机格式化的卡（安装指南要求 <b>FAT32</b>），而不是在电脑上格式化的卡。感谢 <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>JimiZhou</a> 在一张 64 GB exFAT 卡上报告了这个问题。</p></div>
           </details>
           <details class="qa">
             <summary><span data-i="q-service">如何进入工程模式？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
@@ -363,8 +363,8 @@
           </details>
           <details class="qa">
             <summary><span data-i="q-loop">相机无法启动，或者循环重启，该怎么办？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a-loop">首先，请取出 SD 卡，并取出电池约 5 秒。之后相机会以原厂 GX9 的状态启动，因为 NOVAX9 只从卡中运行。如果要在使用该卡的情况下恢复：请不插卡启动相机，等它进入实时取景，在开机画面时插入卡，下一次启动就会进入回放；从那里可以通过卡进行更新，重新写入修正后的版本。请保持电池电量充足，切勿中断更新。</p>
-              <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="a-ibis"><b>如果循环重启时伴有咔哒声或撞击声，请立即停止。</b>相机内部反复发出咔哒声，说明电源在一次又一次地开关 <b>IBIS</b>（传感器防抖）驱动器，这可能对硬件造成永久损坏。请<b>立即同时取出电池和 SD 卡</b>，等待约 <b>20 秒</b>，然后<b>只装回电池</b>。不要让它继续循环。</p></div>
+            <div class="ans"><p data-i="a-loop">首先，请取出 SD 卡，并取出电池约 5 秒。之后相机会以原厂 GX9 的状态启动，因为 NOVAX9 只从卡中运行。如果要在使用该卡的情况下恢复：请不插卡启动相机，等它进入实时取景，在开机画面时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。请保持电池电量充足，切勿中断更新。</p>
+              <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="a-ibis"><b>如果循环重启时伴有咔嗒声或撞击声，请立即停止。</b>相机内部反复发出咔嗒声，说明 <b>IBIS</b>（传感器防抖）执行器正在被一次又一次地通电、断电，这可能对硬件造成永久损坏。请<b>立即同时取出电池和 SD 卡</b>，等待约 <b>20 秒</b>，然后<b>只装回电池</b>。不要让它继续循环。</p></div>
             </div>
           </details>
           <details class="qa">
@@ -373,11 +373,11 @@
           </details>
           <details class="qa">
             <summary><span data-i="q-cust">我可以加载自己的 LUT 吗？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a-cust">可以，从 0.3.0 起支持。请在卡的根目录创建名为 <code>CUSTLUTS</code> 的文件夹，并在其中放入最多 <b>16 个 <code>.CUB</code></b> 文件（由 <code>.cube</code> 文件改名而来，2 到 33 个格点）和 <b>16 个 <code>.S5L</code></b> 文件，每个文件名最多 8 个字母或数字，例如 <code>TEALFLAT.CUB</code>。请从 <b>HOME -> CUSTOM LUTS</b> 打开它们；在某个 LUT 上按 <b>PLAY</b> 可打开其浓度设置。每个 LUT 以文件内的 <code>TITLE</code> 行显示名称，若没有则显示文件名。仓库中 <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts 文件夹</a>里的社区 LUT 套装也可以这样加载。详情见：<a href='install.html#custom-luts'>CUSTOM LUTS</a>。<a href='pages/convert.html'>LUT 转换器</a>可以在您的浏览器中为您准备好这些文件。</p></div>
+            <div class="ans"><p data-i="a-cust">可以，从 0.3.0 起支持。请在卡的根目录创建名为 <code>CUSTLUTS</code> 的文件夹，并在其中放入最多 <b>16 个 <code>.CUB</code></b> 文件（由 <code>.cube</code> 文件改名而来，2 到 33 点）和 <b>16 个 <code>.S5L</code></b> 文件，每个文件名最多 8 个字母或数字，例如 <code>TEALFLAT.CUB</code>。请从 <b>HOME -> CUSTOM LUTS</b> 打开它们；在某个 LUT 上按 <b>PLAY</b> 可打开其浓度设置。每个 LUT 以文件内的 <code>TITLE</code> 行显示名称，若没有则显示文件名。仓库中 <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts 文件夹</a>里的社区 LUT 套装也可以这样加载。详情见：<a href='install.html#custom-luts'>CUSTOM LUTS</a>。<a href='pages/convert.html'>LUT 转换器</a>可以在您的浏览器中为您准备好这些文件。</p></div>
           </details>
           <details class="qa">
             <summary><span data-i="q-custmiss">我的 LUT 没有出现在 CUSTOM LUTS 中，为什么？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a-custmiss">几乎都是文件名的问题。相机只列出名称<b>最多 8 个字母或数字</b>、扩展名为<b>三个字母</b>的 <code>.CUB</code> 或 <code>.S5L</code> 的文件；名称更长的文件会被跳过，<code>.cube</code>（四个字母）也是如此。请把 <code>Teal Flat-S.cube</code> 改名为 <code>TEALFLAT.CUB</code>。另外请检查：文件夹是否为卡根目录下的 <code>CUSTLUTS</code>（不在 DCIM 内）；<code>.cube</code> 是否最多 33 个格点（请导出 33 而不是 65）；每种类型的文件是否不超过 16 个；卡是否为 FAT32 格式。损坏的文件仍会显示，但呈灰色，并附有说明问题所在的提示。</p></div>
+            <div class="ans"><p data-i="a-custmiss">几乎都是文件名的问题。相机只列出名称<b>最多 8 个字母或数字</b>、扩展名为<b>三个字母</b>的 <code>.CUB</code> 或 <code>.S5L</code> 的文件；名称更长的文件会被跳过，<code>.cube</code>（四个字母）也是如此。请把 <code>Teal Flat-S.cube</code> 改名为 <code>TEALFLAT.CUB</code>。另外请检查：文件夹是否为卡根目录下的 <code>CUSTLUTS</code>（不在 DCIM 内）；<code>.cube</code> 是否最多 33 点（请导出 33 而不是 65）；每种类型的文件是否不超过 16 个；卡是否为 FAT32 格式。损坏的文件仍会显示，但呈灰色，并附有说明问题所在的提示。</p></div>
           </details>
           <details class="qa">
             <summary><span data-i="q-qs">如何打开快速切换？我的 AF/AE LOCK 按钮会怎样？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
@@ -385,7 +385,7 @@
           </details>
           <details class="qa">
             <summary><span data-i="q-keep">我的收藏、配方和设置会被保存吗？</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a-keep">它们保存在相机的内存中，而不是卡上。用电源开关关机时会保留，<b>取出电池</b>后会被清除；更新卡上文件后也会如此，因此更新后请重新添加。0.3.0 有意从不写入卡：保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅<a href='pages/safety.html#v030'>安全页面</a>）。</p></div>
+            <div class="ans"><p data-i="a-keep">它们保存在相机的内存中，而不是卡上。用电源开关关机时会保留，<b>取出电池</b>后会被清除；更新卡上文件后也会如此，因此更新后请重新添加。0.3.0 刻意不向卡写入任何内容：保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅<a href='pages/safety.html#v030'>安全页面</a>）。</p></div>
           </details>
         </div>
 
@@ -403,7 +403,7 @@
 
         <div class="callout" style="margin-top:44px;max-width:46em">
           <i data-lucide="info"></i>
-          <p data-i="d-note"><b>与松下无关，未获松下授权或认可。</b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目仍处于实验阶段；修改相机固件存在风险，一切后果由您自行承担。</p>
+          <p data-i="d-note"><b>与松下（Panasonic）无关联，亦未经其授权或认可。</b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。</p>
         </div>
 
         <div style="margin-top:48px;text-align:center">
@@ -411,7 +411,7 @@
           <p class="lead narrow" data-i="faq-help-p" style="margin:0 auto 22px">发现了错误或缺失的内容，或者想参与贡献？一切都在 GitHub 上进行。</p>
           <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
             <a class="button primary" href="pages/contribute.html"><i data-lucide="git-pull-request"></i><span data-i="faq-contribute">参与贡献</span></a>
-            <a class="button ghost" href="https://github.com/hoangphi01/novax9/issues/new" target="_blank" rel="noopener"><i data-lucide="life-buoy"></i><span data-i="faq-issue">遇到问题？提交 issue</span></a>
+            <a class="button ghost" href="https://github.com/hoangphi01/novax9/issues/new" target="_blank" rel="noopener"><i data-lucide="life-buoy"></i><span data-i="faq-issue">遇到问题？提交 Issue</span></a>
             <a class="button ghost" href="pages/limitations.html"><i data-lucide="clipboard-list"></i><span data-i="faq-limitations">已知问题与修复</span></a>
           </div>
           <p class="lead narrow" data-i="faq-support-p" style="margin:30px auto 14px">您也可以支持作者。本项目免费，并将永远免费。</p>
@@ -471,7 +471,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -608,19 +608,19 @@
   "sponsor": "赞助",
   "kofi": "Ko-fi",
   "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
-  "cr5": "非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。",
-  "d-note": "<b>与松下无关，未获松下授权或认可。<\/b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目仍处于实验阶段；修改相机固件存在风险，一切后果由您自行承担。",
+  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
+  "d-note": "<b>与松下（Panasonic）无关联，亦未经其授权或认可。<\/b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。",
   "faq-help-h": "还有疑问，或者想帮忙？",
   "faq-help-p": "发现了错误或缺失的内容，或者想参与贡献？一切都在 GitHub 上进行。",
   "faq-contribute": "参与贡献",
-  "faq-issue": "遇到问题？提交 issue",
+  "faq-issue": "遇到问题？提交 Issue",
   "faq-limitations": "已知问题与修复",
   "faq-support-p": "您也可以支持作者。本项目免费，并将永远免费。",
   "faq-sponsor": "赞助",
   "faq-kofi": "请我喝杯 Ko-fi",
   "fq-kicker": "常见问题",
   "fq-title": "常见问题",
-  "fq-lead": "GX9 用户关于 NOVAX9 问得最多的问题。如果没有找到您的问题，请在 GitHub 上提交 issue。",
+  "fq-lead": "GX9 用户关于 NOVAX9 问得最多的问题。如果没有找到您的问题，请在 GitHub 上提交 Issue。",
   "q1": "它适用于哪些相机？能在我的 GX80 上用吗？",
   "a1": "NOVAX9 <b>仅适用于松下 LUMIX GX9<\/b>（日本型号为 DC-GX7MK3，内部型号代码 MC282）。它<b>不<\/b>适用于 GX80 / GX85 / GX7 Mark II；这些相机请使用原版 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA（作者 frxncyyy）<\/a>。两者的固件是不同的版本，请务必先确认您的相机型号。",
   "q2": "安全吗？会让相机变砖吗？",
@@ -634,16 +634,16 @@
   "q-update": "我替换了 <code>GX9LDR.BIN<\/code>，但没有任何变化，菜单或状态标签都不显示。怎么办？",
   "a-update": "<b>请取出电池约 30 秒，然后冷启动。<\/b>GX9 的电源开关是保留内存的<b>软<\/b>关机，因此如果内存中仍有旧版 NOVAX9，loader 会跳过重新加载卡上的新文件，您可能什么都看不到。请<b>取出电池，等待约 30 秒<\/b>（让内存完全清空），装回后开机，相机就会从卡中重新加载更新后的 <code>GX9LDR.BIN<\/code>。每次只更新卡上文件后，都请这样做。",
   "q-cardfull": "相机提示“记忆卡已满”，但卡上还有空间。哪里出了问题？",
-  "a-cardfull": "这通常说明卡是在电脑上格式化的（例如在 macOS 上格式化为 exFAT 的卡）。<b>请改为在相机中格式化记忆卡<\/b>：GX9 会写入自己的结构，错误随即消失。对于容量大于 32 GB 的卡，这是可靠的解决方法：请使用由相机格式化的卡（安装指南要求 <b>FAT32<\/b>），而不是在电脑上格式化的卡。感谢 <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>JimiZhou<\/a> 在一张 64 GB exFAT 卡上报告了这个问题。",
+  "a-cardfull": "这通常说明卡是在电脑上格式化的（例如在 macOS 上格式化为 exFAT 的卡）。<b>请改为在相机中格式化这张卡<\/b>：GX9 会写入自己的结构，错误随即消失。对于容量大于 32 GB 的卡，这是可靠的解决方法：请使用由相机格式化的卡（安装指南要求 <b>FAT32<\/b>），而不是在电脑上格式化的卡。感谢 <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>JimiZhou<\/a> 在一张 64 GB exFAT 卡上报告了这个问题。",
   "q-tri": "我的 GX9 关机时显示一个黄色三角（!），这是什么？",
   "a-tri": "这是一个<b>无害的维修标记<\/b>，并非损坏。相机进入过工程模式后（安装步骤，或多次进入工程模式），相机自身的固件可能会存储一个标记，使<b>关机时显示黄色警告三角<\/b>；取出电池后它仍然存在，但拍摄和菜单都正常工作。您可以不管它。如需清除（已在我们的 GX9 上确认，与 GH5 上的菜单相同）：<b>1.<\/b> 将驱动模式转盘设为<b>单张<\/b>，模式转盘设为 <b>P<\/b>；<b>2.<\/b> 按住 <b>MENU/SET + Right<\/b>，并在按住的同时将相机关闭（<b>OFF<\/b>），此时 <b>INITIAL SETTINGS<\/b> 菜单会列出各地区；<b>3.<\/b> 选择<b>您相机本身的地区<\/b>（购买地，例如欧洲为 EG）并设定；<b>4.<\/b> 按住 <b>DISP<\/b> 并<b>按两次 Right<\/b>，会出现带 LUMIX 标志的黑屏；<b>5.<\/b> 关机后再开机：三角消失。请只选择您自己的地区，选择其他地区可能会改变语言和视频设置。如果不确定，请保留这个三角：它没有任何危害，松下维修中心也可以帮您清除。",
   "q-service": "如何进入工程模式？",
   "a-service": "工程模式是一个隐藏的维护模式，<b>仅在安装时使用<\/b>：用于备份您的设置和解锁固件。将模式转盘设为 <b>P<\/b>，在相机中插入 <b>FAT32<\/b> 格式的卡并装入充满电的电池，在打开电源<b>之前<\/b>按住 <b>Right（WB）+ 回放 + AF<\/b>，开机后再按 <b>AF + SET + Left<\/b>。工程菜单随即打开，您可以在其中运行 <b>ROM BACKUP<\/b>。这一步对时机要求很高：如果进入的是普通实时取景，说明组合键没有生效，请关机后重新掌握时机再试。具体步骤见<a href='install.html'>安装指南<\/a>。日常拍摄从不需要工程模式。",
   "q-loop": "相机无法启动，或者循环重启，该怎么办？",
-  "a-loop": "首先，请取出 SD 卡，并取出电池约 5 秒。之后相机会以原厂 GX9 的状态启动，因为 NOVAX9 只从卡中运行。如果要在使用该卡的情况下恢复：请不插卡启动相机，等它进入实时取景，在开机画面时插入卡，下一次启动就会进入回放；从那里可以通过卡进行更新，重新写入修正后的版本。请保持电池电量充足，切勿中断更新。",
+  "a-loop": "首先，请取出 SD 卡，并取出电池约 5 秒。之后相机会以原厂 GX9 的状态启动，因为 NOVAX9 只从卡中运行。如果要在使用该卡的情况下恢复：请不插卡启动相机，等它进入实时取景，在开机画面时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。请保持电池电量充足，切勿中断更新。",
   "q-stable": "我应该用哪个版本？出了问题如何回退？",
   "a-stable": "如需新功能，请使用<b>最新版本 0.3.0<\/b>；<b>0.2.3 仍是稳定版本<\/b>。如果 0.3.0（或测试版）给您带来问题，请回退到 0.2.3：从 <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>v0.2.3 发布页<\/a>下载 <code>GX9LDR.BIN<\/code> 和 <code>NOVALUTS.BIN<\/code>，用 <code>SHA256SUMS<\/code> 校验后放到卡根目录，删除其他软件包的所有文件，然后冷启动（取出电池再装回）。无需重新刷写固件。拔卡后相机始终恢复为原厂 GX9。",
-  "a-ibis": "<b>如果循环重启时伴有咔哒声或撞击声，请立即停止。<\/b>相机内部反复发出咔哒声，说明电源在一次又一次地开关 <b>IBIS<\/b>（传感器防抖）驱动器，这可能对硬件造成永久损坏。请<b>立即同时取出电池和 SD 卡<\/b>，等待约 <b>20 秒<\/b>，然后<b>只装回电池<\/b>。不要让它继续循环。",
+  "a-ibis": "<b>如果循环重启时伴有咔嗒声或撞击声，请立即停止。<\/b>相机内部反复发出咔嗒声，说明 <b>IBIS<\/b>（传感器防抖）执行器正在被一次又一次地通电、断电，这可能对硬件造成永久损坏。请<b>立即同时取出电池和 SD 卡<\/b>，等待约 <b>20 秒<\/b>，然后<b>只装回电池<\/b>。不要让它继续循环。",
   "q4": "它是免费开源的吗？",
   "a4": "是的。NOVAX9 免费且以 <b>GPLv3<\/b> 开源：您可以使用、研究、修改和分享它（衍生版本也须保持开源），无论用于个人照片还是商业工作。NOVAX9 免费，我们永远不会出售它。它的灵感来自 frxncyyy 的 NOVA。它是开源的，如需入门，请参阅<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md' target='_blank' rel='noopener'>开发者指南<\/a>和 <a href='https://github.com/hoangphi01/novax9/blob/main/CONTRIBUTING.md' target='_blank' rel='noopener'>CONTRIBUTING<\/a>。",
   "q5": "什么时候发布？",
@@ -651,7 +651,7 @@
   "q6": "使用它需要电脑吗？",
   "a6": "安装时需要用一次电脑（工程模式步骤和解锁工具 gx9_setpolicy.py）。之后就不需要了：NOVAX9 在相机本身上运行，您直接在 GX9 上选择并应用风格，拍摄时无需联机，也无需电脑。",
   "q-safe": "NOVAX9 对我的相机安全吗？",
-  "a-safe": "NOVAX9 的设计首先是保护相机。<b>拔卡即原厂 GX9<\/b>，而且恢复从不依赖 NOVAX9。<b>0.3.0 从不写入卡或相机设置<\/b>：您所做的更改只保存在内存中。每个 LUT 文件在<b>使用前都会经过检查<\/b>，损坏的或来路不明的文件会被拒绝并显示提示，同时保留您之前的风格。显示系统中可能导致相机崩溃的部分从不写入，每个候选版本在真机 GX9 上测试之前，都要通过 78 项自动模拟器检查。它仍处于实验阶段，使用风险自负。完整列表见<a href='pages/safety.html#v030'>安全页面<\/a>。",
+  "a-safe": "NOVAX9 的设计首先是保护相机。<b>拔卡即原厂 GX9<\/b>，而且恢复从不依赖 NOVAX9。<b>0.3.0 从不写入卡或相机设置<\/b>：您所做的更改只保存在内存中。每个 LUT 文件在<b>使用前都会经过检查<\/b>，损坏的或外来的文件会被拒绝并显示提示，同时保留您之前的风格。显示系统中可能导致相机崩溃的部分从不写入，每个候选版本在真机 GX9 上测试之前，都要通过 78 项自动模拟器检查。它仍处于实验阶段，使用风险由您自行承担。完整列表见<a href='pages/safety.html#v030'>安全页面<\/a>。",
   "q7": "包含哪些胶卷和风格？",
   "a7": "NOVAX9 内置 <b>96 款胶卷<\/b>，包括胶片模拟风格和<b>实时 LUT<\/b>，可从屏幕上的胶卷菜单中选择，分为六个系列（彩色、反转片、黑白、电影、Lumix 和创意）。从 0.3.0 起，您还可以从卡中添加最多 32 个自己的 LUT（参阅<a href='install.html#custom-luts'>安装指南<\/a>中的 CUSTOM LUTS）。更多风格，以及视频和曝光工具，已列入路线图。",
   "q8": "它与原版 NOVA 有什么不同？",
@@ -659,19 +659,19 @@
   "q9": "我如何支持这个项目？",
   "a9": "请在 <a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>GitHub<\/a> 上关注并点 Star，把它分享给其他 GX9 用户；如果您愿意出一份力，网站顶部有<b>赞助<\/b>和 <b>Ko-fi<\/b> 链接。我们感谢您的支持，但从不强求；本项目免费。",
   "q10": "它与松下有关联吗？",
-  "a10": "没有。NOVAX9 是一个<b>独立的社区项目<\/b>。它与松下无关，未获松下授权或认可，且不提供任何保证。",
+  "a10": "没有。NOVAX9 是一个<b>独立的社区项目<\/b>。它与松下无关联，亦未获松下授权或认可，且不提供任何担保。",
   "q11": "这些截图是在 GX9 上拍的吗？",
   "a11": "它们展示的是<b>真实的 NOVAX9 界面<\/b>，与 GX9 绘制的完全一致，像素级相同；首页和样片页面中还有 <b>NOVAX9 在 GX9 上运行的照片<\/b>。每次发布都会补充更多机上实拍照片。",
   "q12": "为什么打开或关闭 NOVAX9 时，相机自己的菜单会闪一下？",
   "a12": "基本已修复：从 0.2.3 起，在实时取景中按住 DISP 会直接打开 NOVAX9 菜单，关闭时也会直接回到实时取景。在 0.2.2 中，打开和关闭时相机自己的菜单都会短暂显示（其中的任何设置都从未被更改）。在显示屏上使用自动对焦镜头时，打开 NOVAX9 时相机的菜单仍可能短暂显示，这是 0.3.0 的已知问题。如果您按住 DISP 时已经在相机的菜单、照片格调画面或控制面板中，NOVAX9 会在该处打开，关闭后回到该画面。",
   "q-cust": "我可以加载自己的 LUT 吗？",
-  "a-cust": "可以，从 0.3.0 起支持。请在卡的根目录创建名为 <code>CUSTLUTS<\/code> 的文件夹，并在其中放入最多 <b>16 个 <code>.CUB<\/code><\/b> 文件（由 <code>.cube<\/code> 文件改名而来，2 到 33 个格点）和 <b>16 个 <code>.S5L<\/code><\/b> 文件，每个文件名最多 8 个字母或数字，例如 <code>TEALFLAT.CUB<\/code>。请从 <b>HOME -> CUSTOM LUTS<\/b> 打开它们；在某个 LUT 上按 <b>PLAY<\/b> 可打开其浓度设置。每个 LUT 以文件内的 <code>TITLE<\/code> 行显示名称，若没有则显示文件名。仓库中 <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts 文件夹<\/a>里的社区 LUT 套装也可以这样加载。详情见：<a href='install.html#custom-luts'>CUSTOM LUTS<\/a>。<a href='pages/convert.html'>LUT 转换器<\/a>可以在您的浏览器中为您准备好这些文件。",
+  "a-cust": "可以，从 0.3.0 起支持。请在卡的根目录创建名为 <code>CUSTLUTS<\/code> 的文件夹，并在其中放入最多 <b>16 个 <code>.CUB<\/code><\/b> 文件（由 <code>.cube<\/code> 文件改名而来，2 到 33 点）和 <b>16 个 <code>.S5L<\/code><\/b> 文件，每个文件名最多 8 个字母或数字，例如 <code>TEALFLAT.CUB<\/code>。请从 <b>HOME -> CUSTOM LUTS<\/b> 打开它们；在某个 LUT 上按 <b>PLAY<\/b> 可打开其浓度设置。每个 LUT 以文件内的 <code>TITLE<\/code> 行显示名称，若没有则显示文件名。仓库中 <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts 文件夹<\/a>里的社区 LUT 套装也可以这样加载。详情见：<a href='install.html#custom-luts'>CUSTOM LUTS<\/a>。<a href='pages/convert.html'>LUT 转换器<\/a>可以在您的浏览器中为您准备好这些文件。",
   "q-custmiss": "我的 LUT 没有出现在 CUSTOM LUTS 中，为什么？",
-  "a-custmiss": "几乎都是文件名的问题。相机只列出名称<b>最多 8 个字母或数字<\/b>、扩展名为<b>三个字母<\/b>的 <code>.CUB<\/code> 或 <code>.S5L<\/code> 的文件；名称更长的文件会被跳过，<code>.cube<\/code>（四个字母）也是如此。请把 <code>Teal Flat-S.cube<\/code> 改名为 <code>TEALFLAT.CUB<\/code>。另外请检查：文件夹是否为卡根目录下的 <code>CUSTLUTS<\/code>（不在 DCIM 内）；<code>.cube<\/code> 是否最多 33 个格点（请导出 33 而不是 65）；每种类型的文件是否不超过 16 个；卡是否为 FAT32 格式。损坏的文件仍会显示，但呈灰色，并附有说明问题所在的提示。",
+  "a-custmiss": "几乎都是文件名的问题。相机只列出名称<b>最多 8 个字母或数字<\/b>、扩展名为<b>三个字母<\/b>的 <code>.CUB<\/code> 或 <code>.S5L<\/code> 的文件；名称更长的文件会被跳过，<code>.cube<\/code>（四个字母）也是如此。请把 <code>Teal Flat-S.cube<\/code> 改名为 <code>TEALFLAT.CUB<\/code>。另外请检查：文件夹是否为卡根目录下的 <code>CUSTLUTS<\/code>（不在 DCIM 内）；<code>.cube<\/code> 是否最多 33 点（请导出 33 而不是 65）；每种类型的文件是否不超过 16 个；卡是否为 FAT32 格式。损坏的文件仍会显示，但呈灰色，并附有说明问题所在的提示。",
   "q-qs": "如何打开快速切换？我的 AF/AE LOCK 按钮会怎样？",
   "a-qs": "在实时取景中，<b>按住 AF/AE LOCK<\/b> 约 0.35 秒：名称栏会显示当前风格。用 Left/Right 或后转盘切换，前转盘设置浓度，按 SET 或半按快门钮保留，按 Q.MENU 恢复原来的风格。<b>短按<\/b> AF/AE LOCK 仍作为相机自身的 AF/AE LOCK 使用，但按住会打开快速切换。如果您习惯按住这个按钮（AE 锁定或背键对焦），请在 <b>HOME -> SETTINGS<\/b> 中关闭快速切换，该按钮就会归还给相机。",
   "q-keep": "我的收藏、配方和设置会被保存吗？",
-  "a-keep": "它们保存在相机的内存中，而不是卡上。用电源开关关机时会保留，<b>取出电池<\/b>后会被清除；更新卡上文件后也会如此，因此更新后请重新添加。0.3.0 有意从不写入卡：保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅<a href='pages/safety.html#v030'>安全页面<\/a>）。",
+  "a-keep": "它们保存在相机的内存中，而不是卡上。用电源开关关机时会保留，<b>取出电池<\/b>后会被清除；更新卡上文件后也会如此，因此更新后请重新添加。0.3.0 刻意不向卡写入任何内容：保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅<a href='pages/safety.html#v030'>安全页面<\/a>）。",
   "faqcat-general": "常规",
   "faqcat-install": "安装与使用",
   "faqcat-dev": "开发者"

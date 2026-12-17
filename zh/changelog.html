@@ -81,7 +81,7 @@
           <h2 id="v030" data-i="cl-v030">0.3.0（最新版）｜2026 年 12 月 17 日</h2>
           <p data-i="cl-v030-sub"><b>您自己的风格，一键即达。</b>对于正在使用 0.1.x 或 0.2.x 的用户，只需更新卡上文件：替换 <code>GX9LDR.BIN</code>，然后冷启动（取出电池再装回）；无需重新刷写固件。<code>NOVALUTS.BIN</code> 没有变化，拔卡后相机仍恢复为原厂 GX9。HOME -> About 显示“NOVAX9 0.3.0”。<b>0.2.3 仍是稳定版本：</b>如果 0.3.0 给您带来问题，请回退到 0.2.3（参阅<a href='faq.html'>常见问题</a>）。</p>
           <ul>
-            <li data-i="cl-030-1"><b>新增：CUSTOM LUTS。</b>从卡中加载您自己的风格：在卡根目录的 <code>CUSTLUTS</code> 文件夹中放入最多 16 个 <code>.S5L</code> 文件和 16 个 <code>.CUB</code> 文件，每个文件名最多 8 个字母或数字（请把 <code>.cube</code> 改名为 <code>.CUB</code>，例如 <code>TEALFLAT.CUB</code>）。它们从 HOME 上的 CUSTOM LUTS 图块打开，各自以自己的名称显示，并应用于实时取景和保存的照片。在某个 LUT 上按 <b>PLAY</b> 可打开其选项，其中包含 Strength（浓度）。相机内置的指南会显示操作步骤。请参阅<a href='install.html#custom-luts'>安装指南</a>。</li>
+            <li data-i="cl-030-1"><b>新增：CUSTOM LUTS。</b>从卡中加载您自己的风格：在卡根目录的 <code>CUSTLUTS</code> 文件夹中放入最多 16 个 <code>.S5L</code> 文件和 16 个 <code>.CUB</code> 文件，每个文件名最多 8 个字母或数字（请把 <code>.cube</code> 改名为 <code>.CUB</code>，例如 <code>TEALFLAT.CUB</code>）。它们从 HOME 上的 CUSTOM LUTS 功能块打开，各自以自己的名称显示，并应用于实时取景和保存的照片。在某个 LUT 上按 <b>PLAY</b> 可打开其选项，其中包含 Strength（浓度）。相机内置的指南会显示操作步骤。请参阅<a href='install.html#custom-luts'>安装指南</a>。</li>
             <li data-i="cl-030-2"><b>新增：实时取景中的快速切换。</b>按住 AF/AE LOCK（约 0.35 秒；短按仍是相机自身的 AF/AE LOCK）。名称栏会显示当前风格：用 Left/Right 或后转盘切换，画面实时调色；前转盘以 10% 为一档设置浓度。按 SET 或半按快门钮保留，按 Q.MENU 恢复原来的风格，按 DISP 打开完整列表，按 Down 打开该风格的选项。</li>
             <li data-i="cl-030-3"><b>新增：FAVORITES。</b>最多 10 个风格，胶卷和自定义 LUT 可以混合。在胶卷或 LUT 上按住 SET 即可添加或移除。快速切换会在您的收藏之间切换；在您添加收藏之前，则在最近使用的 8 个风格之间切换。</li>
             <li data-i="cl-030-4"><b>新增：RECIPES。</b>最多 3 个配方，叠加在某个风格之上，以您当前使用的风格为起点：WHEEL（12 个色相）、HSL（8 种颜色）、CURVE（RGB、红、绿、蓝）和 WB（冷暖和色调）。它们应用于实时取景和保存的照片，色轮会标出您所编辑色相的对立色相。删除一个配方后，会恢复它所基于的风格。</li>
@@ -239,7 +239,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -395,14 +395,14 @@
   "sponsor": "赞助",
   "kofi": "Ko-fi",
   "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
-  "cr5": "非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。",
+  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
   "cl-kicker": "更新日志",
   "cl-title": "更新日志",
   "cl-lead": "NOVAX9 的每一个版本及其变更内容。仅适用于 GX9。",
   "cl-new030": "<b>0.3.0 新功能：<\/b>从卡中加载您自己的 LUT、实时取景中的快速切换、收藏、配方、每种风格独立的浓度，以及 SETTINGS 画面。对 0.1.x 和 0.2.x 而言只需更新卡上文件：替换 <code>GX9LDR.BIN<\/code>，无需重新刷写固件。<b>0.2.3 仍是稳定版本<\/b>，可随时回退。请参阅<a href='pages/limitations.html'>已知问题<\/a>。",
   "cl-v030": "0.3.0（最新版）｜2026 年 12 月 17 日",
   "cl-v030-sub": "<b>您自己的风格，一键即达。<\/b>对于正在使用 0.1.x 或 0.2.x 的用户，只需更新卡上文件：替换 <code>GX9LDR.BIN<\/code>，然后冷启动（取出电池再装回）；无需重新刷写固件。<code>NOVALUTS.BIN<\/code> 没有变化，拔卡后相机仍恢复为原厂 GX9。HOME -> About 显示“NOVAX9 0.3.0”。<b>0.2.3 仍是稳定版本：<\/b>如果 0.3.0 给您带来问题，请回退到 0.2.3（参阅<a href='faq.html'>常见问题<\/a>）。",
-  "cl-030-1": "<b>新增：CUSTOM LUTS。<\/b>从卡中加载您自己的风格：在卡根目录的 <code>CUSTLUTS<\/code> 文件夹中放入最多 16 个 <code>.S5L<\/code> 文件和 16 个 <code>.CUB<\/code> 文件，每个文件名最多 8 个字母或数字（请把 <code>.cube<\/code> 改名为 <code>.CUB<\/code>，例如 <code>TEALFLAT.CUB<\/code>）。它们从 HOME 上的 CUSTOM LUTS 图块打开，各自以自己的名称显示，并应用于实时取景和保存的照片。在某个 LUT 上按 <b>PLAY<\/b> 可打开其选项，其中包含 Strength（浓度）。相机内置的指南会显示操作步骤。请参阅<a href='install.html#custom-luts'>安装指南<\/a>。",
+  "cl-030-1": "<b>新增：CUSTOM LUTS。<\/b>从卡中加载您自己的风格：在卡根目录的 <code>CUSTLUTS<\/code> 文件夹中放入最多 16 个 <code>.S5L<\/code> 文件和 16 个 <code>.CUB<\/code> 文件，每个文件名最多 8 个字母或数字（请把 <code>.cube<\/code> 改名为 <code>.CUB<\/code>，例如 <code>TEALFLAT.CUB<\/code>）。它们从 HOME 上的 CUSTOM LUTS 功能块打开，各自以自己的名称显示，并应用于实时取景和保存的照片。在某个 LUT 上按 <b>PLAY<\/b> 可打开其选项，其中包含 Strength（浓度）。相机内置的指南会显示操作步骤。请参阅<a href='install.html#custom-luts'>安装指南<\/a>。",
   "cl-030-2": "<b>新增：实时取景中的快速切换。<\/b>按住 AF/AE LOCK（约 0.35 秒；短按仍是相机自身的 AF/AE LOCK）。名称栏会显示当前风格：用 Left/Right 或后转盘切换，画面实时调色；前转盘以 10% 为一档设置浓度。按 SET 或半按快门钮保留，按 Q.MENU 恢复原来的风格，按 DISP 打开完整列表，按 Down 打开该风格的选项。",
   "cl-030-3": "<b>新增：FAVORITES。<\/b>最多 10 个风格，胶卷和自定义 LUT 可以混合。在胶卷或 LUT 上按住 SET 即可添加或移除。快速切换会在您的收藏之间切换；在您添加收藏之前，则在最近使用的 8 个风格之间切换。",
   "cl-030-4": "<b>新增：RECIPES。<\/b>最多 3 个配方，叠加在某个风格之上，以您当前使用的风格为起点：WHEEL（12 个色相）、HSL（8 种颜色）、CURVE（RGB、红、绿、蓝）和 WB（冷暖和色调）。它们应用于实时取景和保存的照片，色轮会标出您所编辑色相的对立色相。删除一个配方后，会恢复它所基于的风格。",

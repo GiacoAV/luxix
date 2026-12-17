@@ -18,7 +18,7 @@ var FOOT = {
       "foot-based":"frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
       "lang-menu":"言語",
       "to-top":"ページの先頭へ",
-      "foot-lic":"GPLv3 ライセンス"
+      "foot-lic":"GPLv3ライセンス"
     },
     zh: {
       "foot-explore":"浏览",

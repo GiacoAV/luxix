@@ -69,9 +69,9 @@ LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material.
 |---|---|---|
 | NOVAX9 (the project) | NOVAX9 | NOVAX9 |
 | custom firmware | カスタムファームウェア | 自定义固件 |
-| mod (loads from the SD card) | MOD（SD カードから読み込む拡張） | MOD（从 SD 卡加载的扩展） |
+| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） |
 | film look / look | フィルムルック / ルック | 胶片风格 / 风格 |
-| film (one of the 97) | フィルム | 胶卷 |
+| film (one built-in look) | フィルム | 胶卷 |
 | custom LUT | カスタムLUT | 自定义 LUT |
 | strength | 濃度 | 浓度 |
 | recipe | レシピ | 配方 |
@@ -83,7 +83,7 @@ LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material.
 | live view | ライブビュー | 实时取景 |
 | playback | 再生 | 回放 |
 | viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 |
-| SD memory card | SD メモリーカード / カード | SD 卡（记忆卡） |
+| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） |
 | format (card) | フォーマット | 格式化 |
 | firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 |
 | the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 |
@@ -97,7 +97,7 @@ LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material.
 | shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 |
 | battery | バッテリー | 电池 |
 | simulator | シミュレーター | 模拟器 |
-| LUT converter | LUT コンバーター | LUT 转换器 |
+| LUT converter | LUTコンバーター | LUT 转换器 |
 | Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 |
 | FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 |
 | Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 |

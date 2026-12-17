@@ -75,7 +75,7 @@
       <div class="wrap">
         <div class="prose">
 
-          <div class="callout ok"><i data-lucide="heart-handshake"></i><p data-i="lim-honor"><b>感谢每一位在真机上测试并反馈的朋友。</b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 issue</a>，您的名字将列在这里。</p></div>
+          <div class="callout ok"><i data-lucide="heart-handshake"></i><p data-i="lim-honor"><b>感谢每一位在真机上测试并反馈的朋友。</b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 Issue</a>，您的名字将列在这里。</p></div>
 
           <div class="tablewrap">
             <table class="dtable">
@@ -101,7 +101,7 @@
                   <td><span data-i="by-testing">测试中发现</span></td>
                   <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">进行中</span></span></td>
                   <td class="nowrap">&mdash;</td>
-                  <td data-i="i13-notes"><b>已在 0.2.1 中改善，但尚未完全消除。</b>在 NOVAX9 菜单中快速按方向按钮可能会漏掉一次按键：菜单重绘期间相机不读取按键，因此在重绘过程中开始并结束的一次轻按会丢失。0.2.1 的菜单重绘速度提高了 2.4 倍，因此这种情况少了很多。如果漏掉了一次按键，请再按一次，或按得稍慢一些。相机自身的菜单没有这个问题。</td>
+                  <td data-i="i13-notes"><b>已在 0.2.1 中改善，但尚未完全消除。</b>在 NOVAX9 菜单中快速按光标按钮可能会漏掉一次按键：菜单重绘期间相机不读取按键，因此在重绘过程中开始并结束的一次轻按会丢失。0.2.1 的菜单重绘速度提高了 2.4 倍，因此这种情况少了很多。如果漏掉了一次按键，请再按一次，或按得稍慢一些。相机自身的菜单没有这个问题。</td>
                 </tr>
                 <tr>
                   <td data-i="i16-issue"><b>部分胶卷说明被截断（仅影响外观）</b></td>
@@ -217,10 +217,10 @@
                 </tr>
                 <tr>
                   <td data-i="i5-issue"><b>保存的照片不跟随胶卷切换（屏幕上的回看也可能显示不正确）</b></td>
-                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a>, <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>; <span data-i="i5-fixby">硬件验证修复主导</span>: <a href="https://github.com/Muyky" target="_blank" rel="noopener">@Muyky</a>, <a href="https://github.com/FuchaZ" target="_blank" rel="noopener">@FuchaZ</a></td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a>, <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>; <span data-i="i5-fixby">修复方案提供者（已在真机验证）</span>: <a href="https://github.com/Muyky" target="_blank" rel="noopener">@Muyky</a>, <a href="https://github.com/FuchaZ" target="_blank" rel="noopener">@FuchaZ</a></td>
                   <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
                   <td class="nowrap">0.1.3</td>
-                  <td data-i="i5-notes"><b>已在 0.1.3 中修复。</b>保存的 JPEG 现在会带上所选的胶卷，并跟随切换（已在真机上验证，并在电脑上查看）。最初，风格能应用到实时取景，但保存的照片一直使用本次开机后的第一款胶卷，屏幕上的回看也可能显示不正确。修复方案让两者都经由同一个硬件通道调色：每款胶卷带有变更签名，设有完成屏障以保证切换后的第一张照片干净无误，并使用无锁双缓冲，使快速切换绝不会产生错乱的画面。硬件验证修复主导：@Muyky 和 @FuchaZ。</td>
+                  <td data-i="i5-notes"><b>已在 0.1.3 中修复。</b>保存的 JPEG 现在会带上所选的胶卷，并跟随切换（已在真机上验证，并在电脑上查看）。最初，风格能应用到实时取景，但保存的照片一直使用本次开机后的第一款胶卷，屏幕上的回看也可能显示不正确。修复方案让两者都经由同一个硬件通道调色：每款胶卷带有变更签名，设有完成屏障以保证切换后的第一张照片干净无误，并使用无锁双缓冲，使快速切换绝不会产生错乱的画面。经硬件验证的修复线索：@Muyky 和 @FuchaZ。</td>
                 </tr>
                 <tr>
                   <td data-i="i4-issue"><b>胶片风格完全没有应用（仅 0.1.1）</b></td>
@@ -234,7 +234,7 @@
           </div>
           <p class="galnote" style="margin-top:12px"><i data-lucide="move-horizontal"></i><span data-i="lim-scrollhint">在手机上，请左右滑动表格以查看所有列。</span></p>
 
-          <div class="callout" style="margin-top:34px"><i data-lucide="info"></i><p data-i="lim-note"><b>本页面会随问题的报告和修复而更新。</b>完整的变更历史请参阅<a href='../changelog.html'>更新日志</a>。NOVAX9 是一个非官方社区项目，仅适用于 GX9（MC282）：处于实验阶段，不提供任何保证，使用风险自负。</p></div>
+          <div class="callout" style="margin-top:34px"><i data-lucide="info"></i><p data-i="lim-note"><b>本页面会随问题的报告和修复而更新。</b>完整的变更历史请参阅<a href='../changelog.html'>更新日志</a>。NOVAX9 是一个非官方社区项目，仅适用于 GX9（MC282）：处于实验阶段，不提供任何担保，使用风险由您自行承担。</p></div>
 
         </div>
       </div>
@@ -288,7 +288,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -420,11 +420,11 @@
   "sponsor": "赞助",
   "kofi": "Ko-fi",
   "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
-  "cr5": "非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。",
+  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
   "lim-kicker": "已知问题",
   "lim-title": "已知限制与已知问题",
   "lim-lead": "NOVAX9 处于实验阶段，并随着每次发布不断改进。所有已知问题都在此公开列出：问题是什么、由谁发现、当前状态，以及在哪个版本中修复。",
-  "lim-honor": "<b>感谢每一位在真机上测试并反馈的朋友。<\/b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 issue<\/a>，您的名字将列在这里。",
+  "lim-honor": "<b>感谢每一位在真机上测试并反馈的朋友。<\/b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 Issue<\/a>，您的名字将列在这里。",
   "th-issue": "问题",
   "th-by": "报告者",
   "th-status": "状态",
@@ -432,8 +432,8 @@
   "th-notes": "说明",
   "i5-issue": "<b>保存的照片不跟随胶卷切换（屏幕上的回看也可能显示不正确）<\/b>",
   "st-prog": "进行中",
-  "i5-fixby": "硬件验证修复主导",
-  "i5-notes": "<b>已在 0.1.3 中修复。<\/b>保存的 JPEG 现在会带上所选的胶卷，并跟随切换（已在真机上验证，并在电脑上查看）。最初，风格能应用到实时取景，但保存的照片一直使用本次开机后的第一款胶卷，屏幕上的回看也可能显示不正确。修复方案让两者都经由同一个硬件通道调色：每款胶卷带有变更签名，设有完成屏障以保证切换后的第一张照片干净无误，并使用无锁双缓冲，使快速切换绝不会产生错乱的画面。硬件验证修复主导：@Muyky 和 @FuchaZ。",
+  "i5-fixby": "修复方案提供者（已在真机验证）",
+  "i5-notes": "<b>已在 0.1.3 中修复。<\/b>保存的 JPEG 现在会带上所选的胶卷，并跟随切换（已在真机上验证，并在电脑上查看）。最初，风格能应用到实时取景，但保存的照片一直使用本次开机后的第一款胶卷，屏幕上的回看也可能显示不正确。修复方案让两者都经由同一个硬件通道调色：每款胶卷带有变更签名，设有完成屏障以保证切换后的第一张照片干净无误，并使用无锁双缓冲，使快速切换绝不会产生错乱的画面。经硬件验证的修复线索：@Muyky 和 @FuchaZ。",
   "i7-issue": "<b>菜单打开时关机并立即重新开机后，菜单冻结在白色条纹和色带之下<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7<\/a>）",
   "i7-notes": "<b>已在 0.2.3 中修复。<\/b>在胶卷菜单打开时关机并立即重新开机后，菜单后面的实时取景可能碎裂成明亮的竖直白色条纹和色带，菜单也随之冻结。0.2.0 会在相机复用其屏幕内存时关闭菜单；0.2.3 还会检测每一次新的开机并从干净状态开始，因此在菜单打开时关机再开机，会回到干净的实时取景，与相机自身的菜单一样（已在真机上验证）。在 0.1.3 上报告。",
   "i2-issue": "<b>相机的对焦框、水平仪和直方图显示在菜单上方（仅影响外观）<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>）",
@@ -449,7 +449,7 @@
   "i8-notes": "在 0.3.0 中仍未解决。使用奥林巴斯 14-150mm f4-5.6 或 12-40mm f2.8 时，打开胶卷菜单可能使相机冻结在胶卷画面上；冻结时更换为其他镜头即可解除。不打开菜单直接应用胶卷没有问题，测试过的其他镜头（奥林巴斯 17mm f1.8、45mm f1.8、松下 12-32mm 套机镜头、20mm f1.7）均无法复现。如果发生此问题：请关机；如果相机没有响应，请同时取出电池和卡，等待约 20 秒，然后重试。附上您镜头型号的报告非常有帮助。在 0.1.0 和 0.1.3 上报告；很可能与下方的自动对焦拉伸问题有关。",
   "i4-issue": "<b>胶片风格完全没有应用（仅 0.1.1）<\/b>",
   "i4-notes": "0.1.1 尝试修复 AF 拉伸时，对图像处理流程做了错误的假设，完全禁用了 LUT（实时取景中没有胶片风格）。已在 0.1.2 中撤回，胶片风格恢复正常。AF 拉伸问题重新作为未解决问题列在上方。",
-  "lim-note": "<b>本页面会随问题的报告和修复而更新。<\/b>完整的变更历史请参阅<a href='../changelog.html'>更新日志<\/a>。NOVAX9 是一个非官方社区项目，仅适用于 GX9（MC282）：处于实验阶段，不提供任何保证，使用风险自负。",
+  "lim-note": "<b>本页面会随问题的报告和修复而更新。<\/b>完整的变更历史请参阅<a href='../changelog.html'>更新日志<\/a>。NOVAX9 是一个非官方社区项目，仅适用于 GX9（MC282）：处于实验阶段，不提供任何担保，使用风险由您自行承担。",
   "i9-issue": "<b>眼睛贴近取景器时画面消失（0.1.2 至 0.1.3）<\/b>",
   "i9-notes": "<b>已在 0.2.0 中修复。<\/b>从 0.1.2 起，从显示屏切换到取景器（眼睛贴近取景器）时画面可能消失。现在，菜单和实时取景标签会跟随相机在显示屏与取景器之间切换，取景器也使用其自身的完整画面形状。",
   "i10-issue": "<b>使用某些镜头时，半按快门自动对焦导致相机冻结<\/b>",
@@ -460,7 +460,7 @@
   "i12-testby": "测试者",
   "i12-notes": "<b>已在 0.2.1 中修复。<\/b>代码审查中发现的一种情况：如果在关机再开机之前和之后各选择一次同一款胶卷，保存的照片理论上可能以原厂色彩输出（实时取景不受影响）。一位测试者在 0.2.0 上进行了重启测试，保存的照片没有问题。0.2.1 确保万无一失：NOVAX9 现在会把每一次开机都标记为新的开机，因此相机总会为保存的照片重新加载您选择的胶卷。",
   "i13-issue": "<b>在菜单中快速按键有时会被忽略<\/b>",
-  "i13-notes": "<b>已在 0.2.1 中改善，但尚未完全消除。<\/b>在 NOVAX9 菜单中快速按方向按钮可能会漏掉一次按键：菜单重绘期间相机不读取按键，因此在重绘过程中开始并结束的一次轻按会丢失。0.2.1 的菜单重绘速度提高了 2.4 倍，因此这种情况少了很多。如果漏掉了一次按键，请再按一次，或按得稍慢一些。相机自身的菜单没有这个问题。",
+  "i13-notes": "<b>已在 0.2.1 中改善，但尚未完全消除。<\/b>在 NOVAX9 菜单中快速按光标按钮可能会漏掉一次按键：菜单重绘期间相机不读取按键，因此在重绘过程中开始并结束的一次轻按会丢失。0.2.1 的菜单重绘速度提高了 2.4 倍，因此这种情况少了很多。如果漏掉了一次按键，请再按一次，或按得稍慢一些。相机自身的菜单没有这个问题。",
   "i14-issue": "<b>开机后立即打开菜单时短暂出现画面异常<\/b>",
   "i14-notes": "<b>已在 0.2.1 中修复。<\/b>在相机开机后的最初片刻打开 NOVAX9 菜单，可能会在屏幕上短暂出现画面异常，因为屏幕尚未准备就绪。NOVAX9 现在会等屏幕准备就绪后再绘制菜单。感谢 @kaweewattt 在 <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a> 中提供的视频。",
   "i15-issue": "<b>列表中靠后的胶卷应用起来稍慢<\/b>",
