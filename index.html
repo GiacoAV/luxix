@@ -15,7 +15,7 @@
 /* First visit (Fotollection's rule): the English home sends a reader to the home in the language they picked in the
    menu, or else the first of their browser's languages the site has. Never a crawler (it reads every version through
    hreflang + the sitemap). No cookie, no IP. */
-(function(){var homes={"en": "./", "vi": "./vi/", "ja": "./ja/", "zh": "./zh/"};if(navigator.webdriver||/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))return;
+(function(){var homes={"en": "./", "de": "./de/", "vi": "./vi/", "ja": "./ja/", "zh": "./zh/"};if(navigator.webdriver||/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))return;
 var saved=null;try{saved=localStorage.getItem('novax9-lang');}catch(e){}var pick=saved&&homes[saved]!==undefined?saved:null;
 if(!pick){var w=navigator.languages||[navigator.language||''];for(var i=0;i<w.length&&!pick;i++){var c=String(w[i]).toLowerCase().split('-')[0];if(homes[c]!==undefined)pick=c;}}
 if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash);})();
@@ -24,6 +24,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
 <meta name="description" content="NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free &amp; open source. Version 0.3.0 out now (0.2.3 stays the stable version)." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/" />
@@ -46,6 +47,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
 <meta property="og:image:height" content="1080" />
 <meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 <meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
@@ -73,6 +75,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
   },
   "inLanguage": [
     "en",
+    "de",
     "vi",
     "ja",
     "zh-Hans"
@@ -230,7 +233,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -243,7 +246,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Language"><i data-lucide="languages"></i><span class="lang-code">EN</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -253,7 +256,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
       <span class="wrap">
         <strong class="rr-tag" data-i="mx-tag">SAFETY</strong>
         <a class="rr-link" href="install.html#mix"><span class="rr-text" data-i="mx-text">One project per card: several GX9 mods use the same GX9LDR.BIN name. Keep one package's files and check SHA256SUMS</span> <span class="rr-cta" data-i="mx-cta">Why →</span></a>
-        <button class="rr-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
+        <button class="rr-x" type="button" aria-label="Dismiss" data-i-aria-label="aria-dismiss" title="Dismiss" data-i-title="aria-dismiss">&times;</button>
       </span>
     </div>
     <script>(function(){var r=document.getElementById('mix-ribbon');if(!r)return;try{if(localStorage.getItem('rbmix1')==='1')r.classList.add('rb-hidden');}catch(e){}var x=r.querySelector('.rr-x');if(x)x.addEventListener('click',function(){r.classList.add('rb-hidden');try{localStorage.setItem('rbmix1','1');}catch(e){}});})();</script>
@@ -270,7 +273,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
         <div class="cam-wrap"><div class="cam-float">
           <div class="cam" id="cam">
             <div class="slab left"></div>
-            <img src="assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="A LUMIX GX9 from the back with NOVAX9 on its rear screen">
+            <img src="assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="A LUMIX GX9 from the back with NOVAX9 on its rear screen" data-i-alt="alt-1">
             <img class="off" data-src="assets/img/v030/stage/gx9-home.webp" data-s="home" width="1200" height="698" alt="">
             <img class="off" data-src="assets/img/v030/stage/gx9-custluts.webp" data-s="custluts" width="1200" height="698" alt="">
             <img class="off" data-src="assets/img/v030/stage/gx9-homebar.webp" data-s="homebar" width="1200" height="698" alt="">
@@ -303,7 +306,7 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
         <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><a class="button ghost" href="changelog.html#v030"><span data-i="st-new">What's new in 0.3.0</span></a></div>
         <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
       </div>
-      <figure class="cam-flat"><div class="cam-box"><img src="assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the NOVAX9 film menu on its screen"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
+      <figure class="cam-flat"><div class="cam-box"><img src="assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the NOVAX9 film menu on its screen" data-i-alt="alt-2"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
         <figcaption class="small" data-i="cap-creative">FILMS - the CREATIVE tab</figcaption></figure>
       <ol class="controls"><li><span data-i="s1l"><b>Hold DISP</b> - open NOVAX9</span></li><li><span data-i="s2l"><b>Rear dial</b> - change tab<br><b>Arrows + SET</b> - pick</span></li><li><span data-i="s3l"><b>UP, then a dial</b> - strength</span></li><li><span data-i="s4l"><b>Hold AF/AE LOCK</b> - quick switch</span></li></ol>
       <ul class="ctl-more"><li><span data-i="s5a"><b>Q.MENU</b> - back, hold to close</span></li><li><span data-i="s5b"><b>PLAY</b> - a look's options</span></li><li><span data-i="s5c"><b>Half-press</b> - close and shoot</span></li></ul>
@@ -316,8 +319,8 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
         <h2 data-i="yc-h2">The LUMIX GX9. Real photos, real screen.</h2>
         <p class="lead narrow" data-i="yc-lead">NOVAX9 runs on the Panasonic LUMIX GX9 only - sold in Japan as the GX7 Mark III (model MC282). Not on the GX80, GX85 or GX7 Mark II.</p>
         <div class="yc-grid">
-          <figure class="shot yc"><img src="assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="A silver LUMIX GX9 from the front with a small manual lens"><figcaption data-i="yc-f">Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.</figcaption></figure>
-          <figure class="shot yc"><img src="assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen"><figcaption data-i="yc-b">Back - NOVAX9 on the rear screen, photographed on the maintainer's GX9.</figcaption></figure>
+          <figure class="shot yc"><img src="assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="A silver LUMIX GX9 from the front with a small manual lens" data-i-alt="alt-3"><figcaption data-i="yc-f">Front - the flat top, the LUMIX logo, and the mode dial stacked on the exposure dial above the grip.</figcaption></figure>
+          <figure class="shot yc"><img src="assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen" data-i-alt="alt-4"><figcaption data-i="yc-b">Back - NOVAX9 on the rear screen, photographed on the maintainer's GX9.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -330,19 +333,19 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
       </div>
       <div class="wrap showcase">
         <div class="showcase-row">
-          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/qs70.webp"><img src="assets/img/v030/qs70.jpg" alt="The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %" width="1440" height="960" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/qs70.webp"><img src="assets/img/v030/qs70.jpg" alt="The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %" data-i-alt="alt-5" width="1440" height="960" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s1t">Switch looks without leaving live view</h3><p data-i="s1p">Hold AF/AE LOCK and a name bar opens over live view. LEFT / RIGHT or the rear dial change the look, graded live; the front dial sets its strength, written right under the bar. SET keeps it, Q.MENU takes you back.</p></div>
         </div>
         <div class="showcase-row flip">
-          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/custluts.webp"><img src="assets/img/v030/custluts.png" alt="The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title" width="720" height="480" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/custluts.webp"><img src="assets/img/v030/custluts.png" alt="The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title" data-i-alt="alt-6" width="720" height="480" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s2t">Your own LUTs, by name</h3><p data-i="s2p">Copy .S5L and .CUB files into a CUSTLUTS folder on the card: up to 16 of each, listed with their full titles. Every file is checked before it is used - a broken one is refused, never shown as a garbled picture.</p><p class="small"><a href="install.html#custom-luts" data-i="s2a">How to prepare your LUTs →</a></p></div>
         </div>
         <div class="showcase-row">
-          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/wheel.webp"><img src="assets/img/v030/wheel.png" alt="The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE" width="720" height="480" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/wheel.webp"><img src="assets/img/v030/wheel.png" alt="The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE" data-i-alt="alt-7" width="720" height="480" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s3t">Recipes on top of any look</h3><p data-i="s3h"><b>Fell for the colour wheel of the Olympus PEN-F?</b> Now the GX9 has one too.</p><p data-i="s3p">A 12-hue colour wheel, 8-colour HSL, a tone curve and white balance - up to three recipes, each on its own look. The wheel even names the opposite hue: a red subject pops against a blue sky.</p></div>
         </div>
         <div class="showcase-row flip">
-          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/homebar.webp"><img src="assets/img/v030/homebar.png" alt="The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock" width="720" height="480" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/homebar.webp"><img src="assets/img/v030/homebar.png" alt="The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock" data-i-alt="alt-8" width="720" height="480" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s4t">Strength at your fingertips</h3><p data-i="s4p">Every look keeps its own strength. On HOME the active-look bar is the strength: press UP, turn a dial, and the picture follows a moment later. A gold LUT ON sign says a look is applied.</p></div>
         </div>
       </div>
@@ -351,17 +354,17 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
     <section class="section tint carousel-section">
       <div class="wrap"><h2 class="carousel-title" data-i="car-title">And more on the camera</h2></div>
       <div class="carousel" data-carousel>
-        <ul class="carousel-track" tabindex="0" aria-label="And more on the camera">
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/chip.webp"><img src="assets/img/v030/chip.jpg" alt="The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights" width="1440" height="960" loading="lazy"></picture></figure><p class="carousel-text" data-i="c1"><strong>The look, always in view.</strong> A small chip names the look while you shoot, on the rear screen and in the viewfinder.</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/films.webp"><img src="assets/img/v030/films.png" alt="The FILMS screen: COLOUR tab with a grid of Kodak film boxes" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c2"><strong>96 film looks.</strong> A shelf of film boxes, tabbed by family, read from the film pack on your card.</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/recipes.webp"><img src="assets/img/v030/recipes.png" alt="The RECIPES list: two recipes with swatches and NEW RECIPE" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c3"><strong>Recipes.</strong> Up to three, each with a swatch of what it does to skin, sky and foliage.</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/settings.webp"><img src="assets/img/v030/settings.png" alt="The SETTINGS list: status chip, quick switch, language and reset" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c4"><strong>Settings.</strong> Turn the live-view chip off, or give the AF/AE LOCK button back to the camera.</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/about.webp"><img src="assets/img/v030/about.png" alt="The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c5"><strong>About.</strong> The version, the film pack and the custom LUTs found - everything a bug report needs, on one screen.</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/evf.webp"><img src="assets/img/v030/evf.png" alt="The FILMS screen as drawn for the electronic viewfinder (16:9)" width="1280" height="720" loading="lazy"></picture></figure><p class="carousel-text" data-i="c6"><strong>In the viewfinder.</strong> Every screen is drawn for the EVF too, at its own shape.</p></li>
+        <ul class="carousel-track" tabindex="0" aria-label="And more on the camera" data-i-aria-label="aria-more">
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/chip.webp"><img src="assets/img/v030/chip.jpg" alt="The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights" data-i-alt="alt-9" width="1440" height="960" loading="lazy"></picture></figure><p class="carousel-text" data-i="c1"><strong>The look, always in view.</strong> A small chip names the look while you shoot, on the rear screen and in the viewfinder.</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/films.webp"><img src="assets/img/v030/films.png" alt="The FILMS screen: COLOUR tab with a grid of Kodak film boxes" data-i-alt="alt-10" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c2"><strong>96 film looks.</strong> A shelf of film boxes, tabbed by family, read from the film pack on your card.</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/recipes.webp"><img src="assets/img/v030/recipes.png" alt="The RECIPES list: two recipes with swatches and NEW RECIPE" data-i-alt="alt-11" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c3"><strong>Recipes.</strong> Up to three, each with a swatch of what it does to skin, sky and foliage.</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/settings.webp"><img src="assets/img/v030/settings.png" alt="The SETTINGS list: status chip, quick switch, language and reset" data-i-alt="alt-12" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c4"><strong>Settings.</strong> Turn the live-view chip off, or give the AF/AE LOCK button back to the camera.</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/about.webp"><img src="assets/img/v030/about.png" alt="The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support" data-i-alt="alt-13" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c5"><strong>About.</strong> The version, the film pack and the custom LUTs found - everything a bug report needs, on one screen.</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/v030/evf.webp"><img src="assets/img/v030/evf.png" alt="The FILMS screen as drawn for the electronic viewfinder (16:9)" data-i-alt="alt-14" width="1280" height="720" loading="lazy"></picture></figure><p class="carousel-text" data-i="c6"><strong>In the viewfinder.</strong> Every screen is drawn for the EVF too, at its own shape.</p></li>
         </ul>
         <div class="wrap carousel-controls">
-          <button type="button" class="button ghost carousel-button" data-carousel-prev aria-label="Previous"><i data-lucide="arrow-right" style="transform:scaleX(-1)"></i></button>
-          <button type="button" class="button ghost carousel-button" data-carousel-next aria-label="Next"><i data-lucide="arrow-right"></i></button>
+          <button type="button" class="button ghost carousel-button" data-carousel-prev aria-label="Previous" data-i-aria-label="aria-prev"><i data-lucide="arrow-right" style="transform:scaleX(-1)"></i></button>
+          <button type="button" class="button ghost carousel-button" data-carousel-next aria-label="Next" data-i-aria-label="aria-next"><i data-lucide="arrow-right"></i></button>
         </div>
       </div>
     </section>
@@ -394,18 +397,18 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
         <p class="lead narrow" data-i="rh-sub">Not a mock-up: these are photos of NOVAX9 live on an actual LUMIX GX9 - the 0.2.0 film menu and HOME screen, a film applied in live view, and saved photos graded in the camera.</p>
         <div class="shots">
           <figure class="shotcard" id="rh-flip">
-            <picture><source type="image/webp" srcset="demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="demo/gx9-v020-film-grid.jpg" alt="NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes" width="1206" height="965" loading="lazy"></picture>
-            <picture><source type="image/webp" srcset="demo/gx9-film-menu.webp"><img class="rhf-old" src="demo/gx9-film-menu.jpg" alt="The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks" width="1206" height="965" loading="lazy" hidden></picture>
+            <picture><source type="image/webp" srcset="demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="demo/gx9-v020-film-grid.jpg" alt="NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes" data-i-alt="alt-15" width="1206" height="965" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="demo/gx9-film-menu.webp"><img class="rhf-old" src="demo/gx9-film-menu.jpg" alt="The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks" data-i-alt="alt-16" width="1206" height="965" loading="lazy" hidden></picture>
             <figcaption>
               <span class="rhf-new" data-i="rh1"><b>The 0.2.0 film menu on the GX9</b> - a shelf of film boxes (brand, name, ISO), tabbed by family</span>
               <span class="rhf-old" data-i="rh1-old" hidden><b>The previous menu (0.1.x)</b> - the list-style film menu NOVAX9 shipped before 0.2.0</span><br>
               <button type="button" class="ostab-btn flip-btn" aria-pressed="false" aria-controls="rh-flip" hidden><i data-lucide="repeat"></i><span class="rhf-new" data-i="rh-flip-old">See the old menu (0.1.x)</span><span class="rhf-old" data-i="rh-flip-new" hidden>Back to 0.2.0</span></button>
             </figcaption>
           </figure>
-          <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-v020-home.webp"><img src="demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>HOME in 0.2.0 on the GX9</b> - the active look at the top and six tiles (in 0.3.0 every tile opens)</figcaption></figure>
-          <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-liveview-portra800.webp"><img src="demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-v020-home.webp"><img src="demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" data-i-alt="alt-17" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>HOME in 0.2.0 on the GX9</b> - the active look at the top and six tiles (in 0.3.0 every tile opens)</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="demo/gx9-liveview-portra800.webp"><img src="demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" data-i-alt="alt-18" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>A film in live view</b> - Portra 800 applied, shown by the chip top-centre</figcaption></figure>
         </div>
-          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="demo/gx9-jimizhou-four-films.webp"><img src="demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>original test</a>.</figcaption></figure>
+          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="demo/gx9-jimizhou-four-films.webp"><img src="demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" data-i-alt="alt-19" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>Saved photos, straight out of the camera</b> - the same scene in Ultramax 400, Gold 200, Classic Negative and BW400CN, graded in the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> - <a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>original test</a>.</figcaption></figure>
         <script>(function(){var b=document.querySelector('#hero-flip .hero-flip');if(!b)return;var c=document.querySelector('.device .cap');function q(k,o){document.querySelectorAll('#hero-flip .'+k+(c?',.device .cap .'+k:'')).forEach(function(e){e.hidden=o;});}function show(old){q('hf-new',old);q('hf-old',!old);b.setAttribute('aria-pressed',old?'true':'false');}var h=c&&c.querySelector('.hf-hint');if(h)h.hidden=false;show(false);b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <script>(function(){var f=document.getElementById('rh-flip');if(!f)return;var b=f.querySelector('.flip-btn');if(!b)return;function show(old){f.querySelectorAll('.rhf-new').forEach(function(e){e.hidden=old;});f.querySelectorAll('.rhf-old').forEach(function(e){e.hidden=!old;});b.setAttribute('aria-pressed',old?'true':'false');}show(false);b.hidden=false;b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post. Use the button under the first photo to compare with the previous menu.</span></p>
@@ -518,10 +521,34 @@ if(pick&&pick!=='en')location.replace(homes[pick]+location.search+location.hash)
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
   "meta-desc": "NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
+  "alt-19": "Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN",
+  "alt-18": "NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied",
+  "alt-17": "NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About",
+  "alt-16": "The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks",
+  "alt-15": "NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes",
+  "alt-14": "The FILMS screen as drawn for the electronic viewfinder (16:9)",
+  "alt-13": "The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support",
+  "alt-12": "The SETTINGS list: status chip, quick switch, language and reset",
+  "alt-11": "The RECIPES list: two recipes with swatches and NEW RECIPE",
+  "alt-10": "The FILMS screen: COLOUR tab with a grid of Kodak film boxes",
+  "alt-9": "The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights",
+  "alt-8": "The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock",
+  "alt-7": "The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE",
+  "alt-6": "The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title",
+  "alt-5": "The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %",
+  "alt-4": "The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen",
+  "alt-3": "A silver LUMIX GX9 from the front with a small manual lens",
+  "alt-2": "A LUMIX GX9 from the back, the NOVAX9 film menu on its screen",
+  "alt-1": "A LUMIX GX9 from the back with NOVAX9 on its rear screen",
+  "aria-next": "Next",
+  "aria-prev": "Previous",
+  "aria-more": "And more on the camera",
+  "aria-dismiss": "Dismiss",
   "og-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
   "og-desc": "The FIRST working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
   "st-skip": "Skip the camera tour",

@@ -15,6 +15,7 @@
 <meta name="description" content="NOVAX9 是首个可实际运行的松下 LUMIX DC-GX9 自定义固件：胶片风格与胶卷菜单直接在取景器中实时呈现。开源、免费。0.3.0 版本现已推出（0.2.3 仍为稳定版本）。" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/zh/" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/" />
@@ -38,6 +39,7 @@
 <meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="ja_JP" />
 
@@ -201,7 +203,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="菜单" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -214,7 +216,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">赞助</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="语言"><i data-lucide="languages"></i><span class="lang-code">ZH</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -222,9 +224,9 @@
   <main>
     <div class="rel-ribbon rb-danger" id="mix-ribbon">
       <span class="wrap">
-        <strong class="rr-tag" data-i="mx-tag">安全</strong>
-        <a class="rr-link" href="install.html#mix"><span class="rr-text" data-i="mx-text">一张卡只放一个项目：多个 GX9 MOD 使用相同的 GX9LDR.BIN 文件名。请只保留同一个软件包的文件，并核对 SHA256SUMS</span> <span class="rr-cta" data-i="mx-cta">了解原因 →</span></a>
-        <button class="rr-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
+        <strong class="rr-tag" data-i="mx-tag">安全提示</strong>
+        <a class="rr-link" href="install.html#mix"><span class="rr-text" data-i="mx-text">一张卡只放一个项目：多个 GX9 MOD 使用相同的 GX9LDR.BIN 文件名。请只保留同一个软件包的文件，并核对 SHA256SUMS。</span> <span class="rr-cta" data-i="mx-cta">了解原因 →</span></a>
+        <button class="rr-x" type="button" aria-label="关闭" data-i-aria-label="aria-dismiss" title="关闭" data-i-title="aria-dismiss">&times;</button>
       </span>
     </div>
     <script>(function(){var r=document.getElementById('mix-ribbon');if(!r)return;try{if(localStorage.getItem('rbmix1')==='1')r.classList.add('rb-hidden');}catch(e){}var x=r.querySelector('.rr-x');if(x)x.addEventListener('click',function(){r.classList.add('rb-hidden');try{localStorage.setItem('rbmix1','1');}catch(e){}});})();</script>
@@ -241,7 +243,7 @@
         <div class="cam-wrap"><div class="cam-float">
           <div class="cam" id="cam">
             <div class="slab left"></div>
-            <img src="../assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="A LUMIX GX9 from the back with NOVAX9 on its rear screen">
+            <img src="../assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="LUMIX GX9 的背面，显示屏上是 NOVAX9" data-i-alt="alt-1">
             <img class="off" data-src="../assets/img/v030/stage/gx9-home.webp" data-s="home" width="1200" height="698" alt="">
             <img class="off" data-src="../assets/img/v030/stage/gx9-custluts.webp" data-s="custluts" width="1200" height="698" alt="">
             <img class="off" data-src="../assets/img/v030/stage/gx9-homebar.webp" data-s="homebar" width="1200" height="698" alt="">
@@ -274,7 +276,7 @@
         <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">快速上手</span></a><a class="button ghost" href="changelog.html#v030"><span data-i="st-new">0.3.0 版本新功能</span></a></div>
         <p class="tour-risk" data-i="st-risk">仅限 GX9。安装时需要刷写相机固件，请先阅读<a href='pages/safety.html'>安全须知</a>。</p>
       </div>
-      <figure class="cam-flat"><div class="cam-box"><img src="../assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the NOVAX9 film menu on its screen"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
+      <figure class="cam-flat"><div class="cam-box"><img src="../assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="LUMIX GX9 的背面，屏幕上是 NOVAX9 胶卷菜单" data-i-alt="alt-2"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
         <figcaption class="small" data-i="cap-creative">FILMS：CREATIVE 标签页</figcaption></figure>
       <ol class="controls"><li><span data-i="s1l"><b>按住 DISP</b>：打开 NOVAX9</span></li><li><span data-i="s2l"><b>后转盘</b>：切换标签页<br><b>光标按钮 + SET</b>：选择</span></li><li><span data-i="s3l"><b>按 UP，再转动转盘</b>：浓度</span></li><li><span data-i="s4l"><b>按住 AF/AE LOCK</b>：快速切换</span></li></ol>
       <ul class="ctl-more"><li><span data-i="s5a"><b>Q.MENU</b>：返回，按住则关闭</span></li><li><span data-i="s5b"><b>PLAY</b>：风格的选项</span></li><li><span data-i="s5c"><b>半按快门钮</b>：关闭并拍摄</span></li></ul>
@@ -285,10 +287,10 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="camera"></i><span data-i="yc-kick">这是您的相机吗？</span></div>
         <h2 data-i="yc-h2">LUMIX GX9。真实照片，真实屏幕。</h2>
-        <p class="lead narrow" data-i="yc-lead">NOVAX9 仅可在松下 LUMIX GX9 上运行，该机在日本以 GX7 Mark III（DC-GX7MK3，型号 MC282）之名销售。不适用于 GX80、GX85 或 GX7 Mark II。</p>
+        <p class="lead narrow" data-i="yc-lead">NOVAX9 仅可在松下 LUMIX GX9 上运行，该机在日本以 GX7 Mark III（DC-GX7MK3，内部型号 MC282）之名销售。不适用于 GX80、GX85 或 GX7 Mark II。</p>
         <div class="yc-grid">
-          <figure class="shot yc"><img src="../assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="A silver LUMIX GX9 from the front with a small manual lens"><figcaption data-i="yc-f">正面：平直的机顶、LUMIX 标志，以及握柄上方叠放在曝光转盘上的模式转盘。</figcaption></figure>
-          <figure class="shot yc"><img src="../assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen"><figcaption data-i="yc-b">背面：显示屏上的 NOVAX9，拍摄于维护者自己的 GX9。</figcaption></figure>
+          <figure class="shot yc"><img src="../assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="银色 LUMIX GX9 的正面，装着一支小巧的手动镜头" data-i-alt="alt-3"><figcaption data-i="yc-f">正面：平直的机顶、LUMIX 标志，以及握柄上方叠放在曝光转盘上的模式转盘。</figcaption></figure>
+          <figure class="shot yc"><img src="../assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="同一台 GX9 的背面，NOVAX9 在显示屏上显示 CREATIVE 胶卷标签页" data-i-alt="alt-4"><figcaption data-i="yc-b">背面：显示屏上的 NOVAX9，拍摄于维护者自己的 GX9。</figcaption></figure>
         </div>
       </div>
     </section>
@@ -301,19 +303,19 @@
       </div>
       <div class="wrap showcase">
         <div class="showcase-row">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/qs70.webp"><img src="../assets/img/v030/qs70.jpg" alt="The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %" width="1440" height="960" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/qs70.webp"><img src="../assets/img/v030/qs70.jpg" alt="实时取景上的快速切换：转动前转盘后的 PORTRA 400 名称栏，显示 70%" data-i-alt="alt-5" width="1440" height="960" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s1t">无需离开实时取景即可切换风格</h3><p data-i="s1p">按住 AF/AE LOCK，实时取景上方会出现名称栏。LEFT / RIGHT 或后转盘可更换风格，并实时预览调色效果；前转盘设置浓度，数值就显示在名称栏下方。按 SET 保留，按 Q.MENU 返回。</p></div>
         </div>
         <div class="showcase-row flip">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/custluts.webp"><img src="../assets/img/v030/custluts.png" alt="The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title" width="720" height="480" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/custluts.webp"><img src="../assets/img/v030/custluts.png" alt="CUSTOM LUTS 界面：S5L 和 CUBE 标签页，以及按标题显示的卡上 LUT 网格" data-i-alt="alt-6" width="720" height="480" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s2t">您自己的 LUT，按名称显示</h3><p data-i="s2p">将 .S5L 和 .CUB 文件复制到卡上的 CUSTLUTS 文件夹：每种最多 16 个，列表中显示完整标题。每个文件在使用前都会经过检查：损坏的文件会被拒绝，绝不会显示为错乱的画面。</p><p class="small"><a href="install.html#custom-luts" data-i="s2a">如何准备您的 LUT →</a></p></div>
         </div>
         <div class="showcase-row">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/wheel.webp"><img src="../assets/img/v030/wheel.png" alt="The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE" width="720" height="480" loading="lazy"></picture></figure>
-          <div class="showcase-text"><h3 data-i="s3t">在任意风格之上叠加配方</h3><p data-i="s3h"><b>曾为 Olympus PEN-F 的色轮心动？</b>现在 GX9 也有了。</p><p data-i="s3p">12 色相色轮、8 色 HSL、色调曲线与白平衡：最多三个配方，每个基于各自的风格。色轮甚至会标出对立色相：红色主体在蓝天的映衬下格外醒目。</p></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/wheel.webp"><img src="../assets/img/v030/wheel.png" alt="配方编辑器的色轮：十二条色相辐条，选中 ORANGE 并设为 +3，Pairs with 显示 AZURE" data-i-alt="alt-7" width="720" height="480" loading="lazy"></picture></figure>
+          <div class="showcase-text"><h3 data-i="s3t">在任意风格之上叠加配方</h3><p data-i="s3h"><b>曾为 奥林巴斯 PEN-F 的色轮心动？</b>现在 GX9 也有了。</p><p data-i="s3p">12 色相色轮、8 色 HSL、色调曲线与白平衡：最多三个配方，每个基于各自的风格。色轮甚至会标出互补色相：红色主体在蓝天的映衬下格外醒目。</p></div>
         </div>
         <div class="showcase-row flip">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/homebar.webp"><img src="../assets/img/v030/homebar.png" alt="The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock" width="720" height="480" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/homebar.webp"><img src="../assets/img/v030/homebar.png" alt="选中当前风格栏的 HOME 界面：PORTRA 160，当前风格浓度 80%，时钟旁显示 LUT ON" data-i-alt="alt-8" width="720" height="480" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s4t">浓度，触手可及</h3><p data-i="s4p">每种风格各自保存浓度。在 HOME 界面上，当前风格栏就是浓度条：按 UP，转动转盘，片刻之后画面随之变化。金色的 LUT ON 标志表示已应用风格。</p></div>
         </div>
       </div>
@@ -322,17 +324,17 @@
     <section class="section tint carousel-section">
       <div class="wrap"><h2 class="carousel-title" data-i="car-title">相机上还有更多</h2></div>
       <div class="carousel" data-carousel>
-        <ul class="carousel-track" tabindex="0" aria-label="And more on the camera">
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/chip.webp"><img src="../assets/img/v030/chip.jpg" alt="The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights" width="1440" height="960" loading="lazy"></picture></figure><p class="carousel-text" data-i="c1"><strong>风格始终可见。</strong>拍摄时，显示屏和取景器中都有一个小标签显示风格名称。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/films.webp"><img src="../assets/img/v030/films.png" alt="The FILMS screen: COLOUR tab with a grid of Kodak film boxes" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c2"><strong>96 种胶片风格。</strong>一排按系列分标签页的胶卷盒，读取自您卡上的胶卷包。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/recipes.webp"><img src="../assets/img/v030/recipes.png" alt="The RECIPES list: two recipes with swatches and NEW RECIPE" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c3"><strong>配方。</strong>最多三个，每个都附有色样，展示它对肤色、天空和植被的影响。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/settings.webp"><img src="../assets/img/v030/settings.png" alt="The SETTINGS list: status chip, quick switch, language and reset" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c4"><strong>设置。</strong>可关闭实时取景中的标签，或将 AF/AE LOCK 按钮交还给相机。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/about.webp"><img src="../assets/img/v030/about.png" alt="The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c5"><strong>关于。</strong>版本、胶卷包以及找到的自定义 LUT：提交错误报告所需的一切，都在同一个界面上。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/evf.webp"><img src="../assets/img/v030/evf.png" alt="The FILMS screen as drawn for the electronic viewfinder (16:9)" width="1280" height="720" loading="lazy"></picture></figure><p class="carousel-text" data-i="c6"><strong>在取景器中。</strong>每个界面也都按 EVF 自身的比例绘制。</p></li>
+        <ul class="carousel-track" tabindex="0" aria-label="相机上还有更多" data-i-aria-label="aria-more">
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/chip.webp"><img src="../assets/img/v030/chip.jpg" alt="实时取景中的 CINESTILL 800T 标签，背景是一张挂着圣诞灯饰的教堂广场夜景" data-i-alt="alt-9" width="1440" height="960" loading="lazy"></picture></figure><p class="carousel-text" data-i="c1"><strong>风格始终可见。</strong>拍摄时，显示屏和取景器中都有一个小标签显示风格名称。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/films.webp"><img src="../assets/img/v030/films.png" alt="FILMS 界面：COLOUR 标签页，由 Kodak 胶卷盒组成的网格" data-i-alt="alt-10" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c2"><strong>96 种胶片风格。</strong>一排按系列分标签页的胶卷盒，读取自您卡上的胶卷包。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/recipes.webp"><img src="../assets/img/v030/recipes.png" alt="RECIPES 列表：两个带色样的配方，以及 NEW RECIPE" data-i-alt="alt-11" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c3"><strong>配方。</strong>最多三个，每个都附有色样，展示它对肤色、天空和植被的影响。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/settings.webp"><img src="../assets/img/v030/settings.png" alt="SETTINGS 列表：状态标签、快速切换、语言和重置" data-i-alt="alt-12" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c4"><strong>设置。</strong>可关闭实时取景中的标签，或将 AF/AE LOCK 按钮交还给相机。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/about.webp"><img src="../assets/img/v030/about.png" alt="ABOUT 界面：版本、相机固件、胶卷包、自定义 LUT、致谢与支持" data-i-alt="alt-13" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c5"><strong>关于。</strong>版本、胶卷包以及找到的自定义 LUT：提交错误报告所需的一切，都在同一个界面上。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/evf.webp"><img src="../assets/img/v030/evf.png" alt="为电子取景器绘制的 FILMS 界面（16:9）" data-i-alt="alt-14" width="1280" height="720" loading="lazy"></picture></figure><p class="carousel-text" data-i="c6"><strong>在取景器中。</strong>每个界面也都按 EVF 自身的比例绘制。</p></li>
         </ul>
         <div class="wrap carousel-controls">
-          <button type="button" class="button ghost carousel-button" data-carousel-prev aria-label="Previous"><i data-lucide="arrow-right" style="transform:scaleX(-1)"></i></button>
-          <button type="button" class="button ghost carousel-button" data-carousel-next aria-label="Next"><i data-lucide="arrow-right"></i></button>
+          <button type="button" class="button ghost carousel-button" data-carousel-prev aria-label="上一张" data-i-aria-label="aria-prev"><i data-lucide="arrow-right" style="transform:scaleX(-1)"></i></button>
+          <button type="button" class="button ghost carousel-button" data-carousel-next aria-label="下一张" data-i-aria-label="aria-next"><i data-lucide="arrow-right"></i></button>
         </div>
       </div>
     </section>
@@ -350,7 +352,7 @@
           <div class="card"><div class="ic"><i data-lucide="hard-drive"></i></div><h3 data-i="sv1t">拔卡即原厂 GX9</h3><p data-i="sv1p">取出 SD 卡，相机即以普通 GX9 启动。移除 NOVAX9 后，所有恢复途径都依然有效。</p></div>
           <div class="card"><div class="ic"><i data-lucide="shield-check"></i></div><h3 data-i="sv2t">不写入任何内容</h3><p data-i="sv2p">0.3.0 绝不写入您的卡或相机设置。收藏、配方和浓度都保存在内存中。</p></div>
           <div class="card"><div class="ic"><i data-lucide="file-check-2"></i></div><h3 data-i="sv3t">每个 LUT 文件都经过检查</h3><p data-i="sv3p">先检查格式、大小、网格和校验和。损坏的文件会被拒绝并显示提示，您当前的风格保持不变。</p></div>
-          <div class="card"><div class="ic"><i data-lucide="cpu"></i></div><h3 data-i="sv4t">固定的内存预算</h3><p data-i="sv4p">NOVAX9 在相机内存中占用固定的空间。如果会超出该空间，构建将拒绝完成。</p></div>
+          <div class="card"><div class="ic"><i data-lucide="cpu"></i></div><h3 data-i="sv4t">固定的内存预算</h3><p data-i="sv4p">NOVAX9 在相机内存中占用固定的空间。如果会超出该空间，构建会直接报错并中止。</p></div>
           <div class="card"><div class="ic"><i data-lucide="monitor-dot"></i></div><h3 data-i="sv5t">不碰有风险的显示部件</h3><p data-i="sv5p">显示系统中可能导致相机崩溃的部分永远不会被写入：模拟器检查会强制执行这一点。</p></div>
           <div class="card"><div class="ic"><i data-lucide="monitor-check"></i></div><h3 data-i="sv6t">送到您手中之前已经过测试</h3><p data-i="sv6p">每次构建都对真实代码运行 78 项自动检查，发布前再在真实的 GX9 上测试。0.2.3 仍是稳定的后备版本。</p></div>
         </div>
@@ -365,21 +367,21 @@
         <p class="lead narrow" data-i="rh-sub">这不是效果图：这些是 NOVAX9 在一台真实 LUMIX GX9 上实时运行的照片，包括 0.2.0 胶卷菜单和 HOME 界面、在实时取景中应用的胶卷，以及在相机内完成调色的已保存照片。</p>
         <div class="shots">
           <figure class="shotcard" id="rh-flip">
-            <picture><source type="image/webp" srcset="../demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="../demo/gx9-v020-film-grid.jpg" alt="NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes" width="1206" height="965" loading="lazy"></picture>
-            <picture><source type="image/webp" srcset="../demo/gx9-film-menu.webp"><img class="rhf-old" src="../demo/gx9-film-menu.jpg" alt="The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks" width="1206" height="965" loading="lazy" hidden></picture>
+            <picture><source type="image/webp" srcset="../demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="../demo/gx9-v020-film-grid.jpg" alt="真实 LUMIX GX9 显示屏上 NOVAX9 0.2.0 的 FILMS 胶卷架：COLOUR 标签页，由 Kodak 和 Fujifilm 胶卷盒组成的网格" data-i-alt="alt-15" width="1206" height="965" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../demo/gx9-film-menu.webp"><img class="rhf-old" src="../demo/gx9-film-menu.jpg" alt="真实 LUMIX GX9 上 NOVAX9 旧版 0.1.x 的胶卷菜单：列表式的 COLOUR 标签页，列出 Kodak Portra 系列胶卷" data-i-alt="alt-16" width="1206" height="965" loading="lazy" hidden></picture>
             <figcaption>
               <span class="rhf-new" data-i="rh1"><b>GX9 上的 0.2.0 胶卷菜单</b>：一排胶卷盒（品牌、名称、ISO），按系列分为多个标签页</span>
               <span class="rhf-old" data-i="rh1-old" hidden><b>旧版菜单（0.1.x）</b>：NOVAX9 在 0.2.0 之前采用的列表式胶卷菜单</span><br>
               <button type="button" class="ostab-btn flip-btn" aria-pressed="false" aria-controls="rh-flip" hidden><i data-lucide="repeat"></i><span class="rhf-new" data-i="rh-flip-old">查看旧版菜单（0.1.x）</span><span class="rhf-old" data-i="rh-flip-new" hidden>返回 0.2.0</span></button>
             </figcaption>
           </figure>
-          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-v020-home.webp"><img src="../demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>GX9 上 0.2.0 的 HOME 界面</b>：顶部为当前风格，下方为六个功能块（在 0.3.0 中每个功能块都可以打开）</figcaption></figure>
-          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-liveview-portra800.webp"><img src="../demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>实时取景中的胶卷</b>：已应用 Portra 800，由顶部中央的标签显示</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-v020-home.webp"><img src="../demo/gx9-v020-home.jpg" alt="真实 LUMIX GX9 上 NOVAX9 0.2.0 的 HOME 界面：顶部为当前风格，下方为六个功能块（Films、Favorites、Custom LUTs、Recipes、Settings、About）" data-i-alt="alt-17" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>GX9 上 0.2.0 的 HOME 界面</b>：顶部为当前风格，下方为六个功能块（在 0.3.0 中每个功能块都可以打开）</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-liveview-portra800.webp"><img src="../demo/gx9-liveview-portra800.jpg" alt="真实 LUMIX GX9 上的 NOVAX9 实时取景，显示已应用的 Portra 800 胶卷标签" data-i-alt="alt-18" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>实时取景中的胶卷</b>：已应用 Portra 800，由顶部中央的标签显示</figcaption></figure>
         </div>
-          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="../demo/gx9-jimizhou-four-films.webp"><img src="../demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>已保存的照片，相机直出</b>：同一场景分别使用 Ultramax 400、Gold 200、Classic Negative 和 BW400CN，在相机内完成调色（NOVAX9 0.1.3，国行 GX9）。照片：<a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a>，<a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>原始测试</a>。</figcaption></figure>
+          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="../demo/gx9-jimizhou-four-films.webp"><img src="../demo/gx9-jimizhou-four-films.jpg" alt="同一场景（木地板上的招财猫摆件）的四张已保存 JPEG，由 NOVAX9 在相机内调色：Ultramax 400、Gold 200、Classic Negative 和 BW400CN" data-i-alt="alt-19" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>已保存的照片，相机直出</b>：同一场景分别使用 Ultramax 400、Gold 200、Classic Negative 和 BW400CN，在相机内完成调色（NOVAX9 0.1.3，国行 GX9）。照片：<a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a>，<a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>原始测试</a>。</figcaption></figure>
         <script>(function(){var b=document.querySelector('#hero-flip .hero-flip');if(!b)return;var c=document.querySelector('.device .cap');function q(k,o){document.querySelectorAll('#hero-flip .'+k+(c?',.device .cap .'+k:'')).forEach(function(e){e.hidden=o;});}function show(old){q('hf-new',old);q('hf-old',!old);b.setAttribute('aria-pressed',old?'true':'false');}var h=c&&c.querySelector('.hf-hint');if(h)h.hidden=false;show(false);b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <script>(function(){var f=document.getElementById('rh-flip');if(!f)return;var b=f.querySelector('.flip-btn');if(!b)return;function show(old){f.querySelectorAll('.rhf-new').forEach(function(e){e.hidden=old;});f.querySelectorAll('.rhf-old').forEach(function(e){e.hidden=!old;});b.setAttribute('aria-pressed',old?'true':'false');}show(false);b.hidden=false;b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
-        <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">拍摄于真实的 GX9（型号 MC282）。风格是在相机内实时应用的，而非后期处理。使用第一张照片下方的按钮，可与旧版菜单对比。</span></p>
+        <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">拍摄于真实的 GX9（内部型号 MC282）。风格是在相机内实时应用的，而非后期处理。使用第一张照片下方的按钮，可与旧版菜单对比。</span></p>
         <div class="cta"><a class="button primary" href="pages/gallery.html"><i data-lucide="images"></i><span data-i="rh-gal">查看样片：相机直出</span></a></div>
       </div>
     </section>
@@ -392,8 +394,8 @@
         <h2 data-i="gift-lead">站在巨人的肩膀上。</h2>
         <p class="lead" data-i="gift1">GX9 于 2018 年推出，自 2020 年 7 月的 1.5 版本以来再无新固件。八年后，NOVAX9 让它重获新生：96 种胶片风格、您自己的 LUT 与配方，在取景器中实时呈现，并写入每一张 JPEG。</p>
         <p class="lead" data-i="gift1b">如果没有前人的付出，这一切都不会存在：frxncyyy 的 NOVA 是这个想法的起点，社区也公开分享了 GX9 研究成果。因此 NOVAX9 延续了他们的精神：免费、永不出售，并采用 GPLv3 许可证以确保始终如此。您可以使用、研究、修改和分享它；每个衍生分支也都保持开源。</p>
-        <div class="prose"><p data-i="gift2">所有让这一切成为可能的人，都列在<a href='#credits'>致谢名单</a>和<a href='pages/tribute.html'>致谢墙</a>上。我们也会把学到的东西回馈给社区。已经公开的有：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9 显示映射</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>地址与输入映射</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>拍摄 LUT 规范</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>开发者指南</a>与<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全规则</a>、可在浏览器中使用的 <a href='pages/convert.html'>LUT 转换器</a>（也能读取 Lightroom 预设*），以及附带校验和的<a href='https://github.com/hoangphi01/novax9/releases'>每一个发布版本</a>。完整源代码将随着各部分可以安全分享而分阶段开放。您拍摄的照片归您所有，可用于个人或商业用途；附带的第三方数据与字体沿用其各自的许可证。</p>
-        <p class="small" style="font-size:13px;color:var(--muted)" data-i="gift2n">* 近似转换：Adobe 没有公开其滑块的计算方式，因此预设会按每项设置的用途重建。.cube 文件则会被精确转换。</p></div>
+        <div class="prose"><p data-i="gift2">所有让这一切成为可能的人，都列在下方的<a href='#credits'>鸣谢名单</a>和<a href='pages/tribute.html'>致谢墙</a>上。我们也会把学到的东西回馈给社区。已经公开的有：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9 显示映射</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>地址与输入映射</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>拍摄 LUT 规范</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>开发者指南</a>与<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全规则</a>、可在浏览器中使用的 <a href='pages/convert.html'>LUT 转换器</a>（也能读取 Lightroom 预设*），以及附带校验和的<a href='https://github.com/hoangphi01/novax9/releases'>每一个发布版本</a>。完整源代码将随着各部分可以安全分享而分阶段开放。您拍摄的照片归您所有，可用于个人或商业用途；附带的第三方数据与字体沿用其各自的许可证。</p>
+        <p class="small" style="font-size:13px;color:var(--muted)" data-i="gift2n">* 近似转换：Adobe 没有公开其滑块的计算方式，因此预设会根据每项设置应有的效果重新构建。.cube 文件则是精确转换。</p></div>
       </div>
     </section>
 
@@ -401,7 +403,7 @@
       <div class="wrap">
         <div class="callout" style="margin-top:44px">
           <i data-lucide="info"></i>
-          <p data-i="note"><b>与松下（Panasonic）无关联，亦未经其授权或认可。</b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。Olympus 和 PEN-F 是其各自所有者的商标，此处提及仅用于比较；NOVAX9 与它们并无关联。</p>
+          <p data-i="note"><b>与松下（Panasonic）无任何关联，亦未经其授权或认可。</b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。奥林巴斯和 PEN-F 是其各自所有者的商标，此处提及仅用于比较；NOVAX9 与它们并无关联。</p>
         </div>
       </div>
     </section>
@@ -411,8 +413,8 @@
     <div class="wrap">
       <div class="credits">
         <h4 data-i="cr-title">致谢与许可证</h4>
-        <p data-i="cr1"><b>NOVAX9 与逆向工程：</b><a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01</a>，为 GX9（MC282）打造 NOVAX9：固件逆向工程、设计与代码。</p>
-        <p data-i="cr2">灵感来自原版 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的 NOVA</a>（GX80 / GX85 / GX7 Mark II），这个想法正是从那里开始的。</p>
+        <p data-i="cr1"><b>NOVAX9 与逆向工程：</b><a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01</a>（为 GX9（MC282）完成固件逆向工程、设计与代码）。</p>
+        <p data-i="cr2">灵感来自 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的原版 NOVA</a>（GX80 / GX85 / GX7 Mark II），这个想法正是从那里开始的。</p>
         <p data-i="cr3">建立在社区公开分享的 GX9 研究成果之上：<a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star</a>（NOVAX9 的 LUT 转换器所遵循的 GX9 原生 LUT 表遍历方法）、<a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky</a>、<a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ</a>、<a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker</a>、<a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code</a> 等，并以 <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a> 作为参考。</p>
         <p data-i="cr3b"><b>社区胶片风格：</b><a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a>，首批 .cube 风格包（Ricoh GR Street Collection 配方和一套致敬 Leica 风格的作品），收录于 <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/</a>。</p>
         <p data-i="cr4">许可证：GPLv3（可自由使用、研究、修改和分享；衍生分支须以相同许可证保持开源）。NOVAX9 免费，我们永不出售。灵感来自 frxncyyy 的 NOVA。第三方数据与字体沿用其各自的许可证。</p>
@@ -429,7 +431,7 @@
       <div class="footer-row">
         <div class="footer-brand">
           <div class="logo"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
-          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片固件项目</p>
+          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片风格固件项目</p>
           <a class="promo-btn" href="get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">快速上手</span></a>
         </div>
         <div class="footer-cols">
@@ -470,7 +472,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -489,10 +491,34 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
   "meta-desc": "NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
+  "alt-19": "Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN",
+  "alt-18": "NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied",
+  "alt-17": "NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About",
+  "alt-16": "The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks",
+  "alt-15": "NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes",
+  "alt-14": "The FILMS screen as drawn for the electronic viewfinder (16:9)",
+  "alt-13": "The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support",
+  "alt-12": "The SETTINGS list: status chip, quick switch, language and reset",
+  "alt-11": "The RECIPES list: two recipes with swatches and NEW RECIPE",
+  "alt-10": "The FILMS screen: COLOUR tab with a grid of Kodak film boxes",
+  "alt-9": "The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights",
+  "alt-8": "The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock",
+  "alt-7": "The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE",
+  "alt-6": "The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title",
+  "alt-5": "The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %",
+  "alt-4": "The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen",
+  "alt-3": "A silver LUMIX GX9 from the front with a small manual lens",
+  "alt-2": "A LUMIX GX9 from the back, the NOVAX9 film menu on its screen",
+  "alt-1": "A LUMIX GX9 from the back with NOVAX9 on its rear screen",
+  "aria-next": "Next",
+  "aria-prev": "Previous",
+  "aria-more": "And more on the camera",
+  "aria-dismiss": "Dismiss",
   "og-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
   "og-desc": "The FIRST working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
   "st-skip": "Skip the camera tour",
@@ -624,6 +650,7 @@
   "nav-convert": "LUT 转换器",
   "foot-based": "灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
   "lang-menu": "语言",
+  "aria-menu": "菜单",
   "to-top": "返回顶部",
   "foot-lic": "GPLv3 许可证",
   "meta-title": "NOVAX9：首个适用于松下 LUMIX GX9 的自定义固件",
@@ -658,7 +685,7 @@
   "cap-chip": "实时取景：当前风格的名称标签",
   "yc-kick": "这是您的相机吗？",
   "yc-h2": "LUMIX GX9。真实照片，真实屏幕。",
-  "yc-lead": "NOVAX9 仅可在松下 LUMIX GX9 上运行，该机在日本以 GX7 Mark III（DC-GX7MK3，型号 MC282）之名销售。不适用于 GX80、GX85 或 GX7 Mark II。",
+  "yc-lead": "NOVAX9 仅可在松下 LUMIX GX9 上运行，该机在日本以 GX7 Mark III（DC-GX7MK3，内部型号 MC282）之名销售。不适用于 GX80、GX85 或 GX7 Mark II。",
   "yc-f": "正面：平直的机顶、LUMIX 标志，以及握柄上方叠放在曝光转盘上的模式转盘。",
   "yc-b": "背面：显示屏上的 NOVAX9，拍摄于维护者自己的 GX9。",
   "nav-home": "首页",
@@ -674,21 +701,21 @@
   "star": "Star",
   "sponsor": "赞助",
   "kofi": "Ko-fi",
-  "mx-tag": "安全",
-  "mx-text": "一张卡只放一个项目：多个 GX9 MOD 使用相同的 GX9LDR.BIN 文件名。请只保留同一个软件包的文件，并核对 SHA256SUMS",
+  "mx-tag": "安全提示",
+  "mx-text": "一张卡只放一个项目：多个 GX9 MOD 使用相同的 GX9LDR.BIN 文件名。请只保留同一个软件包的文件，并核对 SHA256SUMS。",
   "mx-cta": "了解原因 →",
   "h1a": "胶片风格，",
   "h1b": "实时",
   "h1c": "呈现。",
-  "note": "<b>与松下（Panasonic）无关联，亦未经其授权或认可。<\/b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。Olympus 和 PEN-F 是其各自所有者的商标，此处提及仅用于比较；NOVAX9 与它们并无关联。",
-  "foot": "面向 LUMIX GX9 的社区胶片固件项目",
+  "note": "<b>与松下（Panasonic）无任何关联，亦未经其授权或认可。<\/b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。奥林巴斯和 PEN-F 是其各自所有者的商标，此处提及仅用于比较；NOVAX9 与它们并无关联。",
+  "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
   "cr-title": "致谢与许可证",
-  "cr1": "<b>NOVAX9 与逆向工程：<\/b><a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01<\/a>，为 GX9（MC282）打造 NOVAX9：固件逆向工程、设计与代码。",
-  "cr2": "灵感来自原版 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的 NOVA<\/a>（GX80 / GX85 / GX7 Mark II），这个想法正是从那里开始的。",
+  "cr1": "<b>NOVAX9 与逆向工程：<\/b><a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01<\/a>（为 GX9（MC282）完成固件逆向工程、设计与代码）。",
+  "cr2": "灵感来自 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的原版 NOVA<\/a>（GX80 / GX85 / GX7 Mark II），这个想法正是从那里开始的。",
   "cr3": "建立在社区公开分享的 GX9 研究成果之上：<a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star<\/a>（NOVAX9 的 LUT 转换器所遵循的 GX9 原生 LUT 表遍历方法）、<a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky<\/a>、<a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ<\/a>、<a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker<\/a>、<a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code<\/a> 等，并以 <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware<\/a> 作为参考。",
   "cr3b": "<b>社区胶片风格：<\/b><a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing<\/a>，首批 .cube 风格包（Ricoh GR Street Collection 配方和一套致敬 Leica 风格的作品），收录于 <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/<\/a>。",
   "cr4": "许可证：GPLv3（可自由使用、研究、修改和分享；衍生分支须以相同许可证保持开源）。NOVAX9 免费，我们永不出售。灵感来自 frxncyyy 的 NOVA。第三方数据与字体沿用其各自的许可证。",
-  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
+  "cr5": "非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
   "promo": "想在电脑上做更深入的调整？试试 <b>Fotollection<\/b>：同一作者出品，免费使用。",
   "rh-kicker": "真机实拍",
   "rh-gal": "查看样片：相机直出",
@@ -701,13 +728,13 @@
   "rh3": "<b>GX9 上 0.2.0 的 HOME 界面<\/b>：顶部为当前风格，下方为六个功能块（在 0.3.0 中每个功能块都可以打开）",
   "rh4": "<b>已保存的照片，相机直出<\/b>：同一场景分别使用 Ultramax 400、Gold 200、Classic Negative 和 BW400CN，在相机内完成调色（NOVAX9 0.1.3，国行 GX9）。照片：<a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou<\/a>，<a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>原始测试<\/a>。",
   "rh2": "<b>实时取景中的胶卷<\/b>：已应用 Portra 800，由顶部中央的标签显示",
-  "rh-note": "拍摄于真实的 GX9（型号 MC282）。风格是在相机内实时应用的，而非后期处理。使用第一张照片下方的按钮，可与旧版菜单对比。",
+  "rh-note": "拍摄于真实的 GX9（内部型号 MC282）。风格是在相机内实时应用的，而非后期处理。使用第一张照片下方的按钮，可与旧版菜单对比。",
   "gift-kicker": "献给社区的礼物",
   "gift-lead": "站在巨人的肩膀上。",
   "gift1": "GX9 于 2018 年推出，自 2020 年 7 月的 1.5 版本以来再无新固件。八年后，NOVAX9 让它重获新生：96 种胶片风格、您自己的 LUT 与配方，在取景器中实时呈现，并写入每一张 JPEG。",
   "gift1b": "如果没有前人的付出，这一切都不会存在：frxncyyy 的 NOVA 是这个想法的起点，社区也公开分享了 GX9 研究成果。因此 NOVAX9 延续了他们的精神：免费、永不出售，并采用 GPLv3 许可证以确保始终如此。您可以使用、研究、修改和分享它；每个衍生分支也都保持开源。",
-  "gift2": "所有让这一切成为可能的人，都列在<a href='#credits'>致谢名单<\/a>和<a href='pages/tribute.html'>致谢墙<\/a>上。我们也会把学到的东西回馈给社区。已经公开的有：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9 显示映射<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>地址与输入映射<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>拍摄 LUT 规范<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>开发者指南<\/a>与<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全规则<\/a>、可在浏览器中使用的 <a href='pages/convert.html'>LUT 转换器<\/a>（也能读取 Lightroom 预设*），以及附带校验和的<a href='https://github.com/hoangphi01/novax9/releases'>每一个发布版本<\/a>。完整源代码将随着各部分可以安全分享而分阶段开放。您拍摄的照片归您所有，可用于个人或商业用途；附带的第三方数据与字体沿用其各自的许可证。",
-  "gift2n": "* 近似转换：Adobe 没有公开其滑块的计算方式，因此预设会按每项设置的用途重建。.cube 文件则会被精确转换。",
+  "gift2": "所有让这一切成为可能的人，都列在下方的<a href='#credits'>鸣谢名单<\/a>和<a href='pages/tribute.html'>致谢墙<\/a>上。我们也会把学到的东西回馈给社区。已经公开的有：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9 显示映射<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>地址与输入映射<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>拍摄 LUT 规范<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>开发者指南<\/a>与<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全规则<\/a>、可在浏览器中使用的 <a href='pages/convert.html'>LUT 转换器<\/a>（也能读取 Lightroom 预设*），以及附带校验和的<a href='https://github.com/hoangphi01/novax9/releases'>每一个发布版本<\/a>。完整源代码将随着各部分可以安全分享而分阶段开放。您拍摄的照片归您所有，可用于个人或商业用途；附带的第三方数据与字体沿用其各自的许可证。",
+  "gift2n": "* 近似转换：Adobe 没有公开其滑块的计算方式，因此预设会根据每项设置应有的效果重新构建。.cube 文件则是精确转换。",
   "cta2": "快速上手",
   "sc-kicker": "0.3.0 新功能",
   "sc-title": "迄今最大的一次更新",
@@ -718,8 +745,8 @@
   "s2p": "将 .S5L 和 .CUB 文件复制到卡上的 CUSTLUTS 文件夹：每种最多 16 个，列表中显示完整标题。每个文件在使用前都会经过检查：损坏的文件会被拒绝，绝不会显示为错乱的画面。",
   "s2a": "如何准备您的 LUT →",
   "s3t": "在任意风格之上叠加配方",
-  "s3h": "<b>曾为 Olympus PEN-F 的色轮心动？<\/b>现在 GX9 也有了。",
-  "s3p": "12 色相色轮、8 色 HSL、色调曲线与白平衡：最多三个配方，每个基于各自的风格。色轮甚至会标出对立色相：红色主体在蓝天的映衬下格外醒目。",
+  "s3h": "<b>曾为 奥林巴斯 PEN-F 的色轮心动？<\/b>现在 GX9 也有了。",
+  "s3p": "12 色相色轮、8 色 HSL、色调曲线与白平衡：最多三个配方，每个基于各自的风格。色轮甚至会标出互补色相：红色主体在蓝天的映衬下格外醒目。",
   "s4t": "浓度，触手可及",
   "s4p": "每种风格各自保存浓度。在 HOME 界面上，当前风格栏就是浓度条：按 UP，转动转盘，片刻之后画面随之变化。金色的 LUT ON 标志表示已应用风格。",
   "car-title": "相机上还有更多",
@@ -742,12 +769,35 @@
   "sv3t": "每个 LUT 文件都经过检查",
   "sv3p": "先检查格式、大小、网格和校验和。损坏的文件会被拒绝并显示提示，您当前的风格保持不变。",
   "sv4t": "固定的内存预算",
-  "sv4p": "NOVAX9 在相机内存中占用固定的空间。如果会超出该空间，构建将拒绝完成。",
+  "sv4p": "NOVAX9 在相机内存中占用固定的空间。如果会超出该空间，构建会直接报错并中止。",
   "sv5t": "不碰有风险的显示部件",
   "sv5p": "显示系统中可能导致相机崩溃的部分永远不会被写入：模拟器检查会强制执行这一点。",
   "sv6t": "送到您手中之前已经过测试",
   "sv6p": "每次构建都对真实代码运行 78 项自动检查，发布前再在真实的 GX9 上测试。0.2.3 仍是稳定的后备版本。",
-  "road-line": "接下来还有胶卷详情、微调、多语言等更多内容：请参阅<a href=\"changelog.html\">更新日志<\/a>和<a href=\"https://github.com/hoangphi01/novax9\">项目<\/a>。"
+  "road-line": "接下来还有胶卷详情、微调、多语言等更多内容：请参阅<a href=\"changelog.html\">更新日志<\/a>和<a href=\"https://github.com/hoangphi01/novax9\">项目<\/a>。",
+  "alt-19": "同一场景（木地板上的招财猫摆件）的四张已保存 JPEG，由 NOVAX9 在相机内调色：Ultramax 400、Gold 200、Classic Negative 和 BW400CN",
+  "alt-18": "真实 LUMIX GX9 上的 NOVAX9 实时取景，显示已应用的 Portra 800 胶卷标签",
+  "alt-17": "真实 LUMIX GX9 上 NOVAX9 0.2.0 的 HOME 界面：顶部为当前风格，下方为六个功能块（Films、Favorites、Custom LUTs、Recipes、Settings、About）",
+  "alt-16": "真实 LUMIX GX9 上 NOVAX9 旧版 0.1.x 的胶卷菜单：列表式的 COLOUR 标签页，列出 Kodak Portra 系列胶卷",
+  "alt-15": "真实 LUMIX GX9 显示屏上 NOVAX9 0.2.0 的 FILMS 胶卷架：COLOUR 标签页，由 Kodak 和 Fujifilm 胶卷盒组成的网格",
+  "alt-14": "为电子取景器绘制的 FILMS 界面（16:9）",
+  "alt-13": "ABOUT 界面：版本、相机固件、胶卷包、自定义 LUT、致谢与支持",
+  "alt-12": "SETTINGS 列表：状态标签、快速切换、语言和重置",
+  "alt-11": "RECIPES 列表：两个带色样的配方，以及 NEW RECIPE",
+  "alt-10": "FILMS 界面：COLOUR 标签页，由 Kodak 胶卷盒组成的网格",
+  "alt-9": "实时取景中的 CINESTILL 800T 标签，背景是一张挂着圣诞灯饰的教堂广场夜景",
+  "alt-8": "选中当前风格栏的 HOME 界面：PORTRA 160，当前风格浓度 80%，时钟旁显示 LUT ON",
+  "alt-7": "配方编辑器的色轮：十二条色相辐条，选中 ORANGE 并设为 +3，Pairs with 显示 AZURE",
+  "alt-6": "CUSTOM LUTS 界面：S5L 和 CUBE 标签页，以及按标题显示的卡上 LUT 网格",
+  "alt-5": "实时取景上的快速切换：转动前转盘后的 PORTRA 400 名称栏，显示 70%",
+  "alt-4": "同一台 GX9 的背面，NOVAX9 在显示屏上显示 CREATIVE 胶卷标签页",
+  "alt-3": "银色 LUMIX GX9 的正面，装着一支小巧的手动镜头",
+  "alt-2": "LUMIX GX9 的背面，屏幕上是 NOVAX9 胶卷菜单",
+  "alt-1": "LUMIX GX9 的背面，显示屏上是 NOVAX9",
+  "aria-next": "下一张",
+  "aria-prev": "上一张",
+  "aria-more": "相机上还有更多",
+  "aria-dismiss": "关闭"
  }
 };
 </script>

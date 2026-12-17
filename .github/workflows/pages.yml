@@ -1,0 +1,52 @@
+# Builds the site from site/ (every language) and publishes it to GitHub Pages.
+# The built pages are never committed: main holds only the sources (see DOCS_GUIDE.md).
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check the text in every language
+        run: python3 tools/check-i18n.py
+      - name: Build into _site
+        run: python3 tools/build-site.py
+      - name: Check icons and lists
+        run: |
+          python3 tools/check-icons.py
+          python3 tools/check-lists.py
+      - name: Check the LUT converter against the golden vectors
+        run: node tools/novalut/test_convert.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

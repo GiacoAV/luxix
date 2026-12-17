@@ -11,10 +11,11 @@
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
 </script>
-<title>NOVAX9：パナソニックLUMIX GX9初のカスタムファームウェア</title>
+<title>NOVAX9：LUMIX GX9／GX7MK3初のカスタムファームウェア</title>
 <meta name="description" content="NOVAX9は、パナソニックLUMIX DC-GX9（日本名 DC-GX7MK3）で初めて実際に動作したカスタムファームウェアです。フィルムルックとフィルムメニューがファインダーの中でリアルタイムに動きます。無料・オープンソース。最新版0.3.0を公開中です（安定版は引き続き0.2.3です）。" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/" />
@@ -38,6 +39,7 @@
 <meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="zh_CN" />
 
@@ -201,7 +203,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="メニュー" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -214,7 +216,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -224,7 +226,7 @@
       <span class="wrap">
         <strong class="rr-tag" data-i="mx-tag">安全</strong>
         <a class="rr-link" href="install.html#mix"><span class="rr-text" data-i="mx-text">1枚のカードに1つのプロジェクト。複数のGX9向けMODが同じGX9LDR.BINという名前を使っています。1つのパッケージのファイルだけを入れ、SHA256SUMSで確認してください</span> <span class="rr-cta" data-i="mx-cta">理由 →</span></a>
-        <button class="rr-x" type="button" aria-label="Dismiss" title="Dismiss">&times;</button>
+        <button class="rr-x" type="button" aria-label="閉じる" data-i-aria-label="aria-dismiss" title="閉じる" data-i-title="aria-dismiss">&times;</button>
       </span>
     </div>
     <script>(function(){var r=document.getElementById('mix-ribbon');if(!r)return;try{if(localStorage.getItem('rbmix1')==='1')r.classList.add('rb-hidden');}catch(e){}var x=r.querySelector('.rr-x');if(x)x.addEventListener('click',function(){r.classList.add('rb-hidden');try{localStorage.setItem('rbmix1','1');}catch(e){}});})();</script>
@@ -232,7 +234,7 @@
       <a class="skip" href="#gx9" data-i="st-skip">カメラ紹介をスキップ</a>
       <div class="stage" id="stage">
         <div class="tour-text">
-          <a class="tour-pill" href="changelog.html#v030"><span data-i="st-pill"><b>新着</b>0.3.0：自分のLUT、クイック切り換え、レシピ</span></a>
+          <a class="tour-pill" href="changelog.html#v030"><span data-i="st-pill"><b>最新</b>0.3.0：自分のLUT、クイック切り換え、レシピ</span></a>
           <h1><span data-i="h1a">フィルムルックを、</span><em data-i="h1b">ライブで</em><span data-i="h1c">。</span></h1>
           <p class="lead" data-i="st-lead">LUMIX GX9（日本名 DC-GX7MK3）専用の、無料のフィルムルックMOD（SDカードから読み込む拡張）です。96種類のフィルムルックと自分のLUTを、ファインダーでリアルタイムに確認でき、すべてのJPEGにも反映されます。カードを抜けば、純正状態のGX9に戻ります。</p>
           <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">はじめに</span></a><a class="button ghost" href="changelog.html#v030"><span data-i="st-new">0.3.0の新機能</span></a></div>
@@ -241,7 +243,7 @@
         <div class="cam-wrap"><div class="cam-float">
           <div class="cam" id="cam">
             <div class="slab left"></div>
-            <img src="../assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="A LUMIX GX9 from the back with NOVAX9 on its rear screen">
+            <img src="../assets/img/v030/stage/gx9-creative.webp" data-s="creative" width="1200" height="698" fetchpriority="high" alt="モニターにNOVAX9を表示したLUMIX GX9の背面" data-i-alt="alt-1">
             <img class="off" data-src="../assets/img/v030/stage/gx9-home.webp" data-s="home" width="1200" height="698" alt="">
             <img class="off" data-src="../assets/img/v030/stage/gx9-custluts.webp" data-s="custluts" width="1200" height="698" alt="">
             <img class="off" data-src="../assets/img/v030/stage/gx9-homebar.webp" data-s="homebar" width="1200" height="698" alt="">
@@ -253,10 +255,10 @@
         </div></div>
         <div class="tour-panel">
           <div class="kicker"><i data-lucide="camera"></i><span data-i="st-kick">使い方</span></div>
-          <h2 id="tour-h2" data-i="st-h2">使うボタンはわずか数個。それだけです。</h2>
+          <h2 id="tour-h2" data-i="st-h2">操作はボタン数個だけ。</h2>
           <div class="tstep" id="ts1" data-n="1" data-s="home" data-rings="disp"><div class="lbl" id="tl1" data-i="s1l"><b>DISPを長押し</b>：NOVAX9を開く</div><p data-i="ts1p">HOME：使用中のルック、その濃度、6つのタイル。</p></div>
           <div class="tstep" id="ts2" data-n="2" data-s="custluts" data-rings="rear pad"><div class="lbl" id="tl2" data-i="s2l"><b>後ダイヤル</b>：タブの切り換え<br><b>カーソルボタン＋SET</b>：選択</div><p data-i="ts2p">96種類のフィルムルックと、最大32個の自分のLUT。それぞれ名前で表示されます。</p></div>
-          <div class="tstep" id="ts3" data-n="3" data-s="homebar" data-rings="pad front rear"><div class="lbl" id="tl3" data-i="s3l"><b>UPを押してからダイヤル</b>：濃度</div><p data-i="ts3p">HOMEでは、上部のバーが使用中のルックの濃度です。濃度はルックごとに記憶され、1段階10%です。</p></div>
+          <div class="tstep" id="ts3" data-n="3" data-s="homebar" data-rings="pad front rear"><div class="lbl" id="tl3" data-i="s3l"><b>Upを押してからダイヤル</b>：濃度</div><p data-i="ts3p">HOMEでは、上部のバーが使用中のルックの濃度です。濃度はルックごとに記憶され、1段階10%です。</p></div>
           <div class="tstep" id="ts4" data-n="4" data-s="qs" data-rings="aeaf"><div class="lbl" id="tl4" data-i="s4l"><b>AF/AE LOCKを長押し</b>：クイック切り換え</div><p data-i="ts4p">ライブビューのまま、ルックとその濃度を変更できます。濃度は前ダイヤルで設定します。</p></div>
           <div class="tstep" id="ts5" data-n="5" data-s="chip" data-rings="disp aeaf rear pad front play qmenu"><div class="lbl" id="tl5" data-i="s5l">そのほかの操作</div>
             <ul><li><span data-i="s5a"><b>Q.MENU</b>：戻る、長押しで閉じる</span></li><li><span data-i="s5b"><b>PLAY</b>：ルックのオプション</span></li><li><span data-i="s5c"><b>半押し</b>：閉じて撮影</span></li></ul>
@@ -268,15 +270,15 @@
     </section>
     <section class="tour-static wrap">
       <div class="tour-text">
-        <a class="tour-pill" href="changelog.html#v030"><span data-i="st-pill"><b>新着</b>0.3.0：自分のLUT、クイック切り換え、レシピ</span></a>
+        <a class="tour-pill" href="changelog.html#v030"><span data-i="st-pill"><b>最新</b>0.3.0：自分のLUT、クイック切り換え、レシピ</span></a>
         <h1><span data-i="h1a">フィルムルックを、</span><em data-i="h1b">ライブで</em><span data-i="h1c">。</span></h1>
         <p class="lead" data-i="st-lead">LUMIX GX9（日本名 DC-GX7MK3）専用の、無料のフィルムルックMOD（SDカードから読み込む拡張）です。96種類のフィルムルックと自分のLUTを、ファインダーでリアルタイムに確認でき、すべてのJPEGにも反映されます。カードを抜けば、純正状態のGX9に戻ります。</p>
         <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">はじめに</span></a><a class="button ghost" href="changelog.html#v030"><span data-i="st-new">0.3.0の新機能</span></a></div>
         <p class="tour-risk" data-i="st-risk">GX9専用です。インストールではカメラのファームウェアを書き換えます。必ず先に<a href='pages/safety.html'>安全上のご注意</a>をお読みください。</p>
       </div>
-      <figure class="cam-flat"><div class="cam-box"><img src="../assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the NOVAX9 film menu on its screen"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
+      <figure class="cam-flat"><div class="cam-box"><img src="../assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="画面にNOVAX9のフィルムメニューを表示したLUMIX GX9の背面" data-i-alt="alt-2"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
         <figcaption class="small" data-i="cap-creative">FILMS：CREATIVEタブ</figcaption></figure>
-      <ol class="controls"><li><span data-i="s1l"><b>DISPを長押し</b>：NOVAX9を開く</span></li><li><span data-i="s2l"><b>後ダイヤル</b>：タブの切り換え<br><b>カーソルボタン＋SET</b>：選択</span></li><li><span data-i="s3l"><b>UPを押してからダイヤル</b>：濃度</span></li><li><span data-i="s4l"><b>AF/AE LOCKを長押し</b>：クイック切り換え</span></li></ol>
+      <ol class="controls"><li><span data-i="s1l"><b>DISPを長押し</b>：NOVAX9を開く</span></li><li><span data-i="s2l"><b>後ダイヤル</b>：タブの切り換え<br><b>カーソルボタン＋SET</b>：選択</span></li><li><span data-i="s3l"><b>Upを押してからダイヤル</b>：濃度</span></li><li><span data-i="s4l"><b>AF/AE LOCKを長押し</b>：クイック切り換え</span></li></ol>
       <ul class="ctl-more"><li><span data-i="s5a"><b>Q.MENU</b>：戻る、長押しで閉じる</span></li><li><span data-i="s5b"><b>PLAY</b>：ルックのオプション</span></li><li><span data-i="s5c"><b>半押し</b>：閉じて撮影</span></li></ul>
       <p class="ctl-guide" data-i="s5d"><a href='pages/guide.html'>詳しいガイド</a></p>
     </section>
@@ -285,10 +287,10 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="camera"></i><span data-i="yc-kick">お使いのカメラはこれですか？</span></div>
         <h2 data-i="yc-h2">LUMIX GX9。本物の写真、本物の画面。</h2>
-        <p class="lead narrow" data-i="yc-lead">NOVAX9が動作するのは、パナソニックLUMIX GX9のみです。日本ではDC-GX7MK3として販売されています（機種コードMC282）。GX80、GX85、GX7 Mark IIでは動作しません。</p>
+        <p class="lead narrow" data-i="yc-lead">NOVAX9が動作するのは、パナソニックLUMIX GX9のみです。日本ではDC-GX7MK3として販売されています（機種コードMC282）。GX80／GX85／GX7 Mark IIでは動作しません。</p>
         <div class="yc-grid">
-          <figure class="shot yc"><img src="../assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="A silver LUMIX GX9 from the front with a small manual lens"><figcaption data-i="yc-f">正面：フラットな上面、LUMIXのロゴ、そしてグリップ上部で露出補正ダイヤルの上に重なったモードダイヤル。</figcaption></figure>
-          <figure class="shot yc"><img src="../assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen"><figcaption data-i="yc-b">背面：モニターに表示されたNOVAX9。メンテナー所有のGX9で撮影。</figcaption></figure>
+          <figure class="shot yc"><img src="../assets/img/v030/stage/real-front.webp" width="1200" height="768" loading="lazy" decoding="async" alt="小型のMFレンズを付けたシルバーのLUMIX GX9の正面" data-i-alt="alt-3"><figcaption data-i="yc-f">正面：フラットな上面、LUMIXのロゴ、そしてグリップ上部で露出補正ダイヤルの上に重なったモードダイヤル。</figcaption></figure>
+          <figure class="shot yc"><img src="../assets/img/v030/stage/real-back.webp" width="1200" height="708" loading="lazy" decoding="async" alt="モニターのNOVAX9にCREATIVEのフィルムタブを表示した、同じGX9の背面" data-i-alt="alt-4"><figcaption data-i="yc-b">背面：モニターに表示されたNOVAX9。メンテナー所有のGX9で撮影。</figcaption></figure>
         </div>
       </div>
     </section>
@@ -301,20 +303,20 @@
       </div>
       <div class="wrap showcase">
         <div class="showcase-row">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/qs70.webp"><img src="../assets/img/v030/qs70.jpg" alt="The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %" width="1440" height="960" loading="lazy"></picture></figure>
-          <div class="showcase-text"><h3 data-i="s1t">ライブビューのままルックを切り換え</h3><p data-i="s1p">AF/AE LOCKを長押しすると、ライブビューの上に名前バーが開きます。LEFT / RIGHTまたは後ダイヤルでルックを変更でき、その場でグレーディングされます。前ダイヤルで濃度を設定し、値はバーのすぐ下に表示されます。SETで確定、Q.MENUで戻ります。</p></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/qs70.webp"><img src="../assets/img/v030/qs70.jpg" alt="ライブビュー上のクイック切り換え：前ダイヤルを回したあとのPORTRA 400のバー（70%を表示）" data-i-alt="alt-5" width="1440" height="960" loading="lazy"></picture></figure>
+          <div class="showcase-text"><h3 data-i="s1t">ライブビューのままルックを切り換え</h3><p data-i="s1p">AF/AE LOCKを長押しすると、ライブビューの上に名前バーが開きます。Left／Rightまたは後ダイヤルでルックを変更でき、その場でグレーディングされます。前ダイヤルで濃度を設定し、値はバーのすぐ下に表示されます。SETで確定、Q.MENUで戻ります。</p></div>
         </div>
         <div class="showcase-row flip">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/custluts.webp"><img src="../assets/img/v030/custluts.png" alt="The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title" width="720" height="480" loading="lazy"></picture></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/custluts.webp"><img src="../assets/img/v030/custluts.png" alt="CUSTOM LUTS画面：S5LタブとCUBEタブ、カード上のLUTをタイトルで並べたグリッド" data-i-alt="alt-6" width="720" height="480" loading="lazy"></picture></figure>
           <div class="showcase-text"><h3 data-i="s2t">自分のLUTを名前で</h3><p data-i="s2p">カードのCUSTLUTSフォルダーに.S5Lと.CUBファイルをコピーしてください。それぞれ最大16個まで、フルタイトルで一覧表示されます。すべてのファイルは使用前にチェックされ、壊れたファイルは拒否されます。崩れた画像として表示されることはありません。</p><p class="small"><a href="install.html#custom-luts" data-i="s2a">LUTの準備方法 →</a></p></div>
         </div>
         <div class="showcase-row">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/wheel.webp"><img src="../assets/img/v030/wheel.png" alt="The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE" width="720" height="480" loading="lazy"></picture></figure>
-          <div class="showcase-text"><h3 data-i="s3t">どのルックにも重ねられるレシピ</h3><p data-i="s3h"><b>Olympus PEN-Fのカラーホイールに惚れ込んだ方へ。</b>GX9にも、それが加わりました。</p><p data-i="s3p">12色相のカラーホイール、8色のHSL、トーンカーブ、ホワイトバランス。レシピは最大3つまで、それぞれ個別のルックに設定できます。ホイールは反対側の色相まで表示します。たとえば赤い被写体は、青空を背景にすると際立ちます。</p></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/wheel.webp"><img src="../assets/img/v030/wheel.png" alt="レシピエディターのカラーホイール：12本の色相の軸、+3に設定したORANGEを選択中、Pairs withにAZURE" data-i-alt="alt-7" width="720" height="480" loading="lazy"></picture></figure>
+          <div class="showcase-text"><h3 data-i="s3t">どのルックにも重ねられるレシピ</h3><p data-i="s3h"><b>Olympus PEN-Fのカラーホイールに惚れ込んだ方へ。</b>GX9にも、それが加わりました。</p><p data-i="s3p">12色相のカラーホイール、8色のHSL、トーンカーブ、ホワイトバランス。レシピは最大3つまで、それぞれ個別のルックに設定できます。ホイールは補色の名前まで表示します。たとえば赤い被写体は、青空を背景にすると際立ちます。</p></div>
         </div>
         <div class="showcase-row flip">
-          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/homebar.webp"><img src="../assets/img/v030/homebar.png" alt="The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock" width="720" height="480" loading="lazy"></picture></figure>
-          <div class="showcase-text"><h3 data-i="s4t">濃度を指先で</h3><p data-i="s4p">濃度はルックごとに個別に記憶されます。HOMEでは、使用中のルックのバーが濃度です。UPを押してダイヤルを回すと、少し遅れて画像が追従します。金色のLUT ON表示は、ルックが適用されていることを示します。</p></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/homebar.webp"><img src="../assets/img/v030/homebar.png" alt="使用中のルックのバーを選択したHOME画面：PORTRA 160、使用中のルック80%、時計の横にLUT ON" data-i-alt="alt-8" width="720" height="480" loading="lazy"></picture></figure>
+          <div class="showcase-text"><h3 data-i="s4t">濃度を指先で</h3><p data-i="s4p">濃度はルックごとに個別に記憶されます。HOMEでは、使用中のルックのバーが濃度です。Upを押してダイヤルを回すと、少し遅れて画像が追従します。金色のLUT ON表示は、ルックが適用されていることを示します。</p></div>
         </div>
       </div>
     </section>
@@ -322,17 +324,17 @@
     <section class="section tint carousel-section">
       <div class="wrap"><h2 class="carousel-title" data-i="car-title">カメラ上のその他の機能</h2></div>
       <div class="carousel" data-carousel>
-        <ul class="carousel-track" tabindex="0" aria-label="And more on the camera">
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/chip.webp"><img src="../assets/img/v030/chip.jpg" alt="The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights" width="1440" height="960" loading="lazy"></picture></figure><p class="carousel-text" data-i="c1"><strong>ルックを常に表示。</strong>撮影中は小さなチップがルック名を表示します。モニターでもファインダーでも。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/films.webp"><img src="../assets/img/v030/films.png" alt="The FILMS screen: COLOUR tab with a grid of Kodak film boxes" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c2"><strong>96種類のフィルムルック。</strong>系統ごとにタブ分けされたフィルム箱の棚。カードのフィルムパックから読み込みます。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/recipes.webp"><img src="../assets/img/v030/recipes.png" alt="The RECIPES list: two recipes with swatches and NEW RECIPE" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c3"><strong>レシピ。</strong>最大3つ。それぞれ、肌、空、植物への効果を示す色見本付き。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/settings.webp"><img src="../assets/img/v030/settings.png" alt="The SETTINGS list: status chip, quick switch, language and reset" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c4"><strong>SETTINGS（設定）。</strong>ライブビューのチップをオフにしたり、AF/AE LOCKボタンをカメラ本来の機能に戻したりできます。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/about.webp"><img src="../assets/img/v030/about.png" alt="The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c5"><strong>ABOUT（情報）。</strong>バージョン、フィルムパック、見つかったカスタムLUT。バグ報告に必要な情報が、すべて1画面にそろいます。</p></li>
-          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/evf.webp"><img src="../assets/img/v030/evf.png" alt="The FILMS screen as drawn for the electronic viewfinder (16:9)" width="1280" height="720" loading="lazy"></picture></figure><p class="carousel-text" data-i="c6"><strong>ファインダーでも。</strong>すべての画面は、ファインダー（EVF）用にもその画面比率に合わせて描画されます。</p></li>
+        <ul class="carousel-track" tabindex="0" aria-label="カメラでできるその他の機能" data-i-aria-label="aria-more">
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/chip.webp"><img src="../assets/img/v030/chip.jpg" alt="クリスマスの電飾が灯る教会前広場の夜景と、ライブビューのチップCINESTILL 800T" data-i-alt="alt-9" width="1440" height="960" loading="lazy"></picture></figure><p class="carousel-text" data-i="c1"><strong>ルックを常に表示。</strong>撮影中は小さなチップがルック名を表示します。モニターでもファインダーでも。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/films.webp"><img src="../assets/img/v030/films.png" alt="FILMS画面：Kodakのフィルム箱が並ぶグリッドを表示したCOLOURタブ" data-i-alt="alt-10" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c2"><strong>96種類のフィルムルック。</strong>系統ごとにタブ分けされたフィルム箱の棚。カードのフィルムパックから読み込みます。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/recipes.webp"><img src="../assets/img/v030/recipes.png" alt="RECIPES一覧：色見本付きの2つのレシピとNEW RECIPE" data-i-alt="alt-11" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c3"><strong>レシピ。</strong>最大3つ。それぞれ、肌、空、植物への効果を示す色見本付き。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/settings.webp"><img src="../assets/img/v030/settings.png" alt="SETTINGS一覧：ステータスチップ、クイック切り換え、言語、リセット" data-i-alt="alt-12" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c4"><strong>SETTINGS（設定）。</strong>ライブビューのチップをオフにしたり、AF/AE LOCKボタンをカメラ本来の機能に戻したりできます。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/about.webp"><img src="../assets/img/v030/about.png" alt="ABOUT画面：バージョン、カメラのファームウェア、フィルムパック、カスタムLUT、クレジット、サポート" data-i-alt="alt-13" width="720" height="480" loading="lazy"></picture></figure><p class="carousel-text" data-i="c5"><strong>ABOUT（情報）。</strong>バージョン、フィルムパック、見つかったカスタムLUT。バグ報告に必要な情報が、すべて1画面にそろいます。</p></li>
+          <li class="carousel-card"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/v030/evf.webp"><img src="../assets/img/v030/evf.png" alt="ファインダー用（16:9）に描画したFILMS画面" data-i-alt="alt-14" width="1280" height="720" loading="lazy"></picture></figure><p class="carousel-text" data-i="c6"><strong>ファインダーでも。</strong>すべての画面は、ファインダー（EVF）用にもその画面比率に合わせて描画されます。</p></li>
         </ul>
         <div class="wrap carousel-controls">
-          <button type="button" class="button ghost carousel-button" data-carousel-prev aria-label="Previous"><i data-lucide="arrow-right" style="transform:scaleX(-1)"></i></button>
-          <button type="button" class="button ghost carousel-button" data-carousel-next aria-label="Next"><i data-lucide="arrow-right"></i></button>
+          <button type="button" class="button ghost carousel-button" data-carousel-prev aria-label="前へ" data-i-aria-label="aria-prev"><i data-lucide="arrow-right" style="transform:scaleX(-1)"></i></button>
+          <button type="button" class="button ghost carousel-button" data-carousel-next aria-label="次へ" data-i-aria-label="aria-next"><i data-lucide="arrow-right"></i></button>
         </div>
       </div>
     </section>
@@ -342,7 +344,7 @@
         <div class="kicker"><i data-lucide="shield-check"></i><span data-i="safe-kicker">安全設計</span></div>
         <h2 data-i="safe-title">NOVAX9 0.3.0がカメラを守るしくみ</h2>
         <div class="stats">
-          <div class="stat"><strong>0</strong><span data-i="st1">0.3.0でのカードやカメラの設定への書き込み</span></div>
+          <div class="stat"><strong>0</strong><span data-i="st1">0.3.0がカードやカメラの設定に書き込む回数</span></div>
           <div class="stat"><strong>78</strong><span data-i="st2">カードビルドごとに行う、実際のコードの自動チェック</span></div>
           <div class="stat"><strong>32</strong><span data-i="st3">カードから読み込めるカスタムLUT（使用前にそれぞれチェック）</span></div>
         </div>
@@ -365,18 +367,18 @@
         <p class="lead narrow" data-i="rh-sub">モックアップではありません。実際のLUMIX GX9で動作するNOVAX9の写真です。0.2.0のフィルムメニューとHOME画面、ライブビューで適用したフィルム、そしてカメラ内でグレーディングした保存写真です。</p>
         <div class="shots">
           <figure class="shotcard" id="rh-flip">
-            <picture><source type="image/webp" srcset="../demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="../demo/gx9-v020-film-grid.jpg" alt="NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes" width="1206" height="965" loading="lazy"></picture>
-            <picture><source type="image/webp" srcset="../demo/gx9-film-menu.webp"><img class="rhf-old" src="../demo/gx9-film-menu.jpg" alt="The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks" width="1206" height="965" loading="lazy" hidden></picture>
+            <picture><source type="image/webp" srcset="../demo/gx9-v020-film-grid.webp"><img class="rhf-new" src="../demo/gx9-v020-film-grid.jpg" alt="実機のLUMIX GX9のモニターに表示したNOVAX9 0.2.0のFILMSの棚：COLOURタブ、KodakとFujifilmのフィルム箱が並ぶグリッド" data-i-alt="alt-15" width="1206" height="965" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../demo/gx9-film-menu.webp"><img class="rhf-old" src="../demo/gx9-film-menu.jpg" alt="実機のLUMIX GX9に表示した以前のNOVAX9 0.1.xのフィルムメニュー：Kodak Portraの銘柄を並べたリスト形式のCOLOURタブ" data-i-alt="alt-16" width="1206" height="965" loading="lazy" hidden></picture>
             <figcaption>
               <span class="rhf-new" data-i="rh1"><b>GX9で動作する0.2.0のフィルムメニュー</b>：フィルム箱が並ぶ棚（ブランド、名前、ISO）、系統ごとのタブ付き</span>
               <span class="rhf-old" data-i="rh1-old" hidden><b>以前のメニュー（0.1.x）</b>：0.2.0より前にNOVAX9が採用していた、リスト形式のフィルムメニュー</span><br>
               <button type="button" class="ostab-btn flip-btn" aria-pressed="false" aria-controls="rh-flip" hidden><i data-lucide="repeat"></i><span class="rhf-new" data-i="rh-flip-old">以前のメニュー（0.1.x）を見る</span><span class="rhf-old" data-i="rh-flip-new" hidden>0.2.0に戻る</span></button>
             </figcaption>
           </figure>
-          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-v020-home.webp"><img src="../demo/gx9-v020-home.jpg" alt="NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>GX9で動作する0.2.0のHOME</b>：上部に使用中のルック、その下に6つのタイル（0.3.0ではすべてのタイルが開きます）</figcaption></figure>
-          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-liveview-portra800.webp"><img src="../demo/gx9-liveview-portra800.jpg" alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>ライブビューのフィルム</b>：Portra 800を適用中。上部中央のチップに表示</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-v020-home.webp"><img src="../demo/gx9-v020-home.jpg" alt="実機のLUMIX GX9に表示したNOVAX9 0.2.0のHOME画面：上部に使用中のルック、6つのタイル（Films、Favorites、Custom LUTs、Recipes、Settings、About）" data-i-alt="alt-17" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh3"><b>GX9で動作する0.2.0のHOME</b>：上部に使用中のルック、その下に6つのタイル（0.3.0ではすべてのタイルが開きます）</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../demo/gx9-liveview-portra800.webp"><img src="../demo/gx9-liveview-portra800.jpg" alt="Portra 800のフィルムチップを表示した、実機のLUMIX GX9のNOVAX9ライブビュー" data-i-alt="alt-18" width="1206" height="965" loading="lazy"></picture><figcaption data-i="rh2"><b>ライブビューのフィルム</b>：Portra 800を適用中。上部中央のチップに表示</figcaption></figure>
         </div>
-          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="../demo/gx9-jimizhou-four-films.webp"><img src="../demo/gx9-jimizhou-four-films.jpg" alt="Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>保存写真、撮って出し</b>：同じシーンをUltramax 400、Gold 200、Classic Negative、BW400CNで、カメラ内でグレーディング（NOVAX9 0.1.3、中国市場向けGX9）。写真：<a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a>（<a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>元のテスト</a>）。</figcaption></figure>
+          <figure class="shotcard" style="margin:18px auto 0;max-width:860px"><picture><source type="image/webp" srcset="../demo/gx9-jimizhou-four-films.webp"><img src="../demo/gx9-jimizhou-four-films.jpg" alt="同じシーン（木の床に置いた招き猫の置物）をNOVAX9でカメラ内グレーディングした4枚の保存JPEG：Ultramax 400、Gold 200、Classic Negative、BW400CN" data-i-alt="alt-19" width="1720" height="1400" loading="lazy"></picture><figcaption data-i="rh4"><b>保存写真、撮って出し</b>：同じシーンをUltramax 400、Gold 200、Classic Negative、BW400CNで、カメラ内でグレーディング（NOVAX9 0.1.3、中国市場向けGX9）。写真：<a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a>（<a href='https://github.com/hoangphi01/novax9/issues/2#issuecomment-7648802418' target='_blank' rel='noopener'>元のテスト</a>）。</figcaption></figure>
         <script>(function(){var b=document.querySelector('#hero-flip .hero-flip');if(!b)return;var c=document.querySelector('.device .cap');function q(k,o){document.querySelectorAll('#hero-flip .'+k+(c?',.device .cap .'+k:'')).forEach(function(e){e.hidden=o;});}function show(old){q('hf-new',old);q('hf-old',!old);b.setAttribute('aria-pressed',old?'true':'false');}var h=c&&c.querySelector('.hf-hint');if(h)h.hidden=false;show(false);b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <script>(function(){var f=document.getElementById('rh-flip');if(!f)return;var b=f.querySelector('.flip-btn');if(!b)return;function show(old){f.querySelectorAll('.rhf-new').forEach(function(e){e.hidden=old;});f.querySelectorAll('.rhf-old').forEach(function(e){e.hidden=!old;});b.setAttribute('aria-pressed',old?'true':'false');}show(false);b.hidden=false;b.addEventListener('click',function(){show(b.getAttribute('aria-pressed')!=='true');});})();</script>
         <p class="galnote"><i data-lucide="info"></i><span data-i="rh-note">実際のGX9（機種コードMC282）で撮影。ルックは後処理ではなく、カメラ内でリアルタイムに適用されています。最初の写真の下にあるボタンで、以前のメニューと比較できます。</span></p>
@@ -390,10 +392,10 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="gift"></i><span data-i="gift-kicker">コミュニティへの贈り物</span></div>
         <h2 data-i="gift-lead">巨人の肩の上に。</h2>
-        <p class="lead" data-i="gift1">GX9は2018年に登場し、ファームウェアの更新は2020年7月のVer.1.5が最後です。それから8年、NOVAX9がこのカメラに第二の人生を与えます。96種類のフィルムルック、自分のLUTとレシピを、ファインダーでもすべてのJPEGでもリアルタイムに。</p>
+        <p class="lead" data-i="gift1">GX9は2018年に登場し、ファームウェアの更新は2020年7月のVer.1.5が最後です。登場から8年、NOVAX9がこのカメラに第二の人生を与えます。96種類のフィルムルック、自分のLUTとレシピを、ファインダーでもすべてのJPEGでもリアルタイムに。</p>
         <p class="lead" data-i="gift1b">そのどれも、先人たちなしには存在しませんでした。アイデアの出発点となったfrxncyyyのNOVA、そしてコミュニティがオープンに共有したGX9の研究です。だからNOVAX9はその精神を受け継ぎます。無料で、決して販売せず、GPLv3でその状態を守ります。使う、学ぶ、変える、共有する。どのフォークもオープンなままです。</p>
-        <div class="prose"><p data-i="gift2">実現に関わったすべての人の名前は、<a href='#credits'>クレジット</a>と<a href='pages/tribute.html'>謝辞ページ</a>に記載しています。そして、学んだことはコミュニティに還元します。すでに公開しているもの：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9ディスプレイマップ</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>アドレスと入力のマップ</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>キャプチャーLUTの仕様</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>開発者ガイド</a>と<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全ルール</a>、ブラウザーで使える<a href='pages/convert.html'>LUTコンバーター</a>（Lightroomプリセットにも対応*）、そしてチェックサム付きの<a href='https://github.com/hoangphi01/novax9/releases'>全リリース</a>。完全なソースは、各部分を安全に共有できるようになるごとに段階的に公開します。あなたが撮った写真はあなたのものです。個人でも商用でも自由に使えます。同梱の第三者のデータとフォントは、それぞれのライセンスに従います。</p>
-        <p class="small" style="font-size:13px;color:var(--muted)" data-i="gift2n">* 近似です。Adobeはスライダーの計算方法を公開していないため、プリセットは各設定の目的から再現されます。.cubeは正確に変換されます。</p></div>
+        <div class="prose"><p data-i="gift2">実現に関わったすべての人の名前は、<a href='#credits'>クレジット</a>と<a href='pages/tribute.html'>謝辞ページ</a>に記載しています。そして、学んだことはコミュニティに還元します。すでに公開しているもの：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9ディスプレイマップ</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>アドレスと入力のマップ</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>キャプチャーLUTの仕様</a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>開発者ガイド</a>と<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全ルール</a>、ブラウザーで使える<a href='pages/convert.html'>LUTコンバーター</a>（Lightroomプリセットにも対応※）、そしてチェックサム付きの<a href='https://github.com/hoangphi01/novax9/releases'>全リリース</a>。完全なソースは、各部分を安全に共有できるようになるごとに段階的に公開します。あなたが撮った写真はあなたのものです。個人でも商用でも自由に使えます。同梱の第三者のデータとフォントは、それぞれのライセンスに従います。</p>
+        <p class="small" style="font-size:13px;color:var(--muted)" data-i="gift2n">※ 近似変換です。Adobeはスライダーの計算式を公開していないため、プリセットは各設定が本来もたらす効果をもとに再構成しています。.cubeは正確に変換されます。</p></div>
       </div>
     </section>
 
@@ -412,7 +414,7 @@
       <div class="credits">
         <h4 data-i="cr-title">クレジットとライセンス</h4>
         <p data-i="cr1"><b>NOVAX9とリバースエンジニアリング：</b><a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01</a>。GX9（MC282）向けNOVAX9のファームウェアのリバースエンジニアリング、デザイン、コードを担当。</p>
-        <p data-i="cr2">オリジナルの<a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyyによるNOVA</a>（GX80 / GX85 / GX7 Mark II）に着想を得ています。アイデアはここから始まりました。</p>
+        <p data-i="cr2"><a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyyによるオリジナルのNOVA</a>（GX80／GX85／GX7 Mark II）に着想を得ています。アイデアはここから始まりました。</p>
         <p data-i="cr3">コミュニティが公開したGX9の研究をもとに作られています：<a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star</a>（NOVAX9のLUTコンバーターが準拠する、GX9ネイティブのLUTテーブルの走査手順）、<a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky</a>、<a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ</a>、<a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker</a>、<a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code</a>ほか。参考資料として<a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a>も利用しています。</p>
         <p data-i="cr3b"><b>コミュニティのフィルムルック：</b><a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a>。最初の.cubeルックセット（Ricoh GR Street Collectionのレシピと、Leica風のオマージュ）を<a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/</a>に収録。</p>
         <p data-i="cr4">ライセンス：GPLv3（自由に使用、研究、改変、共有できます。フォークも同じライセンスのもとでオープンなままです）。NOVAX9は無料で、販売することは決してありません。frxncyyyによるNOVAに着想を得ています。第三者のデータとフォントは、それぞれのライセンスに従います。</p>
@@ -469,7 +471,7 @@
       </div>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3ライセンス" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
-        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。</span>
         <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
@@ -489,10 +491,34 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
   "meta-desc": "NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
+  "alt-19": "Four saved JPEGs of the same scene, a lucky-cat figurine on a wooden floor, graded in the camera by NOVAX9: Ultramax 400, Gold 200, Classic Negative and BW400CN",
+  "alt-18": "NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film chip applied",
+  "alt-17": "NOVAX9 0.2.0 HOME screen on a real LUMIX GX9: the active look at the top and six tiles - Films, Favorites, Custom LUTs, Recipes, Settings, About",
+  "alt-16": "The previous NOVAX9 0.1.x film menu on a real LUMIX GX9: a list-style COLOUR tab with Kodak Portra stocks",
+  "alt-15": "NOVAX9 0.2.0 FILMS shelf on the rear screen of a real LUMIX GX9: COLOUR tab, a grid of Kodak and Fujifilm film boxes",
+  "alt-14": "The FILMS screen as drawn for the electronic viewfinder (16:9)",
+  "alt-13": "The ABOUT screen: version, camera firmware, film pack, custom LUTs, credits and support",
+  "alt-12": "The SETTINGS list: status chip, quick switch, language and reset",
+  "alt-11": "The RECIPES list: two recipes with swatches and NEW RECIPE",
+  "alt-10": "The FILMS screen: COLOUR tab with a grid of Kodak film boxes",
+  "alt-9": "The live-view chip CINESTILL 800T over a night photo of a church square with Christmas lights",
+  "alt-8": "The HOME screen with the active-look bar focused: PORTRA 160, active look 80 %, LUT ON by the clock",
+  "alt-7": "The recipe editor's colour wheel: twelve hue spokes, ORANGE selected at +3, Pairs with AZURE",
+  "alt-6": "The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of the LUTs found on the card, by title",
+  "alt-5": "The quick switch on live view: the PORTRA 400 bar after a turn of the front dial, showing 70 %",
+  "alt-4": "The same GX9 from the back, NOVAX9 showing the CREATIVE film tab on its rear screen",
+  "alt-3": "A silver LUMIX GX9 from the front with a small manual lens",
+  "alt-2": "A LUMIX GX9 from the back, the NOVAX9 film menu on its screen",
+  "alt-1": "A LUMIX GX9 from the back with NOVAX9 on its rear screen",
+  "aria-next": "Next",
+  "aria-prev": "Previous",
+  "aria-more": "And more on the camera",
+  "aria-dismiss": "Dismiss",
   "og-title": "NOVAX9 - The First Custom Firmware for the Panasonic LUMIX GX9",
   "og-desc": "The FIRST working custom firmware for the Panasonic LUMIX GX9: film looks and a film menu live in the viewfinder. Free & open source. Version 0.3.0 out now (0.2.3 stays the stable version).",
   "st-skip": "Skip the camera tour",
@@ -622,26 +648,27 @@
   "nav-guide": "ガイド",
   "promo-cta": "Fotollectionを開く",
   "nav-convert": "LUTコンバーター",
-  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
   "lang-menu": "言語",
+  "aria-menu": "メニュー",
   "to-top": "ページの先頭へ",
   "foot-lic": "GPLv3ライセンス",
-  "meta-title": "NOVAX9：パナソニックLUMIX GX9初のカスタムファームウェア",
+  "meta-title": "NOVAX9：LUMIX GX9／GX7MK3初のカスタムファームウェア",
   "meta-desc": "NOVAX9は、パナソニックLUMIX DC-GX9（日本名 DC-GX7MK3）で初めて実際に動作したカスタムファームウェアです。フィルムルックとフィルムメニューがファインダーの中でリアルタイムに動きます。無料・オープンソース。最新版0.3.0を公開中です（安定版は引き続き0.2.3です）。",
   "og-title": "NOVAX9：パナソニックLUMIX GX9初のカスタムファームウェア",
   "og-desc": "パナソニックLUMIX GX9で初めて実際に動作したカスタムファームウェア。フィルムルックとフィルムメニューがファインダーの中でリアルタイムに動きます。無料・オープンソース。最新版0.3.0を公開中です（安定版は引き続き0.2.3です）。",
   "st-skip": "カメラ紹介をスキップ",
-  "st-pill": "<b>新着<\/b>0.3.0：自分のLUT、クイック切り換え、レシピ",
+  "st-pill": "<b>最新<\/b>0.3.0：自分のLUT、クイック切り換え、レシピ",
   "st-lead": "LUMIX GX9（日本名 DC-GX7MK3）専用の、無料のフィルムルックMOD（SDカードから読み込む拡張）です。96種類のフィルムルックと自分のLUTを、ファインダーでリアルタイムに確認でき、すべてのJPEGにも反映されます。カードを抜けば、純正状態のGX9に戻ります。",
   "st-new": "0.3.0の新機能",
   "st-risk": "GX9専用です。インストールではカメラのファームウェアを書き換えます。必ず先に<a href='pages/safety.html'>安全上のご注意<\/a>をお読みください。",
   "st-kick": "使い方",
-  "st-h2": "使うボタンはわずか数個。それだけです。",
+  "st-h2": "操作はボタン数個だけ。",
   "s1l": "<b>DISPを長押し<\/b>：NOVAX9を開く",
   "ts1p": "HOME：使用中のルック、その濃度、6つのタイル。",
   "s2l": "<b>後ダイヤル<\/b>：タブの切り換え<br><b>カーソルボタン＋SET<\/b>：選択",
   "ts2p": "96種類のフィルムルックと、最大32個の自分のLUT。それぞれ名前で表示されます。",
-  "s3l": "<b>UPを押してからダイヤル<\/b>：濃度",
+  "s3l": "<b>Upを押してからダイヤル<\/b>：濃度",
   "ts3p": "HOMEでは、上部のバーが使用中のルックの濃度です。濃度はルックごとに記憶され、1段階10%です。",
   "s4l": "<b>AF/AE LOCKを長押し<\/b>：クイック切り換え",
   "ts4p": "ライブビューのまま、ルックとその濃度を変更できます。濃度は前ダイヤルで設定します。",
@@ -658,7 +685,7 @@
   "cap-chip": "ライブビュー：使用中のルックの名前チップ",
   "yc-kick": "お使いのカメラはこれですか？",
   "yc-h2": "LUMIX GX9。本物の写真、本物の画面。",
-  "yc-lead": "NOVAX9が動作するのは、パナソニックLUMIX GX9のみです。日本ではDC-GX7MK3として販売されています（機種コードMC282）。GX80、GX85、GX7 Mark IIでは動作しません。",
+  "yc-lead": "NOVAX9が動作するのは、パナソニックLUMIX GX9のみです。日本ではDC-GX7MK3として販売されています（機種コードMC282）。GX80／GX85／GX7 Mark IIでは動作しません。",
   "yc-f": "正面：フラットな上面、LUMIXのロゴ、そしてグリップ上部で露出補正ダイヤルの上に重なったモードダイヤル。",
   "yc-b": "背面：モニターに表示されたNOVAX9。メンテナー所有のGX9で撮影。",
   "nav-home": "ホーム",
@@ -684,7 +711,7 @@
   "foot": "LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト",
   "cr-title": "クレジットとライセンス",
   "cr1": "<b>NOVAX9とリバースエンジニアリング：<\/b><a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>hoangphi01<\/a>。GX9（MC282）向けNOVAX9のファームウェアのリバースエンジニアリング、デザイン、コードを担当。",
-  "cr2": "オリジナルの<a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyyによるNOVA<\/a>（GX80 / GX85 / GX7 Mark II）に着想を得ています。アイデアはここから始まりました。",
+  "cr2": "<a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyyによるオリジナルのNOVA<\/a>（GX80／GX85／GX7 Mark II）に着想を得ています。アイデアはここから始まりました。",
   "cr3": "コミュニティが公開したGX9の研究をもとに作られています：<a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star<\/a>（NOVAX9のLUTコンバーターが準拠する、GX9ネイティブのLUTテーブルの走査手順）、<a href='https://github.com/Muyky' target='_blank' rel='noopener'>Muyky<\/a>、<a href='https://github.com/FuchaZ' target='_blank' rel='noopener'>FuchaZ<\/a>、<a href='https://github.com/xwx-maker' target='_blank' rel='noopener'>xwx-maker<\/a>、<a href='https://github.com/angelevil-code' target='_blank' rel='noopener'>angelevil-code<\/a>ほか。参考資料として<a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware<\/a>も利用しています。",
   "cr3b": "<b>コミュニティのフィルムルック：<\/b><a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing<\/a>。最初の.cubeルックセット（Ricoh GR Street Collectionのレシピと、Leica風のオマージュ）を<a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/<\/a>に収録。",
   "cr4": "ライセンス：GPLv3（自由に使用、研究、改変、共有できます。フォークも同じライセンスのもとでオープンなままです）。NOVAX9は無料で、販売することは決してありません。frxncyyyによるNOVAに着想を得ています。第三者のデータとフォントは、それぞれのライセンスに従います。",
@@ -704,24 +731,24 @@
   "rh-note": "実際のGX9（機種コードMC282）で撮影。ルックは後処理ではなく、カメラ内でリアルタイムに適用されています。最初の写真の下にあるボタンで、以前のメニューと比較できます。",
   "gift-kicker": "コミュニティへの贈り物",
   "gift-lead": "巨人の肩の上に。",
-  "gift1": "GX9は2018年に登場し、ファームウェアの更新は2020年7月のVer.1.5が最後です。それから8年、NOVAX9がこのカメラに第二の人生を与えます。96種類のフィルムルック、自分のLUTとレシピを、ファインダーでもすべてのJPEGでもリアルタイムに。",
+  "gift1": "GX9は2018年に登場し、ファームウェアの更新は2020年7月のVer.1.5が最後です。登場から8年、NOVAX9がこのカメラに第二の人生を与えます。96種類のフィルムルック、自分のLUTとレシピを、ファインダーでもすべてのJPEGでもリアルタイムに。",
   "gift1b": "そのどれも、先人たちなしには存在しませんでした。アイデアの出発点となったfrxncyyyのNOVA、そしてコミュニティがオープンに共有したGX9の研究です。だからNOVAX9はその精神を受け継ぎます。無料で、決して販売せず、GPLv3でその状態を守ります。使う、学ぶ、変える、共有する。どのフォークもオープンなままです。",
-  "gift2": "実現に関わったすべての人の名前は、<a href='#credits'>クレジット<\/a>と<a href='pages/tribute.html'>謝辞ページ<\/a>に記載しています。そして、学んだことはコミュニティに還元します。すでに公開しているもの：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9ディスプレイマップ<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>アドレスと入力のマップ<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>キャプチャーLUTの仕様<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>開発者ガイド<\/a>と<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全ルール<\/a>、ブラウザーで使える<a href='pages/convert.html'>LUTコンバーター<\/a>（Lightroomプリセットにも対応*）、そしてチェックサム付きの<a href='https://github.com/hoangphi01/novax9/releases'>全リリース<\/a>。完全なソースは、各部分を安全に共有できるようになるごとに段階的に公開します。あなたが撮った写真はあなたのものです。個人でも商用でも自由に使えます。同梱の第三者のデータとフォントは、それぞれのライセンスに従います。",
-  "gift2n": "* 近似です。Adobeはスライダーの計算方法を公開していないため、プリセットは各設定の目的から再現されます。.cubeは正確に変換されます。",
+  "gift2": "実現に関わったすべての人の名前は、<a href='#credits'>クレジット<\/a>と<a href='pages/tribute.html'>謝辞ページ<\/a>に記載しています。そして、学んだことはコミュニティに還元します。すでに公開しているもの：<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md'>GX9ディスプレイマップ<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md'>アドレスと入力のマップ<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md'>キャプチャーLUTの仕様<\/a>、<a href='https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md'>開発者ガイド<\/a>と<a href='https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md'>安全ルール<\/a>、ブラウザーで使える<a href='pages/convert.html'>LUTコンバーター<\/a>（Lightroomプリセットにも対応※）、そしてチェックサム付きの<a href='https://github.com/hoangphi01/novax9/releases'>全リリース<\/a>。完全なソースは、各部分を安全に共有できるようになるごとに段階的に公開します。あなたが撮った写真はあなたのものです。個人でも商用でも自由に使えます。同梱の第三者のデータとフォントは、それぞれのライセンスに従います。",
+  "gift2n": "※ 近似変換です。Adobeはスライダーの計算式を公開していないため、プリセットは各設定が本来もたらす効果をもとに再構成しています。.cubeは正確に変換されます。",
   "cta2": "はじめに",
   "sc-kicker": "0.3.0の新機能",
   "sc-title": "これまでで最大のアップデート",
   "sc-lead": "以下はすべてカメラ上で動作します。NOVAX9 0.3.0の実際の画面です。",
   "s1t": "ライブビューのままルックを切り換え",
-  "s1p": "AF/AE LOCKを長押しすると、ライブビューの上に名前バーが開きます。LEFT / RIGHTまたは後ダイヤルでルックを変更でき、その場でグレーディングされます。前ダイヤルで濃度を設定し、値はバーのすぐ下に表示されます。SETで確定、Q.MENUで戻ります。",
+  "s1p": "AF/AE LOCKを長押しすると、ライブビューの上に名前バーが開きます。Left／Rightまたは後ダイヤルでルックを変更でき、その場でグレーディングされます。前ダイヤルで濃度を設定し、値はバーのすぐ下に表示されます。SETで確定、Q.MENUで戻ります。",
   "s2t": "自分のLUTを名前で",
   "s2p": "カードのCUSTLUTSフォルダーに.S5Lと.CUBファイルをコピーしてください。それぞれ最大16個まで、フルタイトルで一覧表示されます。すべてのファイルは使用前にチェックされ、壊れたファイルは拒否されます。崩れた画像として表示されることはありません。",
   "s2a": "LUTの準備方法 →",
   "s3t": "どのルックにも重ねられるレシピ",
   "s3h": "<b>Olympus PEN-Fのカラーホイールに惚れ込んだ方へ。<\/b>GX9にも、それが加わりました。",
-  "s3p": "12色相のカラーホイール、8色のHSL、トーンカーブ、ホワイトバランス。レシピは最大3つまで、それぞれ個別のルックに設定できます。ホイールは反対側の色相まで表示します。たとえば赤い被写体は、青空を背景にすると際立ちます。",
+  "s3p": "12色相のカラーホイール、8色のHSL、トーンカーブ、ホワイトバランス。レシピは最大3つまで、それぞれ個別のルックに設定できます。ホイールは補色の名前まで表示します。たとえば赤い被写体は、青空を背景にすると際立ちます。",
   "s4t": "濃度を指先で",
-  "s4p": "濃度はルックごとに個別に記憶されます。HOMEでは、使用中のルックのバーが濃度です。UPを押してダイヤルを回すと、少し遅れて画像が追従します。金色のLUT ON表示は、ルックが適用されていることを示します。",
+  "s4p": "濃度はルックごとに個別に記憶されます。HOMEでは、使用中のルックのバーが濃度です。Upを押してダイヤルを回すと、少し遅れて画像が追従します。金色のLUT ON表示は、ルックが適用されていることを示します。",
   "car-title": "カメラ上のその他の機能",
   "c1": "<strong>ルックを常に表示。<\/strong>撮影中は小さなチップがルック名を表示します。モニターでもファインダーでも。",
   "c2": "<strong>96種類のフィルムルック。<\/strong>系統ごとにタブ分けされたフィルム箱の棚。カードのフィルムパックから読み込みます。",
@@ -731,7 +758,7 @@
   "c6": "<strong>ファインダーでも。<\/strong>すべての画面は、ファインダー（EVF）用にもその画面比率に合わせて描画されます。",
   "safe-kicker": "安全設計",
   "safe-title": "NOVAX9 0.3.0がカメラを守るしくみ",
-  "st1": "0.3.0でのカードやカメラの設定への書き込み",
+  "st1": "0.3.0がカードやカメラの設定に書き込む回数",
   "st2": "カードビルドごとに行う、実際のコードの自動チェック",
   "st3": "カードから読み込めるカスタムLUT（使用前にそれぞれチェック）",
   "safe-cta": "詳細を読む",
@@ -747,7 +774,30 @@
   "sv5p": "カメラをクラッシュさせるおそれのあるディスプレイシステムの部分には、一切書き込みません。シミュレーターのチェックでこれを徹底しています。",
   "sv6t": "お手元に届く前にテスト",
   "sv6p": "ビルドごとに実際のコードの自動チェックを78項目実行し、リリース前には実際のGX9で確認します。0.2.3も、戻せる安定版として引き続き用意しています。",
-  "road-line": "今後の予定：フィルムの詳細、微調整、多言語対応など。<a href=\"changelog.html\">更新履歴<\/a>と<a href=\"https://github.com/hoangphi01/novax9\">プロジェクト<\/a>をご覧ください。"
+  "road-line": "今後の予定：フィルムの詳細、微調整、多言語対応など。<a href=\"changelog.html\">更新履歴<\/a>と<a href=\"https://github.com/hoangphi01/novax9\">プロジェクト<\/a>をご覧ください。",
+  "alt-1": "モニターにNOVAX9を表示したLUMIX GX9の背面",
+  "alt-2": "画面にNOVAX9のフィルムメニューを表示したLUMIX GX9の背面",
+  "alt-3": "小型のMFレンズを付けたシルバーのLUMIX GX9の正面",
+  "alt-4": "モニターのNOVAX9にCREATIVEのフィルムタブを表示した、同じGX9の背面",
+  "alt-5": "ライブビュー上のクイック切り換え：前ダイヤルを回したあとのPORTRA 400のバー（70%を表示）",
+  "alt-6": "CUSTOM LUTS画面：S5LタブとCUBEタブ、カード上のLUTをタイトルで並べたグリッド",
+  "alt-7": "レシピエディターのカラーホイール：12本の色相の軸、+3に設定したORANGEを選択中、Pairs withにAZURE",
+  "alt-8": "使用中のルックのバーを選択したHOME画面：PORTRA 160、使用中のルック80%、時計の横にLUT ON",
+  "alt-9": "クリスマスの電飾が灯る教会前広場の夜景と、ライブビューのチップCINESTILL 800T",
+  "alt-10": "FILMS画面：Kodakのフィルム箱が並ぶグリッドを表示したCOLOURタブ",
+  "alt-11": "RECIPES一覧：色見本付きの2つのレシピとNEW RECIPE",
+  "alt-12": "SETTINGS一覧：ステータスチップ、クイック切り換え、言語、リセット",
+  "alt-13": "ABOUT画面：バージョン、カメラのファームウェア、フィルムパック、カスタムLUT、クレジット、サポート",
+  "alt-14": "ファインダー用（16:9）に描画したFILMS画面",
+  "alt-15": "実機のLUMIX GX9のモニターに表示したNOVAX9 0.2.0のFILMSの棚：COLOURタブ、KodakとFujifilmのフィルム箱が並ぶグリッド",
+  "alt-16": "実機のLUMIX GX9に表示した以前のNOVAX9 0.1.xのフィルムメニュー：Kodak Portraの銘柄を並べたリスト形式のCOLOURタブ",
+  "alt-17": "実機のLUMIX GX9に表示したNOVAX9 0.2.0のHOME画面：上部に使用中のルック、6つのタイル（Films、Favorites、Custom LUTs、Recipes、Settings、About）",
+  "alt-18": "Portra 800のフィルムチップを表示した、実機のLUMIX GX9のNOVAX9ライブビュー",
+  "alt-19": "同じシーン（木の床に置いた招き猫の置物）をNOVAX9でカメラ内グレーディングした4枚の保存JPEG：Ultramax 400、Gold 200、Classic Negative、BW400CN",
+  "aria-next": "次へ",
+  "aria-prev": "前へ",
+  "aria-more": "カメラでできるその他の機能",
+  "aria-dismiss": "閉じる"
  }
 };
 </script>

@@ -11,11 +11,12 @@
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
 </script>
-<title>文档：NOVAX9，松下 LUMIX GX9 自定义固件</title>
+<title>文档｜适用于松下 LUMIX GX9 的 NOVAX9 自定义固件</title>
 <meta name="description" content="NOVAX9 文档：NOVAX9 是首个可实际运行的松下 LUMIX GX9（GX7 Mark III，MC282）自定义固件。GX9 是什么、为何要做社区固件 MOD、NOVAX9 能做什么、它如何从 SD 卡加载，以及许可证。" />
 <meta name="keywords" content="NOVAX9 documentation, custom firmware for GX9, Lumix GX9 custom firmware, how NOVAX9 works, real-time LUT GX9, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/zh/documentation.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/documentation.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/documentation.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/documentation.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/documentation.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/documentation.html" />
@@ -26,12 +27,13 @@
 
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="文档：适用于松下 LUMIX GX9 的 NOVAX9" />
+<meta property="og:title" content="文档｜适用于松下 LUMIX GX9 的 NOVAX9" />
 <meta property="og:description" content="NOVAX9 是首个可实际运行的 GX9 自定义固件。GX9 是什么、为何要做社区固件 MOD、NOVAX9 能做什么，以及它如何从 SD 卡加载。" />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/zh/documentation.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -47,7 +49,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="菜单" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -60,7 +62,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">赞助</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="语言"><i data-lucide="languages"></i><span class="lang-code">ZH</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../documentation.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/documentation.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/documentation.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/documentation.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../documentation.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/documentation.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/documentation.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/documentation.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/documentation.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -90,7 +92,7 @@
 
           <h2 data-i="d-h2">为什么要做社区固件 MOD</h2>
           <p data-i="d-p2">GX9 是一台成熟的相机。松下为它发布的最后一版官方固件是 <b>2020 年 7 月发布的 1.5 版本</b>；此后厂商再未为该机身增加新功能。这正是社区项目的用武之地：硬件性能足够、人们对它也有深入了解，而机主希望在最后一次官方更新多年之后，依然能从中获得更多。NOVAX9 正是秉承这一精神的独立社区项目。它并非由松下制作、认可或提供支持。</p>
-          <div class="callout"><i data-lucide="info"></i><p data-i="d-c1"><b>独立项目。</b>NOVAX9 与松下无关联，亦未经其授权或认可。“LUMIX”“GX9”和“GX7 Mark III”仅用于说明它所适用的相机。</p></div>
+          <div class="callout"><i data-lucide="info"></i><p data-i="d-c1"><b>独立项目。</b>NOVAX9 与松下（Panasonic）无任何关联，亦未经其授权或认可。“LUMIX”“GX9”和“GX7 Mark III”仅用于说明它所适用的相机。</p></div>
 
           <h2 data-i="d-h3">NOVAX9 是什么</h2>
           <p data-i="d-p3">NOVAX9 是一款专为 LUMIX <b>GX9</b> 打造的独立胶片风格固件。它的灵感来自 <b>NOVA</b>：frxncyyy 开发的开源固件扩展，为 Lumix <b>GX80 / GX85 / GX7 Mark II</b> 系列带来胶片模拟风格、实时 LUT 以及更多视频和曝光工具；同时它建立在社区公开分享的 GX9 研究成果之上：flickering-star、Muyky、FuchaZ、xwx-maker、angelevil-code 等。NOVA 是这一想法的起点；NOVAX9 拥有自己的界面和自己的功能。</p>
@@ -101,7 +103,7 @@
             <li data-i="d-l1"><b>实时胶片风格</b>：模拟胶片效果实时应用于您取景和拍摄的画面，而不是在电脑上进行后期处理。</li>
             <li data-i="d-l2"><b>屏幕胶卷菜单</b>：直接在相机上，从按类型和品牌分标签页的全屏菜单中浏览并应用风格。</li>
             <li data-i="d-l3"><b>实时取景与 EVF</b>：所选风格在显示屏和电子取景器上都会生效。</li>
-            <li data-i="d-l4"><b>您自己的 LUT 与快速切换</b>：从 0.3.0 起，您可以从卡上加载自己的 <code>.cube</code> / <code>.S5L</code> 风格，并在实时取景中一键更换风格。更平淡的拍摄曲线和电影风格的视频选项已列入路线图。</li>
+            <li data-i="d-l4"><b>您自己的 LUT 与快速切换</b>：从 0.3.0 起，您可以从卡上加载自己的 <code>.cube</code> / <code>.S5L</code> 风格，并在实时取景中一键更换风格。更平的（低对比度）拍摄曲线和电影风格的视频选项已列入路线图。</li>
           </ul>
 
           <h2 data-i="d-h5">加载方式</h2>
@@ -113,14 +115,14 @@
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="d-c2"><b>0.3.0 已推出，0.2.3 仍为稳定版本。</b>请从 GitHub 发布页下载软件包，并按照安装指南操作。任何固件修改都存在风险，后果由您自行承担。仅限 GX9。</p></div>
 
           <h2 data-i="d-h6">兼容性</h2>
-          <p data-i="d-p6">NOVAX9 <b>仅适用于 GX9（GX7 Mark III，MC282）</b>。请勿将其安装到 GX80 / GX85 / GX7 Mark II（型号 MC262）上；这些相机请使用原版 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的 NOVA</a>。两者的固件是不同的版本；GX80 的 NOVA 无法在 GX9 上运行，这个 GX9 项目也无法在 GX80 系列上运行。在进行任何操作之前，请务必确认您的相机型号。</p>
+          <p data-i="d-p6">NOVAX9 <b>仅适用于 GX9（GX7 Mark III，MC282）</b>。请勿将其安装到 GX80 / GX85 / GX7 Mark II（型号 MC262）上；这些相机请使用<a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的原版 NOVA</a>。两者的固件是不同的版本；GX80 的 NOVA 无法在 GX9 上运行，这个 GX9 项目也无法在 GX80 系列上运行。在进行任何操作之前，请务必确认您的相机型号。</p>
 
           <h2 data-i="d-h7">许可证</h2>
           <p data-i="d-p7">NOVAX9 采用 <b>GPLv3</b> 许可证；出于安全考虑，完整源代码将在<a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>项目仓库</a>中分阶段开放，因为修改 GX9 的风险远高于 GX80。简单来说：无论是拍摄个人照片还是用于付费工作，您都可以自由地使用、研究、修改、分享它并在其基础上进行开发（任何衍生分支都须以 GPLv3 保持开源）。NOVAX9 免费，我们永不出售。它的灵感来自 frxncyyy 的 NOVA。第三方数据与字体沿用其各自的许可证。</p>
 
           <div class="callout" style="margin-top:48px">
             <i data-lucide="info"></i>
-            <p data-i="d-note"><b>与松下（Panasonic）无关联，亦未经其授权或认可。</b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。</p>
+            <p data-i="d-note"><b>与松下（Panasonic）无任何关联，亦未经其授权或认可。</b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。</p>
           </div>
 
         </div>
@@ -134,7 +136,7 @@
       <div class="footer-row">
         <div class="footer-brand">
           <div class="logo"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
-          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片固件项目</p>
+          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片风格固件项目</p>
           <a class="promo-btn" href="get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">快速上手</span></a>
         </div>
         <div class="footer-cols">
@@ -175,7 +177,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -194,6 +196,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Documentation - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9",
@@ -261,11 +264,12 @@
   "nav-convert": "LUT 转换器",
   "foot-based": "灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
   "lang-menu": "语言",
+  "aria-menu": "菜单",
   "to-top": "返回顶部",
   "foot-lic": "GPLv3 许可证",
-  "meta-title": "文档：NOVAX9，松下 LUMIX GX9 自定义固件",
+  "meta-title": "文档｜适用于松下 LUMIX GX9 的 NOVAX9 自定义固件",
   "meta-desc": "NOVAX9 文档：NOVAX9 是首个可实际运行的松下 LUMIX GX9（GX7 Mark III，MC282）自定义固件。GX9 是什么、为何要做社区固件 MOD、NOVAX9 能做什么、它如何从 SD 卡加载，以及许可证。",
-  "og-title": "文档：适用于松下 LUMIX GX9 的 NOVAX9",
+  "og-title": "文档｜适用于松下 LUMIX GX9 的 NOVAX9",
   "og-desc": "NOVAX9 是首个可实际运行的 GX9 自定义固件。GX9 是什么、为何要做社区固件 MOD、NOVAX9 能做什么，以及它如何从 SD 卡加载。",
   "nav-home": "首页",
   "nav-start": "快速上手",
@@ -280,8 +284,8 @@
   "star": "Star",
   "sponsor": "赞助",
   "kofi": "Ko-fi",
-  "foot": "面向 LUMIX GX9 的社区胶片固件项目",
-  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
+  "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
+  "cr5": "非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
   "d-kicker": "文档",
   "d-title": "NOVAX9 是什么",
   "d-lead": "用通俗的语言介绍这台相机、这个项目以及 NOVAX9 的工作方式。这里只作概述；开发者文档已在 GitHub 上公开；出于安全考虑，完整源代码将分阶段公开。",
@@ -298,7 +302,7 @@
   "d-s5v": "1.5 版本，2020 年 7 月",
   "d-h2": "为什么要做社区固件 MOD",
   "d-p2": "GX9 是一台成熟的相机。松下为它发布的最后一版官方固件是 <b>2020 年 7 月发布的 1.5 版本<\/b>；此后厂商再未为该机身增加新功能。这正是社区项目的用武之地：硬件性能足够、人们对它也有深入了解，而机主希望在最后一次官方更新多年之后，依然能从中获得更多。NOVAX9 正是秉承这一精神的独立社区项目。它并非由松下制作、认可或提供支持。",
-  "d-c1": "<b>独立项目。<\/b>NOVAX9 与松下无关联，亦未经其授权或认可。“LUMIX”“GX9”和“GX7 Mark III”仅用于说明它所适用的相机。",
+  "d-c1": "<b>独立项目。<\/b>NOVAX9 与松下（Panasonic）无任何关联，亦未经其授权或认可。“LUMIX”“GX9”和“GX7 Mark III”仅用于说明它所适用的相机。",
   "d-h3": "NOVAX9 是什么",
   "d-p3": "NOVAX9 是一款专为 LUMIX <b>GX9<\/b> 打造的独立胶片风格固件。它的灵感来自 <b>NOVA<\/b>：frxncyyy 开发的开源固件扩展，为 Lumix <b>GX80 / GX85 / GX7 Mark II<\/b> 系列带来胶片模拟风格、实时 LUT 以及更多视频和曝光工具；同时它建立在社区公开分享的 GX9 研究成果之上：flickering-star、Muyky、FuchaZ、xwx-maker、angelevil-code 等。NOVA 是这一想法的起点；NOVAX9 拥有自己的界面和自己的功能。",
   "d-p3b": "之所以能够实现，是因为 GX9 与 GX80 系列基于<b>同一套松下固件代码库<\/b>：相同的实时操作系统、相同的显示架构和相同的照片格调菜单系统。正是这一共同基础，加上社区公开分享的研究成果，才让在 GX80 上验证过的思路得以延续到 GX9，而不必从零开始。",
@@ -306,17 +310,17 @@
   "d-l1": "<b>实时胶片风格<\/b>：模拟胶片效果实时应用于您取景和拍摄的画面，而不是在电脑上进行后期处理。",
   "d-l2": "<b>屏幕胶卷菜单<\/b>：直接在相机上，从按类型和品牌分标签页的全屏菜单中浏览并应用风格。",
   "d-l3": "<b>实时取景与 EVF<\/b>：所选风格在显示屏和电子取景器上都会生效。",
-  "d-l4": "<b>您自己的 LUT 与快速切换<\/b>：从 0.3.0 起，您可以从卡上加载自己的 <code>.cube<\/code> / <code>.S5L<\/code> 风格，并在实时取景中一键更换风格。更平淡的拍摄曲线和电影风格的视频选项已列入路线图。",
+  "d-l4": "<b>您自己的 LUT 与快速切换<\/b>：从 0.3.0 起，您可以从卡上加载自己的 <code>.cube<\/code> / <code>.S5L<\/code> 风格，并在实时取景中一键更换风格。更平的（低对比度）拍摄曲线和电影风格的视频选项已列入路线图。",
   "d-h5": "加载方式",
   "d-p5": "NOVAX9 被设计为<b>从 SD 卡运行<\/b>。相机启动时，功能从卡上加载。因此，相机在设计上就可以恢复原状：",
   "d-l5a": "<b>插卡<\/b>：相机启动后即可使用 NOVAX9 的风格和菜单。",
   "d-l5b": "<b>拔卡<\/b>：相机的表现与原厂 GX9 完全相同。",
   "d-c2": "<b>0.3.0 已推出，0.2.3 仍为稳定版本。<\/b>请从 GitHub 发布页下载软件包，并按照安装指南操作。任何固件修改都存在风险，后果由您自行承担。仅限 GX9。",
   "d-h6": "兼容性",
-  "d-p6": "NOVAX9 <b>仅适用于 GX9（GX7 Mark III，MC282）<\/b>。请勿将其安装到 GX80 / GX85 / GX7 Mark II（型号 MC262）上；这些相机请使用原版 <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的 NOVA<\/a>。两者的固件是不同的版本；GX80 的 NOVA 无法在 GX9 上运行，这个 GX9 项目也无法在 GX80 系列上运行。在进行任何操作之前，请务必确认您的相机型号。",
+  "d-p6": "NOVAX9 <b>仅适用于 GX9（GX7 Mark III，MC282）<\/b>。请勿将其安装到 GX80 / GX85 / GX7 Mark II（型号 MC262）上；这些相机请使用<a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>frxncyyy 的原版 NOVA<\/a>。两者的固件是不同的版本；GX80 的 NOVA 无法在 GX9 上运行，这个 GX9 项目也无法在 GX80 系列上运行。在进行任何操作之前，请务必确认您的相机型号。",
   "d-h7": "许可证",
   "d-p7": "NOVAX9 采用 <b>GPLv3<\/b> 许可证；出于安全考虑，完整源代码将在<a href='https://github.com/hoangphi01/novax9' target='_blank' rel='noopener'>项目仓库<\/a>中分阶段开放，因为修改 GX9 的风险远高于 GX80。简单来说：无论是拍摄个人照片还是用于付费工作，您都可以自由地使用、研究、修改、分享它并在其基础上进行开发（任何衍生分支都须以 GPLv3 保持开源）。NOVAX9 免费，我们永不出售。它的灵感来自 frxncyyy 的 NOVA。第三方数据与字体沿用其各自的许可证。",
-  "d-note": "<b>与松下（Panasonic）无关联，亦未经其授权或认可。<\/b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。"
+  "d-note": "<b>与松下（Panasonic）无任何关联，亦未经其授权或认可。<\/b>NOVAX9 是一个独立的社区项目，仅适用于松下 LUMIX DC-GX9。本项目处于实验阶段；修改相机固件存在风险，一切后果完全由您自行承担。"
  }
 };
 </script>

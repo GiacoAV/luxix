@@ -15,6 +15,7 @@
 <meta name="keywords" content="NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, Panasonic GX9 firmware mod, install GX9 firmware, GX7 Mark III, DC-GX9, MC282, film LUT" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/get-started.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/get-started.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/get-started.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/get-started.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/get-started.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/get-started.html" />
@@ -24,12 +25,13 @@
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="Bắt đầu - NOVAX9, custom firmware đầu tiên cho Panasonic LUMIX GX9" />
-<meta property="og:description" content="Bắt đầu với NOVAX9 - custom firmware đầu tiên chạy được trên Panasonic LUMIX GX9 (GX7 Mark III, MC282): cần gì, bước nạp firmware một lần và phần chạy từ thẻ SD hoạt động ra sao, và toàn cảnh quy trình cài đặt. Chỉ dành cho GX9." />
+<meta property="og:title" content="Bắt đầu - NOVAX9, custom firmware đầu tiên cho GX9" />
+<meta property="og:description" content="Cần gì, hoạt động ra sao, và toàn cảnh quy trình cài NOVAX9 trên GX9." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/get-started.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +46,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -57,7 +59,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../get-started.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/get-started.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../ja/get-started.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/get-started.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../get-started.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/get-started.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/get-started.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../ja/get-started.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/get-started.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -122,7 +124,7 @@
           </ul>
 
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="gs-warn"><b>Thử nghiệm, chỉ dành cho GX9.</b> Chỉnh sửa firmware có rủi ro và bạn tự chịu trách nhiệm. NOVAX9 chỉ dành cho GX9 (MC282) - tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II.</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>Bước nạp firmware là bước duy nhất không thể hoàn tác.</b> Làm khi pin đầy, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Mọi thứ còn lại (file trên thẻ, màu) đều đảo ngược được.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>Có hai bước không thể hoàn tác: ghi EEPROM và nạp firmware.</b> Làm khi pin đầy, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Mọi thứ còn lại (file trên thẻ, màu) đều đảo ngược được.</p></div>
 
           <div class="cta" style="margin-top:30px">
             <a class="button primary" href="install.html"><i data-lucide="arrow-right"></i><span data-i="gs-cta">Tới các bước cài đặt</span></a>
@@ -206,6 +208,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Get Started - NOVAX9, the First Custom Firmware for the Panasonic LUMIX GX9",
@@ -249,7 +252,7 @@
   "gs-f5": "<b>Cold boot<\/b> - take the battery out and back in (a normal power-off is not enough); the film look applies in live view.",
   "gs-f6": "<b>Open the film menu<\/b> - hold DISP to browse and apply films; in live view, hold AF/AE LOCK to switch looks quickly.",
   "gs-warn": "<b>Experimental, GX9 only.<\/b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.",
-  "gs-danger": "<b>The flash is the one step you cannot undo.<\/b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
+  "gs-danger": "<b>Two steps cannot be undone: the EEPROM write and the firmware flash.<\/b> Do them on a full battery, never interrupt them, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
   "gs-cta": "Go to the install steps",
   "gs-safety": "How we keep your camera safe",
   "gs-get-h": "What you get",
@@ -279,6 +282,7 @@
   "nav-convert": "Chuyển đổi LUT",
   "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
   "lang-menu": "Ngôn ngữ",
+  "aria-menu": "Menu",
   "to-top": "Lên đầu trang",
   "foot-lic": "Giấy phép GPLv3",
   "meta-title": "Bắt đầu - NOVAX9, custom firmware đầu tiên cho Panasonic LUMIX GX9",
@@ -320,7 +324,7 @@
   "gs-f5": "<b>Cold boot<\/b> - tháo pin ra lắp lại (tắt nguồn thường không đủ); màu phim áp lên live view.",
   "gs-f6": "<b>Mở menu phim<\/b> - giữ DISP để duyệt và áp phim; trong live view, giữ AF/AE LOCK để đổi look nhanh.",
   "gs-warn": "<b>Thử nghiệm, chỉ dành cho GX9.<\/b> Chỉnh sửa firmware có rủi ro và bạn tự chịu trách nhiệm. NOVAX9 chỉ dành cho GX9 (MC282) - tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II.",
-  "gs-danger": "<b>Bước nạp firmware là bước duy nhất không thể hoàn tác.<\/b> Làm khi pin đầy, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Mọi thứ còn lại (file trên thẻ, màu) đều đảo ngược được.",
+  "gs-danger": "<b>Có hai bước không thể hoàn tác: ghi EEPROM và nạp firmware.<\/b> Làm khi pin đầy, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Mọi thứ còn lại (file trên thẻ, màu) đều đảo ngược được.",
   "gs-cta": "Tới các bước cài đặt",
   "gs-safety": "Cách chúng tôi giữ máy bạn an toàn",
   "gs-get-h": "Bạn nhận được gì",
@@ -338,7 +342,9 @@
   "gs-dl3": "<b>Kiểm tra trước khi nạp:<\/b> mỗi bản phát hành có kèm file <code>SHA256SUMS<\/code> để bạn đối chiếu file đã tải.",
   "gs-help-h": "Muốn góp sức?",
   "gs-help": "NOVAX9 mở và đang lớn dần, và có rất nhiều việc bạn làm được dù không đụng tới firmware: thử trên GX9 của bạn, dịch thuật, gợi ý phim, báo lỗi, hoặc dịch ngược cùng chúng tôi. <a href=\"pages/contribute.html\">Trang Đóng góp<\/a> có danh sách đầy đủ và một bộ kit khởi đầu cho lập trình viên.",
-  "gs-help-cta": "Xem cách đóng góp"
+  "gs-help-cta": "Xem cách đóng góp",
+  "og-title": "Bắt đầu - NOVAX9, custom firmware đầu tiên cho GX9",
+  "og-desc": "Cần gì, hoạt động ra sao, và toàn cảnh quy trình cài NOVAX9 trên GX9."
  }
 };
 </script>

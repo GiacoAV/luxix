@@ -10,11 +10,12 @@
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
 </script>
-<title>はじめに｜NOVAX9、パナソニックLUMIX GX9初のカスタムファームウェア</title>
+<title>はじめに｜NOVAX9：パナソニックLUMIX GX9初のカスタムファームウェア</title>
 <meta name="description" content="NOVAX9のはじめ方。パナソニックLUMIX GX9（日本名 DC-GX7MK3、MC282）で初めて実際に動作したカスタムファームウェアです。必要なもの、初回のみのファームウェアアップデートとSDカード上のランタイムのしくみ、インストールの流れをひと目で確認できます。GX9専用です。" />
 <meta name="keywords" content="NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, Panasonic GX9 firmware mod, install GX9 firmware, GX7 Mark III, DC-GX9, MC282, film LUT" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/get-started.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/get-started.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/get-started.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/get-started.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/get-started.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/get-started.html" />
@@ -24,12 +25,13 @@
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="はじめに｜NOVAX9、GX9初のカスタムファームウェア" />
+<meta property="og:title" content="はじめに｜NOVAX9：GX9初のカスタムファームウェア" />
 <meta property="og:description" content="GX9用NOVAX9に必要なもの、しくみ、インストールの流れをひと目で確認できます。" />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/ja/get-started.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +46,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="メニュー" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -57,7 +59,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../get-started.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/get-started.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/get-started.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../zh/get-started.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../get-started.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/get-started.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/get-started.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/get-started.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../zh/get-started.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -121,8 +123,8 @@
             <li data-i="gs-dl3"><b>書き込む前に検証：</b>各リリースには<code>SHA256SUMS</code>ファイルが付属しているので、ダウンロードしたファイルを照合できます。</li>
           </ul>
 
-          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="gs-warn"><b>実験的なプロジェクトで、GX9専用です。</b>ファームウェアの改変にはリスクが伴い、ご自身の責任で行うものです。NOVAX9はGX9（MC282）専用です。GX80 / GX85 / GX7 Mark IIには絶対にインストールしないでください。</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>ファームウェアの書き込みは、元に戻せない唯一の手順です。</b>必ず満充電のバッテリーで行い、決して中断せず、アップデート中は絶対にカードを抜かないでください。それ以外（カードのファイル、ルック）はすべて元に戻せます。</p></div>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="gs-warn"><b>実験的なプロジェクトで、GX9専用です。</b>ファームウェアの改変にはリスクが伴い、ご自身の責任で行うものです。NOVAX9はGX9（MC282）専用です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>元に戻せない手順は、EEPROMの書き込みとファームウェアの書き込みの2つです。</b>必ず満充電のバッテリーで行い、決して中断せず、アップデート中は絶対にカードを抜かないでください。それ以外（カードのファイル、ルック）はすべて元に戻せます。</p></div>
 
           <div class="cta" style="margin-top:30px">
             <a class="button primary" href="install.html"><i data-lucide="arrow-right"></i><span data-i="gs-cta">インストール手順へ</span></a>
@@ -186,7 +188,7 @@
       </div>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3ライセンス" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
-        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。</span>
         <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
@@ -206,6 +208,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Get Started - NOVAX9, the First Custom Firmware for the Panasonic LUMIX GX9",
@@ -249,7 +252,7 @@
   "gs-f5": "<b>Cold boot<\/b> - take the battery out and back in (a normal power-off is not enough); the film look applies in live view.",
   "gs-f6": "<b>Open the film menu<\/b> - hold DISP to browse and apply films; in live view, hold AF/AE LOCK to switch looks quickly.",
   "gs-warn": "<b>Experimental, GX9 only.<\/b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.",
-  "gs-danger": "<b>The flash is the one step you cannot undo.<\/b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
+  "gs-danger": "<b>Two steps cannot be undone: the EEPROM write and the firmware flash.<\/b> Do them on a full battery, never interrupt them, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
   "gs-cta": "Go to the install steps",
   "gs-safety": "How we keep your camera safe",
   "gs-get-h": "What you get",
@@ -277,13 +280,14 @@
   "nav-guide": "ガイド",
   "promo-cta": "Fotollectionを開く",
   "nav-convert": "LUTコンバーター",
-  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
   "lang-menu": "言語",
+  "aria-menu": "メニュー",
   "to-top": "ページの先頭へ",
   "foot-lic": "GPLv3ライセンス",
-  "meta-title": "はじめに｜NOVAX9、パナソニックLUMIX GX9初のカスタムファームウェア",
+  "meta-title": "はじめに｜NOVAX9：パナソニックLUMIX GX9初のカスタムファームウェア",
   "meta-desc": "NOVAX9のはじめ方。パナソニックLUMIX GX9（日本名 DC-GX7MK3、MC282）で初めて実際に動作したカスタムファームウェアです。必要なもの、初回のみのファームウェアアップデートとSDカード上のランタイムのしくみ、インストールの流れをひと目で確認できます。GX9専用です。",
-  "og-title": "はじめに｜NOVAX9、GX9初のカスタムファームウェア",
+  "og-title": "はじめに｜NOVAX9：GX9初のカスタムファームウェア",
   "og-desc": "GX9用NOVAX9に必要なもの、しくみ、インストールの流れをひと目で確認できます。",
   "nav-home": "ホーム",
   "nav-start": "はじめに",
@@ -321,8 +325,8 @@
   "gs-f4": "<b>カードにファイルを追加<\/b>：NOVAX9ランタイムとフィルムパックをSDメモリーカードにコピーしてください。",
   "gs-f5": "<b>コールドブート<\/b>：バッテリーを抜いて入れ直してください（通常の電源オフでは不十分です）。ライブビューでフィルムルックが適用されます。",
   "gs-f6": "<b>フィルムメニューを開く<\/b>：DISPを長押しすると、フィルムを選んで適用できます。ライブビューでAF/AE LOCKを長押しすると、ルックをすばやく切り換えられます。",
-  "gs-warn": "<b>実験的なプロジェクトで、GX9専用です。<\/b>ファームウェアの改変にはリスクが伴い、ご自身の責任で行うものです。NOVAX9はGX9（MC282）専用です。GX80 / GX85 / GX7 Mark IIには絶対にインストールしないでください。",
-  "gs-danger": "<b>ファームウェアの書き込みは、元に戻せない唯一の手順です。<\/b>必ず満充電のバッテリーで行い、決して中断せず、アップデート中は絶対にカードを抜かないでください。それ以外（カードのファイル、ルック）はすべて元に戻せます。",
+  "gs-warn": "<b>実験的なプロジェクトで、GX9専用です。<\/b>ファームウェアの改変にはリスクが伴い、ご自身の責任で行うものです。NOVAX9はGX9（MC282）専用です。GX80／GX85／GX7 Mark IIには絶対にインストールしないでください。",
+  "gs-danger": "<b>元に戻せない手順は、EEPROMの書き込みとファームウェアの書き込みの2つです。<\/b>必ず満充電のバッテリーで行い、決して中断せず、アップデート中は絶対にカードを抜かないでください。それ以外（カードのファイル、ルック）はすべて元に戻せます。",
   "gs-cta": "インストール手順へ",
   "gs-safety": "カメラを守るしくみ",
   "gs-get-h": "できること",

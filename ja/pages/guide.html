@@ -14,6 +14,7 @@
 <meta name="description" content="LUMIX GX9（日本名 DC-GX7MK3）用NOVAX9 0.3.0のガイド：フィルム、クイック切り換え、濃度、カスタムLUT、レシピ、設定を画面ごとに解説します。GX9専用です。" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/pages/guide.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/guide.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/guide.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/guide.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/guide.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/guide.html" />
@@ -29,6 +30,7 @@
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -43,7 +45,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="メニュー" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -56,7 +58,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/guide.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/guide.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/guide.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/guide.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/guide.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/guide.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../vi/pages/guide.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/guide.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/guide.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -67,42 +69,42 @@
         <div class="kicker"><i data-lucide="book-open"></i><span data-i="pg-kicker">ガイド</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="pg-title">NOVAX9ガイド</h1>
         <p class="lead" data-i="pg-lead">NOVAX9 0.3.0がLUMIX GX9（日本名 DC-GX7MK3）でできることのすべてを、画面ごとに解説します。</p>
-        <div class="prose"><div class="callout"><i data-lucide="info"></i><p data-i="g-pre">まだインストールしていない方は、<a href='../get-started.html'>はじめに</a>と<a href='../install.html'>インストール</a>から始めてください。すべてのキー操作を1つの表にまとめています：<a href='../install.html#controls'>インストール：操作</a>。</p></div></div>
+        <div class="prose"><div class="callout"><i data-lucide="info"></i><p data-i="g-pre">まだインストールしていない方は、<a href='../get-started.html'>『はじめに』</a>と<a href='../install.html'>『インストール』</a>から始めてください。すべてのキー操作を1つの表にまとめています：<a href='../install.html#controls'>『インストール』の「日常の操作」</a>。</p></div></div>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
         <div class="showcase">
         <div class="showcase-row" id="open">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/home.webp"><img src="../../assets/img/v030/home.png" alt="The NOVAX9 HOME screen: the active-look bar at the top and the tiles FILMS, FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-open-cap">HOME画面。</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/home.webp"><img src="../../assets/img/v030/home.png" alt="NOVAX9のHOME画面：上部に使用中のルックのバー、FILMS、FAVORITES、CUSTOM LUTS、RECIPES、SETTINGS、ABOUTのタイル。" data-i-alt="alt-1" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-open-cap">HOME画面。</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-open-t">1. NOVAX9の開き方</h3><ol><li data-i="g-open-1">ライブビューで<b>DISPを長押し</b>します。FILMSが選択された状態でHOME画面が開きます。</li><li data-i="g-open-2"><b>カーソルボタン</b>または<b>どちらかのダイヤル</b>でタイル間を移動し、<b>SET</b>を押して開きます。</li><li data-i="g-open-3"><b>Q.MENU</b>（消去ボタン）を短く押すと、1つ前に戻ります。HOMEではメニューを閉じます。</li><li data-i="g-open-4"><b>シャッターボタン半押し</b>または<b>Q.MENUの長押し</b>で、どこからでも閉じられます。あとでもう一度DISPを長押しすると、NOVAX9は前回の場所から開きます。</li></ol></div>
         </div>
         <div class="showcase-row flip" id="films">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/films.webp"><img src="../../assets/img/v030/films.png" alt="The FILMS screen: the COLOUR tab with a grid of film boxes, one focused." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-films-cap">FILMS画面。</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/films.webp"><img src="../../assets/img/v030/films.png" alt="FILMS画面：COLOURタブのフィルム箱のグリッド（1つを選択中）。" data-i-alt="alt-2" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-films-cap">FILMS画面。</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-films-t">2. フィルムの選択</h3><ol><li data-i="g-films-1">HOMEでFILMSを選んで<b>SET</b>を押すと、フィルムの棚が開きます。</li><li data-i="g-films-2"><b>カーソルボタン</b>でグリッド内を移動します。端まで来ると次のタブに続くので、Rightを押し続けるとすべてのフィルムを順にたどれます。</li><li data-i="g-films-3"><b>どちらかのダイヤルを回す</b>と、フィルムの系統（タブ）が切り換わります。各タブは選択位置を記憶します。</li><li data-i="g-films-4"><b>SET</b>を押すとフィルムが適用され、ルックがかかった状態でライブビューに戻ります。</li><li data-i="g-films-5">ルックをオフにするには、<b>NONE</b>（どのタブでも最初の箱）を選んでSETを押します。フィルムで<b>SETを長押し</b>すると、お気に入りに追加されます（最大10個）。</li></ol></div>
         </div>
         <div class="showcase-row" id="quick">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/hero.webp"><img src="../../assets/img/v030/hero.jpg" alt="The quick switch over live view: the PORTRA 400 name bar with FAV 2/10 and 80 %." width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-quick-cap">ライブビュー上のクイック切り換え。</figcaption></figure>
-          <div class="showcase-text prose"><h3 data-i="g-quick-t">3. ライブビューでのクイック切り換え</h3><ol><li data-i="g-quick-1"><b>AF/AE LOCKを長押し</b>します（約3分の1秒）。ライブビューの上に名前バーが開きます（短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます）。</li><li data-i="g-quick-2"><b>Left / Right</b>または<b>後ダイヤル</b>で、お気に入り（登録するまでは直近の8つのルック）を順に切り換えます。その場でグレーディングされます。</li><li data-i="g-quick-3"><b>前ダイヤル</b>で濃度を10%刻みで設定します。値はバーに表示されます。</li><li data-i="g-quick-4"><b>SET</b>または半押しでルックを確定します。<b>Q.MENU</b>で元のルックに戻ります。<b>DISP</b>で全一覧を、<b>Down</b>でルックのオプションを開きます。</li></ol></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/hero.webp"><img src="../../assets/img/v030/hero.jpg" alt="ライブビュー上のクイック切り換え：FAV 2/10と80%を表示したPORTRA 400の名前バー。" data-i-alt="alt-3" width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-quick-cap">ライブビュー上のクイック切り換え。</figcaption></figure>
+          <div class="showcase-text prose"><h3 data-i="g-quick-t">3. ライブビューでのクイック切り換え</h3><ol><li data-i="g-quick-1"><b>AF/AE LOCKを長押し</b>します（約3分の1秒）。ライブビューの上に名前バーが開きます（短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます）。</li><li data-i="g-quick-2"><b>Left／Right</b>または<b>後ダイヤル</b>で、お気に入り（登録するまでは直近の8つのルック）を順に切り換えます。その場でグレーディングされます。</li><li data-i="g-quick-3"><b>前ダイヤル</b>で濃度を10%刻みで設定します。値はバーに表示されます。</li><li data-i="g-quick-4"><b>SET</b>または半押しでルックを確定します。<b>Q.MENU</b>で元のルックに戻ります。<b>DISP</b>で全一覧を、<b>Down</b>でルックのオプションを開きます。</li></ol></div>
         </div>
         <div class="showcase-row flip" id="strength">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/homebar.webp"><img src="../../assets/img/v030/homebar.png" alt="HOME with the active-look bar focused: the look&#x27;s name and its strength as a gold bar with the value." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-str-cap">HOME画面の濃度。</figcaption></figure>
-          <div class="showcase-text prose"><h3 data-i="g-str-t">4. ルックごとの濃度</h3><ol><li data-i="g-str-1">すべてのフィルムとすべてのカスタムLUTは、それぞれ個別に濃度を記憶します。</li><li data-i="g-str-2">HOMEで、最上段から<b>Up</b>を押すと上部のバーに移動します。これが使用中のルックの濃度です。</li><li data-i="g-str-3"><b>Left / Right</b>または<b>どちらかのダイヤル</b>で変更します。操作を止めると、少し遅れて画像が追従します。</li><li data-i="g-str-4">時計の横にある<b>LUT ON / LUT OFF</b>表示で、ルックが適用されているかどうかがわかります。</li></ol></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/homebar.webp"><img src="../../assets/img/v030/homebar.png" alt="使用中のルックのバーを選択したHOME：ルック名と、その濃度を示す金色のバーと値。" data-i-alt="alt-4" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-str-cap">HOME画面の濃度。</figcaption></figure>
+          <div class="showcase-text prose"><h3 data-i="g-str-t">4. ルックごとの濃度</h3><ol><li data-i="g-str-1">すべてのフィルムとすべてのカスタムLUTは、それぞれ個別に濃度を記憶します。</li><li data-i="g-str-2">HOMEで、最上段から<b>Up</b>を押すと上部のバーに移動します。これが使用中のルックの濃度です。</li><li data-i="g-str-3"><b>Left／Right</b>または<b>どちらかのダイヤル</b>で変更します。操作を止めると、少し遅れて画像が追従します。</li><li data-i="g-str-4">時計の横にある<b>LUT ON / LUT OFF</b>表示で、ルックが適用されているかどうかがわかります。</li></ol></div>
         </div>
         <div class="showcase-row" id="custom">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/custluts.webp"><img src="../../assets/img/v030/custluts.png" alt="The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of LUTs read from the card, each with its title." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-cust-cap">CUSTOM LUTS画面。</figcaption></figure>
-          <div class="showcase-text prose"><h3 data-i="g-cust-t">5. 自分のLUT</h3><ol><li data-i="g-cust-1"><a href='convert.html'>LUTコンバーター</a>で、カメラ用のファイルを作ります。<code>.cube</code>ファイルまたはLightroomプリセット（<code>.xmp</code>、<code>.lrtemplate</code>。変換は近似）をドロップし、タイトルを確認してダウンロードしてください。何もアップロードされません。</li><li data-i="g-cust-2">それらを、カードのルートにある<code>CUSTLUTS</code>という名前のフォルダーにコピーしてください。<code>.S5L</code>と<code>.CUB</code>はそれぞれ最大16個まで、ファイル名は8文字以内の英字または数字です。</li><li data-i="g-cust-3">HOMEで<b>CUSTOM LUTS</b>を開きます。ダイヤルでS5LタブとCUBEタブを切り換え、<b>SET</b>でLUTを適用します。</li><li data-i="g-cust-4">LUTで<b>PLAY</b>を押すと、濃度を含むオプションが開きます。破損したファイルはメッセージとともに拒否され、現在のルックはそのまま保たれます。</li></ol><p data-i="g-cust-more">詳しい説明、ファイルのルール、例：<a href='../install.html#custom-luts'>インストール：カスタムLUT</a>。</p></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/custluts.webp"><img src="../../assets/img/v030/custluts.png" alt="CUSTOM LUTS画面：S5LタブとCUBEタブ、カードから読み込んだLUTのグリッド（それぞれタイトル付き）。" data-i-alt="alt-5" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-cust-cap">CUSTOM LUTS画面。</figcaption></figure>
+          <div class="showcase-text prose"><h3 data-i="g-cust-t">5. 自分のLUT</h3><ol><li data-i="g-cust-1"><a href='convert.html'>LUTコンバーター</a>で、カメラ用のファイルを作ります。<code>.cube</code>ファイルまたはLightroomプリセット（<code>.xmp</code>、<code>.lrtemplate</code>。変換は近似）をドロップし、タイトルを確認してダウンロードしてください。何もアップロードされません。</li><li data-i="g-cust-2">それらを、カードのルートにある<code>CUSTLUTS</code>という名前のフォルダーにコピーしてください。<code>.S5L</code>と<code>.CUB</code>はそれぞれ最大16個まで、ファイル名は8文字以内の英字または数字です。</li><li data-i="g-cust-3">HOMEで<b>CUSTOM LUTS</b>を開きます。ダイヤルでS5LタブとCUBEタブを切り換え、<b>SET</b>でLUTを適用します。</li><li data-i="g-cust-4">LUTで<b>PLAY</b>を押すと、濃度を含むオプションが開きます。破損したファイルはメッセージとともに拒否され、現在のルックはそのまま保たれます。</li></ol><p data-i="g-cust-more">詳しい説明、ファイルのルール、例：<a href='../install.html#custom-luts'>『インストール』の「自分のLUT：CUSTOM LUTS」</a>。</p></div>
         </div>
         <div class="showcase-row flip" id="recipes">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/wheel.webp"><img src="../../assets/img/v030/wheel.png" alt="The recipe editor&#x27;s WHEEL panel: twelve hue spokes with ORANGE selected and the opposite hue named under Pairs with." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-rcp-cap">レシピエディター：WHEEL。</figcaption></figure>
-          <div class="showcase-text prose"><h3 data-i="g-rcp-t">6. レシピ</h3><ol><li data-i="g-rcp-1">HOMEで<b>RECIPES</b>を開きます。NEWで<b>SET</b>を押すと、使用中のルックをもとにレシピを作り始めます（最大3つ）。</li><li data-i="g-rcp-2"><b>PLAY</b>でエディターが開きます。ダイヤルでパネルを切り換えます：<b>WHEEL</b>（12色相）、<b>HSL</b>（8色）、<b>CURVE</b>（RGB、赤、緑、青）、<b>WB</b>（暖かみと色味）。</li><li data-i="g-rcp-3">ホイールでは、<b>Pairs with</b>に編集中の色相の反対色が表示されます。被写体を引き立てる背景を選ぶのに便利です。</li><li data-i="g-rcp-4">エディターでは<b>SET</b>で確定、<b>Q.MENU</b>でキャンセルです。一覧では<b>SET</b>でレシピを適用し、<b>SETの長押し</b>で削除します（もとにしたルックに戻ります）。</li></ol></div>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/wheel.webp"><img src="../../assets/img/v030/wheel.png" alt="レシピエディターのWHEELパネル：12本の色相の軸、ORANGEを選択中、Pairs withの下に補色の名前。" data-i-alt="alt-6" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-rcp-cap">レシピエディター：WHEEL。</figcaption></figure>
+          <div class="showcase-text prose"><h3 data-i="g-rcp-t">6. レシピ</h3><ol><li data-i="g-rcp-1">HOMEで<b>RECIPES</b>を開きます。NEWで<b>SET</b>を押すと、使用中のルックをもとにレシピを作り始めます（最大3つ）。</li><li data-i="g-rcp-2"><b>PLAY</b>でエディターが開きます。ダイヤルでパネルを切り換えます：<b>WHEEL</b>（12色相）、<b>HSL</b>（8色）、<b>CURVE</b>（RGB、赤、緑、青）、<b>WB</b>（色温度と色かぶり）。</li><li data-i="g-rcp-3">ホイールでは、<b>Pairs with</b>に編集中の色相の反対色が表示されます。被写体を引き立てる背景を選ぶのに便利です。</li><li data-i="g-rcp-4">エディターでは<b>SET</b>で確定、<b>Q.MENU</b>でキャンセルです。一覧では<b>SET</b>でレシピを適用し、<b>SETの長押し</b>で削除します（もとにしたルックに戻ります）。</li></ol></div>
         </div>
         <div class="showcase-row" id="settings">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/settings.webp"><img src="../../assets/img/v030/settings.png" alt="The SETTINGS screen: status chip, quick switch, language and reset." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-set-cap">SETTINGS画面。</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/settings.webp"><img src="../../assets/img/v030/settings.png" alt="SETTINGS画面：ステータスチップ、クイック切り換え、言語、リセット。" data-i-alt="alt-7" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-set-cap">SETTINGS画面。</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-set-t">7. 設定</h3><ol><li data-i="g-set-1"><b>Status chip</b> On / Off：ライブビュー上部に表示されるルック名。</li><li data-i="g-set-2"><b>Quick switch</b> On / Off：Offにすると、AF/AE LOCKが完全にカメラ本来の機能に戻ります。</li><li data-i="g-set-3"><b>Reset</b>は実行前に確認を求めます（初期選択はCANCEL）。ルックはNONEに、すべての濃度は100%に戻ります。お気に入りとレシピはそのまま残ります。</li><li data-i="g-set-4"><b>Language</b>は0.3.1で追加されます。</li></ol></div>
         </div>
         <div class="showcase-row flip" id="chip">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/chip.webp"><img src="../../assets/img/v030/chip.jpg" alt="Live view with the status chip CINESTILL 800T at the top centre." width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-chip-cap">ステータスチップを表示したライブビュー。</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/chip.webp"><img src="../../assets/img/v030/chip.jpg" alt="上部中央にステータスチップCINESTILL 800Tを表示したライブビュー。" data-i-alt="alt-8" width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-chip-cap">ステータスチップを表示したライブビュー。</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-chip-t">8. ライブビュー、ファインダー、ABOUT</h3><ol><li data-i="g-chip-1">ライブビュー上部の<b>チップ</b>には、使用中のルックが表示されます。SETTINGSでオフにできます。</li><li data-i="g-chip-2"><b>ファインダー</b>（EVF）でも、モニターとまったく同じように動作します。</li><li data-i="g-chip-3"><b>ABOUT</b>（HOMEの最後のタイル）には、バージョンとビルド日、カメラのファームウェア、フィルムパック、見つかったカスタムLUTが表示されます。バグ報告に必要な情報がすべてそろいます。</li></ol></div>
         </div>
         </div>
@@ -157,7 +159,7 @@
       </div>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3ライセンス" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
-        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。</span>
         <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
@@ -177,10 +179,19 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Guide - NOVAX9",
   "meta-desc": "The NOVAX9 0.3.0 guide for the LUMIX GX9: films, quick switch, strength, custom LUTs, recipes and settings, screen by screen. GX9 only.",
+  "alt-8": "Live view with the status chip CINESTILL 800T at the top centre.",
+  "alt-7": "The SETTINGS screen: status chip, quick switch, language and reset.",
+  "alt-6": "The recipe editor&#x27;s WHEEL panel: twelve hue spokes with ORANGE selected and the opposite hue named under Pairs with.",
+  "alt-5": "The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of LUTs read from the card, each with its title.",
+  "alt-4": "HOME with the active-look bar focused: the look&#x27;s name and its strength as a gold bar with the value.",
+  "alt-3": "The quick switch over live view: the PORTRA 400 name bar with FAV 2/10 and 80 %.",
+  "alt-2": "The FILMS screen: the COLOUR tab with a grid of film boxes, one focused.",
+  "alt-1": "The NOVAX9 HOME screen: the active-look bar at the top and the tiles FILMS, FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT.",
   "og-title": "Guide - NOVAX9",
   "og-desc": "The NOVAX9 0.3.0 guide for the LUMIX GX9, screen by screen.",
   "nav-home": "Home",
@@ -261,8 +272,9 @@
   "nav-guide": "ガイド",
   "promo-cta": "Fotollectionを開く",
   "nav-convert": "LUTコンバーター",
-  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
   "lang-menu": "言語",
+  "aria-menu": "メニュー",
   "to-top": "ページの先頭へ",
   "foot-lic": "GPLv3ライセンス",
   "meta-title": "ガイド｜NOVAX9",
@@ -299,14 +311,14 @@
   "g-films-t": "2. フィルムの選択",
   "g-quick-cap": "ライブビュー上のクイック切り換え。",
   "g-quick-1": "<b>AF/AE LOCKを長押し<\/b>します（約3分の1秒）。ライブビューの上に名前バーが開きます（短く押した場合は、これまでどおりカメラ本来のAF/AE LOCKとして働きます）。",
-  "g-quick-2": "<b>Left / Right<\/b>または<b>後ダイヤル<\/b>で、お気に入り（登録するまでは直近の8つのルック）を順に切り換えます。その場でグレーディングされます。",
+  "g-quick-2": "<b>Left／Right<\/b>または<b>後ダイヤル<\/b>で、お気に入り（登録するまでは直近の8つのルック）を順に切り換えます。その場でグレーディングされます。",
   "g-quick-3": "<b>前ダイヤル<\/b>で濃度を10%刻みで設定します。値はバーに表示されます。",
   "g-quick-4": "<b>SET<\/b>または半押しでルックを確定します。<b>Q.MENU<\/b>で元のルックに戻ります。<b>DISP<\/b>で全一覧を、<b>Down<\/b>でルックのオプションを開きます。",
   "g-quick-t": "3. ライブビューでのクイック切り換え",
   "g-str-cap": "HOME画面の濃度。",
   "g-str-1": "すべてのフィルムとすべてのカスタムLUTは、それぞれ個別に濃度を記憶します。",
   "g-str-2": "HOMEで、最上段から<b>Up<\/b>を押すと上部のバーに移動します。これが使用中のルックの濃度です。",
-  "g-str-3": "<b>Left / Right<\/b>または<b>どちらかのダイヤル<\/b>で変更します。操作を止めると、少し遅れて画像が追従します。",
+  "g-str-3": "<b>Left／Right<\/b>または<b>どちらかのダイヤル<\/b>で変更します。操作を止めると、少し遅れて画像が追従します。",
   "g-str-4": "時計の横にある<b>LUT ON / LUT OFF<\/b>表示で、ルックが適用されているかどうかがわかります。",
   "g-str-t": "4. ルックごとの濃度",
   "g-cust-cap": "CUSTOM LUTS画面。",
@@ -314,11 +326,11 @@
   "g-cust-2": "それらを、カードのルートにある<code>CUSTLUTS<\/code>という名前のフォルダーにコピーしてください。<code>.S5L<\/code>と<code>.CUB<\/code>はそれぞれ最大16個まで、ファイル名は8文字以内の英字または数字です。",
   "g-cust-3": "HOMEで<b>CUSTOM LUTS<\/b>を開きます。ダイヤルでS5LタブとCUBEタブを切り換え、<b>SET<\/b>でLUTを適用します。",
   "g-cust-4": "LUTで<b>PLAY<\/b>を押すと、濃度を含むオプションが開きます。破損したファイルはメッセージとともに拒否され、現在のルックはそのまま保たれます。",
-  "g-cust-more": "詳しい説明、ファイルのルール、例：<a href='../install.html#custom-luts'>インストール：カスタムLUT<\/a>。",
+  "g-cust-more": "詳しい説明、ファイルのルール、例：<a href='../install.html#custom-luts'>『インストール』の「自分のLUT：CUSTOM LUTS」<\/a>。",
   "g-cust-t": "5. 自分のLUT",
   "g-rcp-cap": "レシピエディター：WHEEL。",
   "g-rcp-1": "HOMEで<b>RECIPES<\/b>を開きます。NEWで<b>SET<\/b>を押すと、使用中のルックをもとにレシピを作り始めます（最大3つ）。",
-  "g-rcp-2": "<b>PLAY<\/b>でエディターが開きます。ダイヤルでパネルを切り換えます：<b>WHEEL<\/b>（12色相）、<b>HSL<\/b>（8色）、<b>CURVE<\/b>（RGB、赤、緑、青）、<b>WB<\/b>（暖かみと色味）。",
+  "g-rcp-2": "<b>PLAY<\/b>でエディターが開きます。ダイヤルでパネルを切り換えます：<b>WHEEL<\/b>（12色相）、<b>HSL<\/b>（8色）、<b>CURVE<\/b>（RGB、赤、緑、青）、<b>WB<\/b>（色温度と色かぶり）。",
   "g-rcp-3": "ホイールでは、<b>Pairs with<\/b>に編集中の色相の反対色が表示されます。被写体を引き立てる背景を選ぶのに便利です。",
   "g-rcp-4": "エディターでは<b>SET<\/b>で確定、<b>Q.MENU<\/b>でキャンセルです。一覧では<b>SET<\/b>でレシピを適用し、<b>SETの長押し<\/b>で削除します（もとにしたルックに戻ります）。",
   "g-rcp-t": "6. レシピ",
@@ -336,8 +348,16 @@
   "pg-kicker": "ガイド",
   "pg-title": "NOVAX9ガイド",
   "pg-lead": "NOVAX9 0.3.0がLUMIX GX9（日本名 DC-GX7MK3）でできることのすべてを、画面ごとに解説します。",
-  "g-pre": "まだインストールしていない方は、<a href='../get-started.html'>はじめに<\/a>と<a href='../install.html'>インストール<\/a>から始めてください。すべてのキー操作を1つの表にまとめています：<a href='../install.html#controls'>インストール：操作<\/a>。",
-  "g-back": "<b>いつでも純正状態に戻せます：<\/b>カードを抜けば、GX9は純正状態のカメラとして起動します。0.3.0では、お気に入り、レシピ、濃度、設定はメモリー上に保持されます。電源スイッチでオフにしても残りますが、バッテリーを抜くと消去されます。0.3.0で問題が起きた場合は、<a href='../faq.html'>安定版の0.2.3に戻してください<\/a>。"
+  "g-pre": "まだインストールしていない方は、<a href='../get-started.html'>『はじめに』<\/a>と<a href='../install.html'>『インストール』<\/a>から始めてください。すべてのキー操作を1つの表にまとめています：<a href='../install.html#controls'>『インストール』の「日常の操作」<\/a>。",
+  "g-back": "<b>いつでも純正状態に戻せます：<\/b>カードを抜けば、GX9は純正状態のカメラとして起動します。0.3.0では、お気に入り、レシピ、濃度、設定はメモリー上に保持されます。電源スイッチでオフにしても残りますが、バッテリーを抜くと消去されます。0.3.0で問題が起きた場合は、<a href='../faq.html'>安定版の0.2.3に戻してください<\/a>。",
+  "alt-1": "NOVAX9のHOME画面：上部に使用中のルックのバー、FILMS、FAVORITES、CUSTOM LUTS、RECIPES、SETTINGS、ABOUTのタイル。",
+  "alt-2": "FILMS画面：COLOURタブのフィルム箱のグリッド（1つを選択中）。",
+  "alt-3": "ライブビュー上のクイック切り換え：FAV 2/10と80%を表示したPORTRA 400の名前バー。",
+  "alt-4": "使用中のルックのバーを選択したHOME：ルック名と、その濃度を示す金色のバーと値。",
+  "alt-5": "CUSTOM LUTS画面：S5LタブとCUBEタブ、カードから読み込んだLUTのグリッド（それぞれタイトル付き）。",
+  "alt-6": "レシピエディターのWHEELパネル：12本の色相の軸、ORANGEを選択中、Pairs withの下に補色の名前。",
+  "alt-7": "SETTINGS画面：ステータスチップ、クイック切り換え、言語、リセット。",
+  "alt-8": "上部中央にステータスチップCINESTILL 800Tを表示したライブビュー。"
  }
 };
   </script>

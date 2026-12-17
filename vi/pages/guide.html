@@ -14,6 +14,7 @@
 <meta name="description" content="Hướng dẫn NOVAX9 0.3.0 cho LUMIX GX9: phim, chuyển nhanh, cường độ, LUT riêng, recipe và cài đặt, từng màn hình một. Chỉ dành cho GX9." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/pages/guide.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/guide.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/guide.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/guide.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/guide.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/guide.html" />
@@ -24,11 +25,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="Hướng dẫn - NOVAX9" />
-<meta property="og:description" content="Hướng dẫn NOVAX9 0.3.0 cho LUMIX GX9: phim, chuyển nhanh, cường độ, LUT riêng, recipe và cài đặt, từng màn hình một. Chỉ dành cho GX9." />
+<meta property="og:description" content="Hướng dẫn NOVAX9 0.3.0 cho LUMIX GX9, từng màn hình một." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/pages/guide.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -43,7 +45,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -56,7 +58,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/guide.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/guide.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../../ja/pages/guide.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/guide.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/guide.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/guide.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../vi/pages/guide.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../../ja/pages/guide.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/guide.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -74,35 +76,35 @@
       <div class="wrap">
         <div class="showcase">
         <div class="showcase-row" id="open">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/home.webp"><img src="../../assets/img/v030/home.png" alt="The NOVAX9 HOME screen: the active-look bar at the top and the tiles FILMS, FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-open-cap">Giao diện HOME.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/home.webp"><img src="../../assets/img/v030/home.png" alt="Màn HOME của NOVAX9: thanh look đang dùng ở trên cùng và các ô FILMS, FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS và ABOUT." data-i-alt="alt-1" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-open-cap">Giao diện HOME.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-open-t">1. Mở NOVAX9</h3><ol><li data-i="g-open-1">Ở live view, <b>giữ DISP</b>. Màn HOME mở ra, ô FILMS được chọn sẵn.</li><li data-i="g-open-2">Di chuyển giữa các ô bằng <b>phím mũi tên</b> hoặc <b>một trong hai dial</b>, rồi bấm <b>SET</b> để mở.</li><li data-i="g-open-3">Bấm nhanh <b>Q.MENU</b> (nút thùng rác) để lùi một bước; ở HOME thì đóng menu.</li><li data-i="g-open-4"><b>Nhấn nửa cò</b> hoặc <b>giữ Q.MENU</b> để đóng từ bất cứ đâu. Lần sau giữ DISP, NOVAX9 mở lại đúng chỗ bạn rời đi.</li></ol></div>
         </div>
         <div class="showcase-row flip" id="films">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/films.webp"><img src="../../assets/img/v030/films.png" alt="The FILMS screen: the COLOUR tab with a grid of film boxes, one focused." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-films-cap">Giao diện FILMS.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/films.webp"><img src="../../assets/img/v030/films.png" alt="Màn FILMS: tab COLOUR với lưới hộp phim, một hộp đang được chọn." data-i-alt="alt-2" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-films-cap">Giao diện FILMS.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-films-t">2. Chọn một phim</h3><ol><li data-i="g-films-1">Ở HOME, bấm <b>SET</b> vào FILMS để mở kệ phim.</li><li data-i="g-films-2"><b>Phím mũi tên</b> di chuyển trong lưới. Tới mép thì sang tab kế bên, nên giữ phím phải là đi qua mọi phim.</li><li data-i="g-films-3"><b>Xoay một trong hai dial</b> để đổi họ phim (tab). Mỗi tab nhớ vị trí của bạn.</li><li data-i="g-films-4">Bấm <b>SET</b> để áp phim; bạn trở về live view với look đã bật.</li><li data-i="g-films-5">Muốn tắt look, chọn <b>NONE</b> (ô đầu của mỗi tab) rồi bấm SET. <b>Giữ SET</b> trên một phim để thêm vào favorites (tối đa 10).</li></ol></div>
         </div>
         <div class="showcase-row" id="quick">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/hero.webp"><img src="../../assets/img/v030/hero.jpg" alt="The quick switch over live view: the PORTRA 400 name bar with FAV 2/10 and 80 %." width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-quick-cap">Quick switch trên live view.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/hero.webp"><img src="../../assets/img/v030/hero.jpg" alt="Quick switch trên live view: thanh tên PORTRA 400 với FAV 2/10 và 80 %." data-i-alt="alt-3" width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-quick-cap">Quick switch trên live view.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-quick-t">3. Quick switch ngay trên live view</h3><ol><li data-i="g-quick-1"><b>Giữ AF/AE LOCK</b> khoảng 1/3 giây. Một thanh tên mở ra trên live view. (Bấm nhanh vẫn là AF/AE LOCK của máy.)</li><li data-i="g-quick-2"><b>Trái / Phải</b> hoặc <b>dial sau</b> lần lượt qua các favorites (hoặc 8 look gần nhất nếu chưa có favorite), áp màu ngay.</li><li data-i="g-quick-3"><b>Dial trước</b> chỉnh strength theo bước 10 %; giá trị ghi ngay trên thanh.</li><li data-i="g-quick-4"><b>SET</b> hoặc nhấn nửa cò để giữ look. <b>Q.MENU</b> trả lại look cũ. <b>DISP</b> mở danh sách đầy đủ, <b>Xuống</b> mở tuỳ chọn của look.</li></ol></div>
         </div>
         <div class="showcase-row flip" id="strength">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/homebar.webp"><img src="../../assets/img/v030/homebar.png" alt="HOME with the active-look bar focused: the look&#x27;s name and its strength as a gold bar with the value." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-str-cap">Strength ở giao diện HOME.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/homebar.webp"><img src="../../assets/img/v030/homebar.png" alt="HOME với thanh look đang dùng được chọn: tên look và strength của nó, dạng thanh vàng kèm giá trị." data-i-alt="alt-4" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-str-cap">Strength ở giao diện HOME.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-str-t">4. Strength cho mọi look</h3><ol><li data-i="g-str-1">Mỗi phim và mỗi custom LUT giữ strength riêng.</li><li data-i="g-str-2">Ở HOME, bấm <b>Lên</b> từ hàng trên cùng để tới thanh ở đầu màn: đó là strength của look đang dùng.</li><li data-i="g-str-3"><b>Trái / Phải</b> hoặc <b>một trong hai dial</b> để chỉnh. Ảnh đổi theo ngay sau khi bạn dừng tay.</li><li data-i="g-str-4">Biển <b>LUT ON / LUT OFF</b> cạnh đồng hồ cho biết có look nào đang áp hay không.</li></ol></div>
         </div>
         <div class="showcase-row" id="custom">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/custluts.webp"><img src="../../assets/img/v030/custluts.png" alt="The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of LUTs read from the card, each with its title." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-cust-cap">Giao diện CUSTOM LUTS.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/custluts.webp"><img src="../../assets/img/v030/custluts.png" alt="Màn CUSTOM LUTS: tab S5L và CUBE cùng lưới các LUT đọc từ thẻ, mỗi LUT kèm tên." data-i-alt="alt-5" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-cust-cap">Giao diện CUSTOM LUTS.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-cust-t">5. LUT của riêng bạn</h3><ol><li data-i="g-cust-1">Tạo file dùng được cho máy bằng <a href='convert.html'>trình chuyển LUT</a>: thả file <code>.cube</code> hoặc preset Lightroom (<code>.xmp</code>, <code>.lrtemplate</code>; chuyển gần đúng), kiểm tên, tải về. Không có gì bị tải lên mạng.</li><li data-i="g-cust-2">Chép vào thư mục <code>CUSTLUTS</code> ở gốc thẻ: tối đa 16 file <code>.S5L</code> và 16 file <code>.CUB</code>, tên tối đa 8 chữ hoặc số.</li><li data-i="g-cust-3">Ở HOME mở <b>CUSTOM LUTS</b>. Xoay dial để đổi giữa tab S5L và CUBE; <b>SET</b> để áp LUT.</li><li data-i="g-cust-4"><b>PLAY</b> trên một LUT mở tuỳ chọn của nó, có strength. File hỏng bị từ chối kèm thông báo, look của bạn giữ nguyên.</li></ol><p data-i="g-cust-more">Chi tiết, quy tắc file và ví dụ: <a href='../install.html#custom-luts'>Cài đặt - Custom LUTs</a>.</p></div>
         </div>
         <div class="showcase-row flip" id="recipes">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/wheel.webp"><img src="../../assets/img/v030/wheel.png" alt="The recipe editor&#x27;s WHEEL panel: twelve hue spokes with ORANGE selected and the opposite hue named under Pairs with." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-rcp-cap">Giao diện sửa recipe - WHEEL.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/wheel.webp"><img src="../../assets/img/v030/wheel.png" alt="Bảng WHEEL trong trình sửa recipe: mười hai nan màu, ORANGE được chọn và màu đối diện ghi dưới Pairs with." data-i-alt="alt-6" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-rcp-cap">Giao diện sửa recipe - WHEEL.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-rcp-t">6. Recipe</h3><ol><li data-i="g-rcp-1">Ở HOME mở <b>RECIPES</b>. <b>SET</b> vào NEW để tạo recipe từ look đang dùng (tối đa 3 recipe).</li><li data-i="g-rcp-2"><b>PLAY</b> mở trình sửa. Xoay dial để đổi bảng: <b>WHEEL</b> (12 màu), <b>HSL</b> (8 màu), <b>CURVE</b> (RGB, đỏ, lục, lam) và <b>WB</b> (ấm/lạnh và tint).</li><li data-i="g-rcp-3">Trong wheel, dòng <b>Pairs with</b> cho biết màu đối diện với màu bạn đang chỉnh - cách nhanh để chọn nền làm chủ thể nổi bật.</li><li data-i="g-rcp-4">Trong trình sửa, <b>SET</b> để lưu, <b>Q.MENU</b> để huỷ. Ở danh sách, <b>SET</b> áp recipe, <b>giữ SET</b> để xoá (look gốc được trả lại).</li></ol></div>
         </div>
         <div class="showcase-row" id="settings">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/settings.webp"><img src="../../assets/img/v030/settings.png" alt="The SETTINGS screen: status chip, quick switch, language and reset." width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-set-cap">Giao diện SETTINGS.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/settings.webp"><img src="../../assets/img/v030/settings.png" alt="Màn SETTINGS: status chip, quick switch, ngôn ngữ và reset." data-i-alt="alt-7" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="g-set-cap">Giao diện SETTINGS.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-set-t">7. Settings</h3><ol><li data-i="g-set-1"><b>Status chip</b> Bật / Tắt: tên look ở đầu live view.</li><li data-i="g-set-2"><b>Quick switch</b> Bật / Tắt: Tắt là trả hẳn nút AF/AE LOCK lại cho máy.</li><li data-i="g-set-3"><b>Reset</b> sẽ hỏi trước (mặc định là CANCEL): look về NONE, mọi strength về 100 %; favorites và recipe vẫn giữ.</li><li data-i="g-set-4"><b>Language</b> sẽ có ở 0.3.1.</li></ol></div>
         </div>
         <div class="showcase-row flip" id="chip">
-          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/chip.webp"><img src="../../assets/img/v030/chip.jpg" alt="Live view with the status chip CINESTILL 800T at the top centre." width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-chip-cap">Live view với status chip.</figcaption></figure>
+          <figure class="shot"><picture><source type="image/webp" srcset="../../assets/img/v030/chip.webp"><img src="../../assets/img/v030/chip.jpg" alt="Live view với status chip CINESTILL 800T ở giữa phía trên." data-i-alt="alt-8" width="1440" height="960" loading="lazy" decoding="async"></picture><figcaption data-i="g-chip-cap">Live view với status chip.</figcaption></figure>
           <div class="showcase-text prose"><h3 data-i="g-chip-t">8. Live view, kính ngắm và About</h3><ol><li data-i="g-chip-1"><b>Chip</b> ở đầu live view hiện look đang dùng; tắt được trong SETTINGS.</li><li data-i="g-chip-2">Mọi thứ trong <b>kính ngắm</b> (EVF) hoạt động y như trên màn hình sau.</li><li data-i="g-chip-3"><b>ABOUT</b> (ô cuối ở HOME) hiện version và ngày build, firmware máy, gói phim và các custom LUT tìm thấy - đủ mọi thứ cần cho một báo lỗi.</li></ol></div>
         </div>
         </div>
@@ -177,10 +179,19 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Guide - NOVAX9",
   "meta-desc": "The NOVAX9 0.3.0 guide for the LUMIX GX9: films, quick switch, strength, custom LUTs, recipes and settings, screen by screen. GX9 only.",
+  "alt-8": "Live view with the status chip CINESTILL 800T at the top centre.",
+  "alt-7": "The SETTINGS screen: status chip, quick switch, language and reset.",
+  "alt-6": "The recipe editor&#x27;s WHEEL panel: twelve hue spokes with ORANGE selected and the opposite hue named under Pairs with.",
+  "alt-5": "The CUSTOM LUTS screen: S5L and CUBE tabs and a grid of LUTs read from the card, each with its title.",
+  "alt-4": "HOME with the active-look bar focused: the look&#x27;s name and its strength as a gold bar with the value.",
+  "alt-3": "The quick switch over live view: the PORTRA 400 name bar with FAV 2/10 and 80 %.",
+  "alt-2": "The FILMS screen: the COLOUR tab with a grid of film boxes, one focused.",
+  "alt-1": "The NOVAX9 HOME screen: the active-look bar at the top and the tiles FILMS, FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT.",
   "og-title": "Guide - NOVAX9",
   "og-desc": "The NOVAX9 0.3.0 guide for the LUMIX GX9, screen by screen.",
   "nav-home": "Home",
@@ -263,6 +274,7 @@
   "nav-convert": "Chuyển đổi LUT",
   "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
   "lang-menu": "Ngôn ngữ",
+  "aria-menu": "Menu",
   "to-top": "Lên đầu trang",
   "foot-lic": "Giấy phép GPLv3",
   "meta-title": "Hướng dẫn - NOVAX9",
@@ -335,7 +347,17 @@
   "pg-title": "Hướng dẫn NOVAX9",
   "pg-lead": "Mọi thứ NOVAX9 0.3.0 làm trên GX9 của bạn, từng màn hình một.",
   "g-pre": "Chưa cài? Bắt đầu với <a href='../get-started.html'>Bắt đầu<\/a> và <a href='../install.html'>Cài đặt<\/a>. Mọi phím trong một bảng: <a href='../install.html#controls'>Cài đặt - Điều khiển<\/a>.",
-  "g-back": "<b>Về nguyên bản bất cứ lúc nào:<\/b> rút thẻ ra là GX9 khởi động như máy gốc. Ở 0.3.0, favorites, recipe, strength và settings nằm trong bộ nhớ: còn nguyên khi tắt mở bằng công tắc, mất khi tháo pin. Nếu 0.3.0 có vấn đề, <a href='../faq.html'>quay về 0.2.3<\/a>, bản ổn định."
+  "g-back": "<b>Về nguyên bản bất cứ lúc nào:<\/b> rút thẻ ra là GX9 khởi động như máy gốc. Ở 0.3.0, favorites, recipe, strength và settings nằm trong bộ nhớ: còn nguyên khi tắt mở bằng công tắc, mất khi tháo pin. Nếu 0.3.0 có vấn đề, <a href='../faq.html'>quay về 0.2.3<\/a>, bản ổn định.",
+  "alt-1": "Màn HOME của NOVAX9: thanh look đang dùng ở trên cùng và các ô FILMS, FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS và ABOUT.",
+  "alt-2": "Màn FILMS: tab COLOUR với lưới hộp phim, một hộp đang được chọn.",
+  "alt-3": "Quick switch trên live view: thanh tên PORTRA 400 với FAV 2/10 và 80 %.",
+  "alt-4": "HOME với thanh look đang dùng được chọn: tên look và strength của nó, dạng thanh vàng kèm giá trị.",
+  "alt-5": "Màn CUSTOM LUTS: tab S5L và CUBE cùng lưới các LUT đọc từ thẻ, mỗi LUT kèm tên.",
+  "alt-6": "Bảng WHEEL trong trình sửa recipe: mười hai nan màu, ORANGE được chọn và màu đối diện ghi dưới Pairs with.",
+  "alt-7": "Màn SETTINGS: status chip, quick switch, ngôn ngữ và reset.",
+  "alt-8": "Live view với status chip CINESTILL 800T ở giữa phía trên.",
+  "og-title": "Hướng dẫn - NOVAX9",
+  "og-desc": "Hướng dẫn NOVAX9 0.3.0 cho LUMIX GX9, từng màn hình một."
  }
 };
   </script>

@@ -10,11 +10,12 @@
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
 </script>
-<title>安装｜松下 LUMIX GX9 的 NOVAX9 自定义固件</title>
-<meta name="description" content="如何在松下 LUMIX GX9（GX7 Mark III，MC282）上安装 NOVAX9：下载文件、备份、用 gx9_setpolicy.py 设置策略（policy）、刷写固件（GX9__V15.bin）、添加 GX9LDR.BIN 和 NOVALUTS.BIN，然后冷启动。仅适用于 GX9。" />
+<title>安装｜适用于松下 LUMIX GX9 的 NOVAX9 自定义固件</title>
+<meta name="description" content="如何在松下 LUMIX GX9（GX7 Mark III，内部型号 MC282）上安装 NOVAX9：下载文件、备份、用 gx9_setpolicy.py 设置策略（policy）、刷写固件（GX9__V15.bin）、添加 GX9LDR.BIN 和 NOVALUTS.BIN，然后冷启动。仅适用于 GX9。" />
 <meta name="keywords" content="install NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, flash GX9 firmware, gx9_setpolicy, GX9LDR.BIN, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/zh/install.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/install.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/install.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/install.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/install.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/install.html" />
@@ -24,12 +25,13 @@
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="安装｜松下 LUMIX GX9 的 NOVAX9" />
+<meta property="og:title" content="安装｜适用于松下 LUMIX GX9 的 NOVAX9" />
 <meta property="og:description" content="下载、备份、设置策略、刷写、添加卡文件、冷启动。仅适用于 GX9。" />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/zh/install.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +46,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="菜单" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -57,7 +59,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">赞助</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="语言"><i data-lucide="languages"></i><span class="lang-code">ZH</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../install.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/install.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/install.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/install.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../install.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/install.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/install.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/install.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/install.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -77,13 +79,13 @@
 
           <div class="callout ok"><i data-lucide="check-circle"></i><p data-i="in-workaround"><b>0.3.0 新增：从卡上加载您自己的 LUT、实时取景中的快速切换、收藏、配方、每种风格均可调的浓度，以及 SETTINGS 界面。</b>0.2.3 的全部功能均已包含（自 0.1.3 起，保存的 JPEG 也会带上所选胶卷的效果）。如果您使用的是旧版本，请将 <code>GX9LDR.BIN</code> 更新到 0.3.0（只需更换卡上文件；<code>NOVALUTS.BIN</code> 不变）。每次更新卡上文件后，请取出电池约 30 秒再装回，进行冷启动，以加载新版本。如需回退，<b>0.2.3 仍是稳定版本</b>。操作方法见下方<a href='#controls'>日常操作</a>，自定义 LUT 见下方 <a href='#custom-luts'>CUSTOM LUTS</a>；另请参阅<a href='pages/limitations.html'>已知问题</a>。</p></div>
 
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>请先阅读：刷写固件可能导致相机变砖。</b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（MC282）</b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆</b>的：请在<b>电池电量充满</b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>请先阅读：刷写固件可能导致相机变砖。</b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（内部型号 MC282）</b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆</b>的：请在<b>电池电量充满</b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。</p></div>
 
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code> 不是松下的原厂固件。</b>它是修改过的 NOVAX9 版本。您必须<b>先设置策略（第 3 步）</b>：在未解锁的相机上刷写它，可能会失败或报错。请务必按顺序操作：先解锁，再刷写。（文件名中有<b>两个下划线</b>：<code>GX9__V15.bin</code>，这是松下的标准格式，不是笔误。）</p></div>
 
-          <div class="callout danger" id="mix"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>一张卡只放一个项目，请勿与其他 GX9 项目混用。</b>有几个 GX9 MOD（其中一些基于 NOVAX9 自己的 loader）使用相同的卡文件名：<code>GX9LDR.BIN</code> 和 <code>NOVALUTS.BIN</code>。把不同软件包的文件混放在同一张卡上，或在并非为其构建的固件上运行某个卡文件，都可能使相机陷入反复重启。卡上只保留一个软件包的文件，请使用 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9 发布页</a>中的文件，并且正如我们每次发布时都会强调的，在复制或刷写之前，请用 <b>SHA256SUMS</b> 校验每个文件。要更换项目？请先删除另一个软件包的全部文件，然后冷启动（普通关机可能会让旧的载荷继续运行）；如要换用其他固件，请先按<a href='#uninstall'>卸载与还原</a>中的说明卸载 NOVAX9。</p></div>
+          <div class="callout danger" id="mix"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>一张卡只放一个项目，请勿与其他 GX9 项目混用。</b>有几个 GX9 MOD（其中一些基于 NOVAX9 自己的加载程序）使用相同的卡文件名：<code>GX9LDR.BIN</code> 和 <code>NOVALUTS.BIN</code>。把不同软件包的文件混放在同一张卡上，或在并非为其构建的固件上运行某个卡文件，都可能使相机陷入反复重启。卡上只保留一个软件包的文件，请使用 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9 发布页</a>中的文件，并且正如我们每次发布时都会强调的，在复制或刷写之前，请用 <b>SHA256SUMS</b> 校验每个文件。要更换项目？请先删除另一个软件包的全部文件，然后冷启动（普通关机可能会让旧的载荷继续运行）；如要换用其他固件，请先按<a href='#uninstall'>卸载与还原</a>中的说明卸载 NOVAX9。</p></div>
 
-          <div style="display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap" role="tablist" aria-label="Install type">
+          <div style="display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap" role="tablist" aria-label="安装类型" data-i-aria-label="aria-itype">
             <button type="button" id="itab-fresh" class="button primary" role="tab" aria-selected="true" onclick="setInstallMode('fresh')"><i data-lucide="sparkles"></i> <span data-i="in-mode-fresh">全新安装</span></button>
             <button type="button" id="itab-update" class="button ghost" role="tab" aria-selected="false" onclick="setInstallMode('update')"><i data-lucide="refresh-cw"></i> <span data-i="in-mode-update">更新 NOVAX9</span></button>
           </div>
@@ -93,7 +95,7 @@
             <h2 data-i="in-upd-h">更新到最新版 NOVAX9</h2>
             <ol>
               <li data-i="in-upd-1"><b>请从 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>GitHub 发布页</a>下载最新版本</b>。</li>
-              <li data-i="in-upd-2"><b>请将新的卡文件复制到 SD 卡根目录</b>，替换旧文件：<code>GX9LDR.BIN</code>（运行时），以及 <code>NOVALUTS.BIN</code>（胶卷包，如果该版本包含）。出现提示时请选择覆盖。如果卡上已有存放您自己 LUT 的 <code>CUSTLUTS</code> 文件夹，请保持原样。</li>
+              <li data-i="in-upd-2"><b>请将新的卡文件复制到 SD 卡根目录</b>，替换旧文件：<code>GX9LDR.BIN</code>（运行程序），以及 <code>NOVALUTS.BIN</code>（胶卷包，如果该版本包含）。出现提示时请选择覆盖。如果卡上已有存放您自己 LUT 的 <code>CUSTLUTS</code> 文件夹，请保持原样。</li>
               <li data-i="in-upd-3"><b>冷启动</b>：取出电池再装回。新版本随即加载，HOME -> About 会显示版本号（例如“NOVAX9 0.3.0”），方便您确认当前使用的版本。如果 0.3.0 出现问题，请退回稳定版本 0.2.3。</li>
             </ol>
             <div class="callout"><i data-lucide="info"></i><p data-i="in-upd-note"><b>更新时无需重新刷写、无需设置策略，也无需进入工程模式。</b>这些都是您首次安装时已经完成的一次性固件步骤。如果将来某个版本需要重新刷写固件，其发布说明会明确写出。</p></div>
@@ -105,7 +107,7 @@
           <p data-i="in-flow-p">整个流程汇总在一页中。两个琥珀色步骤，即<b>解锁</b>和<b>刷写</b>，是不可逆的；其余步骤均可逆（拔卡即原厂）。详细步骤见下文。</p>
           <figure class="shotcard" style="margin:18px 0;max-width:460px">
             <svg viewBox="0 0 640 620" width="100%" role="img" aria-labelledby="flow-title" style="font-family:'Be Vietnam Pro',system-ui,sans-serif">
-              <title id="flow-title">NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock</title>
+              <title id="flow-title" data-i="fl-title">NOVAX9 安装流程：检查相机、备份、解锁、刷写、复制卡文件、冷启动、实时胶片风格；拔卡即恢复原厂 GX9</title>
               <defs>
                 <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#c9b79a"/></marker>
                 <marker id="ahg" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#6b7280"/></marker>
@@ -118,17 +120,17 @@
                 <line x1="250" y1="424" x2="250" y2="452" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
                 <line x1="250" y1="512" x2="250" y2="540" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
                 <line x1="430" y1="570" x2="466" y2="570" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahg)"/>
-                <text x="448" y="560" text-anchor="middle" fill="#9aa0a6" font-size="11">card out</text>
+                <text x="448" y="560" text-anchor="middle" fill="#9aa0a6" font-size="11" data-i="fl-1">拔卡</text>
               </g>
               <g font-size="15" font-weight="700">
-                <g><rect x="70" y="12" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="38" text-anchor="middle" fill="#f3ece1">1 · Check camera</text><text x="250" y="58" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">GX9 / MC282 · firmware 1.5</text></g>
-                <g><rect x="70" y="100" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="126" text-anchor="middle" fill="#f3ece1">2 · Back up</text><text x="250" y="146" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">save factory settings to the card</text></g>
-                <g><rect x="70" y="188" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="214" text-anchor="middle" fill="#ffffff">3 · Unlock (one-time)</text><text x="250" y="234" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400">set policy via the on-card service menu</text></g>
-                <g><rect x="70" y="276" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="302" text-anchor="middle" fill="#ffffff">4 · Flash firmware</text><text x="250" y="322" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400">GX9__V15.bin · shows Ver 1.6</text></g>
-                <g><rect x="70" y="364" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="390" text-anchor="middle" fill="#f3ece1">5 · Copy card files</text><text x="250" y="410" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">runtime + film pack to a FAT32 SD</text></g>
-                <g><rect x="70" y="452" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="478" text-anchor="middle" fill="#f3ece1">6 · Cold boot</text><text x="250" y="498" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">battery out and back in</text></g>
-                <g><rect x="70" y="540" width="360" height="60" rx="18" fill="#1f6f3f" stroke="#3fb950"/><text x="250" y="566" text-anchor="middle" fill="#ffffff">Film look live in view</text><text x="250" y="586" text-anchor="middle" fill="#cdeccf" font-size="12.5" font-weight="400">hold DISP for the film menu</text></g>
-                <g><rect x="466" y="540" width="154" height="60" rx="10" fill="#241d16" stroke="#6b7280" stroke-dasharray="5 4"/><text x="543" y="566" text-anchor="middle" fill="#cbbfae">Stock GX9</text><text x="543" y="586" text-anchor="middle" fill="#9aa0a6" font-size="12.5" font-weight="400">card out, any time</text></g>
+                <g><rect x="70" y="12" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="38" text-anchor="middle" fill="#f3ece1" data-i="fl-2">1 · 检查相机</text><text x="250" y="58" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-3">GX9 / MC282 · 固件 1.5</text></g>
+                <g><rect x="70" y="100" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="126" text-anchor="middle" fill="#f3ece1" data-i="fl-4">2 · 备份</text><text x="250" y="146" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-5">将出厂设置保存到卡上</text></g>
+                <g><rect x="70" y="188" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="214" text-anchor="middle" fill="#ffffff" data-i="fl-6">3 · 解锁（仅一次）</text><text x="250" y="234" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400" data-i="fl-7">用卡上的工程菜单设置策略</text></g>
+                <g><rect x="70" y="276" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="302" text-anchor="middle" fill="#ffffff" data-i="fl-8">4 · 刷写固件</text><text x="250" y="322" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400" data-i="fl-9">GX9__V15.bin · 显示 Ver 1.6</text></g>
+                <g><rect x="70" y="364" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="390" text-anchor="middle" fill="#f3ece1" data-i="fl-10">5 · 复制卡文件</text><text x="250" y="410" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-11">运行程序 + 胶卷包放入 FAT32 SD 卡</text></g>
+                <g><rect x="70" y="452" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="478" text-anchor="middle" fill="#f3ece1" data-i="fl-12">6 · 冷启动</text><text x="250" y="498" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-13">取出电池再装回</text></g>
+                <g><rect x="70" y="540" width="360" height="60" rx="18" fill="#1f6f3f" stroke="#3fb950"/><text x="250" y="566" text-anchor="middle" fill="#ffffff" data-i="fl-14">实时胶片风格</text><text x="250" y="586" text-anchor="middle" fill="#cdeccf" font-size="12.5" font-weight="400" data-i="fl-15">按住 DISP 打开胶卷菜单</text></g>
+                <g><rect x="466" y="540" width="154" height="60" rx="10" fill="#241d16" stroke="#6b7280" stroke-dasharray="5 4"/><text x="543" y="566" text-anchor="middle" fill="#cbbfae" data-i="fl-16">原厂 GX9</text><text x="543" y="586" text-anchor="middle" fill="#9aa0a6" font-size="12.5" font-weight="400" data-i="fl-17">随时拔卡</text></g>
               </g>
             </svg>
             <figcaption data-i="in-flow-cap"><b>NOVAX9 安装流程。</b>琥珀色 = 两个不可逆步骤（请在电池充满时操作，切勿中断）。绿色 = 每次冷启动后的结果；取出卡，GX9 即恢复原厂状态。可编辑的源文件：<a href='../docs/install-flow.drawio'>install-flow.drawio</a>（可在 draw.io / diagrams.net 中打开）。</figcaption>
@@ -137,11 +139,11 @@
           <h2 data-i="in-dl-h">下载</h2>
           <p data-i="in-dl-p">请从 GitHub 发布页获取软件包，刷写之前请用 <b>SHA256SUMS</b> 校验每个文件。</p>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">下载一次性固件（0.1.0）</span></a></p>
-          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">一次性固件（<code>GX9__V15.bin</code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）</a>中。之后的每个新版本只发布修正后的卡上运行时。因此，要安装<b>最新</b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）</a>中的 <code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code> 和 <code>SHA256SUMS</code>。已经安装过？只需换上新的 <code>GX9LDR.BIN</code>，无需重新刷写（见<b>更新 NOVAX9</b> 标签页）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> 仍是稳定版本。</p></div>
+          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">一次性固件（<code>GX9__V15.bin</code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）</a>中。之后的每个新版本只发布修正后的卡上的运行程序。因此，要安装<b>最新</b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）</a>中的 <code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code> 和 <code>SHA256SUMS</code>。已经安装过？只需换上新的 <code>GX9LDR.BIN</code>，无需重新刷写（见<b>更新 NOVAX9</b> 标签页）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3</a> 仍是稳定版本。</p></div>
           <div class="spec" style="margin-top:22px">
             <div class="row"><div class="k">GX9__V15.bin</div><div class="v" data-i="in-f1">NOVAX9 固件：复制到 SD 卡根目录（第 4 步）</div></div>
-            <div class="row"><div class="k">GX9LDR.BIN</div><div class="v" data-i="in-f2">运行时：放在 SD 卡根目录</div></div>
-            <div class="row"><div class="k">NOVALUTS.BIN</div><div class="v" data-i="in-f3">胶片 LUT 包：放在 SD 卡根目录，与 GX9LDR.BIN 放在一起</div></div>
+            <div class="row"><div class="k">GX9LDR.BIN</div><div class="v" data-i="in-f2">运行程序：放在 SD 卡根目录</div></div>
+            <div class="row"><div class="k">NOVALUTS.BIN</div><div class="v" data-i="in-f3">胶卷 + LUT 包：放在 SD 卡根目录，与 GX9LDR.BIN 放在一起</div></div>
             <div class="row"><div class="k">gx9_setpolicy.py</div><div class="v" data-i="in-f4">一次性解锁工具（只修改您自己的 EEPROM 转储；不含任何密钥）</div></div>
             <div class="row"><div class="k">SHA256SUMS</div><div class="v" data-i="in-f5">校验和：刷写前请校验每个文件</div></div>
           </div>
@@ -150,20 +152,20 @@
 
           <div class="callout"><i data-lucide="info"></i><p data-i="in-oldfile"><b>已经从本版本的早期发布中下载过 <code>MC282.upd</code> 或 <code>MC282e.upd</code>？</b>它们是<b>同一个固件</b>，只需将文件重命名为 <code>GX9__V15.bin</code> 即可使用。无需重新下载（校验和完全相同）。</p></div>
 
-          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>开始之前。</b>请准备：一台固件为 <b>1.5</b> 版的 GX9（MC282）、一块<b>充满电的电池</b>、一张 <b>FAT32</b> 格式的 SD 卡，以及一台装有 Python 3 和 SD 读卡器的电脑。请完成第 2 步的备份，并妥善保存。</p></div>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>开始之前。</b>请准备：一台固件为 <b>1.5</b> 版的 GX9（内部型号 MC282）、一块<b>充满电的电池</b>、一张 <b>FAT32</b> 格式的 SD 卡，以及一台装有 Python 3 和 SD 读卡器的电脑。请完成第 2 步的备份，并妥善保存。</p></div>
 
           <h2 data-i="in-h1">第 1 步：检查您的相机</h2>
-          <p data-i="in-p1">请确认机身为松下 LUMIX <b>GX9 / GX7 Mark III（型号 MC282）</b>，固件为 <b>Ver. 1.5</b>（［设置］菜单 &rarr; ［版本显示］）。NOVAX9 只能安装在这一型号和这一固件版本上。</p>
+          <p data-i="in-p1">请确认机身为松下 LUMIX <b>GX9 / GX7 Mark III（内部型号 MC282）</b>，固件为 <b>Ver. 1.5</b>（［设置］菜单 &rarr; ［版本显示］）。NOVAX9 只能安装在这一型号和这一固件版本上。</p>
 
           <h2 data-i="in-h2">第 2 步：进入工程模式并备份</h2>
           <p data-i="in-p2">请将一张 FAT32 格式的 SD 卡<b>插入相机</b>（卡上没有 <code>.upd</code> 文件），驱动模式设为<b>单张</b>，模式转盘设为 <b>P</b>，并使用充满电的电池（无需连接 USB，转储会写到卡上）：按住 <b>Right（WB）+ 回放 + AF</b> 的同时将相机开关拨到 <b>ON</b>，然后按 <b>AF + SET + Left（&#9664;）</b>。在工程菜单中执行 <b>ROM BACKUP（DSC &rarr; SD）</b>，它会把 <b>GX9F.TXT</b>、<b>GX9A.TXT</b> 和 <b>GX9U.TXT</b> 写到卡上。请将这三个文件全部复制到电脑。</p>
-          <figure class="shotcard" style="margin:18px 0;max-width:640px"><picture><source type="image/webp" srcset="../demo/gx9-back-buttons.webp"><img src="../demo/gx9-back-buttons.jpg" alt="The back of the Panasonic LUMIX GX9 with its buttons" width="1910" height="1278" loading="lazy"></picture><figcaption data-i="in-btnmap"><b>GX9 背面的按钮。</b><b>回放（&#9654;）</b>按钮位于光标按钮正上方；光标按钮中，<b>Up</b> = ISO，<b>Right</b> = WB，<b>Down</b> = 4K/自拍定时器，<b>Left</b> = 对焦区域，中间是 <b>MENU/SET</b>。<b>AF/AE LOCK</b> 位于右上方；<b>DISP</b> 和<b>删除</b>按钮位于底部。工程模式和胶卷菜单的步骤都会用到这些按键。</figcaption></figure>
+          <figure class="shotcard" style="margin:18px 0;max-width:640px"><picture><source type="image/webp" srcset="../demo/gx9-back-buttons.webp"><img src="../demo/gx9-back-buttons.jpg" alt="松下 LUMIX GX9 的背面及其按钮" data-i-alt="alt-1" width="1910" height="1278" loading="lazy"></picture><figcaption data-i="in-btnmap"><b>GX9 背面的按钮。</b><b>回放（&#9654;）</b>按钮位于光标按钮正上方；光标按钮中，<b>Up</b> = ISO，<b>Right</b> = WB，<b>Down</b> = 4K/自拍定时器，<b>Left</b> = 对焦区域，中间是 <b>MENU/SET</b>。<b>AF/AE LOCK</b> 位于右上方；<b>DISP</b> 和<b>删除</b>按钮位于底部。工程模式和胶卷菜单的步骤都会用到这些按键。</figcaption></figure>
           <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>转储会生成三个文件：GX9F.TXT、GX9A.TXT 和 GX9U.TXT。请将这三个文件全部保存到刷写用的卡以外的安全位置。</b>它们合在一起是您恢复原厂设置的唯一途径，也是日后重新安装或恢复的依据，所以千万不要丢失。其中 GX9F.TXT 尤其重要，它保存着您的策略和校准数据。</p></div>
 
           <h2 data-i="in-h3">第 3 步：设置策略（一次性解锁）</h2>
           <p data-i="in-p3">为了让相机接受 NOVAX9 固件，请用 <b>gx9_setpolicy.py</b> 修改您自己备份中的一个 EEPROM 字节。请将 <b>GX9F.TXT</b>（第 2 步得到）和 <b>gx9_setpolicy.py</b> 放在同一个文件夹中，然后按您的系统操作：</p>
           <div class="ostabs">
-            <div class="ostab-bar" role="tablist" aria-label="Operating system">
+            <div class="ostab-bar" role="tablist" aria-label="操作系统" data-i-aria-label="aria-os">
               <button class="ostab-btn" type="button" role="tab" id="ostab-win" aria-controls="ospanel-win" aria-selected="false" data-os="win" onclick="setOS('win')">Windows</button>
               <button class="ostab-btn" type="button" role="tab" id="ostab-mac" aria-controls="ospanel-mac" aria-selected="false" data-os="mac" onclick="setOS('mac')">macOS</button>
               <button class="ostab-btn" type="button" role="tab" id="ostab-lin" aria-controls="ospanel-lin" aria-selected="false" data-os="lin" onclick="setOS('lin')">Linux</button>
@@ -198,13 +200,13 @@
           <p data-i="in-p4">请将 <b>GX9__V15.bin</b> 复制到 <b>SD 卡根目录</b>，这正是相机更新程序读取的确切文件名（<code>GX9</code> 和 <code>V15</code> 之间有<b>两个下划线</b>；请准确输入，这是松下的格式，不是笔误）。插入卡，打开相机，然后按<b>回放（&#9654;）</b>按钮；相机会显示 <b>Version up?（Ver 1.6，Yes / No）</b>。请选择 <b>Yes</b>，并等待更新完成。</p>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4-gx7"><b>GX7 Mark III（日本版 GX9，型号 DC-GX7MK3）？</b>它的更新程序查找的是另一个文件名：请复制同一个文件，并重命名为 <code>GX7M3V15.bin</code>（没有下划线）。文件内容完全相同，无需另外下载。此步骤之后的文件名都保持不变（<code>GX9LDR.BIN</code>、<code>NOVALUTS.BIN</code>）。感谢 <a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio</a> 在 GX7 Mark III 上发现并测试了这一点（<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4</a>）。</p></div>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4b"><b>必须显示 Ver 1.6。</b>只有按下<b>回放</b>按钮时才会出现该提示。如果显示的不是 1.6，而是<b>更旧</b>的版本，说明相机读取的是<b>过时</b>的固件文件：请删除卡上其他所有 <code>.upd</code> / <code>.bin</code> 固件文件，重新将新文件复制为 <b>GX9__V15.bin</b>，然后重试。看到 <b>1.6</b>，就说明新版本已加载。</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>这是唯一无法撤销的步骤。</b>请使用充满电的电池，切勿中断更新，更新过程中切勿取出卡或关闭电源。刷写中断可能导致相机变砖。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>此步骤无法撤销</b>（第 3 步写入 EEPROM 同样无法撤销）。请使用充满电的电池，切勿中断更新，更新过程中切勿取出卡或关闭电源。刷写中断可能导致相机变砖。</p></div>
 
           <h2 data-i="in-h5">第 5 步：添加卡文件</h2>
           <p data-i="in-p5">请将 <b>GX9LDR.BIN</b> 和 <b>NOVALUTS.BIN</b> 复制到 <b>SD 卡根目录</b>（两者放在一起，不要放进子文件夹）。它们提供胶片风格和屏幕菜单，并且完全可逆：删除这两个文件或取出卡，相机就恢复原厂状态。</p>
-          <pre class="filetree">DCIM\          <b>your photos and videos</b>
-GX9LDR.BIN     <b>the NOVAX9 runtime</b>
-NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
+          <pre class="filetree">DCIM\          <b data-i="ft-photos">您的照片和视频</b>
+GX9LDR.BIN     <b data-i="ft-runtime">NOVAX9 运行程序</b>
+NOVALUTS.BIN   <b data-i="ft-pack">胶卷 + LUT 包</b></pre>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p5-latest"><b>请使用最新的卡文件，而不是 0.1.0 中的文件。</b>0.1.0 版本仅用于一次性固件（<code>GX9__V15.bin</code>）；其中的 <code>GX9LDR.BIN</code> 是旧版本。请从最新版本下载 <code>GX9LDR.BIN</code> 和 <code>NOVALUTS.BIN</code>，并将它们复制到卡上。</p></div>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/latest" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-p5-btn">获取最新的卡文件</span></a></p>
 
@@ -235,19 +237,19 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           </div>
 
           <h2 data-i="in-h7">如果相机无法启动</h2>
-          <p data-i="in-p7">首先，请<b>取出 SD 卡，并取出电池再装回</b>：相机会以原厂 GX9 启动，因为 NOVAX9 只从卡上运行。如需在使用该卡的情况下恢复：请先不插卡启动，等待进入实时取景，在启动画面出现时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。</p>
+          <p data-i="in-p7">首先，请<b>取出 SD 卡，并取出电池再装回</b>：相机会以原厂 GX9 启动，因为 NOVAX9 只从卡上运行。如需在使用该卡的情况下恢复：请先不插卡开机，等待进入实时取景；然后关机再开机，在 LUMIX 启动画面出现的那一刻插入卡，这次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。</p>
           <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>保持冷静，保持电池电量充足。</b>拔卡后总能以原厂状态启动，因此有问题的卡文件绝不会让您失去一台可用的相机。切勿中断恢复用的更新。</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>如果相机反复重启，并且您听到咔嗒声或撞击声，请立即停止。</b>机身内部反复发出咔嗒声，说明 <b>IBIS</b>（传感器防抖）执行器正在被一次又一次地通电、断电；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡</b>，等待约 <b>20 秒</b>，然后<b>只装回电池</b>（不插卡）。不要让它继续循环重启。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>如果相机反复重启，并且您听到咔哒声或咯噔声，请立即停止。</b>机身内部反复发出咔哒声，说明 <b>IBIS</b>（传感器防抖）执行器正在被一次又一次地通电、断电；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡</b>，等待约 <b>20 秒</b>，然后<b>只装回电池</b>（不插卡）。不要让它继续循环重启。</p></div>
           </div>
 
           <h2 id="custom-luts" data-i="cu-h">您自己的 LUT：CUSTOM LUTS</h2>
           <p data-i="cu-p1">自 0.3.0 起，NOVAX9 还能从卡上加载您自己的风格：<code>.cube</code> LUT（重命名为 <code>.CUB</code>）和 <code>.S5L</code> 文件。请将它们放在 SD 卡根目录下名为 <b>CUSTLUTS</b> 的文件夹中，把卡插回相机，然后打开 <b>HOME -> CUSTOM LUTS</b>。它们与胶卷一样，作用于实时取景和保存的照片。最简单的方法：<a href='pages/convert.html'>LUT 转换器</a>会直接在您的浏览器中为文件正确命名并设置标题，还能把 Lightroom 预设近似转换为 LUT。</p>
-          <pre class="filetree">DCIM\          <b>your photos and videos</b>
-CUSTLUTS\      <b>your own LUTs</b>
-  TEALFLAT.CUB <b>a .cube, renamed</b>
-  MYLOOK.S5L   <b>an .S5L file</b>
-GX9LDR.BIN     <b>the NOVAX9 runtime</b>
-NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
+          <pre class="filetree">DCIM\          <b data-i="ft-photos">您的照片和视频</b>
+CUSTLUTS\      <b data-i="ft-own">您自己的 LUT</b>
+  TEALFLAT.CUB <b data-i="ft-cube">改名后的 .cube</b>
+  MYLOOK.S5L   <b data-i="ft-s5l">.S5L 文件</b>
+GX9LDR.BIN     <b data-i="ft-runtime">NOVAX9 运行程序</b>
+NOVALUTS.BIN   <b data-i="ft-pack">胶卷 + LUT 包</b></pre>
           <div class="spec" style="margin-top:18px">
             <div class="row"><div class="k" data-i="cu-1k">文件夹</div><div class="v" data-i="cu-1v"><code>CUSTLUTS</code>，位于卡的根目录，与 <code>GX9LDR.BIN</code> 放在一起（About 中显示为 <code>A:\CUSTLUTS</code>）</div></div>
             <div class="row"><div class="k" data-i="cu-2k">文件名</div><div class="v" data-i="cu-2v">最多 <b>8 个字母或数字</b>，后接 <code>.CUB</code> 或 <code>.S5L</code>：<code>TEALFLAT.CUB</code>、<code>MYLOOK.S5L</code>。请将 <code>.cube</code> 改为 <code>.CUB</code>。更长的文件名，以及四个字母的扩展名 <code>.cube</code>，都会被跳过</div></div>
@@ -260,13 +262,13 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="cu-warn"><b>LUT 没有显示？</b>请先检查文件名：<code>Teal Flat.cube</code> 和 <code>TEALFLAT.cube</code> 会被跳过，<code>TEALFLAT.CUB</code> 可以使用。然后检查：文件夹是否位于卡的根目录、文件是否不超过 33 点、每种类型是否不超过 16 个。</p></div>
 
           <h2 id="uninstall" data-i="in-h8">卸载与还原</h2>
-          <p data-i="in-p8">取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的、惰性的 loader，没有卡时它什么也不做。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT</b>，这正是第 2 步备份的重要所在。</p>
+          <p data-i="in-p8">取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的加载程序，没有卡时它不起任何作用。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT</b>，这正是第 2 步备份的重要所在。</p>
 
           <p style="margin-top:34px"><a class="button ghost" href="faq.html"><i data-lucide="help-circle"></i> <span data-i="in-faq">还有疑问？请阅读常见问题</span></a></p>
 
           <div class="callout" style="margin-top:44px">
             <i data-lucide="info"></i>
-            <p data-i="in-note"><b>刷写之前，请用 SHA256SUMS 校验每个文件。</b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无关，亦未获松下认可。不提供任何担保，使用风险由您自行承担。</p>
+            <p data-i="in-note"><b>刷写之前，请用 SHA256SUMS 校验每个文件。</b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无任何关联，亦未获其认可。不提供任何担保，使用风险由您自行承担。</p>
           </div>
 
         </div>
@@ -280,7 +282,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       <div class="footer-row">
         <div class="footer-brand">
           <div class="logo"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
-          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片固件项目</p>
+          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片风格固件项目</p>
           <a class="promo-btn" href="get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">快速上手</span></a>
         </div>
         <div class="footer-cols">
@@ -321,7 +323,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -340,10 +342,38 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9",
   "meta-desc": "How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only.",
+  "ft-s5l": "an .S5L file",
+  "ft-cube": "a .cube, renamed",
+  "ft-own": "your own LUTs",
+  "ft-pack": "the film + LUT pack",
+  "ft-runtime": "the NOVAX9 runtime",
+  "ft-photos": "your photos and videos",
+  "fl-title": "NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock",
+  "fl-17": "card out, any time",
+  "fl-16": "Stock GX9",
+  "fl-15": "hold DISP for the film menu",
+  "fl-14": "Film look live in view",
+  "fl-13": "battery out and back in",
+  "fl-12": "6 · Cold boot",
+  "fl-11": "runtime + film pack to a FAT32 SD",
+  "fl-10": "5 · Copy card files",
+  "fl-9": "GX9__V15.bin · shows Ver 1.6",
+  "fl-8": "4 · Flash firmware",
+  "fl-7": "set policy via the on-card service menu",
+  "fl-6": "3 · Unlock (one-time)",
+  "fl-5": "save factory settings to the card",
+  "fl-4": "2 · Back up",
+  "fl-3": "GX9 / MC282 · firmware 1.5",
+  "fl-2": "1 · Check camera",
+  "fl-1": "card out",
+  "alt-1": "The back of the Panasonic LUMIX GX9 with its buttons",
+  "aria-os": "Operating system",
+  "aria-itype": "Install type",
   "og-title": "Install - NOVAX9 for the Panasonic LUMIX GX9",
   "og-desc": "Download, back up, set the policy, flash, add the card files, cold boot. GX9 only.",
   "nav-home": "Home",
@@ -413,7 +443,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-p4": "Copy <b>GX9__V15.bin<\/b> to the <b>root of the SD card<\/b> - that is the exact filename the camera's updater reads (the name has <b>two underscores<\/b> between <code>GX9<\/code> and <code>V15<\/code>; type it exactly, it is Panasonic's format, not a typo). Insert the card, power the camera on, and press <b>Playback (&#9654;)<\/b>; it offers <b>Version up? - Ver 1.6 - Yes / No<\/b>. Choose <b>Yes<\/b> and wait for it to finish.",
   "in-p4-gx7": "<b>GX7 Mark III (the Japanese GX9, model name DC-GX7MK3)?<\/b> Its updater looks for a different file name: copy the same file and rename it to <code>GX7M3V15.bin<\/code> (no underscore). The contents are identical - nothing else to download. Everything after this step keeps its name (<code>GX9LDR.BIN<\/code>, <code>NOVALUTS.BIN<\/code>). Thanks to <a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio<\/a>, who found and tested this on a GX7 Mark III (<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4<\/a>).",
   "in-p4b": "<b>It must say Ver 1.6.<\/b> The prompt only appears when you press <b>Playback<\/b>. If it shows an <b>older<\/b> version instead of 1.6, the camera is reading a <b>stale<\/b> firmware file: delete every other <code>.upd<\/code> / <code>.bin<\/code> firmware file from the card, copy the new one again as <b>GX9__V15.bin<\/b>, and retry. Seeing <b>1.6<\/b> is how you know the new build loaded.",
-  "in-danger2": "<b>This is the one step you cannot undo.<\/b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
+  "in-danger2": "<b>This step cannot be undone<\/b> (nor can the EEPROM write in Step 3). Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
   "in-h5": "Step 5 - Add the card files",
   "in-p5-latest": "<b>Use the newest card files, not the ones in 0.1.0.<\/b> The 0.1.0 release is only for the one-time firmware (<code>GX9__V15.bin<\/code>); its <code>GX9LDR.BIN<\/code> is an old version. Download <code>GX9LDR.BIN<\/code> and <code>NOVALUTS.BIN<\/code> from the latest release and copy those to the card.",
   "in-p5-btn": "Get the latest card files",
@@ -459,7 +489,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-8k": "Go back to stock",
   "ctrl-8v": "Remove the SD card",
   "in-h7": "If the camera will not start",
-  "in-p7": "First, <b>remove the SD card and take the battery out and back in<\/b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
+  "in-p7": "First, <b>remove the SD card and take the battery out and back in<\/b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card and let it reach live view, then switch off, switch on again and insert the card the moment the LUMIX start-up splash appears: that boot gets through to Playback, and from there a card update can reflash a corrected build.",
   "in-c6": "<b>Keep calm and keep the battery full.<\/b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.",
   "in-ibis": "<b>If it boot-loops and you hear a clicking or clunking sound, stop at once.<\/b> A repeated click from inside the camera means power is cycling the <b>IBIS<\/b> (sensor-stabiliser) actuator over and over - letting that continue can damage the hardware for good. Take the <b>battery AND the SD card out together immediately<\/b>, wait about <b>20 seconds<\/b>, then put <b>only the battery<\/b> back (no card). Do not keep letting it loop.",
   "cu-h": "Your own LUTs - CUSTOM LUTS",
@@ -493,11 +523,12 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "nav-convert": "LUT 转换器",
   "foot-based": "灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
   "lang-menu": "语言",
+  "aria-menu": "菜单",
   "to-top": "返回顶部",
   "foot-lic": "GPLv3 许可证",
-  "meta-title": "安装｜松下 LUMIX GX9 的 NOVAX9 自定义固件",
-  "meta-desc": "如何在松下 LUMIX GX9（GX7 Mark III，MC282）上安装 NOVAX9：下载文件、备份、用 gx9_setpolicy.py 设置策略（policy）、刷写固件（GX9__V15.bin）、添加 GX9LDR.BIN 和 NOVALUTS.BIN，然后冷启动。仅适用于 GX9。",
-  "og-title": "安装｜松下 LUMIX GX9 的 NOVAX9",
+  "meta-title": "安装｜适用于松下 LUMIX GX9 的 NOVAX9 自定义固件",
+  "meta-desc": "如何在松下 LUMIX GX9（GX7 Mark III，内部型号 MC282）上安装 NOVAX9：下载文件、备份、用 gx9_setpolicy.py 设置策略（policy）、刷写固件（GX9__V15.bin）、添加 GX9LDR.BIN 和 NOVALUTS.BIN，然后冷启动。仅适用于 GX9。",
+  "og-title": "安装｜适用于松下 LUMIX GX9 的 NOVAX9",
   "og-desc": "下载、备份、设置策略、刷写、添加卡文件、冷启动。仅适用于 GX9。",
   "nav-home": "首页",
   "nav-start": "快速上手",
@@ -512,21 +543,21 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "star": "Star",
   "sponsor": "赞助",
   "kofi": "Ko-fi",
-  "foot": "面向 LUMIX GX9 的社区胶片固件项目",
-  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
+  "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
+  "cr5": "非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
   "in-kicker": "安装",
   "in-title": "安装 NOVAX9",
   "in-workaround": "<b>0.3.0 新增：从卡上加载您自己的 LUT、实时取景中的快速切换、收藏、配方、每种风格均可调的浓度，以及 SETTINGS 界面。<\/b>0.2.3 的全部功能均已包含（自 0.1.3 起，保存的 JPEG 也会带上所选胶卷的效果）。如果您使用的是旧版本，请将 <code>GX9LDR.BIN<\/code> 更新到 0.3.0（只需更换卡上文件；<code>NOVALUTS.BIN<\/code> 不变）。每次更新卡上文件后，请取出电池约 30 秒再装回，进行冷启动，以加载新版本。如需回退，<b>0.2.3 仍是稳定版本<\/b>。操作方法见下方<a href='#controls'>日常操作<\/a>，自定义 LUT 见下方 <a href='#custom-luts'>CUSTOM LUTS<\/a>；另请参阅<a href='pages/limitations.html'>已知问题<\/a>。",
   "in-lead": "仅适用于 GX9 的完整安装步骤。开始之前，请先从头到尾阅读一遍。",
-  "in-warn": "<b>请先阅读：刷写固件可能导致相机变砖。<\/b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（MC282）<\/b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆<\/b>的：请在<b>电池电量充满<\/b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。",
+  "in-warn": "<b>请先阅读：刷写固件可能导致相机变砖。<\/b>NOVAX9 仍处于实验阶段，<b>仅适用于 GX9（内部型号 MC282）<\/b>；切勿安装到 GX80 / GX85 / GX7 Mark II 上。写入 EEPROM（第 3 步）和刷写固件（第 4 步）都是<b>不可逆<\/b>的：请在<b>电池电量充满<\/b>时操作，切勿中断，更新过程中切勿取出卡。不提供任何担保，使用风险完全由您自行承担。",
   "in-notstock": "<b><code>GX9__V15.bin<\/code> 不是松下的原厂固件。<\/b>它是修改过的 NOVAX9 版本。您必须<b>先设置策略（第 3 步）<\/b>：在未解锁的相机上刷写它，可能会失败或报错。请务必按顺序操作：先解锁，再刷写。（文件名中有<b>两个下划线<\/b>：<code>GX9__V15.bin<\/code>，这是松下的标准格式，不是笔误。）",
-  "in-mix": "<b>一张卡只放一个项目，请勿与其他 GX9 项目混用。<\/b>有几个 GX9 MOD（其中一些基于 NOVAX9 自己的 loader）使用相同的卡文件名：<code>GX9LDR.BIN<\/code> 和 <code>NOVALUTS.BIN<\/code>。把不同软件包的文件混放在同一张卡上，或在并非为其构建的固件上运行某个卡文件，都可能使相机陷入反复重启。卡上只保留一个软件包的文件，请使用 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9 发布页<\/a>中的文件，并且正如我们每次发布时都会强调的，在复制或刷写之前，请用 <b>SHA256SUMS<\/b> 校验每个文件。要更换项目？请先删除另一个软件包的全部文件，然后冷启动（普通关机可能会让旧的载荷继续运行）；如要换用其他固件，请先按<a href='#uninstall'>卸载与还原<\/a>中的说明卸载 NOVAX9。",
+  "in-mix": "<b>一张卡只放一个项目，请勿与其他 GX9 项目混用。<\/b>有几个 GX9 MOD（其中一些基于 NOVAX9 自己的加载程序）使用相同的卡文件名：<code>GX9LDR.BIN<\/code> 和 <code>NOVALUTS.BIN<\/code>。把不同软件包的文件混放在同一张卡上，或在并非为其构建的固件上运行某个卡文件，都可能使相机陷入反复重启。卡上只保留一个软件包的文件，请使用 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>NOVAX9 发布页<\/a>中的文件，并且正如我们每次发布时都会强调的，在复制或刷写之前，请用 <b>SHA256SUMS<\/b> 校验每个文件。要更换项目？请先删除另一个软件包的全部文件，然后冷启动（普通关机可能会让旧的载荷继续运行）；如要换用其他固件，请先按<a href='#uninstall'>卸载与还原<\/a>中的说明卸载 NOVAX9。",
   "in-mode-fresh": "全新安装",
   "in-mode-update": "更新 NOVAX9",
   "in-upd-intro": "<b>已经安装过 NOVAX9？更新很简单，无需重新刷写。<\/b>固件步骤只需做一次。新版本以卡文件的形式发布，您只需替换 SD 卡上的文件；拔卡后相机仍会恢复为原厂 GX9。",
   "in-upd-h": "更新到最新版 NOVAX9",
   "in-upd-1": "<b>请从 <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>GitHub 发布页<\/a>下载最新版本<\/b>。",
-  "in-upd-2": "<b>请将新的卡文件复制到 SD 卡根目录<\/b>，替换旧文件：<code>GX9LDR.BIN<\/code>（运行时），以及 <code>NOVALUTS.BIN<\/code>（胶卷包，如果该版本包含）。出现提示时请选择覆盖。如果卡上已有存放您自己 LUT 的 <code>CUSTLUTS<\/code> 文件夹，请保持原样。",
+  "in-upd-2": "<b>请将新的卡文件复制到 SD 卡根目录<\/b>，替换旧文件：<code>GX9LDR.BIN<\/code>（运行程序），以及 <code>NOVALUTS.BIN<\/code>（胶卷包，如果该版本包含）。出现提示时请选择覆盖。如果卡上已有存放您自己 LUT 的 <code>CUSTLUTS<\/code> 文件夹，请保持原样。",
   "in-upd-3": "<b>冷启动<\/b>：取出电池再装回。新版本随即加载，HOME -> About 会显示版本号（例如“NOVAX9 0.3.0”），方便您确认当前使用的版本。如果 0.3.0 出现问题，请退回稳定版本 0.2.3。",
   "in-upd-cust": "<b>0.3.0 新增：您自己的 LUT。<\/b>命名和复制方法见下方 <a href='#custom-luts'>CUSTOM LUTS<\/a>。",
   "in-upd-note": "<b>更新时无需重新刷写、无需设置策略，也无需进入工程模式。<\/b>这些都是您首次安装时已经完成的一次性固件步骤。如果将来某个版本需要重新刷写固件，其发布说明会明确写出。",
@@ -535,16 +566,16 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-flow-cap": "<b>NOVAX9 安装流程。<\/b>琥珀色 = 两个不可逆步骤（请在电池充满时操作，切勿中断）。绿色 = 每次冷启动后的结果；取出卡，GX9 即恢复原厂状态。可编辑的源文件：<a href='../docs/install-flow.drawio'>install-flow.drawio<\/a>（可在 draw.io / diagrams.net 中打开）。",
   "in-dl-h": "下载",
   "in-dl-p": "请从 GitHub 发布页获取软件包，刷写之前请用 <b>SHA256SUMS<\/b> 校验每个文件。",
-  "in-dl-latest": "一次性固件（<code>GX9__V15.bin<\/code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）<\/a>中。之后的每个新版本只发布修正后的卡上运行时。因此，要安装<b>最新<\/b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）<\/a>中的 <code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code> 和 <code>SHA256SUMS<\/code>。已经安装过？只需换上新的 <code>GX9LDR.BIN<\/code>，无需重新刷写（见<b>更新 NOVAX9<\/b> 标签页）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3<\/a> 仍是稳定版本。",
+  "in-dl-latest": "一次性固件（<code>GX9__V15.bin<\/code>）永远不会改变，它位于<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>首个版本（0.1.0）<\/a>中。之后的每个新版本只发布修正后的卡上的运行程序。因此，要安装<b>最新<\/b>版本：请先刷写一次 0.1.0 中的固件，然后使用<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.3.0' target='_blank' rel='noopener'>最新版本（0.3.0）<\/a>中的 <code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code> 和 <code>SHA256SUMS<\/code>。已经安装过？只需换上新的 <code>GX9LDR.BIN<\/code>，无需重新刷写（见<b>更新 NOVAX9<\/b> 标签页）。如果 0.3.0 出现问题，<a href='https://github.com/hoangphi01/novax9/releases/tag/v0.2.3' target='_blank' rel='noopener'>0.2.3<\/a> 仍是稳定版本。",
   "in-dl-btn": "下载一次性固件（0.1.0）",
   "in-f1": "NOVAX9 固件：复制到 SD 卡根目录（第 4 步）",
-  "in-f2": "运行时：放在 SD 卡根目录",
-  "in-f3": "胶片 LUT 包：放在 SD 卡根目录，与 GX9LDR.BIN 放在一起",
+  "in-f2": "运行程序：放在 SD 卡根目录",
+  "in-f3": "胶卷 + LUT 包：放在 SD 卡根目录，与 GX9LDR.BIN 放在一起",
   "in-f4": "一次性解锁工具（只修改您自己的 EEPROM 转储；不含任何密钥）",
   "in-f5": "校验和：刷写前请校验每个文件",
-  "in-prep": "<b>开始之前。<\/b>请准备：一台固件为 <b>1.5<\/b> 版的 GX9（MC282）、一块<b>充满电的电池<\/b>、一张 <b>FAT32<\/b> 格式的 SD 卡，以及一台装有 Python 3 和 SD 读卡器的电脑。请完成第 2 步的备份，并妥善保存。",
+  "in-prep": "<b>开始之前。<\/b>请准备：一台固件为 <b>1.5<\/b> 版的 GX9（内部型号 MC282）、一块<b>充满电的电池<\/b>、一张 <b>FAT32<\/b> 格式的 SD 卡，以及一台装有 Python 3 和 SD 读卡器的电脑。请完成第 2 步的备份，并妥善保存。",
   "in-h1": "第 1 步：检查您的相机",
-  "in-p1": "请确认机身为松下 LUMIX <b>GX9 / GX7 Mark III（型号 MC282）<\/b>，固件为 <b>Ver. 1.5<\/b>（［设置］菜单 &rarr; ［版本显示］）。NOVAX9 只能安装在这一型号和这一固件版本上。",
+  "in-p1": "请确认机身为松下 LUMIX <b>GX9 / GX7 Mark III（内部型号 MC282）<\/b>，固件为 <b>Ver. 1.5<\/b>（［设置］菜单 &rarr; ［版本显示］）。NOVAX9 只能安装在这一型号和这一固件版本上。",
   "in-h2": "第 2 步：进入工程模式并备份",
   "in-p2": "请将一张 FAT32 格式的 SD 卡<b>插入相机<\/b>（卡上没有 <code>.upd<\/code> 文件），驱动模式设为<b>单张<\/b>，模式转盘设为 <b>P<\/b>，并使用充满电的电池（无需连接 USB，转储会写到卡上）：按住 <b>Right（WB）+ 回放 + AF<\/b> 的同时将相机开关拨到 <b>ON<\/b>，然后按 <b>AF + SET + Left（&#9664;）<\/b>。在工程菜单中执行 <b>ROM BACKUP（DSC &rarr; SD）<\/b>，它会把 <b>GX9F.TXT<\/b>、<b>GX9A.TXT<\/b> 和 <b>GX9U.TXT<\/b> 写到卡上。请将这三个文件全部复制到电脑。",
   "in-btnmap": "<b>GX9 背面的按钮。<\/b><b>回放（&#9654;）<\/b>按钮位于光标按钮正上方；光标按钮中，<b>Up<\/b> = ISO，<b>Right<\/b> = WB，<b>Down<\/b> = 4K/自拍定时器，<b>Left<\/b> = 对焦区域，中间是 <b>MENU/SET<\/b>。<b>AF/AE LOCK<\/b> 位于右上方；<b>DISP<\/b> 和<b>删除<\/b>按钮位于底部。工程模式和胶卷菜单的步骤都会用到这些按键。",
@@ -566,7 +597,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-p4": "请将 <b>GX9__V15.bin<\/b> 复制到 <b>SD 卡根目录<\/b>，这正是相机更新程序读取的确切文件名（<code>GX9<\/code> 和 <code>V15<\/code> 之间有<b>两个下划线<\/b>；请准确输入，这是松下的格式，不是笔误）。插入卡，打开相机，然后按<b>回放（&#9654;）<\/b>按钮；相机会显示 <b>Version up?（Ver 1.6，Yes / No）<\/b>。请选择 <b>Yes<\/b>，并等待更新完成。",
   "in-p4-gx7": "<b>GX7 Mark III（日本版 GX9，型号 DC-GX7MK3）？<\/b>它的更新程序查找的是另一个文件名：请复制同一个文件，并重命名为 <code>GX7M3V15.bin<\/code>（没有下划线）。文件内容完全相同，无需另外下载。此步骤之后的文件名都保持不变（<code>GX9LDR.BIN<\/code>、<code>NOVALUTS.BIN<\/code>）。感谢 <a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio<\/a> 在 GX7 Mark III 上发现并测试了这一点（<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4<\/a>）。",
   "in-p4b": "<b>必须显示 Ver 1.6。<\/b>只有按下<b>回放<\/b>按钮时才会出现该提示。如果显示的不是 1.6，而是<b>更旧<\/b>的版本，说明相机读取的是<b>过时<\/b>的固件文件：请删除卡上其他所有 <code>.upd<\/code> / <code>.bin<\/code> 固件文件，重新将新文件复制为 <b>GX9__V15.bin<\/b>，然后重试。看到 <b>1.6<\/b>，就说明新版本已加载。",
-  "in-danger2": "<b>这是唯一无法撤销的步骤。<\/b>请使用充满电的电池，切勿中断更新，更新过程中切勿取出卡或关闭电源。刷写中断可能导致相机变砖。",
+  "in-danger2": "<b>此步骤无法撤销<\/b>（第 3 步写入 EEPROM 同样无法撤销）。请使用充满电的电池，切勿中断更新，更新过程中切勿取出卡或关闭电源。刷写中断可能导致相机变砖。",
   "in-h5": "第 5 步：添加卡文件",
   "in-p5-latest": "<b>请使用最新的卡文件，而不是 0.1.0 中的文件。<\/b>0.1.0 版本仅用于一次性固件（<code>GX9__V15.bin<\/code>）；其中的 <code>GX9LDR.BIN<\/code> 是旧版本。请从最新版本下载 <code>GX9LDR.BIN<\/code> 和 <code>NOVALUTS.BIN<\/code>，并将它们复制到卡上。",
   "in-p5-btn": "获取最新的卡文件",
@@ -612,9 +643,9 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-8k": "恢复原厂状态",
   "ctrl-8v": "取出 SD 卡",
   "in-h7": "如果相机无法启动",
-  "in-p7": "首先，请<b>取出 SD 卡，并取出电池再装回<\/b>：相机会以原厂 GX9 启动，因为 NOVAX9 只从卡上运行。如需在使用该卡的情况下恢复：请先不插卡启动，等待进入实时取景，在启动画面出现时插入卡，下一次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。",
+  "in-p7": "首先，请<b>取出 SD 卡，并取出电池再装回<\/b>：相机会以原厂 GX9 启动，因为 NOVAX9 只从卡上运行。如需在使用该卡的情况下恢复：请先不插卡开机，等待进入实时取景；然后关机再开机，在 LUMIX 启动画面出现的那一刻插入卡，这次启动就会进入回放；在回放中即可通过卡更新重新刷写修正后的版本。",
   "in-c6": "<b>保持冷静，保持电池电量充足。<\/b>拔卡后总能以原厂状态启动，因此有问题的卡文件绝不会让您失去一台可用的相机。切勿中断恢复用的更新。",
-  "in-ibis": "<b>如果相机反复重启，并且您听到咔嗒声或撞击声，请立即停止。<\/b>机身内部反复发出咔嗒声，说明 <b>IBIS<\/b>（传感器防抖）执行器正在被一次又一次地通电、断电；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡<\/b>，等待约 <b>20 秒<\/b>，然后<b>只装回电池<\/b>（不插卡）。不要让它继续循环重启。",
+  "in-ibis": "<b>如果相机反复重启，并且您听到咔哒声或咯噔声，请立即停止。<\/b>机身内部反复发出咔哒声，说明 <b>IBIS<\/b>（传感器防抖）执行器正在被一次又一次地通电、断电；任其继续可能会永久损坏硬件。请<b>立即同时取出电池和 SD 卡<\/b>，等待约 <b>20 秒<\/b>，然后<b>只装回电池<\/b>（不插卡）。不要让它继续循环重启。",
   "cu-h": "您自己的 LUT：CUSTOM LUTS",
   "cu-p1": "自 0.3.0 起，NOVAX9 还能从卡上加载您自己的风格：<code>.cube<\/code> LUT（重命名为 <code>.CUB<\/code>）和 <code>.S5L<\/code> 文件。请将它们放在 SD 卡根目录下名为 <b>CUSTLUTS<\/b> 的文件夹中，把卡插回相机，然后打开 <b>HOME -> CUSTOM LUTS<\/b>。它们与胶卷一样，作用于实时取景和保存的照片。最简单的方法：<a href='pages/convert.html'>LUT 转换器<\/a>会直接在您的浏览器中为文件正确命名并设置标题，还能把 Lightroom 预设近似转换为 LUT。",
   "cu-1k": "文件夹",
@@ -632,9 +663,36 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "cu-prep": "<b>复制之前。<\/b>请将每个文件重命名为最多 8 个字母或数字，扩展名为 <code>.CUB<\/code> 或 <code>.S5L<\/code>；使用 <b>FAT32<\/b> 格式的卡（与安装时相同）；并在卡的根目录创建 <code>CUSTLUTS<\/code> 文件夹。还没有 LUT？CUSTOM LUTS 中有一个 SHOW GUIDE 按钮，可在相机内查看这些步骤。",
   "cu-warn": "<b>LUT 没有显示？<\/b>请先检查文件名：<code>Teal Flat.cube<\/code> 和 <code>TEALFLAT.cube<\/code> 会被跳过，<code>TEALFLAT.CUB<\/code> 可以使用。然后检查：文件夹是否位于卡的根目录、文件是否不超过 33 点、每种类型是否不超过 16 个。",
   "in-h8": "卸载与还原",
-  "in-p8": "取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的、惰性的 loader，没有卡时它什么也不做。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT<\/b>，这正是第 2 步备份的重要所在。",
+  "in-p8": "取出卡（或删除卡上的 GX9LDR.BIN 和 NOVALUTS.BIN），相机的表现即与原厂 GX9 相同。固件步骤会留下一个很小的加载程序，没有卡时它不起任何作用。如需将 EEPROM 完全恢复到出厂状态，请通过工程模式的 ROM BACKUP（SD &rarr; DSC）写回您原始的 <b>GX9F.TXT<\/b>，这正是第 2 步备份的重要所在。",
   "in-faq": "还有疑问？请阅读常见问题",
-  "in-note": "<b>刷写之前，请用 SHA256SUMS 校验每个文件。<\/b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无关，亦未获松下认可。不提供任何担保，使用风险由您自行承担。"
+  "in-note": "<b>刷写之前，请用 SHA256SUMS 校验每个文件。<\/b>NOVAX9 仍处于实验阶段，仅适用于 GX9，与松下无任何关联，亦未获其认可。不提供任何担保，使用风险由您自行承担。",
+  "ft-s5l": ".S5L 文件",
+  "ft-cube": "改名后的 .cube",
+  "ft-own": "您自己的 LUT",
+  "ft-pack": "胶卷 + LUT 包",
+  "ft-runtime": "NOVAX9 运行程序",
+  "ft-photos": "您的照片和视频",
+  "fl-title": "NOVAX9 安装流程：检查相机、备份、解锁、刷写、复制卡文件、冷启动、实时胶片风格；拔卡即恢复原厂 GX9",
+  "fl-17": "随时拔卡",
+  "fl-16": "原厂 GX9",
+  "fl-15": "按住 DISP 打开胶卷菜单",
+  "fl-14": "实时胶片风格",
+  "fl-13": "取出电池再装回",
+  "fl-12": "6 · 冷启动",
+  "fl-11": "运行程序 + 胶卷包放入 FAT32 SD 卡",
+  "fl-10": "5 · 复制卡文件",
+  "fl-9": "GX9__V15.bin · 显示 Ver 1.6",
+  "fl-8": "4 · 刷写固件",
+  "fl-7": "用卡上的工程菜单设置策略",
+  "fl-6": "3 · 解锁（仅一次）",
+  "fl-5": "将出厂设置保存到卡上",
+  "fl-4": "2 · 备份",
+  "fl-3": "GX9 / MC282 · 固件 1.5",
+  "fl-2": "1 · 检查相机",
+  "fl-1": "拔卡",
+  "alt-1": "松下 LUMIX GX9 的背面及其按钮",
+  "aria-os": "操作系统",
+  "aria-itype": "安装类型"
  }
 };
 </script>

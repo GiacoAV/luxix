@@ -3,22 +3,34 @@
 var FOOT = {
   en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter",
        "foot-based":"Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
-       "lang-menu":"Language", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
-  vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng", "nav-gallery":"Thư viện ảnh", "nav-guide":"Hướng dẫn", "promo-cta":"Mở Fotollection", "nav-convert":"Chuyển đổi LUT",
-       "foot-based":"Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
-       "lang-menu":"Ngôn ngữ", "to-top":"Lên đầu trang", "foot-lic":"Giấy phép GPLv3" },
-    ja: {
-      "foot-explore":"コンテンツ",
-      "foot-project":"プロジェクト",
-      "foot-connect":"コミュニティ",
-      "nav-gallery":"ギャラリー",
-      "nav-guide":"ガイド",
-      "promo-cta":"Fotollectionを開く",
-      "nav-convert":"LUTコンバーター",
-      "foot-based":"frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
-      "lang-menu":"言語",
-      "to-top":"ページの先頭へ",
-      "foot-lic":"GPLv3ライセンス"
+       "lang-menu":"Language", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
+    vi: {
+      "foot-explore":"Khám phá",
+      "foot-project":"Dự án",
+      "foot-connect":"Cộng đồng",
+      "nav-gallery":"Thư viện ảnh",
+      "nav-guide":"Hướng dẫn",
+      "promo-cta":"Mở Fotollection",
+      "nav-convert":"Chuyển đổi LUT",
+      "foot-based":"Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
+      "lang-menu":"Ngôn ngữ",
+      "aria-menu":"Menu",
+      "to-top":"Lên đầu trang",
+      "foot-lic":"Giấy phép GPLv3"
+    },
+    de: {
+      "foot-explore":"Entdecken",
+      "foot-project":"Projekt",
+      "foot-connect":"Community",
+      "nav-gallery":"Galerie",
+      "nav-guide":"Anleitung",
+      "promo-cta":"Fotollection öffnen",
+      "nav-convert":"LUT-Konverter",
+      "foot-based":"Inspiriert von NOVA von frxncyyy. GPLv3, kostenlos und wird nie verkauft.",
+      "lang-menu":"Sprache",
+      "to-top":"Nach oben",
+      "foot-lic":"GPLv3-Lizenz",
+      "aria-menu":"Menü"
     },
     zh: {
       "foot-explore":"浏览",
@@ -30,7 +42,22 @@ var FOOT = {
       "nav-convert":"LUT 转换器",
       "foot-based":"灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
       "lang-menu":"语言",
+      "aria-menu":"菜单",
       "to-top":"返回顶部",
       "foot-lic":"GPLv3 许可证"
+    },
+    ja: {
+      "foot-explore":"コンテンツ",
+      "foot-project":"プロジェクト",
+      "foot-connect":"コミュニティ",
+      "nav-gallery":"ギャラリー",
+      "nav-guide":"ガイド",
+      "promo-cta":"Fotollectionを開く",
+      "nav-convert":"LUTコンバーター",
+      "foot-based":"frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
+      "lang-menu":"言語",
+      "aria-menu":"メニュー",
+      "to-top":"ページの先頭へ",
+      "foot-lic":"GPLv3ライセンス"
     }
   };

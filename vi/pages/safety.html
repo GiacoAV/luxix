@@ -16,6 +16,7 @@
 <meta name="keywords" content="NOVAX9 safety, GX9 custom firmware brick, Lumix GX9 anti-brick, flash safety verifier, GX9 firmware recovery, reversible firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/safety.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/safety.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/safety.html" />
@@ -26,11 +27,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="An toàn và chống brick - NOVAX9" />
-<meta property="og:description" content="NOVAX9 giữ an toàn cho Panasonic LUMIX GX9 của bạn thế nào: đảo ngược được ngay từ thiết kế, bản build thay đổi tối thiểu, công cụ kiểm an toàn khi nạp không cần khóa, đường khôi phục không bao giờ bị chặn, và kiểm thử offline. Chỉ GX9 (MC282)." />
+<meta property="og:description" content="Đảo ngược được ngay từ thiết kế, bản build thay đổi tối thiểu, công cụ kiểm an toàn khi nạp không cần khóa, đường khôi phục không bao giờ bị chặn - cách NOVAX9 giữ an toàn cho GX9 của bạn." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/pages/safety.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -45,7 +47,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -58,7 +60,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/safety.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -186,7 +188,7 @@
             <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener" data-i="sf-saferule">Đọc quy tắc an toàn đầy đủ</a>
           </p>
 
-          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>Vẫn đang thử nghiệm.</b> Không điều gì ở trên khiến việc chỉnh firmware hết rủi ro. NOVAX9 là dự án cộng đồng không chính thức, chỉ cho GX9 (MC282), không liên kết hay được Panasonic chứng thực, không bảo hành. Bước thực sự không thể đảo ngược duy nhất là chính lần flash firmware - hãy làm khi pin đầy và đừng bao giờ ngắt giữa chừng.</p></div>
+          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>Vẫn đang thử nghiệm.</b> Không điều gì ở trên khiến việc chỉnh firmware hết rủi ro. NOVAX9 là dự án cộng đồng không chính thức, chỉ cho GX9 (MC282), không liên kết hay được Panasonic chứng thực, không bảo hành. Có hai bước thực sự không thể đảo ngược, ghi EEPROM và flash firmware: hãy làm khi pin đầy và đừng bao giờ ngắt giữa chừng.</p></div>
 
           <div class="cta" style="margin-top:40px">
             <a class="button ghost" href="limitations.html"><i data-lucide="clipboard-list"></i><span data-i="nav-limits">Giới hạn</span></a>
@@ -264,6 +266,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Safety & anti-brick - NOVAX9",
@@ -332,7 +335,7 @@
   "sf-h5": "What stays private - to keep cameras safe",
   "sf-private": "<b>Held back on purpose.<\/b> The content key, the firmware-signing key, and the full loader/payload source are not public - not for secrecy, but because a wrong flash or the wrong key can permanently brick a camera, yours or someone else's. None of us wants to be the reason another person's camera stops working. What is public is the install path, the colour reverse-engineering, and the safety tooling above.",
   "sf-saferule": "Read the full safety rule",
-  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. The one truly irreversible step is the firmware flash itself - do it on a full battery and never interrupt it."
+  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. Two steps are truly irreversible, the EEPROM write and the firmware flash: do them on a full battery and never interrupt them."
  },
  "vi": {
   "foot-explore": "Khám phá",
@@ -344,6 +347,7 @@
   "nav-convert": "Chuyển đổi LUT",
   "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
   "lang-menu": "Ngôn ngữ",
+  "aria-menu": "Menu",
   "to-top": "Lên đầu trang",
   "foot-lic": "Giấy phép GPLv3",
   "meta-title": "An toàn và chống brick - NOVAX9",
@@ -410,7 +414,9 @@
   "sf-h5": "Những gì giữ riêng - để máy ảnh được an toàn",
   "sf-private": "<b>Giữ lại có chủ đích.<\/b> Content key, firmware-signing key, và toàn bộ source loader/payload không công khai - không phải vì giữ bí mật, mà vì flash sai hay sai key có thể làm hỏng vĩnh viễn một chiếc máy, của bạn hoặc của người khác. Không ai trong chúng ta muốn là nguyên nhân khiến máy của người khác hỏng. Thứ công khai là đường cài đặt, phần dịch ngược màu, và các công cụ an toàn ở trên.",
   "sf-saferule": "Đọc quy tắc an toàn đầy đủ",
-  "sf-honest": "<b>Vẫn đang thử nghiệm.<\/b> Không điều gì ở trên khiến việc chỉnh firmware hết rủi ro. NOVAX9 là dự án cộng đồng không chính thức, chỉ cho GX9 (MC282), không liên kết hay được Panasonic chứng thực, không bảo hành. Bước thực sự không thể đảo ngược duy nhất là chính lần flash firmware - hãy làm khi pin đầy và đừng bao giờ ngắt giữa chừng."
+  "sf-honest": "<b>Vẫn đang thử nghiệm.<\/b> Không điều gì ở trên khiến việc chỉnh firmware hết rủi ro. NOVAX9 là dự án cộng đồng không chính thức, chỉ cho GX9 (MC282), không liên kết hay được Panasonic chứng thực, không bảo hành. Có hai bước thực sự không thể đảo ngược, ghi EEPROM và flash firmware: hãy làm khi pin đầy và đừng bao giờ ngắt giữa chừng.",
+  "og-title": "An toàn và chống brick - NOVAX9",
+  "og-desc": "Đảo ngược được ngay từ thiết kế, bản build thay đổi tối thiểu, công cụ kiểm an toàn khi nạp không cần khóa, đường khôi phục không bao giờ bị chặn - cách NOVAX9 giữ an toàn cho GX9 của bạn."
  }
 };
   </script>

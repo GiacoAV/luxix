@@ -16,6 +16,7 @@
 <meta name="keywords" content="NOVAX9 safety, GX9 custom firmware brick, Lumix GX9 anti-brick, flash safety verifier, GX9 firmware recovery, reversible firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/safety.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/safety.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/safety.html" />
@@ -31,6 +32,7 @@
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -45,7 +47,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="メニュー" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -58,7 +60,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/safety.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -153,7 +155,7 @@
 
         <div class="prose" style="margin-top:44px">
           <h2 data-i="sf-h3">決して制限されない復旧手段</h2>
-          <p data-i="sf-p3">すべての安全チェックは、インストールを進める方向を守るためのものです。純正状態のカメラに戻る道をふさぐものは1つもありません。100%パナソニック純正の状態に戻る道が、完全にオフラインで、常に開かれています。</p>
+          <p data-i="sf-p3">安全チェックはすべてインストール（書き込み）の方向にだけかかっており、純正状態に戻る道をふさぐものは1つもありません。100%パナソニック純正の状態に戻る道が、完全にオフラインで、常に開かれています。</p>
           <div class="callout"><i data-lucide="life-buoy"></i><p data-i="sf-recover">リスクのないものから最後の手段まで、順に次のとおりです：カードを抜く。起動時にDISPを長押しする。起動が止まった場合は、スプラッシュ画面での復旧を使う。そして必要になった場合は、通常の再生ボタンからのアップデートで、パナソニック自身の純正ファームウェアを書き戻す（同じ経路で、NOVAX9による制限は入っていません）。まさにこのために、正常な純正ファームウェアとEEPROMのダンプを保管しておいてください。</p></div>
         </div>
 
@@ -186,7 +188,7 @@
             <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener" data-i="sf-saferule">安全ルールの全文を読む</a>
           </p>
 
-          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>まだ実験段階です。</b>これらの対策があっても、ファームウェアの改変のリスクがなくなるわけではありません。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトで、パナソニックとは無関係であり、パナソニックの承認も受けておらず、保証もありません。本当に元に戻せない唯一の手順は、ファームウェアの書き込みそのものです。必ず満充電のバッテリーで行い、絶対に中断しないでください。</p></div>
+          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>まだ実験段階です。</b>これらの対策があっても、ファームウェアの改変のリスクがなくなるわけではありません。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトで、パナソニックとは無関係であり、パナソニックの承認も受けておらず、保証もありません。本当に元に戻せないのは、EEPROMの書き込みとファームウェアの書き込みの2つの手順です。必ず満充電のバッテリーで行い、絶対に中断しないでください。</p></div>
 
           <div class="cta" style="margin-top:40px">
             <a class="button ghost" href="limitations.html"><i data-lucide="clipboard-list"></i><span data-i="nav-limits">制限事項</span></a>
@@ -244,7 +246,7 @@
       </div>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3ライセンス" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
-        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。</span>
         <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
@@ -264,6 +266,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Safety & anti-brick - NOVAX9",
@@ -332,7 +335,7 @@
   "sf-h5": "What stays private - to keep cameras safe",
   "sf-private": "<b>Held back on purpose.<\/b> The content key, the firmware-signing key, and the full loader/payload source are not public - not for secrecy, but because a wrong flash or the wrong key can permanently brick a camera, yours or someone else's. None of us wants to be the reason another person's camera stops working. What is public is the install path, the colour reverse-engineering, and the safety tooling above.",
   "sf-saferule": "Read the full safety rule",
-  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. The one truly irreversible step is the firmware flash itself - do it on a full battery and never interrupt it."
+  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. Two steps are truly irreversible, the EEPROM write and the firmware flash: do them on a full battery and never interrupt them."
  },
  "ja": {
   "foot-explore": "コンテンツ",
@@ -342,8 +345,9 @@
   "nav-guide": "ガイド",
   "promo-cta": "Fotollectionを開く",
   "nav-convert": "LUTコンバーター",
-  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
   "lang-menu": "言語",
+  "aria-menu": "メニュー",
   "to-top": "ページの先頭へ",
   "foot-lic": "GPLv3ライセンス",
   "meta-title": "安全と文鎮化対策｜NOVAX9",
@@ -399,7 +403,7 @@
   "sf-verify": "<b>ご自身で確認できます。鍵は不要です。<\/b>標準ライブラリだけで動く小さなツールを公開しています。どのGX9__V15.binについても、許可されたパーティションだけが変更され、ロックされたパーティションがすべて純正と同一のまま残っていることを検証できます。暗号化されたバイト列のまま検証するのでコンテンツ鍵は不要で、基準となるハッシュはパナソニック自身の純正ファームウェアから再生成できます。完全に監査可能です。",
   "sf-verifybtn": "書き込み安全性検証ツールを入手",
   "sf-h3": "決して制限されない復旧手段",
-  "sf-p3": "すべての安全チェックは、インストールを進める方向を守るためのものです。純正状態のカメラに戻る道をふさぐものは1つもありません。100%パナソニック純正の状態に戻る道が、完全にオフラインで、常に開かれています。",
+  "sf-p3": "安全チェックはすべてインストール（書き込み）の方向にだけかかっており、純正状態に戻る道をふさぐものは1つもありません。100%パナソニック純正の状態に戻る道が、完全にオフラインで、常に開かれています。",
   "sf-recover": "リスクのないものから最後の手段まで、順に次のとおりです：カードを抜く。起動時にDISPを長押しする。起動が止まった場合は、スプラッシュ画面での復旧を使う。そして必要になった場合は、通常の再生ボタンからのアップデートで、パナソニック自身の純正ファームウェアを書き戻す（同じ経路で、NOVAX9による制限は入っていません）。まさにこのために、正常な純正ファームウェアとEEPROMのダンプを保管しておいてください。",
   "sf-h4": "リリース前のテスト",
   "sf-p4": "すべてのビルドは、カメラに届く前にオフラインで検査されます。",
@@ -412,7 +416,7 @@
   "sf-h5": "非公開にしているもの：カメラを守るために",
   "sf-private": "<b>意図して非公開にしているもの。<\/b>コンテンツ鍵、ファームウェアの署名鍵、ローダー／ペイロードの完全なソースは公開していません。秘密主義のためではなく、誤った書き込みや誤った鍵は、ご自身のものであれ他の人のものであれ、カメラを恒久的に文鎮化させるおそれがあるからです。私たちの誰も、他の人のカメラが動かなくなる原因にはなりたくありません。公開しているのは、インストール手順、色のリバースエンジニアリング、そして上記の安全のためのツールです。",
   "sf-saferule": "安全ルールの全文を読む",
-  "sf-honest": "<b>まだ実験段階です。<\/b>これらの対策があっても、ファームウェアの改変のリスクがなくなるわけではありません。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトで、パナソニックとは無関係であり、パナソニックの承認も受けておらず、保証もありません。本当に元に戻せない唯一の手順は、ファームウェアの書き込みそのものです。必ず満充電のバッテリーで行い、絶対に中断しないでください。"
+  "sf-honest": "<b>まだ実験段階です。<\/b>これらの対策があっても、ファームウェアの改変のリスクがなくなるわけではありません。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトで、パナソニックとは無関係であり、パナソニックの承認も受けておらず、保証もありません。本当に元に戻せないのは、EEPROMの書き込みとファームウェアの書き込みの2つの手順です。必ず満充電のバッテリーで行い、絶対に中断しないでください。"
  }
 };
   </script>

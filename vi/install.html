@@ -15,6 +15,7 @@
 <meta name="keywords" content="install NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, flash GX9 firmware, gx9_setpolicy, GX9LDR.BIN, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/install.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/install.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/install.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/install.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/install.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/install.html" />
@@ -25,11 +26,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="Cài đặt - NOVAX9 cho Panasonic LUMIX GX9" />
-<meta property="og:description" content="Cách cài NOVAX9 trên Panasonic LUMIX GX9 (GX7 Mark III, MC282): tải file, sao lưu, đặt policy bằng gx9_setpolicy.py, nạp firmware (GX9__V15.bin), chép GX9LDR.BIN và NOVALUTS.BIN, khởi động nguội. Chỉ dành cho GX9." />
+<meta property="og:description" content="Tải về, sao lưu, set policy, nạp firmware, thêm file vào thẻ, cold boot. Chỉ dành cho GX9." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/install.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +46,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -57,7 +59,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../install.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/install.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../ja/install.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/install.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../install.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/install.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/install.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../ja/install.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/install.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -83,7 +85,7 @@
 
           <div class="callout danger" id="mix"><i data-lucide="octagon-alert"></i><p data-i="in-mix"><b>Mỗi thẻ một dự án - đừng dùng lẫn các dự án GX9.</b> Nhiều bản mod GX9 (có bản dựng trên chính loader của NOVAX9) dùng chung tên file trên thẻ, <code>GX9LDR.BIN</code> và <code>NOVALUTS.BIN</code>. File của nhiều gói trộn trên cùng một thẻ, hoặc file thẻ chạy trên firmware không dành cho nó, có thể làm máy khởi động lại liên tục. Chỉ để file của một gói trên thẻ, dùng file từ <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>bản phát hành của NOVAX9</a> và, như chúng tôi luôn nhắc ở mọi bản phát hành, đối chiếu mọi file với <b>SHA256SUMS</b> trước khi chép hay nạp. Muốn đổi dự án? Xóa hết file của gói kia trước, rồi cold boot (tắt nguồn mềm có thể vẫn giữ payload cũ đang chạy); nếu là firmware khác, gỡ NOVAX9 trước, theo phần <a href='#uninstall'>Gỡ cài và hoàn nguyên</a>.</p></div>
 
-          <div style="display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap" role="tablist" aria-label="Install type">
+          <div style="display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap" role="tablist" aria-label="Kiểu cài đặt" data-i-aria-label="aria-itype">
             <button type="button" id="itab-fresh" class="button primary" role="tab" aria-selected="true" onclick="setInstallMode('fresh')"><i data-lucide="sparkles"></i> <span data-i="in-mode-fresh">Cài mới</span></button>
             <button type="button" id="itab-update" class="button ghost" role="tab" aria-selected="false" onclick="setInstallMode('update')"><i data-lucide="refresh-cw"></i> <span data-i="in-mode-update">Cập nhật NOVAX9</span></button>
           </div>
@@ -105,7 +107,7 @@
           <p data-i="in-flow-p">Toàn bộ quy trình trên một trang. Hai bước màu hổ phách - <b>Mở khóa</b> và <b>Nạp</b> - là hai bước không thể hoàn tác; mọi bước còn lại đều đảo ngược được (rút thẻ = nguyên bản). Các bước chi tiết ở ngay bên dưới.</p>
           <figure class="shotcard" style="margin:18px 0;max-width:460px">
             <svg viewBox="0 0 640 620" width="100%" role="img" aria-labelledby="flow-title" style="font-family:'Be Vietnam Pro',system-ui,sans-serif">
-              <title id="flow-title">NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock</title>
+              <title id="flow-title" data-i="fl-title">Quy trình cài NOVAX9: kiểm tra máy, sao lưu, mở khóa, nạp firmware, chép file thẻ, cold boot, màu phim trên live view - rút thẻ là GX9 về nguyên bản</title>
               <defs>
                 <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#c9b79a"/></marker>
                 <marker id="ahg" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#6b7280"/></marker>
@@ -118,17 +120,17 @@
                 <line x1="250" y1="424" x2="250" y2="452" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
                 <line x1="250" y1="512" x2="250" y2="540" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
                 <line x1="430" y1="570" x2="466" y2="570" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahg)"/>
-                <text x="448" y="560" text-anchor="middle" fill="#9aa0a6" font-size="11">card out</text>
+                <text x="448" y="560" text-anchor="middle" fill="#9aa0a6" font-size="11" data-i="fl-1">rút thẻ</text>
               </g>
               <g font-size="15" font-weight="700">
-                <g><rect x="70" y="12" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="38" text-anchor="middle" fill="#f3ece1">1 · Check camera</text><text x="250" y="58" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">GX9 / MC282 · firmware 1.5</text></g>
-                <g><rect x="70" y="100" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="126" text-anchor="middle" fill="#f3ece1">2 · Back up</text><text x="250" y="146" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">save factory settings to the card</text></g>
-                <g><rect x="70" y="188" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="214" text-anchor="middle" fill="#ffffff">3 · Unlock (one-time)</text><text x="250" y="234" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400">set policy via the on-card service menu</text></g>
-                <g><rect x="70" y="276" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="302" text-anchor="middle" fill="#ffffff">4 · Flash firmware</text><text x="250" y="322" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400">GX9__V15.bin · shows Ver 1.6</text></g>
-                <g><rect x="70" y="364" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="390" text-anchor="middle" fill="#f3ece1">5 · Copy card files</text><text x="250" y="410" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">runtime + film pack to a FAT32 SD</text></g>
-                <g><rect x="70" y="452" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="478" text-anchor="middle" fill="#f3ece1">6 · Cold boot</text><text x="250" y="498" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">battery out and back in</text></g>
-                <g><rect x="70" y="540" width="360" height="60" rx="18" fill="#1f6f3f" stroke="#3fb950"/><text x="250" y="566" text-anchor="middle" fill="#ffffff">Film look live in view</text><text x="250" y="586" text-anchor="middle" fill="#cdeccf" font-size="12.5" font-weight="400">hold DISP for the film menu</text></g>
-                <g><rect x="466" y="540" width="154" height="60" rx="10" fill="#241d16" stroke="#6b7280" stroke-dasharray="5 4"/><text x="543" y="566" text-anchor="middle" fill="#cbbfae">Stock GX9</text><text x="543" y="586" text-anchor="middle" fill="#9aa0a6" font-size="12.5" font-weight="400">card out, any time</text></g>
+                <g><rect x="70" y="12" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="38" text-anchor="middle" fill="#f3ece1" data-i="fl-2">1 · Kiểm tra máy</text><text x="250" y="58" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-3">GX9 / MC282 · firmware 1.5</text></g>
+                <g><rect x="70" y="100" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="126" text-anchor="middle" fill="#f3ece1" data-i="fl-4">2 · Sao lưu</text><text x="250" y="146" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-5">lưu thiết lập gốc ra thẻ</text></g>
+                <g><rect x="70" y="188" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="214" text-anchor="middle" fill="#ffffff" data-i="fl-6">3 · Mở khóa (một lần)</text><text x="250" y="234" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400" data-i="fl-7">set policy qua service menu từ thẻ</text></g>
+                <g><rect x="70" y="276" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="302" text-anchor="middle" fill="#ffffff" data-i="fl-8">4 · Nạp firmware</text><text x="250" y="322" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400" data-i="fl-9">GX9__V15.bin · hiện Ver 1.6</text></g>
+                <g><rect x="70" y="364" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="390" text-anchor="middle" fill="#f3ece1" data-i="fl-10">5 · Chép file thẻ</text><text x="250" y="410" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-11">runtime + gói phim vào thẻ SD FAT32</text></g>
+                <g><rect x="70" y="452" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="478" text-anchor="middle" fill="#f3ece1" data-i="fl-12">6 · Cold boot</text><text x="250" y="498" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400" data-i="fl-13">tháo pin ra lắp lại</text></g>
+                <g><rect x="70" y="540" width="360" height="60" rx="18" fill="#1f6f3f" stroke="#3fb950"/><text x="250" y="566" text-anchor="middle" fill="#ffffff" data-i="fl-14">Màu phim trên live view</text><text x="250" y="586" text-anchor="middle" fill="#cdeccf" font-size="12.5" font-weight="400" data-i="fl-15">giữ DISP mở menu phim</text></g>
+                <g><rect x="466" y="540" width="154" height="60" rx="10" fill="#241d16" stroke="#6b7280" stroke-dasharray="5 4"/><text x="543" y="566" text-anchor="middle" fill="#cbbfae" data-i="fl-16">GX9 nguyên bản</text><text x="543" y="586" text-anchor="middle" fill="#9aa0a6" font-size="12.5" font-weight="400" data-i="fl-17">rút thẻ, bất cứ lúc nào</text></g>
               </g>
             </svg>
             <figcaption data-i="in-flow-cap"><b>Quy trình cài NOVAX9.</b> Màu hổ phách = hai bước không thể hoàn tác (làm khi pin đầy, không ngắt giữa chừng). Màu xanh = kết quả ở mỗi lần cold boot; rút thẻ ra là GX9 trở lại nguyên bản. Nguồn chỉnh sửa được: <a href='../docs/install-flow.drawio'>install-flow.drawio</a> (mở bằng draw.io / diagrams.net).</figcaption>
@@ -157,13 +159,13 @@
 
           <h2 data-i="in-h2">Bước 2 - Vào service mode và sao lưu</h2>
           <p data-i="in-p2">Với thẻ SD <b>FAT32 nằm trong máy</b> (không có file <code>.upd</code>), drive mode <b>Single</b>, mode dial <b>P</b> và pin đầy (không cần USB - dump ghi ra thẻ): giữ <b>Phải (WB) + Playback + AF</b> rồi <b>bật</b> máy, sau đó bấm <b>AF + SET + Trái (&#9664;)</b>. Trong menu service, chạy <b>ROM BACKUP (DSC &rarr; SD)</b> - lệnh này ghi <b>GX9F.TXT</b>, <b>GX9A.TXT</b> và <b>GX9U.TXT</b> ra thẻ. Chép cả ba vào máy tính.</p>
-          <figure class="shotcard" style="margin:18px 0;max-width:640px"><picture><source type="image/webp" srcset="../demo/gx9-back-buttons.webp"><img src="../demo/gx9-back-buttons.jpg" alt="The back of the Panasonic LUMIX GX9 with its buttons" width="1910" height="1278" loading="lazy"></picture><figcaption data-i="in-btnmap"><b>Các nút ở mặt lưng GX9.</b> <b>Playback (&#9654;)</b> nằm ngay trên phím 4 chiều; trên phím: <b>Lên</b> = ISO, <b>Phải</b> = WB, <b>Xuống</b> = 4K/hẹn giờ, <b>Trái</b> = vùng lấy nét, ở giữa là <b>MENU/SET</b>. <b>AF/AE LOCK</b> ở góc trên bên phải; <b>DISP</b> và <b>Thùng rác</b> ở dưới. Đây là các phím mà bước service mode và menu phim dùng.</figcaption></figure>
+          <figure class="shotcard" style="margin:18px 0;max-width:640px"><picture><source type="image/webp" srcset="../demo/gx9-back-buttons.webp"><img src="../demo/gx9-back-buttons.jpg" alt="Mặt sau của Panasonic LUMIX GX9 với các nút bấm" data-i-alt="alt-1" width="1910" height="1278" loading="lazy"></picture><figcaption data-i="in-btnmap"><b>Các nút ở mặt lưng GX9.</b> <b>Playback (&#9654;)</b> nằm ngay trên phím 4 chiều; trên phím: <b>Lên</b> = ISO, <b>Phải</b> = WB, <b>Xuống</b> = 4K/hẹn giờ, <b>Trái</b> = vùng lấy nét, ở giữa là <b>MENU/SET</b>. <b>AF/AE LOCK</b> ở góc trên bên phải; <b>DISP</b> và <b>Thùng rác</b> ở dưới. Đây là các phím mà bước service mode và menu phim dùng.</figcaption></figure>
           <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>Lệnh dump tạo ra ba file - GX9F.TXT, GX9A.TXT và GX9U.TXT. Lưu cả ba vào nơi an toàn, để ngoài thẻ dùng nạp.</b> Cả ba cùng nhau là đường duy nhất về thiết lập gốc và là cách để cài lại hay khôi phục sau này, nên đừng làm mất. Riêng GX9F.TXT giữ policy và hiệu chuẩn của máy bạn.</p></div>
 
           <h2 data-i="in-h3">Bước 3 - Set policy (mở khóa một lần)</h2>
           <p data-i="in-p3">Để máy chấp nhận firmware NOVAX9, lật một byte EEPROM trong chính bản sao lưu bằng <b>gx9_setpolicy.py</b>. Để <b>GX9F.TXT</b> (từ Bước 2) và <b>gx9_setpolicy.py</b> trong cùng một thư mục, rồi làm theo hệ điều hành của bạn:</p>
           <div class="ostabs">
-            <div class="ostab-bar" role="tablist" aria-label="Operating system">
+            <div class="ostab-bar" role="tablist" aria-label="Hệ điều hành" data-i-aria-label="aria-os">
               <button class="ostab-btn" type="button" role="tab" id="ostab-win" aria-controls="ospanel-win" aria-selected="false" data-os="win" onclick="setOS('win')">Windows</button>
               <button class="ostab-btn" type="button" role="tab" id="ostab-mac" aria-controls="ospanel-mac" aria-selected="false" data-os="mac" onclick="setOS('mac')">macOS</button>
               <button class="ostab-btn" type="button" role="tab" id="ostab-lin" aria-controls="ospanel-lin" aria-selected="false" data-os="lin" onclick="setOS('lin')">Linux</button>
@@ -198,13 +200,13 @@
           <p data-i="in-p4">Chép <b>GX9__V15.bin</b> vào <b>thư mục gốc thẻ SD</b> - đúng tên file mà updater của máy đọc (tên có <b>hai dấu gạch dưới</b> giữa <code>GX9</code> và <code>V15</code>; gõ chính xác, đây là chuẩn tên của Panasonic chứ không phải gõ nhầm). Lắp thẻ, bật máy, rồi bấm <b>Playback (&#9654;)</b>; máy hỏi <b>Version up? - Ver 1.6 - Yes / No</b>. Chọn <b>Yes</b> và chờ cho xong.</p>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4-gx7"><b>Máy GX7 Mark III (bản Nhật của GX9, tên model DC-GX7MK3)?</b> Updater của máy tìm một tên file khác: chép cùng file đó và đổi tên thành <code>GX7M3V15.bin</code> (không có dấu gạch dưới). Nội dung giống hệt - không cần tải gì thêm. Mọi file sau bước này giữ nguyên tên (<code>GX9LDR.BIN</code>, <code>NOVALUTS.BIN</code>). Cảm ơn <a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio</a>, người đã phát hiện và thử điều này trên GX7 Mark III (<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4</a>).</p></div>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4b"><b>Phải hiện Ver 1.6.</b> Lời nhắc chỉ hiện khi bạn bấm <b>Playback</b>. Nếu nó hiện phiên bản <b>cũ hơn</b> thay vì 1.6, nghĩa là máy đang đọc file firmware <b>cũ (stale)</b>: xoá mọi file firmware <code>.upd</code> / <code>.bin</code> khác trên thẻ, chép lại file mới với tên <b>GX9__V15.bin</b>, rồi thử lại. Thấy <b>1.6</b> là biết bản mới đã nạp.</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>Đây là bước duy nhất không thể hoàn tác.</b> Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>Bước này không thể hoàn tác</b> (bước ghi EEPROM ở Bước 3 cũng vậy). Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.</p></div>
 
           <h2 data-i="in-h5">Bước 5 - Thêm file vào thẻ</h2>
           <p data-i="in-p5">Chép <b>GX9LDR.BIN</b> và <b>NOVALUTS.BIN</b> vào <b>thư mục gốc thẻ SD</b> (cả hai cạnh nhau, không để trong thư mục con). Đây là phần cho bạn màu phim và menu trên màn hình, và hoàn toàn đảo ngược được: xóa chúng, hoặc rút thẻ, là máy trở lại nguyên bản.</p>
-          <pre class="filetree">DCIM\          <b>your photos and videos</b>
-GX9LDR.BIN     <b>the NOVAX9 runtime</b>
-NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
+          <pre class="filetree">DCIM\          <b data-i="ft-photos">ảnh và video của bạn</b>
+GX9LDR.BIN     <b data-i="ft-runtime">runtime NOVAX9</b>
+NOVALUTS.BIN   <b data-i="ft-pack">gói phim + LUT</b></pre>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p5-latest"><b>Dùng file thẻ mới nhất, không dùng file trong bản 0.1.0.</b> Bản 0.1.0 chỉ dùng cho firmware nạp một lần (<code>GX9__V15.bin</code>); <code>GX9LDR.BIN</code> trong đó là bản cũ. Hãy tải <code>GX9LDR.BIN</code> và <code>NOVALUTS.BIN</code> từ bản phát hành mới nhất rồi chép vào thẻ.</p></div>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/latest" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-p5-btn">Tải file thẻ mới nhất</span></a></p>
 
@@ -235,19 +237,19 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           </div>
 
           <h2 data-i="in-h7">Nếu máy không khởi động</h2>
-          <p data-i="in-p7">Trước tiên, <b>rút thẻ SD và tháo pin ra lắp lại</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.</p>
+          <p data-i="in-p7">Trước tiên, <b>rút thẻ SD và tháo pin ra lắp lại</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, rồi tắt máy, bật lại và lắp thẻ ngay khi màn splash LUMIX hiện ra: lần khởi động đó sẽ vào được Playback, và từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.</p>
           <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Bình tĩnh và giữ pin đầy.</b> Rút thẻ luôn khởi động nguyên bản, nên một file thẻ lỗi không bao giờ khiến bạn mất một chiếc máy hoạt động được. Không bao giờ ngắt giữa chừng khi đang cập nhật khôi phục.</p></div>
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>Nếu máy bị boot-loop mà nghe tiếng lục cục, dừng lại ngay.</b> Tiếng lục cục lặp lại từ bên trong nghĩa là nguồn đang đóng-ngắt bộ <b>IBIS</b> (ổn định cảm biến) liên tục - để yên như vậy có thể làm <b>hỏng phần cứng vĩnh viễn</b>. Tháo <b>pin VÀ thẻ nhớ ra cùng lúc ngay lập tức</b>, đợi khoảng <b>20 giây</b>, rồi chỉ <b>lắp pin lại</b> (không thẻ). Đừng để máy lặp tiếp.</p></div>
           </div>
 
           <h2 id="custom-luts" data-i="cu-h">LUT của riêng bạn - CUSTOM LUTS</h2>
           <p data-i="cu-p1">Từ 0.3.0, NOVAX9 còn nạp look của riêng bạn từ thẻ: LUT <code>.cube</code> (đổi đuôi thành <code>.CUB</code>) và file <code>.S5L</code>. Đặt chúng vào thư mục tên <b>CUSTLUTS</b> ở gốc thẻ SD, cắm thẻ lại, rồi mở <b>HOME -> CUSTOM LUTS</b>. Chúng áp cho live view và ảnh đã lưu, giống như các phim. Cách nhanh nhất: <a href='pages/convert.html'>công cụ chuyển đổi LUT</a> đặt tên và tiêu đề cho file ngay trong trình duyệt, và chuyển preset Lightroom thành một LUT gần đúng.</p>
-          <pre class="filetree">DCIM\          <b>your photos and videos</b>
-CUSTLUTS\      <b>your own LUTs</b>
-  TEALFLAT.CUB <b>a .cube, renamed</b>
-  MYLOOK.S5L   <b>an .S5L file</b>
-GX9LDR.BIN     <b>the NOVAX9 runtime</b>
-NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
+          <pre class="filetree">DCIM\          <b data-i="ft-photos">ảnh và video của bạn</b>
+CUSTLUTS\      <b data-i="ft-own">LUT của riêng bạn</b>
+  TEALFLAT.CUB <b data-i="ft-cube">file .cube đã đổi tên</b>
+  MYLOOK.S5L   <b data-i="ft-s5l">một file .S5L</b>
+GX9LDR.BIN     <b data-i="ft-runtime">runtime NOVAX9</b>
+NOVALUTS.BIN   <b data-i="ft-pack">gói phim + LUT</b></pre>
           <div class="spec" style="margin-top:18px">
             <div class="row"><div class="k" data-i="cu-1k">Thư mục</div><div class="v" data-i="cu-1v"><code>CUSTLUTS</code> ở gốc thẻ, cạnh <code>GX9LDR.BIN</code> (About hiện <code>A:\CUSTLUTS</code>)</div></div>
             <div class="row"><div class="k" data-i="cu-2k">Tên file</div><div class="v" data-i="cu-2v">Tối đa <b>8 chữ hoặc số</b>, rồi <code>.CUB</code> hoặc <code>.S5L</code>: <code>TEALFLAT.CUB</code>, <code>MYLOOK.S5L</code>. Đổi đuôi <code>.cube</code> thành <code>.CUB</code>. Tên dài hơn, và đuôi <code>.cube</code> bốn chữ, sẽ bị bỏ qua</div></div>
@@ -340,10 +342,38 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9",
   "meta-desc": "How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only.",
+  "ft-s5l": "an .S5L file",
+  "ft-cube": "a .cube, renamed",
+  "ft-own": "your own LUTs",
+  "ft-pack": "the film + LUT pack",
+  "ft-runtime": "the NOVAX9 runtime",
+  "ft-photos": "your photos and videos",
+  "fl-title": "NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock",
+  "fl-17": "card out, any time",
+  "fl-16": "Stock GX9",
+  "fl-15": "hold DISP for the film menu",
+  "fl-14": "Film look live in view",
+  "fl-13": "battery out and back in",
+  "fl-12": "6 · Cold boot",
+  "fl-11": "runtime + film pack to a FAT32 SD",
+  "fl-10": "5 · Copy card files",
+  "fl-9": "GX9__V15.bin · shows Ver 1.6",
+  "fl-8": "4 · Flash firmware",
+  "fl-7": "set policy via the on-card service menu",
+  "fl-6": "3 · Unlock (one-time)",
+  "fl-5": "save factory settings to the card",
+  "fl-4": "2 · Back up",
+  "fl-3": "GX9 / MC282 · firmware 1.5",
+  "fl-2": "1 · Check camera",
+  "fl-1": "card out",
+  "alt-1": "The back of the Panasonic LUMIX GX9 with its buttons",
+  "aria-os": "Operating system",
+  "aria-itype": "Install type",
   "og-title": "Install - NOVAX9 for the Panasonic LUMIX GX9",
   "og-desc": "Download, back up, set the policy, flash, add the card files, cold boot. GX9 only.",
   "nav-home": "Home",
@@ -413,7 +443,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-p4": "Copy <b>GX9__V15.bin<\/b> to the <b>root of the SD card<\/b> - that is the exact filename the camera's updater reads (the name has <b>two underscores<\/b> between <code>GX9<\/code> and <code>V15<\/code>; type it exactly, it is Panasonic's format, not a typo). Insert the card, power the camera on, and press <b>Playback (&#9654;)<\/b>; it offers <b>Version up? - Ver 1.6 - Yes / No<\/b>. Choose <b>Yes<\/b> and wait for it to finish.",
   "in-p4-gx7": "<b>GX7 Mark III (the Japanese GX9, model name DC-GX7MK3)?<\/b> Its updater looks for a different file name: copy the same file and rename it to <code>GX7M3V15.bin<\/code> (no underscore). The contents are identical - nothing else to download. Everything after this step keeps its name (<code>GX9LDR.BIN<\/code>, <code>NOVALUTS.BIN<\/code>). Thanks to <a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio<\/a>, who found and tested this on a GX7 Mark III (<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4<\/a>).",
   "in-p4b": "<b>It must say Ver 1.6.<\/b> The prompt only appears when you press <b>Playback<\/b>. If it shows an <b>older<\/b> version instead of 1.6, the camera is reading a <b>stale<\/b> firmware file: delete every other <code>.upd<\/code> / <code>.bin<\/code> firmware file from the card, copy the new one again as <b>GX9__V15.bin<\/b>, and retry. Seeing <b>1.6<\/b> is how you know the new build loaded.",
-  "in-danger2": "<b>This is the one step you cannot undo.<\/b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
+  "in-danger2": "<b>This step cannot be undone<\/b> (nor can the EEPROM write in Step 3). Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
   "in-h5": "Step 5 - Add the card files",
   "in-p5-latest": "<b>Use the newest card files, not the ones in 0.1.0.<\/b> The 0.1.0 release is only for the one-time firmware (<code>GX9__V15.bin<\/code>); its <code>GX9LDR.BIN<\/code> is an old version. Download <code>GX9LDR.BIN<\/code> and <code>NOVALUTS.BIN<\/code> from the latest release and copy those to the card.",
   "in-p5-btn": "Get the latest card files",
@@ -459,7 +489,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-8k": "Go back to stock",
   "ctrl-8v": "Remove the SD card",
   "in-h7": "If the camera will not start",
-  "in-p7": "First, <b>remove the SD card and take the battery out and back in<\/b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
+  "in-p7": "First, <b>remove the SD card and take the battery out and back in<\/b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card and let it reach live view, then switch off, switch on again and insert the card the moment the LUMIX start-up splash appears: that boot gets through to Playback, and from there a card update can reflash a corrected build.",
   "in-c6": "<b>Keep calm and keep the battery full.<\/b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.",
   "in-ibis": "<b>If it boot-loops and you hear a clicking or clunking sound, stop at once.<\/b> A repeated click from inside the camera means power is cycling the <b>IBIS<\/b> (sensor-stabiliser) actuator over and over - letting that continue can damage the hardware for good. Take the <b>battery AND the SD card out together immediately<\/b>, wait about <b>20 seconds<\/b>, then put <b>only the battery<\/b> back (no card). Do not keep letting it loop.",
   "cu-h": "Your own LUTs - CUSTOM LUTS",
@@ -493,6 +523,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "nav-convert": "Chuyển đổi LUT",
   "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
   "lang-menu": "Ngôn ngữ",
+  "aria-menu": "Menu",
   "to-top": "Lên đầu trang",
   "foot-lic": "Giấy phép GPLv3",
   "meta-title": "Cài đặt - NOVAX9 cho Panasonic LUMIX GX9",
@@ -564,7 +595,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-p4": "Chép <b>GX9__V15.bin<\/b> vào <b>thư mục gốc thẻ SD<\/b> - đúng tên file mà updater của máy đọc (tên có <b>hai dấu gạch dưới<\/b> giữa <code>GX9<\/code> và <code>V15<\/code>; gõ chính xác, đây là chuẩn tên của Panasonic chứ không phải gõ nhầm). Lắp thẻ, bật máy, rồi bấm <b>Playback (&#9654;)<\/b>; máy hỏi <b>Version up? - Ver 1.6 - Yes / No<\/b>. Chọn <b>Yes<\/b> và chờ cho xong.",
   "in-p4-gx7": "<b>Máy GX7 Mark III (bản Nhật của GX9, tên model DC-GX7MK3)?<\/b> Updater của máy tìm một tên file khác: chép cùng file đó và đổi tên thành <code>GX7M3V15.bin<\/code> (không có dấu gạch dưới). Nội dung giống hệt - không cần tải gì thêm. Mọi file sau bước này giữ nguyên tên (<code>GX9LDR.BIN<\/code>, <code>NOVALUTS.BIN<\/code>). Cảm ơn <a href='https://github.com/starcapeJio' target='_blank' rel='noopener'>@starcapeJio<\/a>, người đã phát hiện và thử điều này trên GX7 Mark III (<a href='https://github.com/FuchaZ/gx9-nova-lab/issues/4' target='_blank' rel='noopener'>FuchaZ/gx9-nova-lab #4<\/a>).",
   "in-p4b": "<b>Phải hiện Ver 1.6.<\/b> Lời nhắc chỉ hiện khi bạn bấm <b>Playback<\/b>. Nếu nó hiện phiên bản <b>cũ hơn<\/b> thay vì 1.6, nghĩa là máy đang đọc file firmware <b>cũ (stale)<\/b>: xoá mọi file firmware <code>.upd<\/code> / <code>.bin<\/code> khác trên thẻ, chép lại file mới với tên <b>GX9__V15.bin<\/b>, rồi thử lại. Thấy <b>1.6<\/b> là biết bản mới đã nạp.",
-  "in-danger2": "<b>Đây là bước duy nhất không thể hoàn tác.<\/b> Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.",
+  "in-danger2": "<b>Bước này không thể hoàn tác<\/b> (bước ghi EEPROM ở Bước 3 cũng vậy). Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.",
   "in-h5": "Bước 5 - Thêm file vào thẻ",
   "in-p5-latest": "<b>Dùng file thẻ mới nhất, không dùng file trong bản 0.1.0.<\/b> Bản 0.1.0 chỉ dùng cho firmware nạp một lần (<code>GX9__V15.bin<\/code>); <code>GX9LDR.BIN<\/code> trong đó là bản cũ. Hãy tải <code>GX9LDR.BIN<\/code> và <code>NOVALUTS.BIN<\/code> từ bản phát hành mới nhất rồi chép vào thẻ.",
   "in-p5-btn": "Tải file thẻ mới nhất",
@@ -611,7 +642,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "ctrl-8k": "Về nguyên bản",
   "ctrl-8v": "Rút thẻ SD ra",
   "in-h7": "Nếu máy không khởi động",
-  "in-p7": "Trước tiên, <b>rút thẻ SD và tháo pin ra lắp lại<\/b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
+  "in-p7": "Trước tiên, <b>rút thẻ SD và tháo pin ra lắp lại<\/b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, rồi tắt máy, bật lại và lắp thẻ ngay khi màn splash LUMIX hiện ra: lần khởi động đó sẽ vào được Playback, và từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
   "in-c6": "<b>Bình tĩnh và giữ pin đầy.<\/b> Rút thẻ luôn khởi động nguyên bản, nên một file thẻ lỗi không bao giờ khiến bạn mất một chiếc máy hoạt động được. Không bao giờ ngắt giữa chừng khi đang cập nhật khôi phục.",
   "cu-h": "LUT của riêng bạn - CUSTOM LUTS",
   "cu-p1": "Từ 0.3.0, NOVAX9 còn nạp look của riêng bạn từ thẻ: LUT <code>.cube<\/code> (đổi đuôi thành <code>.CUB<\/code>) và file <code>.S5L<\/code>. Đặt chúng vào thư mục tên <b>CUSTLUTS<\/b> ở gốc thẻ SD, cắm thẻ lại, rồi mở <b>HOME -> CUSTOM LUTS<\/b>. Chúng áp cho live view và ảnh đã lưu, giống như các phim. Cách nhanh nhất: <a href='pages/convert.html'>công cụ chuyển đổi LUT<\/a> đặt tên và tiêu đề cho file ngay trong trình duyệt, và chuyển preset Lightroom thành một LUT gần đúng.",
@@ -632,7 +663,36 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
   "in-h8": "Gỡ cài và hoàn nguyên",
   "in-p8": "Rút thẻ ra (hoặc xóa GX9LDR.BIN và NOVALUTS.BIN khỏi thẻ) là máy hoạt động như một GX9 nguyên bản. Bước firmware để lại một loader nhỏ nằm im, không làm gì nếu không có thẻ. Để đưa EEPROM về hoàn toàn như xuất xưởng, ghi lại <b>GX9F.TXT<\/b> gốc của bạn qua ROM BACKUP service mode (SD &rarr; DSC) - đó là lý do bản sao lưu ở Bước 2 quan trọng.",
   "in-faq": "Còn thắc mắc? Đọc FAQ",
-  "in-note": "<b>Đối chiếu mọi file với SHA256SUMS trước khi nạp.<\/b> NOVAX9 là thử nghiệm, chỉ dành cho GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro."
+  "in-note": "<b>Đối chiếu mọi file với SHA256SUMS trước khi nạp.<\/b> NOVAX9 là thử nghiệm, chỉ dành cho GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro.",
+  "aria-itype": "Kiểu cài đặt",
+  "aria-os": "Hệ điều hành",
+  "alt-1": "Mặt sau của Panasonic LUMIX GX9 với các nút bấm",
+  "fl-1": "rút thẻ",
+  "fl-2": "1 · Kiểm tra máy",
+  "fl-3": "GX9 / MC282 · firmware 1.5",
+  "fl-4": "2 · Sao lưu",
+  "fl-5": "lưu thiết lập gốc ra thẻ",
+  "fl-6": "3 · Mở khóa (một lần)",
+  "fl-7": "set policy qua service menu từ thẻ",
+  "fl-8": "4 · Nạp firmware",
+  "fl-9": "GX9__V15.bin · hiện Ver 1.6",
+  "fl-10": "5 · Chép file thẻ",
+  "fl-11": "runtime + gói phim vào thẻ SD FAT32",
+  "fl-12": "6 · Cold boot",
+  "fl-13": "tháo pin ra lắp lại",
+  "fl-14": "Màu phim trên live view",
+  "fl-15": "giữ DISP mở menu phim",
+  "fl-16": "GX9 nguyên bản",
+  "fl-17": "rút thẻ, bất cứ lúc nào",
+  "fl-title": "Quy trình cài NOVAX9: kiểm tra máy, sao lưu, mở khóa, nạp firmware, chép file thẻ, cold boot, màu phim trên live view - rút thẻ là GX9 về nguyên bản",
+  "ft-photos": "ảnh và video của bạn",
+  "ft-runtime": "runtime NOVAX9",
+  "ft-pack": "gói phim + LUT",
+  "ft-own": "LUT của riêng bạn",
+  "ft-cube": "file .cube đã đổi tên",
+  "ft-s5l": "một file .S5L",
+  "og-title": "Cài đặt - NOVAX9 cho Panasonic LUMIX GX9",
+  "og-desc": "Tải về, sao lưu, set policy, nạp firmware, thêm file vào thẻ, cold boot. Chỉ dành cho GX9."
  }
 };
 </script>

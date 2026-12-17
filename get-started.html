@@ -15,6 +15,7 @@
 <meta name="keywords" content="NOVAX9, custom firmware for GX9, Lumix GX9 custom firmware, Panasonic GX9 firmware mod, install GX9 firmware, GX7 Mark III, DC-GX9, MC282, film LUT" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/get-started.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/get-started.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/get-started.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/get-started.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/get-started.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/get-started.html" />
@@ -29,6 +30,7 @@
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/get-started.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
@@ -44,7 +46,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -57,7 +59,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Language"><i data-lucide="languages"></i><span class="lang-code">EN</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="get-started.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="vi/get-started.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="ja/get-started.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="zh/get-started.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="get-started.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="de/get-started.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="vi/get-started.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="ja/get-started.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="zh/get-started.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -122,7 +124,7 @@
           </ul>
 
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="gs-warn"><b>Experimental, GX9 only.</b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.</p></div>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>The flash is the one step you cannot undo.</b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>Two steps cannot be undone: the EEPROM write and the firmware flash.</b> Do them on a full battery, never interrupt them, and never remove the card during an update. Everything else (the card files, the look) is reversible.</p></div>
 
           <div class="cta" style="margin-top:30px">
             <a class="button primary" href="install.html"><i data-lucide="arrow-right"></i><span data-i="gs-cta">Go to the install steps</span></a>
@@ -206,6 +208,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Get Started - NOVAX9, the First Custom Firmware for the Panasonic LUMIX GX9",
@@ -249,7 +252,7 @@
   "gs-f5": "<b>Cold boot<\/b> - take the battery out and back in (a normal power-off is not enough); the film look applies in live view.",
   "gs-f6": "<b>Open the film menu<\/b> - hold DISP to browse and apply films; in live view, hold AF/AE LOCK to switch looks quickly.",
   "gs-warn": "<b>Experimental, GX9 only.<\/b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.",
-  "gs-danger": "<b>The flash is the one step you cannot undo.<\/b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
+  "gs-danger": "<b>Two steps cannot be undone: the EEPROM write and the firmware flash.<\/b> Do them on a full battery, never interrupt them, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
   "gs-cta": "Go to the install steps",
   "gs-safety": "How we keep your camera safe",
   "gs-get-h": "What you get",

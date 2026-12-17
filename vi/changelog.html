@@ -15,6 +15,7 @@
 <meta name="keywords" content="NOVAX9 changelog, custom firmware for GX9 updates, Lumix GX9 firmware releases, GX9 firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/changelog.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/changelog.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/changelog.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/changelog.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/changelog.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/changelog.html" />
@@ -25,11 +26,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="Changelog - NOVAX9 cho Panasonic LUMIX GX9" />
-<meta property="og:description" content="Changelog NOVAX9: mọi bản phát hành cho Panasonic LUMIX GX9 (GX7 Mark III, MC282) và những gì thay đổi, bắt đầu từ 0.1.0." />
+<meta property="og:description" content="Mọi bản phát hành NOVAX9 và những gì thay đổi, bắt đầu từ 0.1.0." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/vi/changelog.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -44,7 +46,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -57,7 +59,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../changelog.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../vi/changelog.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../ja/changelog.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/changelog.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../changelog.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../de/changelog.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../vi/changelog.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../ja/changelog.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/changelog.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -258,6 +260,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "cl-older": "",
@@ -375,6 +378,7 @@
   "nav-convert": "Chuyển đổi LUT",
   "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
   "lang-menu": "Ngôn ngữ",
+  "aria-menu": "Menu",
   "to-top": "Lên đầu trang",
   "foot-lic": "Giấy phép GPLv3",
   "cl-older": "",
@@ -478,7 +482,9 @@
   "cl-5": "<b>Chạy từ thẻ SD<\/b> - nạp mỗi lần cold boot; rút thẻ ra là máy trở lại GX9 nguyên bản.",
   "cl-6": "<b>Cài một lần<\/b> - nạp firmware (hiện Ver 1.6) kèm công cụ mở khóa <code>gx9_setpolicy.py<\/code>, có hướng dẫn khôi phục khi reboot loop.",
   "cl-7": "<b>Hướng dẫn tiếng Anh và tiếng Việt<\/b> - Bắt đầu, hướng dẫn Cài đặt từng bước kèm lệnh theo từng hệ điều hành, và FAQ.",
-  "cl-note": "Việc sắp tới - 0.3.1: màn DETAIL cho phim, FINE-TUNE (tương phản, vùng sáng, vùng tối, độ bão hòa) và Ngôn ngữ; lưu ra thẻ đến sau, với bộ kiểm tra an toàn riêng - được theo dõi trong <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-17' target='_blank' rel='noopener'>bảng Status của repository<\/a>."
+  "cl-note": "Việc sắp tới - 0.3.1: màn DETAIL cho phim, FINE-TUNE (tương phản, vùng sáng, vùng tối, độ bão hòa) và Ngôn ngữ; lưu ra thẻ đến sau, với bộ kiểm tra an toàn riêng - được theo dõi trong <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-17' target='_blank' rel='noopener'>bảng Status của repository<\/a>.",
+  "og-title": "Changelog - NOVAX9 cho Panasonic LUMIX GX9",
+  "og-desc": "Mọi bản phát hành NOVAX9 và những gì thay đổi, bắt đầu từ 0.1.0."
  }
 };
 </script>

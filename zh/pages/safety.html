@@ -16,6 +16,7 @@
 <meta name="keywords" content="NOVAX9 safety, GX9 custom firmware brick, Lumix GX9 anti-brick, flash safety verifier, GX9 firmware recovery, reversible firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/zh/pages/safety.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/safety.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/safety.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/safety.html" />
@@ -31,6 +32,7 @@
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="ja_JP" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -45,7 +47,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="菜单" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -58,7 +60,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">赞助</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="语言"><i data-lucide="languages"></i><span class="lang-code">ZH</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/safety.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -97,7 +99,7 @@
           <div class="card">
             <div class="ic"><i data-lucide="cpu"></i></div>
             <h3 data-i="sf-v4t">固定的内存预算</h3>
-            <p data-i="sf-v4p">NOVAX9 在相机内存中占用一块固定的空间，每次构建都会检查：如果 NOVAX9 会超出这块空间，构建就会拒绝完成，并报告剩余余量。每个缓冲区都按其最大的使用者确定大小，并经过检查。0.3.0 保留了约 24 KB 的余量。</p>
+            <p data-i="sf-v4p">NOVAX9 在相机内存中占用一块固定的空间，每次构建都会检查：如果 NOVAX9 会超出这块空间，构建会直接报错并中止，同时报告剩余余量。每个缓冲区都按其最大的使用者确定大小，并经过检查。0.3.0 保留了约 24 KB 的余量。</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="monitor-dot"></i></div>
@@ -153,7 +155,7 @@
 
         <div class="prose" style="margin-top:44px">
           <h2 data-i="sf-h3">恢复途径永不设限</h2>
-          <p data-i="sf-p3">每一项安全检查都只保护正向安装；没有任何一项挡在您与一台干净的相机之间。始终有一条开放的途径，可以完全离线地回到 100% 松下原厂状态。</p>
+          <p data-i="sf-p3">每一项安全检查都只保护正向安装；没有任何一项会阻碍您恢复到干净的原厂相机。始终有一条开放的途径，可以完全离线地回到 100% 松下原厂状态。</p>
           <div class="callout"><i data-lucide="life-buoy"></i><p data-i="sf-recover">按从零风险到最后手段的顺序：取出卡；开机时按住 DISP；如果启动卡住，使用启动画面恢复法；如果确有需要，通过按回放按钮进行的常规更新重新刷入松下自己的原厂固件，走的是同一条途径，其中没有任何 NOVAX9 关卡。请为此备好一份确认可用的原厂固件和您的 EEPROM 转储。</p></div>
         </div>
 
@@ -164,13 +166,13 @@
         <div class="grid">
           <div class="card">
             <div class="ic"><i data-lucide="fingerprint"></i></div>
-            <h3 data-i="sf-t1t">原像校验</h3>
+            <h3 data-i="sf-t1t">原始字节校验</h3>
             <p data-i="sf-t1p">每个补丁都会记录它预期的确切原厂字节，如果不匹配就拒绝应用；因此相机型号、地区或固件不对时，只会安全地不做任何操作，绝不会打错补丁。</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="cpu"></i></div>
             <h3 data-i="sf-t2t">离线模拟器</h3>
-            <p data-i="sf-t2p">模拟器会在真实的固件映像上运行 loader 和载荷，如果它们会触及禁止访问的显示或硬件寄存器，构建就会失败。</p>
+            <p data-i="sf-t2p">模拟器会在真实的固件映像上运行加载程序和载荷，如果它们会触及禁止访问的显示或硬件寄存器，构建就会失败。</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="monitor-check"></i></div>
@@ -181,12 +183,12 @@
 
         <div class="prose" style="margin-top:44px">
           <h2 data-i="sf-h5">为保护相机安全而不公开的内容</h2>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="sf-private"><b>有意保留。</b>内容密钥、固件签名密钥以及完整的 loader / 载荷源代码不公开，这不是为了保密，而是因为一次错误的刷写或错误的密钥都可能使相机永久变砖，无论是您的还是别人的。我们谁都不想成为别人相机无法使用的原因。公开的是安装方法、色彩逆向工程以及上述安全工具。</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="sf-private"><b>有意保留。</b>内容密钥、固件签名密钥以及完整的 加载程序 / 载荷源代码不公开，这并非藏私，而是因为一次错误的刷写或错误的密钥都可能使相机永久变砖，无论是您的还是别人的。我们谁都不想成为别人相机无法使用的原因。公开的是安装方法、色彩逆向工程以及上述安全工具。</p></div>
           <p>
             <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener" data-i="sf-saferule">阅读完整的安全规则</a>
           </p>
 
-          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>仍处于实验阶段。</b>以上措施都不能让固件修改变得毫无风险。NOVAX9 是仅适用于 GX9（MC282）的非官方社区项目，与松下无关，亦未获松下认可，不提供任何担保。唯一真正不可逆的步骤是固件刷写本身：请在电池充满时操作，切勿中断。</p></div>
+          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>仍处于实验阶段。</b>以上措施都不能让固件修改变得毫无风险。NOVAX9 是仅适用于 GX9（MC282）的非官方社区项目，与松下无任何关联，亦未获其认可，不提供任何担保。真正不可逆的只有写入 EEPROM 和刷写固件这两步：请在电池充满时操作，切勿中断。</p></div>
 
           <div class="cta" style="margin-top:40px">
             <a class="button ghost" href="limitations.html"><i data-lucide="clipboard-list"></i><span data-i="nav-limits">已知限制</span></a>
@@ -204,7 +206,7 @@
       <div class="footer-row">
         <div class="footer-brand">
           <div class="logo"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
-          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片固件项目</p>
+          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片风格固件项目</p>
           <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">快速上手</span></a>
         </div>
         <div class="footer-cols">
@@ -245,7 +247,7 @@
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
-        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
     </div>
@@ -264,6 +266,7 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "Safety & anti-brick - NOVAX9",
@@ -332,7 +335,7 @@
   "sf-h5": "What stays private - to keep cameras safe",
   "sf-private": "<b>Held back on purpose.<\/b> The content key, the firmware-signing key, and the full loader/payload source are not public - not for secrecy, but because a wrong flash or the wrong key can permanently brick a camera, yours or someone else's. None of us wants to be the reason another person's camera stops working. What is public is the install path, the colour reverse-engineering, and the safety tooling above.",
   "sf-saferule": "Read the full safety rule",
-  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. The one truly irreversible step is the firmware flash itself - do it on a full battery and never interrupt it."
+  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. Two steps are truly irreversible, the EEPROM write and the firmware flash: do them on a full battery and never interrupt them."
  },
  "zh": {
   "foot-explore": "浏览",
@@ -344,6 +347,7 @@
   "nav-convert": "LUT 转换器",
   "foot-based": "灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
   "lang-menu": "语言",
+  "aria-menu": "菜单",
   "to-top": "返回顶部",
   "foot-lic": "GPLv3 许可证",
   "meta-title": "安全与防变砖｜NOVAX9",
@@ -363,8 +367,8 @@
   "star": "Star",
   "sponsor": "赞助",
   "kofi": "Ko-fi",
-  "foot": "面向 LUMIX GX9 的社区胶片固件项目",
-  "cr5": "非官方社区项目。与松下无关联，亦未获松下认可。不提供任何担保。使用风险由您自行承担。",
+  "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
+  "cr5": "非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
   "sf-kicker": "安全",
   "sf-title": "安全与防变砖",
   "sf-lead": "修改固件存在真实的风险，因此 NOVAX9 在设计上力求可逆、尽可能少地改动，并让您能够自行验证这一点。以下是我们为保障您的相机安全所做的一切。仅适用于 GX9（MC282）。",
@@ -377,7 +381,7 @@
   "sf-v3t": "每个 LUT 文件都会经过检查",
   "sf-v3p": "文件在使用之前，会检查其格式、大小、网格，以及（如果该格式带有校验和）校验和。损坏、不完整或外来的文件会被拒绝并给出提示，您之前的风格保持不变，因此有问题的文件绝不会变成错乱的画面。胶卷包只有确认是 NOVAX9 自己的才会被使用。文件在后台逐步读取，绝不会在刚插入的卡尚未稳定或卡正忙时读取。",
   "sf-v4t": "固定的内存预算",
-  "sf-v4p": "NOVAX9 在相机内存中占用一块固定的空间，每次构建都会检查：如果 NOVAX9 会超出这块空间，构建就会拒绝完成，并报告剩余余量。每个缓冲区都按其最大的使用者确定大小，并经过检查。0.3.0 保留了约 24 KB 的余量。",
+  "sf-v4p": "NOVAX9 在相机内存中占用一块固定的空间，每次构建都会检查：如果 NOVAX9 会超出这块空间，构建会直接报错并中止，同时报告剩余余量。每个缓冲区都按其最大的使用者确定大小，并经过检查。0.3.0 保留了约 24 KB 的余量。",
   "sf-v5t": "不碰显示系统中有风险的部分",
   "sf-v5p": "相机显示系统中可能导致相机崩溃的部分，绝不会被写入。每次构建都会由一项模拟器检查强制执行这一点。",
   "sf-v6t": "未经测试的内容绝不会进入卡",
@@ -399,20 +403,20 @@
   "sf-verify": "<b>您可以自行检查，无需密钥。<\/b>我们发布了一个只依赖标准库的小工具，可以验证任何 GX9__V15.bin 只修改了允许修改的分区，且每个锁定的分区都与原厂完全一致。它直接处理加密后的字节，因此不需要内容密钥；参考哈希值也可以从松下自己的原厂固件重新生成，完全可审计。",
   "sf-verifybtn": "获取刷写安全校验工具",
   "sf-h3": "恢复途径永不设限",
-  "sf-p3": "每一项安全检查都只保护正向安装；没有任何一项挡在您与一台干净的相机之间。始终有一条开放的途径，可以完全离线地回到 100% 松下原厂状态。",
+  "sf-p3": "每一项安全检查都只保护正向安装；没有任何一项会阻碍您恢复到干净的原厂相机。始终有一条开放的途径，可以完全离线地回到 100% 松下原厂状态。",
   "sf-recover": "按从零风险到最后手段的顺序：取出卡；开机时按住 DISP；如果启动卡住，使用启动画面恢复法；如果确有需要，通过按回放按钮进行的常规更新重新刷入松下自己的原厂固件，走的是同一条途径，其中没有任何 NOVAX9 关卡。请为此备好一份确认可用的原厂固件和您的 EEPROM 转储。",
   "sf-h4": "发布前先测试",
   "sf-p4": "每个版本在进入相机之前，都会先经过离线检查。",
-  "sf-t1t": "原像校验",
+  "sf-t1t": "原始字节校验",
   "sf-t1p": "每个补丁都会记录它预期的确切原厂字节，如果不匹配就拒绝应用；因此相机型号、地区或固件不对时，只会安全地不做任何操作，绝不会打错补丁。",
   "sf-t2t": "离线模拟器",
-  "sf-t2p": "模拟器会在真实的固件映像上运行 loader 和载荷，如果它们会触及禁止访问的显示或硬件寄存器，构建就会失败。",
+  "sf-t2p": "模拟器会在真实的固件映像上运行加载程序和载荷，如果它们会触及禁止访问的显示或硬件寄存器，构建就会失败。",
   "sf-t3t": "在电脑上判定",
   "sf-t3p": "结果通过在电脑上读取保存的文件来验证，而不是看相机自身的回放画面；因此发布出去的效果，就是照片中实际呈现的效果。",
   "sf-h5": "为保护相机安全而不公开的内容",
-  "sf-private": "<b>有意保留。<\/b>内容密钥、固件签名密钥以及完整的 loader / 载荷源代码不公开，这不是为了保密，而是因为一次错误的刷写或错误的密钥都可能使相机永久变砖，无论是您的还是别人的。我们谁都不想成为别人相机无法使用的原因。公开的是安装方法、色彩逆向工程以及上述安全工具。",
+  "sf-private": "<b>有意保留。<\/b>内容密钥、固件签名密钥以及完整的 加载程序 / 载荷源代码不公开，这并非藏私，而是因为一次错误的刷写或错误的密钥都可能使相机永久变砖，无论是您的还是别人的。我们谁都不想成为别人相机无法使用的原因。公开的是安装方法、色彩逆向工程以及上述安全工具。",
   "sf-saferule": "阅读完整的安全规则",
-  "sf-honest": "<b>仍处于实验阶段。<\/b>以上措施都不能让固件修改变得毫无风险。NOVAX9 是仅适用于 GX9（MC282）的非官方社区项目，与松下无关，亦未获松下认可，不提供任何担保。唯一真正不可逆的步骤是固件刷写本身：请在电池充满时操作，切勿中断。"
+  "sf-honest": "<b>仍处于实验阶段。<\/b>以上措施都不能让固件修改变得毫无风险。NOVAX9 是仅适用于 GX9（MC282）的非官方社区项目，与松下无任何关联，亦未获其认可，不提供任何担保。真正不可逆的只有写入 EEPROM 和刷写固件这两步：请在电池充满时操作，切勿中断。"
  }
 };
   </script>

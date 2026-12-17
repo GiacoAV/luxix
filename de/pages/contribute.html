@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<!--
+  Contribute page. Lives in pages/, so every path uses ../ (assets, main pages).
+  The public toolkits it points at live in the novax9 repo; link them on GitHub so Markdown renders.
+  Reuse the existing CSS classes (assets/css/site.css) - do not invent new ones.
+-->
+<html lang="de" data-theme="dark" data-lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>Mitmachen - NOVAX9</title>
+<meta name="description" content="So helfen Sie beim Aufbau von NOVAX9 für die Panasonic LUMIX GX9: das öffentliche Toolkit für den Einstieg, Möglichkeiten zu helfen und die Sicherheitsgrenze. Nur GX9 (MC282)." />
+<meta name="keywords" content="contribute to NOVAX9, GX9 custom firmware developers, Lumix GX9 reverse engineering, NOVAX9 toolkit, GX9 firmware mod contributing, Panasonic DC-GX9, GX7 Mark III, MC282" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/de/pages/contribute.html" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/contribute.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/contribute.html" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/contribute.html" />
+<link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/contribute.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/contribute.html" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/contribute.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Mitmachen - NOVAX9" />
+<meta property="og:description" content="Das öffentliche Toolkit für den Einstieg, die Möglichkeiten zu helfen und die Sicherheitsgrenze, für die Filmfirmware NOVAX9, nur für die GX9." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/de/pages/contribute.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="../../assets/img/favicon-256.png" />
+<link rel="stylesheet" href="../../assets/css/site.css?v=20" />
+<script src="../../assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menü" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">Erste Schritte</a>
+        <a class="nav-link" href="../install.html" data-i="nav-install">Installation</a>
+        <a class="nav-link" href="guide.html" data-i="nav-guide">Anleitung</a>
+        <a class="nav-link active" href="contribute.html" data-i="nav-contribute">Mitmachen</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsern</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="Sprache"><i data-lucide="languages"></i><span class="lang-code">DE</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Sprache"><ul><li><a href="../../pages/contribute.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/contribute.html" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../../vi/pages/contribute.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/contribute.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/contribute.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="heart-handshake"></i><span data-i="ct-kicker">Mitmachen</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="ct-title">Helfen Sie mit, NOVAX9 aufzubauen</h1>
+        <p class="lead" data-i="ct-lead">NOVAX9 kommt schneller voran, weil Menschen auf echter Hardware testen und ihre Ergebnisse teilen. Hier finden Sie den Einstieg, ob Sie fotografieren, übersetzen oder Reverse Engineering betreiben. Nur GX9 (MC282).</p>
+        <div class="cta" style="margin-top:22px"><a class="button primary" href="tribute.html"><i data-lucide="award"></i><span data-i="ct-tribute">Dankeswand</span></a></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 data-i="ct-h1">Möglichkeiten zu helfen</h2>
+          <p data-i="ct-p1">Alle sind willkommen: Fotografen, Übersetzer, Tester und Entwickler. Wählen Sie, was zu Ihnen passt.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="camera"></i></div>
+            <h3 data-i="ct-w1t">Auf Ihrer GX9 testen</h3>
+            <p data-i="ct-w1p">Installieren Sie es auf Ihrer eigenen Kamera, sagen Sie uns, was funktioniert hat, und teilen Sie Erfahrungen mit der Wiederherstellung. Berichte von echter Hardware sind das Wertvollste, was Sie beitragen können.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="languages"></i></div>
+            <h3 data-i="ct-w2t">Übersetzen</h3>
+            <p data-i="ct-w2p">Die Website gibt es auf Englisch, Vietnamesisch, Japanisch und vereinfachtem Chinesisch. Verbessern Sie eine Übersetzung oder fügen Sie eine neue Sprache hinzu: Die Regeln und das Glossar stehen in <a href='https://github.com/hoangphi01/novax9/blob/main/docs/LOCALIZATION.md' target='_blank' rel='noopener'>LOCALIZATION.md</a>.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="film"></i></div>
+            <h3 data-i="ct-w3t">Filme vorschlagen</h3>
+            <p data-i="ct-w3p">Schlagen Sie Filmsorten oder Looks für die Bibliothek vor: Eine kurze, konkrete Beschreibung reicht für den Anfang. Haben Sie schon einen Look gebaut? Teilen Sie ihn als .cube-Set im <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>Ordner luts/</a>.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="bug"></i></div>
+            <h3 data-i="ct-w4t">Fehler melden &amp; FAQ</h3>
+            <p data-i="ct-w4p">Ist Ihnen etwas aufgefallen, oder haben Sie eine Frage, die in die FAQ gehört? Eröffnen Sie ein Issue mit Ihrer Kamera, Firmware und den Schritten zum Nachstellen.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="pen-tool"></i></div>
+            <h3 data-i="ct-w5t">Website &amp; Doku</h3>
+            <p data-i="ct-w5p">Texte, Design, Barrierefreiheit und SEO dieser Website: Alles ist willkommen. Halten Sie alle Sprachen einer Seite auf demselben Stand und verwenden Sie die vorhandenen Stile.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="code"></i></div>
+            <h3 data-i="ct-w6t">Reverse Engineering</h3>
+            <p data-i="ct-w6p">Notizen zur Disassemblierung, ein besseres Modell des Display- oder Aufnahmepfads oder ein Lösungsvorschlag für einen offenen Fehler: Das Toolkit unten ist Ihr Ausgangspunkt.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="ct-now-h">Jetzt gerade gesucht</h2>
+          <p data-i="ct-now-p">Drei Tests, die alle mit einer GX9 durchführen können: kein Reverse Engineering nötig, und auf die Kamera wird nichts geschrieben.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="camera"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues/11" target="_blank" rel="noopener" data-i="ct-n1t">Akku bei niedrigem Ladestand prüfen (#11)</a></h3>
+            <p data-i="ct-n1p">Verwenden Sie die Kamera mit 0.3.0, bis der Akku fast leer ist, und vergleichen Sie dann den Akkustand auf dem HOME-Bildschirm von NOVAX9 mit dem kameraeigenen Akkusymbol. Ein Foto von beidem in #11 bestätigt das untere Ende (das obere Ende ist bereits geprüft).</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="refresh-cw"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener" data-i="ct-n2t">Das Menü mit einem Autofokus-Objektiv öffnen</a></h3>
+            <p data-i="ct-n2p">Halten Sie mit 0.3.0 und einem Autofokus-Objektiv in Live-View auf dem Monitor ein paar Mal DISP gedrückt. Erscheint kurz das kameraeigene Menü, bevor NOVAX9 sich öffnet? Eröffnen Sie in jedem Fall ein Issue mit dem Modell Ihres Objektivs.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="move-horizontal"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues/5" target="_blank" rel="noopener" data-i="ct-n3t">Die Autofokus-Streckung in 0.3.0 erneut testen (#5)</a></h3>
+            <p data-i="ct-n3p">Haben Sie ein Olympus 12-40mm f2.8 oder 14-150mm? Drücken Sie den Auslöser einmal ohne Film und einmal mit Film halb und öffnen Sie einmal das Filmmenü. Ein kurzes Video von jedem Fall hilft am meisten.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="ct-h2">Das Starterpaket</h2>
+          <p data-i="ct-p2">Alles, was ein Entwickler für den Anfang braucht, ist bereits öffentlich. Beginnen Sie mit dem baubaren Grundgerüst, lesen Sie die Übersicht über das bekannte Wissen und schicken Sie Ihre Arbeit dann per Pull Request zurück. Für den Anfang brauchen Sie keine Kamera, und Sie sollten auch keine verwenden, bevor eine Änderung die Offline-Prüfung besteht.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="package"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/tree/main/code" target="_blank" rel="noopener" data-i="ct-k1t">code/ - Starterpaket</a></h3>
+            <p data-i="ct-k1p">Ein kleines, baubares Grundgerüst: eine ARM-Toolchain zum Laufen bringen, die leere Nutzlast bauen, einen Lösungsvorschlag hinter einer Preimage-Prüfung schreiben und ihn offline mit einer reinen Python-Prüfung verifizieren. Lesen Sie zuerst HOWTO.md.</p>
+            <div style="margin-top:16px"><a class="button primary" style="width:auto;height:44px;padding:0 18px" href="https://github.com/hoangphi01/novax9/blob/main/code/HOWTO.md" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span data-i="ct-k1l">HOWTO.md öffnen</span></a></div>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="map"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/DEVELOPER.md" target="_blank" rel="noopener" data-i="ct-k2t">DEVELOPER.md - der Einstieg</a></h3>
+            <p data-i="ct-k2p">Das Entwicklerhandbuch: wie NOVAX9 lädt, was schon versucht wurde und warum jeder Versuch gescheitert ist, und wo Hilfe gebraucht wird. Die veröffentlichten Adressen selbst stehen in der Karte GX9-MAPPING daneben.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="cpu"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/GX9-MAPPING.md" target="_blank" rel="noopener" data-i="ct-k9t">GX9-MAPPING.md - die Adresskarte</a></h3>
+            <p data-i="ct-k9p">Eine zusammengeführte Tabelle der veröffentlichten GX9-Adressen: die Installations- und Loader-Adressen, das Speicher- und Boot-Layout und die Eingabe- und Einstellrad-Belegung. Aus der ausgelieferten Binärdatei ableitbar: Prüfen Sie sie mit Ihrem eigenen Dump.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="monitor-dot"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/GX9-DISPLAY.md" target="_blank" rel="noopener" data-i="ct-k10t">GX9-DISPLAY.md - die Display-Karte</a></h3>
+            <p data-i="ct-k10p">Wie NOVAX9 sein Menü auf den GX9-Bildschirm bringt: die Overlay-Ebene, die Geometrie von LCD und Sucher, der Deskriptor-Patch ohne Race Condition, die Lösung für das Einfrieren mit Objektiven, die Buffer-Screen-Regel für den Fokusrahmen und die Display-Gefahren, die nie berührt werden dürfen. Lesen Sie zuerst die Gefahren.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="file-code"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/CAPTURE-LUT-SPEC.md" target="_blank" rel="noopener" data-i="ct-k3t">CAPTURE-LUT-SPEC.md</a></h3>
+            <p data-i="ct-k3p">Das LUT-Format des Aufnahmepfads: wie ein Filmlook verpackt und weitergeleitet wird, welcher Chroma-Kanal welcher ist, und der Test, der gespiegelte Farben erkennt.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="git-pull-request"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/tree/main/contrib" target="_blank" rel="noopener" data-i="ct-k4t">contrib/ - Ihre Arbeit teilen</a></h3>
+            <p data-i="ct-k4p">Legen Sie Ihre Notizen, Disassemblierung, Proof-of-Concept-Patches oder Werkzeuge in contrib/your-handle/ ab und eröffnen Sie einen Pull Request in main. Ein Ordner pro Person, damit nichts kollidiert, und die Anerkennung bleibt bei Ihnen.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="list-todo"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener" data-i="ct-k5t">Offene Issues - Hilfe gesucht</a></h3>
+            <p data-i="ct-k5p">Die aktuelle Liste dessen, woran wir arbeiten. Gerade: die Streckung beim halben Drücken mit Autofokus und das Einfrieren des Filmmenüs mit manchen Objektiven sowie der Akkustand für die Menü-Kopfzeile. Suchen Sie sich eines aus und legen Sie los. Die vollständige Liste offener Probleme, mit dem, was jedes voranbringen würde, steht in <a href="https://github.com/hoangphi01/novax9/blob/main/docs/OPEN-PROBLEMS.md" target="_blank" rel="noopener">OPEN-PROBLEMS.md</a>.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="git-branch"></i></div>
+            <h3><a href="https://github.com/frxncyyy/nova" target="_blank" rel="noopener" data-i="ct-k6t">GX80-Upstream (NOVA)</a></h3>
+            <p data-i="ct-k6p">NOVAX9 ist inspiriert von NOVA für die GX80. Der Upstream-Build gradet sowohl Live-View als auch die gespeicherte Datei: Ihn zu studieren ist die beste Spur zu den GX9-Gegenstücken.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="hammer"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/tree/main/tools" target="_blank" rel="noopener" data-i="ct-k7t">tools/ - offene Werkzeuge</a></h3>
+            <p data-i="ct-k7p">Kleine, nur lesende Helfer, die sich mit dem Projekt öffnen. <code>gx9_updinfo.py</code> listet die Bestandteile eines Panasonic-UPD-Firmware-Pakets auf (Offsets, Größen, Verschlüsselungs-Flags), ohne etwas zu entschlüsseln; <code>novalut/</code> ist das Werkzeug für eigene LUTs hinter dem Konverter, mit 165 Referenzvektoren.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="pen-line"></i></div>
+            <h3><a href="https://github.com/hoangphi01/novax9/blob/main/docs/IMPORTANT_NOTICE.md" target="_blank" rel="noopener" data-i="ct-k8t">Feldnotizen - Lehren aus dem Bau</a></h3>
+            <p data-i="ct-k8p">Verständliche, hart erarbeitete Lehren aus dem Bau von NOVAX9: die Gefahren, die sich nur auf echter Hardware zeigen, und die Gewohnheiten, die eine Kamera sicher halten. Lesen Sie sie vor Ihrem ersten Hardware-Test.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="ct-h3">Sicherheit und was privat bleibt</h2>
+          <p data-i="ct-p3">Das Projekt öffnet sich aus einem einzigen Grund schrittweise: Sicherheit, damit nichts, was wir veröffentlichen, die Kamera von jemandem unbrauchbar machen kann. Das Reverse Engineering von Farbe und Aufnahmepfad und die Loader-Karte sind öffentlich, weil Tester die ausgelieferten Binärdateien ohnehin disassemblieren; sie zu teilen hilft also und birgt für sich genommen kein Risiko.</p>
+
+          <div class="callout ok"><i data-lucide="shield-check"></i><p data-i="ct-safe-ok"><b>Zuerst offline entwickeln.</b> Prüfen Sie jede Änderung mit der Offline-Prüfung, bevor Sie in die Nähe einer Kamera kommen. Der Maintainer macht es genauso, weil sich die Symptome von Hand schwer nachstellen lassen. Behalten Sie die Gewohnheit der Preimage-Prüfung bei, damit eine falsche Kamera oder Region sicher nichts bewirkt, statt falsch gepatcht zu werden.</p></div>
+
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="ct-safe-warn"><b>Gewinnen Sie Ihr eigenes Schlüsselmaterial.</b> Kameras unterscheiden sich, daher ist der sichere Weg, Ihren eigenen Schlüssel aus Ihrer eigenen GX9 zu gewinnen: Einem Schlüssel aus einem anderen Gerät sollten Sie auf Ihrer Kamera nicht vertrauen. Veröffentlichen Sie nie einen Schlüssel in einem Issue oder Pull Request, und fragen Sie dort nie nach einem.</p></div>
+
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="ct-safe-danger"><b>Diese Dinge bleiben privat, damit Kameras sicher bleiben.</b> Die Interna von Flash und Boot, der Inhaltsschlüssel und der Firmware-Signaturschlüssel werden aus einem einzigen Grund zurückgehalten: Ein falscher Flash oder der falsche Schlüssel kann eine Kamera dauerhaft unbrauchbar machen, Ihre oder die von jemand anderem. Der vollständige Quellcode von Loader und Nutzlast, der Simulator und die Build-Werkzeuge bleiben aus demselben Grund privat. Bitte veröffentlichen Sie sie nicht, fragen Sie nicht danach und versuchen Sie nicht, sie nachzubauen, und teilen Sie nie ein ungeprüftes Flash- oder Wiederherstellungsverfahren. Niemand von uns möchte der Grund sein, warum die Kamera eines anderen Menschen nicht mehr funktioniert.</p></div>
+
+          <p data-i="ct-safe-read">Die verbindliche Aussage dazu, was öffentlich ist und was nicht, finden Sie in der Sicherheitsregel und im wichtigen Hinweis:</p>
+          <div class="cta">
+            <a class="button ghost" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener"><i data-lucide="shield-check"></i><span data-i="ct-safe-l1">SAFE_RULE.md</span></a>
+            <a class="button ghost" href="https://github.com/hoangphi01/novax9/blob/main/docs/IMPORTANT_NOTICE.md" target="_blank" rel="noopener"><i data-lucide="triangle-alert"></i><span data-i="ct-safe-l2">IMPORTANT_NOTICE.md</span></a>
+          </div>
+
+          <h2 data-i="ct-h4">Einen Pull Request eröffnen</h2>
+          <p data-i="ct-p4">Forken Sie und erstellen Sie einen Branch von main, und halten Sie jeden Pull Request auf eine Sache beschränkt. Für Website-Texte bearbeiten Sie die Seite in <code>_src/</code>: Ändern Sie den Text in jedem Spracheintrag und führen Sie dann <code>tools/build-site.py</code> aus. Verwenden Sie die vorhandenen Stile, statt neue zu erfinden. Commit-Nachrichten folgen Conventional Commits, und die Doku wird in derselben Änderung wie der Code aktualisiert. Keine Emoji; halten Sie alles auf die GX9 beschränkt und ehrlich.</p>
+          <div class="cta">
+            <a class="button primary" href="https://github.com/hoangphi01/novax9/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span data-i="ct-p4l">Die vollständige Anleitung zum Mitwirken lesen</span></a>
+          </div>
+
+          <h2 data-i="ct-h5">Lizenz</h2>
+          <p data-i="ct-p5">NOVAX9 wird unter der GPLv3 veröffentlicht: Sie dürfen es frei nutzen, untersuchen, verändern und weitergeben, und Forks bleiben unter derselben Lizenz offen. NOVAX9 ist kostenlos, und wir verkaufen es nie. Mit Ihrem Beitrag stimmen Sie zu, dass er unter derselben Lizenz ausgeliefert wird. Es ist inspiriert von NOVA von frxncyyy. NOVAX9 ist ein inoffizielles Community-Projekt, nur für die GX9, nicht mit Panasonic verbunden oder von Panasonic unterstützt, ohne Gewährleistung.</p>
+
+          <div class="cta" style="margin-top:40px">
+            <a class="button ghost" href="limitations.html"><i data-lucide="clipboard-list"></i><span data-i="nav-limits">Einschränkungen</span></a>
+            <a class="button ghost" href="../changelog.html"><i data-lucide="history"></i><span data-i="nav-changelog">Änderungsprotokoll</span></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">Ein Community-Filmfirmware-Projekt für die LUMIX GX9</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Erste Schritte</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Entdecken</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">Start</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">Erste Schritte</a></li>
+              <li><a href="../install.html" data-i="nav-install">Installation</a></li>
+              <li><a href="../pages/guide.html" data-i="nav-guide">Anleitung</a></li>
+              <li><a href="../pages/convert.html" data-i="nav-convert">LUT-Konverter</a></li>
+              <li><a href="../documentation.html" data-i="nav-docs">Dokumentation</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">FAQ</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">Galerie</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">Änderungsprotokoll</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Projekt</div>
+            <ul class="footer-links">
+              <li><a href="../pages/limitations.html" data-i="nav-limits">Einschränkungen</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">Sicherheit</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">Mitmachen</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">Danksagung</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Community</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Fotollection öffnen</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3-Lizenz" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">Inspiriert von NOVA von frxncyyy. GPLv3, kostenlos und wird nie verkauft.</span>
+        <span class="footer-disc" data-i="cr5">Inoffizielles Community-Projekt. Nicht mit Panasonic verbunden und nicht von Panasonic unterstützt. Keine Gewährleistung. Nutzung auf eigene Gefahr.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    window.I18N = {
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "aria-menu": "Menu",
+  "to-top": "Back to top",
+  "foot-lic": "GPLv3 licence",
+  "meta-title": "Contribute - NOVAX9",
+  "meta-desc": "How to help build NOVAX9 for the Panasonic LUMIX GX9 - the public toolkit to start from, ways to help, and the safety line. GX9 (MC282) only.",
+  "og-title": "Contribute - NOVAX9",
+  "og-desc": "The public toolkit to start from, the ways to help, and the safety line - for the GX9-only NOVAX9 film firmware.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "ct-kicker": "Contribute",
+  "ct-title": "Help build NOVAX9",
+  "ct-lead": "NOVAX9 moves faster because people test on real hardware and share back. Here is where to start - whether you shoot, translate, or reverse-engineer. GX9 (MC282) only.",
+  "ct-h1": "Ways to help",
+  "ct-p1": "Everyone is welcome - photographers, translators, testers and developers. Pick whatever fits you.",
+  "ct-w1t": "Test on your GX9",
+  "ct-w1p": "Install on your own camera, tell us what worked, and share any recovery experience. Real-hardware reports are the most valuable thing you can give.",
+  "ct-w2t": "Translate",
+  "ct-w2p": "The site is in English, Vietnamese, Japanese and Simplified Chinese. Improve a translation or add a new language: the rules and the glossary are in <a href='https://github.com/hoangphi01/novax9/blob/main/docs/LOCALIZATION.md' target='_blank' rel='noopener'>LOCALIZATION.md<\/a>.",
+  "ct-w3t": "Suggest films",
+  "ct-tribute": "Wall of thanks",
+  "nav-tribute": "Tribute",
+  "ct-w3p": "Propose film stocks or looks to add to the library - a short, concrete description is enough to get started. Built a look already? Share it as a .cube set in the <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>luts/ folder<\/a>.",
+  "ct-w4t": "Report bugs & FAQ",
+  "ct-w4p": "Found something off, or a question that belongs in the FAQ? Open an issue with your camera, firmware, and steps to reproduce.",
+  "ct-w5t": "Website & docs",
+  "ct-w5p": "Copy, design, accessibility and SEO on this site are all fair game. Keep every language of a page in step and reuse the existing styles.",
+  "ct-w6t": "Reverse-engineer",
+  "ct-w6p": "Disassembly notes, a better model of the display or capture path, or a candidate fix for an open bug - the toolkit below is your starting point.",
+  "ct-now-h": "Help needed right now",
+  "ct-now-p": "Three tests anyone with a GX9 can run - no reverse-engineering needed, and nothing is written to the camera.",
+  "ct-n1t": "Check the battery on a low charge (#11)",
+  "ct-n1p": "On 0.3.0, use the camera until the battery is nearly empty, then compare the battery level on the NOVAX9 HOME screen with the camera's own battery icon. A photo of both on #11 confirms the low end (the full end is already checked).",
+  "ct-n2t": "Open the menu with an autofocus lens",
+  "ct-n2p": "On 0.3.0 with an autofocus lens, hold DISP in live view on the rear screen a few times. Does the camera's own menu show for a moment before NOVAX9 opens? Open an issue with your lens model either way.",
+  "ct-n3t": "Retest the autofocus stretch on 0.3.0 (#5)",
+  "ct-n3p": "Have an Olympus 12-40mm f2.8 or 14-150mm? Half-press once with no film and once with a film, and open the film menu once. A short video of each helps most.",
+  "ct-h2": "The get-started package",
+  "ct-p2": "Everything a developer needs to begin is already public. Start with the buildable skeleton, read the map of what is known, then send your work back through a pull request. You do not need a camera to start - and you should not use one until a change passes the offline check.",
+  "ct-k1t": "code/ - starter kit",
+  "ct-k1p": "A small, buildable skeleton: get an ARM toolchain working, build the empty payload, write a candidate fix behind a preimage guard, and verify it offline with a pure-Python check. Read HOWTO.md first.",
+  "ct-k1l": "Open HOWTO.md",
+  "ct-k2t": "DEVELOPER.md - where to start",
+  "ct-k2p": "The developer guide: how NOVAX9 loads, what has already been tried and why each attempt failed, and where to help. The published addresses themselves live in the GX9-MAPPING card next to this one.",
+  "ct-k3t": "CAPTURE-LUT-SPEC.md",
+  "ct-k3p": "The capture-path LUT format - how a film look is packed and routed, which chroma channel is which, and the test that catches mirrored colours.",
+  "ct-k4t": "contrib/ - share your work",
+  "ct-k4p": "Put your notes, disassembly, proof-of-concept patches or tooling in contrib/your-handle/ and open a pull request into main. One folder per person, so nothing collides - credit stays with you.",
+  "ct-k5t": "Open issues - help wanted",
+  "ct-k5p": "The live list of what we are working on. Right now: the autofocus half-press stretch and the film-menu freeze with some lenses, and the battery level for the menu header. Pick one and dig in. The full open-problems list, with what would move each, is in <a href=\"https://github.com/hoangphi01/novax9/blob/main/docs/OPEN-PROBLEMS.md\" target=\"_blank\" rel=\"noopener\">OPEN-PROBLEMS.md<\/a>.",
+  "ct-k6t": "GX80 upstream (NOVA)",
+  "ct-k6p": "NOVAX9 is inspired by NOVA for the GX80. The upstream build grades both live view and the saved file - studying it is the best lead for the GX9 equivalents.",
+  "ct-k9t": "GX9-MAPPING.md - the address map",
+  "ct-k9p": "One consolidated table of the published GX9 addresses: the install/loader addresses, the memory and boot layout, and the input/dial map. Derivable from the shipped binary - verify against your own dump.",
+  "ct-k10t": "GX9-DISPLAY.md - the display map",
+  "ct-k10p": "How NOVAX9 gets its menu onto the GX9 screen: the overlay plane, LCD vs viewfinder geometry, the no-race descriptor patch, the lens freeze fix, the focus-frame buffer-screen rule, and the display hazards to never touch. Read the hazards first.",
+  "ct-k7t": "tools/ - open tooling",
+  "ct-k7p": "Small, read-only helpers that open up as the project does. <code>gx9_updinfo.py<\/code> lists the components of a Panasonic UPD firmware package (offsets, sizes, encryption flags) without decrypting anything; <code>novalut/<\/code> is the custom-LUT tool behind the converter, with 165 golden vectors.",
+  "ct-k8t": "Field notes - lessons from the build",
+  "ct-k8p": "Plain-language, hard-won lessons from building NOVAX9: the hazards that only show on real hardware, and the habits that keep a camera safe. Read these before your first hardware test.",
+  "ct-h3": "Safety and what stays private",
+  "ct-p3": "The project opens up in stages for one reason: safety - so nothing we publish can brick someone's camera. The colour / capture-path reverse-engineering and the loader map are public because testers already disassemble the shipped binaries, so sharing them helps and risks nothing on its own.",
+  "ct-safe-ok": "<b>Develop offline first.<\/b> Verify every change with the offline check before you go near a camera - the maintainer does, because the symptoms are hard to reproduce by hand. Keep the preimage-guard habit so a wrong camera or region is a safe no-op, not a mis-patch.",
+  "ct-safe-warn": "<b>Recover your own key material.<\/b> Cameras differ, so the safe path is to recover your own key from your own GX9 - a key lifted from another unit is the wrong one to trust on yours. Never post a key, or ask for one, in an issue or a pull request.",
+  "ct-safe-danger": "<b>These stay private - to keep cameras safe.<\/b> The flash and boot internals, the content key and the firmware-signing key are held back for one reason: a wrong flash, or the wrong key, can permanently brick a camera - yours or someone else's. The full loader/payload source, the simulator and the build tools stay private for the same reason. Please do not post them, ask for them, or try to reconstruct them, and never share an unverified flash or recovery procedure. None of us wants to be the reason another person's camera stops working.",
+  "ct-safe-read": "For the authoritative line on what is public and what is not, read the safety rule and the important notice:",
+  "ct-safe-l1": "SAFE_RULE.md",
+  "ct-safe-l2": "IMPORTANT_NOTICE.md",
+  "ct-h4": "Opening a pull request",
+  "ct-p4": "Fork and branch from main, and keep each pull request focused on one thing. For site copy, edit the page in <code>_src/<\/code>: change the text in every language entry, then run <code>tools/build-site.py<\/code>. Reuse the existing styles instead of inventing new ones. Commit messages follow Conventional Commits, and docs are updated in the same change as the code. No emoji; keep everything GX9-only and honest.",
+  "ct-p4l": "Read the full contributing guide",
+  "ct-h5": "Licence",
+  "ct-p5": "NOVAX9 is released under GPLv3: you may use, study, modify and share it freely, and forks stay open under the same licence. NOVAX9 is free and we never sell it. By contributing, you agree your contribution ships under the same licence. It is inspired by NOVA by frxncyyy. NOVAX9 is an unofficial community project, GX9 only, not affiliated with or endorsed by Panasonic, with no warranty."
+ },
+ "de": {
+  "foot-explore": "Entdecken",
+  "foot-project": "Projekt",
+  "foot-connect": "Community",
+  "nav-gallery": "Galerie",
+  "nav-guide": "Anleitung",
+  "promo-cta": "Fotollection öffnen",
+  "nav-convert": "LUT-Konverter",
+  "foot-based": "Inspiriert von NOVA von frxncyyy. GPLv3, kostenlos und wird nie verkauft.",
+  "lang-menu": "Sprache",
+  "to-top": "Nach oben",
+  "foot-lic": "GPLv3-Lizenz",
+  "aria-menu": "Menü",
+  "meta-title": "Mitmachen - NOVAX9",
+  "meta-desc": "So helfen Sie beim Aufbau von NOVAX9 für die Panasonic LUMIX GX9: das öffentliche Toolkit für den Einstieg, Möglichkeiten zu helfen und die Sicherheitsgrenze. Nur GX9 (MC282).",
+  "og-title": "Mitmachen - NOVAX9",
+  "og-desc": "Das öffentliche Toolkit für den Einstieg, die Möglichkeiten zu helfen und die Sicherheitsgrenze, für die Filmfirmware NOVAX9, nur für die GX9.",
+  "nav-home": "Start",
+  "nav-start": "Erste Schritte",
+  "nav-install": "Installation",
+  "nav-docs": "Dokumentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Änderungsprotokoll",
+  "nav-limits": "Einschränkungen",
+  "nav-safety": "Sicherheit",
+  "nav-contribute": "Mitmachen",
+  "star": "Star",
+  "sponsor": "Sponsern",
+  "kofi": "Ko-fi",
+  "foot": "Ein Community-Filmfirmware-Projekt für die LUMIX GX9",
+  "cr5": "Inoffizielles Community-Projekt. Nicht mit Panasonic verbunden und nicht von Panasonic unterstützt. Keine Gewährleistung. Nutzung auf eigene Gefahr.",
+  "ct-kicker": "Mitmachen",
+  "ct-title": "Helfen Sie mit, NOVAX9 aufzubauen",
+  "ct-lead": "NOVAX9 kommt schneller voran, weil Menschen auf echter Hardware testen und ihre Ergebnisse teilen. Hier finden Sie den Einstieg, ob Sie fotografieren, übersetzen oder Reverse Engineering betreiben. Nur GX9 (MC282).",
+  "ct-h1": "Möglichkeiten zu helfen",
+  "ct-p1": "Alle sind willkommen: Fotografen, Übersetzer, Tester und Entwickler. Wählen Sie, was zu Ihnen passt.",
+  "ct-w1t": "Auf Ihrer GX9 testen",
+  "ct-w1p": "Installieren Sie es auf Ihrer eigenen Kamera, sagen Sie uns, was funktioniert hat, und teilen Sie Erfahrungen mit der Wiederherstellung. Berichte von echter Hardware sind das Wertvollste, was Sie beitragen können.",
+  "ct-w2t": "Übersetzen",
+  "ct-w2p": "Die Website gibt es auf Englisch, Vietnamesisch, Japanisch und vereinfachtem Chinesisch. Verbessern Sie eine Übersetzung oder fügen Sie eine neue Sprache hinzu: Die Regeln und das Glossar stehen in <a href='https://github.com/hoangphi01/novax9/blob/main/docs/LOCALIZATION.md' target='_blank' rel='noopener'>LOCALIZATION.md<\/a>.",
+  "ct-w3t": "Filme vorschlagen",
+  "ct-tribute": "Dankeswand",
+  "nav-tribute": "Danksagung",
+  "ct-w3p": "Schlagen Sie Filmsorten oder Looks für die Bibliothek vor: Eine kurze, konkrete Beschreibung reicht für den Anfang. Haben Sie schon einen Look gebaut? Teilen Sie ihn als .cube-Set im <a href='https://github.com/hoangphi01/novax9/tree/main/luts' target='_blank' rel='noopener'>Ordner luts/<\/a>.",
+  "ct-w4t": "Fehler melden & FAQ",
+  "ct-w4p": "Ist Ihnen etwas aufgefallen, oder haben Sie eine Frage, die in die FAQ gehört? Eröffnen Sie ein Issue mit Ihrer Kamera, Firmware und den Schritten zum Nachstellen.",
+  "ct-w5t": "Website & Doku",
+  "ct-w5p": "Texte, Design, Barrierefreiheit und SEO dieser Website: Alles ist willkommen. Halten Sie alle Sprachen einer Seite auf demselben Stand und verwenden Sie die vorhandenen Stile.",
+  "ct-w6t": "Reverse Engineering",
+  "ct-w6p": "Notizen zur Disassemblierung, ein besseres Modell des Display- oder Aufnahmepfads oder ein Lösungsvorschlag für einen offenen Fehler: Das Toolkit unten ist Ihr Ausgangspunkt.",
+  "ct-now-h": "Jetzt gerade gesucht",
+  "ct-now-p": "Drei Tests, die alle mit einer GX9 durchführen können: kein Reverse Engineering nötig, und auf die Kamera wird nichts geschrieben.",
+  "ct-n1t": "Akku bei niedrigem Ladestand prüfen (#11)",
+  "ct-n1p": "Verwenden Sie die Kamera mit 0.3.0, bis der Akku fast leer ist, und vergleichen Sie dann den Akkustand auf dem HOME-Bildschirm von NOVAX9 mit dem kameraeigenen Akkusymbol. Ein Foto von beidem in #11 bestätigt das untere Ende (das obere Ende ist bereits geprüft).",
+  "ct-n2t": "Das Menü mit einem Autofokus-Objektiv öffnen",
+  "ct-n2p": "Halten Sie mit 0.3.0 und einem Autofokus-Objektiv in Live-View auf dem Monitor ein paar Mal DISP gedrückt. Erscheint kurz das kameraeigene Menü, bevor NOVAX9 sich öffnet? Eröffnen Sie in jedem Fall ein Issue mit dem Modell Ihres Objektivs.",
+  "ct-n3t": "Die Autofokus-Streckung in 0.3.0 erneut testen (#5)",
+  "ct-n3p": "Haben Sie ein Olympus 12-40mm f2.8 oder 14-150mm? Drücken Sie den Auslöser einmal ohne Film und einmal mit Film halb und öffnen Sie einmal das Filmmenü. Ein kurzes Video von jedem Fall hilft am meisten.",
+  "ct-h2": "Das Starterpaket",
+  "ct-p2": "Alles, was ein Entwickler für den Anfang braucht, ist bereits öffentlich. Beginnen Sie mit dem baubaren Grundgerüst, lesen Sie die Übersicht über das bekannte Wissen und schicken Sie Ihre Arbeit dann per Pull Request zurück. Für den Anfang brauchen Sie keine Kamera, und Sie sollten auch keine verwenden, bevor eine Änderung die Offline-Prüfung besteht.",
+  "ct-k1t": "code/ - Starterpaket",
+  "ct-k1p": "Ein kleines, baubares Grundgerüst: eine ARM-Toolchain zum Laufen bringen, die leere Nutzlast bauen, einen Lösungsvorschlag hinter einer Preimage-Prüfung schreiben und ihn offline mit einer reinen Python-Prüfung verifizieren. Lesen Sie zuerst HOWTO.md.",
+  "ct-k1l": "HOWTO.md öffnen",
+  "ct-k2t": "DEVELOPER.md - der Einstieg",
+  "ct-k2p": "Das Entwicklerhandbuch: wie NOVAX9 lädt, was schon versucht wurde und warum jeder Versuch gescheitert ist, und wo Hilfe gebraucht wird. Die veröffentlichten Adressen selbst stehen in der Karte GX9-MAPPING daneben.",
+  "ct-k3t": "CAPTURE-LUT-SPEC.md",
+  "ct-k3p": "Das LUT-Format des Aufnahmepfads: wie ein Filmlook verpackt und weitergeleitet wird, welcher Chroma-Kanal welcher ist, und der Test, der gespiegelte Farben erkennt.",
+  "ct-k4t": "contrib/ - Ihre Arbeit teilen",
+  "ct-k4p": "Legen Sie Ihre Notizen, Disassemblierung, Proof-of-Concept-Patches oder Werkzeuge in contrib/your-handle/ ab und eröffnen Sie einen Pull Request in main. Ein Ordner pro Person, damit nichts kollidiert, und die Anerkennung bleibt bei Ihnen.",
+  "ct-k5t": "Offene Issues - Hilfe gesucht",
+  "ct-k5p": "Die aktuelle Liste dessen, woran wir arbeiten. Gerade: die Streckung beim halben Drücken mit Autofokus und das Einfrieren des Filmmenüs mit manchen Objektiven sowie der Akkustand für die Menü-Kopfzeile. Suchen Sie sich eines aus und legen Sie los. Die vollständige Liste offener Probleme, mit dem, was jedes voranbringen würde, steht in <a href=\"https://github.com/hoangphi01/novax9/blob/main/docs/OPEN-PROBLEMS.md\" target=\"_blank\" rel=\"noopener\">OPEN-PROBLEMS.md<\/a>.",
+  "ct-k6t": "GX80-Upstream (NOVA)",
+  "ct-k6p": "NOVAX9 ist inspiriert von NOVA für die GX80. Der Upstream-Build gradet sowohl Live-View als auch die gespeicherte Datei: Ihn zu studieren ist die beste Spur zu den GX9-Gegenstücken.",
+  "ct-k9t": "GX9-MAPPING.md - die Adresskarte",
+  "ct-k9p": "Eine zusammengeführte Tabelle der veröffentlichten GX9-Adressen: die Installations- und Loader-Adressen, das Speicher- und Boot-Layout und die Eingabe- und Einstellrad-Belegung. Aus der ausgelieferten Binärdatei ableitbar: Prüfen Sie sie mit Ihrem eigenen Dump.",
+  "ct-k10t": "GX9-DISPLAY.md - die Display-Karte",
+  "ct-k10p": "Wie NOVAX9 sein Menü auf den GX9-Bildschirm bringt: die Overlay-Ebene, die Geometrie von LCD und Sucher, der Deskriptor-Patch ohne Race Condition, die Lösung für das Einfrieren mit Objektiven, die Buffer-Screen-Regel für den Fokusrahmen und die Display-Gefahren, die nie berührt werden dürfen. Lesen Sie zuerst die Gefahren.",
+  "ct-k7t": "tools/ - offene Werkzeuge",
+  "ct-k7p": "Kleine, nur lesende Helfer, die sich mit dem Projekt öffnen. <code>gx9_updinfo.py<\/code> listet die Bestandteile eines Panasonic-UPD-Firmware-Pakets auf (Offsets, Größen, Verschlüsselungs-Flags), ohne etwas zu entschlüsseln; <code>novalut/<\/code> ist das Werkzeug für eigene LUTs hinter dem Konverter, mit 165 Referenzvektoren.",
+  "ct-k8t": "Feldnotizen - Lehren aus dem Bau",
+  "ct-k8p": "Verständliche, hart erarbeitete Lehren aus dem Bau von NOVAX9: die Gefahren, die sich nur auf echter Hardware zeigen, und die Gewohnheiten, die eine Kamera sicher halten. Lesen Sie sie vor Ihrem ersten Hardware-Test.",
+  "ct-h3": "Sicherheit und was privat bleibt",
+  "ct-p3": "Das Projekt öffnet sich aus einem einzigen Grund schrittweise: Sicherheit, damit nichts, was wir veröffentlichen, die Kamera von jemandem unbrauchbar machen kann. Das Reverse Engineering von Farbe und Aufnahmepfad und die Loader-Karte sind öffentlich, weil Tester die ausgelieferten Binärdateien ohnehin disassemblieren; sie zu teilen hilft also und birgt für sich genommen kein Risiko.",
+  "ct-safe-ok": "<b>Zuerst offline entwickeln.<\/b> Prüfen Sie jede Änderung mit der Offline-Prüfung, bevor Sie in die Nähe einer Kamera kommen. Der Maintainer macht es genauso, weil sich die Symptome von Hand schwer nachstellen lassen. Behalten Sie die Gewohnheit der Preimage-Prüfung bei, damit eine falsche Kamera oder Region sicher nichts bewirkt, statt falsch gepatcht zu werden.",
+  "ct-safe-warn": "<b>Gewinnen Sie Ihr eigenes Schlüsselmaterial.<\/b> Kameras unterscheiden sich, daher ist der sichere Weg, Ihren eigenen Schlüssel aus Ihrer eigenen GX9 zu gewinnen: Einem Schlüssel aus einem anderen Gerät sollten Sie auf Ihrer Kamera nicht vertrauen. Veröffentlichen Sie nie einen Schlüssel in einem Issue oder Pull Request, und fragen Sie dort nie nach einem.",
+  "ct-safe-danger": "<b>Diese Dinge bleiben privat, damit Kameras sicher bleiben.<\/b> Die Interna von Flash und Boot, der Inhaltsschlüssel und der Firmware-Signaturschlüssel werden aus einem einzigen Grund zurückgehalten: Ein falscher Flash oder der falsche Schlüssel kann eine Kamera dauerhaft unbrauchbar machen, Ihre oder die von jemand anderem. Der vollständige Quellcode von Loader und Nutzlast, der Simulator und die Build-Werkzeuge bleiben aus demselben Grund privat. Bitte veröffentlichen Sie sie nicht, fragen Sie nicht danach und versuchen Sie nicht, sie nachzubauen, und teilen Sie nie ein ungeprüftes Flash- oder Wiederherstellungsverfahren. Niemand von uns möchte der Grund sein, warum die Kamera eines anderen Menschen nicht mehr funktioniert.",
+  "ct-safe-read": "Die verbindliche Aussage dazu, was öffentlich ist und was nicht, finden Sie in der Sicherheitsregel und im wichtigen Hinweis:",
+  "ct-safe-l1": "SAFE_RULE.md",
+  "ct-safe-l2": "IMPORTANT_NOTICE.md",
+  "ct-h4": "Einen Pull Request eröffnen",
+  "ct-p4": "Forken Sie und erstellen Sie einen Branch von main, und halten Sie jeden Pull Request auf eine Sache beschränkt. Für Website-Texte bearbeiten Sie die Seite in <code>_src/<\/code>: Ändern Sie den Text in jedem Spracheintrag und führen Sie dann <code>tools/build-site.py<\/code> aus. Verwenden Sie die vorhandenen Stile, statt neue zu erfinden. Commit-Nachrichten folgen Conventional Commits, und die Doku wird in derselben Änderung wie der Code aktualisiert. Keine Emoji; halten Sie alles auf die GX9 beschränkt und ehrlich.",
+  "ct-p4l": "Die vollständige Anleitung zum Mitwirken lesen",
+  "ct-h5": "Lizenz",
+  "ct-p5": "NOVAX9 wird unter der GPLv3 veröffentlicht: Sie dürfen es frei nutzen, untersuchen, verändern und weitergeben, und Forks bleiben unter derselben Lizenz offen. NOVAX9 ist kostenlos, und wir verkaufen es nie. Mit Ihrem Beitrag stimmen Sie zu, dass er unter derselben Lizenz ausgeliefert wird. Es ist inspiriert von NOVA von frxncyyy. NOVAX9 ist ein inoffizielles Community-Projekt, nur für die GX9, nicht mit Panasonic verbunden oder von Panasonic unterstützt, ohne Gewährleistung."
+ }
+};
+  </script>
+  <script src="../../assets/js/site.js?v=15"></script>
+</body>
+</html>

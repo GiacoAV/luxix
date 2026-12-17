@@ -14,6 +14,7 @@
 <meta name="description" content="LUMIX GX9（日本名 DC-GX7MK3）のNOVAX9 CUSTOM LUTS用に、.cube LUTやLightroomプリセットを準備します。8文字の名前、フルタイトル、.CUBまたは.S5L。ブラウザー上で動作し、何もアップロードされません。" />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/pages/convert.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/convert.html" />
+<link rel="alternate" hreflang="de" href="https://hoangphi01.github.io/novax9/de/pages/convert.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/convert.html" />
 <link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/convert.html" />
 <link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/convert.html" />
@@ -29,6 +30,7 @@
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
 <meta property="og:locale:alternate" content="vi_VN" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -64,7 +66,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="メニュー" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -77,7 +79,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/convert.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/convert.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/convert.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/convert.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/convert.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../de/pages/convert.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../vi/pages/convert.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/convert.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/convert.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -87,7 +89,7 @@
       <div class="wrap">
         <div class="kicker"><i data-lucide="sparkles"></i><span data-i="pg-kicker">ツール</span></div>
         <h1 style="font-size:clamp(34px,5vw,52px)" data-i="pg-title">LUTコンバーター</h1>
-        <p class="lead" data-i="pg-lead">.cube LUTまたはLightroomプリセットをCUSTOM LUTS用に準備します。カメラが一覧表示できる名前を付け、画面にはフルタイトルを表示し、.CUBまたは.S5Lで保存します。</p>
+        <p class="lead" data-i="pg-lead">.cube LUTまたはLightroomプリセットを、LUMIX GX9（日本名 DC-GX7MK3）のCUSTOM LUTS用に準備します。カメラが一覧表示できる名前を付け、画面にはフルタイトルを表示し、.CUBまたは.S5Lで保存します。</p>
       </div>
     </section>
 
@@ -104,14 +106,14 @@
 
         <div class="callout warn" id="cv-skip" hidden><i data-lucide="triangle-alert"></i><p></p></div>
 
-        <div class="cv-opts" role="group" aria-label="Format">
+        <div class="cv-opts" role="group" aria-label="形式" data-i-aria-label="aria-fmt">
           <span class="lbl" data-i="cv-fmt">保存形式</span>
           <button type="button" class="ostab-btn on" data-fmt="cub" aria-pressed="true" data-i="cv-cub">.CUB（推奨）</button>
           <button type="button" class="ostab-btn" data-fmt="s5l17" aria-pressed="false" data-i="cv-s17">.S5L 17ポイント</button>
           <button type="button" class="ostab-btn" data-fmt="s5l33" aria-pressed="false" data-i="cv-s33">.S5L 33ポイント</button>
         </div>
         <p class="small" style="color:var(--muted)" data-i="cv-fmt-note">.CUBはLUTをそのまま保持し、名前だけを設定します。.S5Lは、LUMIX形式のコンパクトなコンテナです（S5のLuminolと同じ形式）。</p>
-        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。</b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定をその目的から再現します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは正確に変換されます。</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。</b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定が本来もたらす効果をもとに再構成します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは正確に変換されます。</p>
 
         <div class="cv-list" id="cv-list"></div>
         <div class="callout warn" id="cv-many" hidden><i data-lucide="triangle-alert"></i><p></p></div>
@@ -127,7 +129,7 @@
             <li data-i="cv-n2">ファイルは<b>ここで付けられた名前のまま</b>コピーしてください。8文字の英字または数字に、<code>.CUB</code>または<code>.S5L</code>が付きます。それぞれ最大16個までです。</li>
             <li data-i="cv-n3">カメラ上で：HOME、次にCUSTOM LUTS。フルタイトルが画面に表示されます。</li>
           </ol>
-          <p data-i="cv-more">詳しくはインストールガイドの<a href="../install.html#custom-luts">カスタムLUT</a>をご覧ください。</p>
+          <p data-i="cv-more">詳しくは『インストール』の<a href="../install.html#custom-luts">「自分のLUT：CUSTOM LUTS」</a>をご覧ください。</p>
         </div>
       </div>
     </section>
@@ -179,7 +181,7 @@
       </div>
       <div class="footer-base">
         <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3ライセンス" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
-        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。</span>
         <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
       </div>
@@ -199,10 +201,12 @@
   "nav-convert": "LUT converter",
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
+  "aria-menu": "Menu",
   "to-top": "Back to top",
   "foot-lic": "GPLv3 licence",
   "meta-title": "LUT converter - NOVAX9",
   "meta-desc": "Prepare your .cube LUTs or Lightroom presets for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded.",
+  "aria-fmt": "Format",
   "og-title": "LUT converter - NOVAX9",
   "og-desc": "Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS - in your browser, nothing is uploaded.",
   "nav-home": "Home",
@@ -278,8 +282,9 @@
   "nav-guide": "ガイド",
   "promo-cta": "Fotollectionを開く",
   "nav-convert": "LUTコンバーター",
-  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
   "lang-menu": "言語",
+  "aria-menu": "メニュー",
   "to-top": "ページの先頭へ",
   "foot-lic": "GPLv3ライセンス",
   "meta-title": "LUTコンバーター｜NOVAX9",
@@ -303,7 +308,7 @@
   "cr5": "非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。",
   "pg-kicker": "ツール",
   "pg-title": "LUTコンバーター",
-  "pg-lead": ".cube LUTまたはLightroomプリセットをCUSTOM LUTS用に準備します。カメラが一覧表示できる名前を付け、画面にはフルタイトルを表示し、.CUBまたは.S5Lで保存します。",
+  "pg-lead": ".cube LUTまたはLightroomプリセットを、LUMIX GX9（日本名 DC-GX7MK3）のCUSTOM LUTS用に準備します。カメラが一覧表示できる名前を付け、画面にはフルタイトルを表示し、.CUBまたは.S5Lで保存します。",
   "cv-private": "<b>ファイルがブラウザーの外に出ることはありません。<\/b>コンバーターはこのページ上、つまりお使いのパソコン上で動作します。何もアップロードされず、何も保存されません。",
   "cv-drop": ".cubeファイルまたはLightroomプリセットをここにドロップ、またはクリックして選択",
   "cv-drop2": ".cube、.xmp、.lrtemplateに対応。.CUBは2〜33ポイント、最大2MBまで。それより大きいLUTは.S5Lを選んでください",
@@ -312,14 +317,14 @@
   "cv-s17": ".S5L 17ポイント",
   "cv-s33": ".S5L 33ポイント",
   "cv-fmt-note": ".CUBはLUTをそのまま保持し、名前だけを設定します。.S5Lは、LUMIX形式のコンパクトなコンテナです（S5のLuminolと同じ形式）。",
-  "cv-approx": "<b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。<\/b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定をその目的から再現します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは正確に変換されます。",
+  "cv-approx": "<b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。<\/b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定が本来もたらす効果をもとに再構成します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは正確に変換されます。",
   "cv-dl": "ダウンロード",
   "cv-clear": "クリア",
   "cv-h-next": "その後のカードの準備",
   "cv-n1": "SDメモリーカードのルートに、<code>CUSTLUTS<\/code>という名前のフォルダーを作ってください（<code>GX9LDR.BIN<\/code>と同じ場所）。",
   "cv-n2": "ファイルは<b>ここで付けられた名前のまま<\/b>コピーしてください。8文字の英字または数字に、<code>.CUB<\/code>または<code>.S5L<\/code>が付きます。それぞれ最大16個までです。",
   "cv-n3": "カメラ上で：HOME、次にCUSTOM LUTS。フルタイトルが画面に表示されます。",
-  "cv-more": "詳しくはインストールガイドの<a href=\"../install.html#custom-luts\">カスタムLUT<\/a>をご覧ください。",
+  "cv-more": "詳しくは『インストール』の<a href=\"../install.html#custom-luts\">「自分のLUT：CUSTOM LUTS」<\/a>をご覧ください。",
   "sk-head": "スキップしたファイル：",
   "sk-type": ".cubeファイルでもLightroomプリセットでもありません",
   "sk-big": "16MBを超えています",
@@ -337,7 +342,7 @@
   "e-other": "このファイルは変換できません。",
   "e-preset": "このプリセットは読み込めません（現像設定を含むLightroomの.xmp / .lrtemplateではありません）。",
   "wp-spatial": "LUTでは再現できないため未適用：",
-  "wp-abs-wb": "絶対値のホワイトバランスはRAWファイルが必要なため未適用（Temp / Tintは相対値で指定してください）：",
+  "wp-abs-wb": "絶対値のホワイトバランスはRAWファイルが必要なため未適用（色温度／色かぶり補正は相対値（±）で指定してください）：",
   "wp-table": "埋め込みのプロファイル / ルックテーブルは未適用：",
   "wp-profile": "カメラプロファイルは未適用（GX9のフォトスタイルが基準）：",
   "wp-unknown": "コンバーターが認識しない設定は無視：",
@@ -349,7 +354,8 @@
   "cv-zip": "すべてダウンロード（.zip）",
   "w-non-ascii": "A〜Z以外の文字は、カメラでは「?」と表示されます。",
   "w-long-title": "23バイトを超えています。カメラでは短縮されます。",
-  "w-title-not-in-first-512": "タイトル行をファイルの先頭に配置できませんでした。"
+  "w-title-not-in-first-512": "タイトル行をファイルの先頭に配置できませんでした。",
+  "aria-fmt": "形式"
  }
 };
   </script>
