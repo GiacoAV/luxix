@@ -29,6 +29,8 @@ PAGES = [
     "pages/limitations.html",
     "pages/safety.html",
     "pages/tribute.html",
+    "pages/convert.html",
+    "pages/guide.html",
     "pages/blog/_post-template.html",
 ]
 
