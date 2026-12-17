@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>已知限制与已知问题｜NOVAX9</title>
+<meta name="description" content="适用于松下 LUMIX GX9 的 NOVAX9 的已知问题与限制：报告了什么、由谁报告、当前状态，以及在哪个版本中修复。感谢在真机上测试的各位。仅适用于 GX9。" />
+<meta name="keywords" content="NOVAX9 known issues, custom firmware for GX9 limitations, Lumix GX9 firmware bugs, GX9 firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/zh/pages/limitations.html" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/limitations.html" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/limitations.html" />
+<link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/limitations.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/limitations.html" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/limitations.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="已知限制与已知问题｜NOVAX9" />
+<meta property="og:description" content="已知问题、当前状态以及在哪个版本中修复，并向发现问题的各位致谢。" />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/zh/pages/limitations.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="../../assets/img/favicon-256.png" />
+<link rel="stylesheet" href="../../assets/css/site.css?v=20" />
+<script src="../../assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">快速上手</a>
+        <a class="nav-link" href="../install.html" data-i="nav-install">安装</a>
+        <a class="nav-link" href="guide.html" data-i="nav-guide">使用指南</a>
+        <a class="nav-link" href="contribute.html" data-i="nav-contribute">参与贡献</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">常见问题</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">赞助</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="语言"><i data-lucide="languages"></i><span class="lang-code">ZH</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="语言"><ul><li><a href="../../pages/limitations.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/limitations.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/limitations.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/limitations.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li></ul></nav>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="clipboard-list"></i><span data-i="lim-kicker">已知问题</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="lim-title">已知限制与已知问题</h1>
+        <p class="lead" data-i="lim-lead">NOVAX9 处于实验阶段，并随着每次发布不断改进。所有已知问题都在此公开列出：问题是什么、由谁发现、当前状态，以及在哪个版本中修复。</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <div class="callout ok"><i data-lucide="heart-handshake"></i><p data-i="lim-honor"><b>感谢每一位在真机上测试并反馈的朋友。</b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 issue</a>，您的名字将列在这里。</p></div>
+
+          <div class="tablewrap">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th data-i="th-issue">问题</th>
+                  <th data-i="th-by">报告者</th>
+                  <th data-i="th-status">状态</th>
+                  <th data-i="th-fixed">修复版本</th>
+                  <th data-i="th-notes">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i="i18-issue"><b>在显示屏上使用自动对焦镜头时，打开 NOVAX9 时相机的菜单可能短暂显示</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修复</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i18-notes">0.2.3 新出现（已知问题），在 0.3.0 中仍未解决。使用自动对焦镜头时，显示屏以不同的尺寸运行，因此 NOVAX9 无法提前准备菜单，打开时相机自身的菜单可能短暂显示，与 0.2.2 相同。关闭菜单、使用取景器以及手动镜头均不受影响。附上您镜头型号的报告会有帮助。</td>
+                </tr>
+                <tr>
+                  <td data-i="i13-issue"><b>在菜单中快速按键有时会被忽略</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">进行中</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i13-notes"><b>已在 0.2.1 中改善，但尚未完全消除。</b>在 NOVAX9 菜单中快速按方向按钮可能会漏掉一次按键：菜单重绘期间相机不读取按键，因此在重绘过程中开始并结束的一次轻按会丢失。0.2.1 的菜单重绘速度提高了 2.4 倍，因此这种情况少了很多。如果漏掉了一次按键，请再按一次，或按得稍慢一些。相机自身的菜单没有这个问题。</td>
+                </tr>
+                <tr>
+                  <td data-i="i16-issue"><b>部分胶卷说明被截断（仅影响外观）</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修复</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i16-notes">在 0.3.0 中仍未解决。在胶卷画面上，部分较长的胶卷说明一行放不下，以“...”结尾。仅影响外观，胶卷本身不受影响。计划缩短说明，或在胶卷详情画面上增加第二行。</td>
+                </tr>
+                <tr>
+                  <td data-i="i21-issue"><b>收藏、配方、浓度和设置不会保存到卡上</b></td>
+                  <td><span data-i="by-design">设计如此（0.3.0）</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修复</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i21-notes">0.3.0 将它们保存在相机的内存中：用电源开关正常关机时会保留，取出电池后会被清除（更新卡上文件后也会如此）。这是有意为之：0.3.0 从不写入卡。保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅<a href='safety.html#v030'>安全</a>）。SETTINGS 中的 Language 一行在 0.3.1 之前只是占位。</td>
+                </tr>
+                <tr>
+                  <td data-i="i22-issue"><b>风格的色偏被镜像显示（暖色变成冷色，青色和橙色互换）</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.3.0</b></td>
+                  <td data-i="i22-notes"><b>已在 0.3.0 中修复。</b>直到 0.2.3，每种风格传给相机时，其两个色差通道都是反的，屏幕上和保存的照片中都是如此。中性灰是正确的，所以大多数胶卷看起来只是略有偏差，但暖色偏移会变成冷色，青橙 LUT 的色调也会互换。0.3.0 按照相机读取的方式把风格交给相机（已在真机上用偏暖的白平衡验证），因此胶卷看起来与 0.2.3 略有不同，这一次是符合设计的效果。</td>
+                </tr>
+                <tr>
+                  <td data-i="i19-issue"><b>NOVAX9 打开和关闭时，相机自身的菜单会短暂显示</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i19-notes"><b>已在 0.2.3 中修复。</b>从 0.2.2（干净菜单）起，按住 DISP 时，相机自身的菜单会在 NOVAX9 打开前短暂显示，关闭时也会再次出现。0.2.3 会在您按住 DISP 期间准备好菜单，并在第一帧就显示出来，因此 NOVAX9 打开和关闭时中间不会出现任何其他画面（已在真机上验证）。在显示屏上使用自动对焦镜头时，打开时仍可能出现，请参阅上方的未解决问题。</td>
+                </tr>
+                <tr>
+                  <td data-i="i20-issue"><b>在菜单中移动时显示屏变暗或闪烁（强光下，显示屏亮度为 AUTO）</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i20-notes"><b>已在 0.2.3 中修复。</b>在强光下使用显示屏、且显示屏亮度设为 AUTO 时，在菜单中每移动一次，屏幕都可能短暂变暗或闪烁。0.2.3 改变了菜单的绘制方式，不再干扰屏幕，因此画面保持稳定（已在真机上验证）。</td>
+                </tr>
+                <tr>
+                  <td data-i="i15-issue"><b>列表中靠后的胶卷应用起来稍慢</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i15-notes"><b>已在 0.2.3 中修复。</b>从后面的标签页应用胶卷，可能比从第一个标签页应用多花约 0.6 秒，因为 NOVAX9 从头读取卡上的胶卷文件。0.2.3 会直接跳到该胶卷，因此每款胶卷都能快速应用（已在真机上验证）。</td>
+                </tr>
+                <tr>
+                  <td data-i="i11-issue"><b>菜单中的电池图标未显示真实电量</b>（<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11</a>）</td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i11-notes"><b>已在 0.2.3 中修复。</b>NOVAX9 菜单中的电池图标现在会跟随相机的真实电量，HOME 画面上显示百分比，电量在 20% 或以下时变为红色。已用满电电池检查；如果您在电量即将耗尽时看到错误的电量，请在 <a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11</a> 中报告。</td>
+                </tr>
+                <tr>
+                  <td data-i="i7-issue"><b>菜单打开时关机并立即重新开机后，菜单冻结在白色条纹和色带之下</b>（<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>）</td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i7-notes"><b>已在 0.2.3 中修复。</b>在胶卷菜单打开时关机并立即重新开机后，菜单后面的实时取景可能碎裂成明亮的竖直白色条纹和色带，菜单也随之冻结。0.2.0 会在相机复用其屏幕内存时关闭菜单；0.2.3 还会检测每一次新的开机并从干净状态开始，因此在菜单打开时关机再开机，会回到干净的实时取景，与相机自身的菜单一样（已在真机上验证）。在 0.1.3 上报告。</td>
+                </tr>
+                <tr>
+                  <td data-i="i2-issue"><b>相机的对焦框、水平仪和直方图显示在菜单上方（仅影响外观）</b>（<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15</a>）</td>
+                  <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a>, <a href="https://github.com/plasmasd" target="_blank" rel="noopener">@plasmasd</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.2</b></td>
+                  <td data-i="i2-notes"><b>已在 0.2.2 中修复。</b>相机过去会在 NOVAX9 菜单上方绘制一些自己的实时取景叠加元素：AF 框的四角，以及水平仪和直方图等 DISP 叠加元素。从 0.2.2 起，无论处于哪种 DISP 模式，菜单打开时它们都不再显示。（在 0.2.2 中，NOVAX9 打开和关闭时相机自己的菜单会短暂显示；0.2.3 已消除这一现象。）感谢 @plasmasd 在 <a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15</a> 中报告了直方图的情况。</td>
+                </tr>
+                <tr>
+                  <td data-i="i17-issue"><b>从控制面板使用菜单后画面错乱</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.2</b></td>
+                  <td data-i="i17-notes"><b>已在 0.2.2 中修复。</b>在相机显示控制面板（显示全部拍摄设置、没有实时取景的画面）时打开 NOVAX9，然后关闭，可能会使菜单和设置在屏幕上混在一起。现在从该画面打开并关闭 NOVAX9 后，画面保持干净。</td>
+                </tr>
+                <tr>
+                  <td data-i="i14-issue"><b>开机后立即打开菜单时短暂出现画面异常</b></td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a> (<span data-i="by-video">视频</span>)</td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.1</b></td>
+                  <td data-i="i14-notes"><b>已在 0.2.1 中修复。</b>在相机开机后的最初片刻打开 NOVAX9 菜单，可能会在屏幕上短暂出现画面异常，因为屏幕尚未准备就绪。NOVAX9 现在会等屏幕准备就绪后再绘制菜单。感谢 @kaweewattt 在 <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a> 中提供的视频。</td>
+                </tr>
+                <tr>
+                  <td data-i="i12-issue"><b>重新开机后未更换胶卷时的胶片风格</b>（<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>）</td>
+                  <td><a href="https://github.com/angelevil-code" target="_blank" rel="noopener">@angelevil-code</a>; <span data-i="i12-testby">测试者</span>: <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.1</b></td>
+                  <td data-i="i12-notes"><b>已在 0.2.1 中修复。</b>代码审查中发现的一种情况：如果在关机再开机之前和之后各选择一次同一款胶卷，保存的照片理论上可能以原厂色彩输出（实时取景不受影响）。一位测试者在 0.2.0 上进行了重启测试，保存的照片没有问题。0.2.1 确保万无一失：NOVAX9 现在会把每一次开机都标记为新的开机，因此相机总会为保存的照片重新加载您选择的胶卷。</td>
+                </tr>
+                <tr>
+                  <td data-i="i9-issue"><b>眼睛贴近取景器时画面消失（0.1.2 至 0.1.3）</b></td>
+                  <td><span data-i="by-testing">测试中发现</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.0</b></td>
+                  <td data-i="i9-notes"><b>已在 0.2.0 中修复。</b>从 0.1.2 起，从显示屏切换到取景器（眼睛贴近取景器）时画面可能消失。现在，菜单和实时取景标签会跟随相机在显示屏与取景器之间切换，取景器也使用其自身的完整画面形状。</td>
+                </tr>
+                <tr>
+                  <td data-i="i10-issue"><b>使用某些镜头时，半按快门自动对焦导致相机冻结</b></td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.2.0</b></td>
+                  <td data-i="i10-notes"><b>已在 0.2.0 中修复。</b>使用某些镜头时，半按快门钮对焦可能使相机冻结，直到取下镜头再重新装上。一位测试者在 0.1.3FIXFREEZE 版本上确认已修复，0.2.0 包含了该修复。半按时实时取景拉伸是另一个问题，仍未解决（见下方）。</td>
+                </tr>
+                <tr>
+                  <td data-i="i8-issue"><b>使用某些镜头时相机在胶卷菜单上冻结</b>（<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>）</td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修复</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i8-notes">在 0.3.0 中仍未解决。使用奥林巴斯 14-150mm f4-5.6 或 12-40mm f2.8 时，打开胶卷菜单可能使相机冻结在胶卷画面上；冻结时更换为其他镜头即可解除。不打开菜单直接应用胶卷没有问题，测试过的其他镜头（奥林巴斯 17mm f1.8、45mm f1.8、松下 12-32mm 套机镜头、20mm f1.7）均无法复现。如果发生此问题：请关机；如果相机没有响应，请同时取出电池和卡，等待约 20 秒，然后重试。附上您镜头型号的报告非常有帮助。在 0.1.0 和 0.1.3 上报告；很可能与下方的自动对焦拉伸问题有关。</td>
+                </tr>
+                <tr>
+                  <td data-i="i1-issue"><b>半按快门自动对焦时实时取景画面被拉伸</b>（<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>）</td>
+                  <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a>, <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a>, <a href="https://github.com/Ameridru" target="_blank" rel="noopener">@Ameridru</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修复</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i1-notes">在 0.3.0 中仍未解决。使用某些奥林巴斯镜头时，半按快门钮自动对焦可能使实时取景画面被拉伸；即使没有选择任何胶卷也会出现，因此原因并不在胶片风格本身（色彩保持正确）。在真机上的实地测试（感谢 @kaweewattt）已缩小了范围：只有画面被拉伸（相机的图标和 NOVAX9 标签保持不动）；在明亮光线下（或降低曝光补偿时）出现，在昏暗光线下几乎不会出现；并非每次半按都会出现，通常在对焦锁定后消失；与峰值对焦和 AFS/AFC 无关；目前可在奥林巴斯 12-40mm f2.8 上复现；拔卡时或使用定点 AF 时不会发生。0.1.1 的尝试基于错误的假设，完全禁用了胶片风格，因此已在 0.1.2 中撤回。0.2.0 修复了相关的半按冻结问题；拉伸问题本身仍在处理中。如果发生此问题：请关机；如果相机没有响应，请同时取出电池和卡，等待约 20 秒，然后重试。新的数据点（感谢 @Ameridru，松下徕卡 DG 12-60mm，0.2.0）：手持相机时出现拉伸，而相机放在桌面上时不出现，只剩下亮度闪烁。</td>
+                </tr>
+                <tr>
+                  <td data-i="i5-issue"><b>保存的照片不跟随胶卷切换（屏幕上的回看也可能显示不正确）</b></td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a>, <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>; <span data-i="i5-fixby">硬件验证修复主导</span>: <a href="https://github.com/Muyky" target="_blank" rel="noopener">@Muyky</a>, <a href="https://github.com/FuchaZ" target="_blank" rel="noopener">@FuchaZ</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap">0.1.3</td>
+                  <td data-i="i5-notes"><b>已在 0.1.3 中修复。</b>保存的 JPEG 现在会带上所选的胶卷，并跟随切换（已在真机上验证，并在电脑上查看）。最初，风格能应用到实时取景，但保存的照片一直使用本次开机后的第一款胶卷，屏幕上的回看也可能显示不正确。修复方案让两者都经由同一个硬件通道调色：每款胶卷带有变更签名，设有完成屏障以保证切换后的第一张照片干净无误，并使用无锁双缓冲，使快速切换绝不会产生错乱的画面。硬件验证修复主导：@Muyky 和 @FuchaZ。</td>
+                </tr>
+                <tr>
+                  <td data-i="i4-issue"><b>胶片风格完全没有应用（仅 0.1.1）</b></td>
+                  <td><a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>, <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">已修复</span></span></td>
+                  <td class="nowrap"><b>0.1.2</b></td>
+                  <td data-i="i4-notes">0.1.1 尝试修复 AF 拉伸时，对图像处理流程做了错误的假设，完全禁用了 LUT（实时取景中没有胶片风格）。已在 0.1.2 中撤回，胶片风格恢复正常。AF 拉伸问题重新作为未解决问题列在上方。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="galnote" style="margin-top:12px"><i data-lucide="move-horizontal"></i><span data-i="lim-scrollhint">在手机上，请左右滑动表格以查看所有列。</span></p>
+
+          <div class="callout" style="margin-top:34px"><i data-lucide="info"></i><p data-i="lim-note"><b>本页面会随问题的报告和修复而更新。</b>完整的变更历史请参阅<a href='../changelog.html'>更新日志</a>。NOVAX9 是一个非官方社区项目，仅适用于 GX9（MC282）：处于实验阶段，不提供任何保证，使用风险自负。</p></div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">面向 LUMIX GX9 的社区胶片风格固件项目</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">快速上手</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">浏览</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">首页</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">快速上手</a></li>
+              <li><a href="../install.html" data-i="nav-install">安装</a></li>
+              <li><a href="../pages/guide.html" data-i="nav-guide">使用指南</a></li>
+              <li><a href="../pages/convert.html" data-i="nav-convert">LUT 转换器</a></li>
+              <li><a href="../documentation.html" data-i="nav-docs">文档</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">常见问题</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">样片</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">更新日志</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">项目</div>
+            <ul class="footer-links">
+              <li><a href="../pages/limitations.html" data-i="nav-limits">已知限制</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">安全</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">参与贡献</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">致谢</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">社区</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">打开 Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 许可证" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。</span>
+        <span class="footer-disc" data-i="cr5">非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    window.I18N = {
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "to-top": "Back to top",
+  "foot-lic": "GPLv3 licence",
+  "meta-title": "Limitations & Known Issues - NOVAX9",
+  "meta-desc": "Known issues and limitations of NOVAX9 for the Panasonic LUMIX GX9 - what's reported, by whom, the status, and which version fixed it. Crediting the people who test on real hardware. GX9 only.",
+  "og-title": "Limitations & Known Issues - NOVAX9",
+  "og-desc": "Known issues, their status, and which version fixed them - with credit to the people who found them.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "nav-tribute": "Tribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "lim-kicker": "Known issues",
+  "lim-title": "Limitations & known issues",
+  "lim-lead": "NOVAX9 is experimental and improves release by release. Every known issue is listed here openly - what it is, who found it, its status, and which version fixed it.",
+  "lim-honor": "<b>Thank you to everyone who tests on real hardware and reports back.<\/b> This project is community-driven - the people credited below made NOVAX9 better by finding and reporting a problem. Found something? Please <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>open an issue<\/a>; you'll be credited here.",
+  "th-issue": "Issue",
+  "th-by": "Reported by",
+  "th-status": "Status",
+  "th-fixed": "Fixed in",
+  "th-notes": "Notes",
+  "i5-issue": "<b>Saved photos don't follow a film switch (and the on-screen review can look wrong)<\/b>",
+  "st-prog": "In prog",
+  "i5-fixby": "HW-verified fix lead",
+  "i5-notes": "<b>Fixed in 0.1.3.<\/b> Saved JPEGs now carry the selected film and track a switch (verified on real hardware, read on a computer). Originally the look reached live view but the saved photo kept the first film of the session, and the on-screen review could look wrong. The fix grades both from one hardware funnel with a per-film change signature, a completion barrier so the first shot after a switch is clean, and a lock-free double buffer so a quick switch never produces a garbled frame. HW-verified fix lead: @Muyky and @FuchaZ.",
+  "i7-issue": "<b>Menu frozen under white bars & banding after switching off with the menu open and straight back on<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7<\/a>)",
+  "i7-notes": "<b>Fixed in 0.2.3.<\/b> With the film menu open, the live view behind it could break into bright vertical white bars and banding, leaving the menu frozen, after switching the camera off with the menu open and straight back on. 0.2.0 closed the menu when the camera reused its screen memory; 0.2.3 also detects every new power-on and starts clean, so switching off and on with the menu open returns to a clean live view, like the camera's own menu (verified on hardware). Reported on 0.1.3.",
+  "i2-issue": "<b>The camera's focus frame, level gauge and histogram showed over the menu (cosmetic)<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>)",
+  "i17-issue": "<b>Garbled screen after using the menu from the control panel<\/b>",
+  "i17-notes": "<b>Fixed in 0.2.2.<\/b> Opening NOVAX9 while the camera showed its control panel (the screen with all the shooting settings and no live view), then closing it, could leave the menu and the settings mixed together on screen. Opening and closing NOVAX9 from that screen now leaves it clean.",
+  "st-open": "Not fixed",
+  "i2-notes": "<b>Fixed in 0.2.2.<\/b> The camera used to draw some of its own live-view overlays on top of the NOVAX9 menu: the AF frame corners, and DISP overlays such as the level gauge and the histogram. Since 0.2.2 they no longer show while the menu is open, whatever DISP mode you are in. (In 0.2.2 the camera's own menu showed for a moment as NOVAX9 opened and closed; 0.2.3 removed that.) Thanks to @plasmasd for the histogram case on <a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>.",
+  "i1-issue": "<b>Live view stretched during autofocus half-press<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5<\/a>)",
+  "st-fixed": "Fixed",
+  "lim-scrollhint": "On a phone, scroll the table sideways to see every column.",
+  "i1-notes": "Still open in 0.3.0. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the NOVAX9 label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained.",
+  "i8-issue": "<b>Camera freezes on the film menu with certain lenses<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9<\/a>)",
+  "i8-notes": "Still open in 0.3.0. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.",
+  "i4-issue": "<b>Film look not applied at all (0.1.1 only)<\/b>",
+  "i4-notes": "0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
+  "lim-note": "<b>This page is updated as issues are reported and fixed.<\/b> For the full history of changes, see the <a href='../changelog.html'>changelog<\/a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk.",
+  "i9-issue": "<b>Bringing your eye to the viewfinder loses the view (0.1.2 - 0.1.3)<\/b>",
+  "i9-notes": "<b>Fixed in 0.2.0.<\/b> Since 0.1.2, switching from the rear screen to the viewfinder (bringing your eye to the EVF) could lose the view. The menu and the live-view label now follow the camera when it switches between the rear screen and the viewfinder, and the viewfinder uses its own full shape.",
+  "i10-issue": "<b>Camera freezes on autofocus half-press with certain lenses<\/b>",
+  "i10-notes": "<b>Fixed in 0.2.0.<\/b> With some lenses, half-pressing the shutter to focus could freeze the camera until the lens was removed and re-attached. Confirmed fixed by a tester on the 0.1.3FIXFREEZE build, whose fix 0.2.0 includes. The live-view stretch on half-press is a separate issue and is still open (below).",
+  "i11-issue": "<b>The menu's battery icon did not show the real charge<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>)",
+  "i11-notes": "<b>Fixed in 0.2.3.<\/b> The battery icon in the NOVAX9 menu now follows the camera's real charge, with the percentage on the HOME screen, and turns red at 20 % or less. Checked with a full battery; if you see a wrong level on a nearly empty battery, please report it on <a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>.",
+  "i12-issue": "<b>Film look after a restart without changing film<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>)",
+  "i12-testby": "tested by",
+  "i12-notes": "<b>Fixed in 0.2.1.<\/b> A case spotted in review: if you pick the same film once before and once after switching the camera off and on, the saved photo could in theory come out with the stock colours (live view was not affected). A tester ran the restart test on 0.2.0 and the saved photos were fine. 0.2.1 makes sure of it: NOVAX9 now marks every power-on as new, so the camera always reloads the film you pick for the saved photo.",
+  "i13-issue": "<b>A quick button press in the menu is sometimes ignored<\/b>",
+  "i13-notes": "<b>Improved in 0.2.1, not gone yet.<\/b> Pressing the arrow buttons quickly in the NOVAX9 menu can skip a press: while the menu is redrawing, the camera does not read the buttons, so a tap that starts and ends inside a redraw is lost. 0.2.1 redraws the menu 2.4x faster, so it happens much less often. If a press is missed, press again or a little slower. The camera's own menu does not have this.",
+  "i14-issue": "<b>Brief glitch when opening the menu right after switching on<\/b>",
+  "i14-notes": "<b>Fixed in 0.2.1.<\/b> Opening the NOVAX9 menu in the first moments after switching the camera on could show a brief glitch on screen, because the screen was not ready yet. NOVAX9 now waits until the screen is ready before it draws the menu. Thanks to @kaweewattt for the video on <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>.",
+  "i15-issue": "<b>Films far down the list take a little longer to apply<\/b>",
+  "i15-notes": "<b>Fixed in 0.2.3.<\/b> Applying a film from the later tabs could take up to about 0.6 s longer than one from the first tab, because NOVAX9 read its film file on the card from the start. 0.2.3 jumps straight to the film, so every film applies quickly (verified on hardware).",
+  "i16-issue": "<b>Some film descriptions are cut short (cosmetic)<\/b>",
+  "i16-notes": "Still open in 0.3.0. On the film screen, some longer film descriptions do not fit on one line and end in \"...\". Cosmetic - the film itself is not affected. Shorter descriptions or a second line on a film detail screen are planned.",
+  "i18-issue": "<b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when NOVAX9 opens<\/b>",
+  "i21-issue": "<b>Favorites, recipes, strengths and settings are not saved to the card<\/b>",
+  "by-design": "By design (0.3.0)",
+  "i21-notes": "0.3.0 keeps them in the camera's memory: they stay over a normal power-off with the switch, and are cleared when the battery comes out (also after a card update). This is on purpose - 0.3.0 never writes to the card. Saving them to the card comes in a later release, with its own safety checks (see <a href='safety.html#v030'>Safety<\/a>). The Language row in SETTINGS is a placeholder until 0.3.1.",
+  "i22-issue": "<b>Looks were shown with their colour shift mirrored (warm came out cool, teal and orange swapped)<\/b>",
+  "i22-notes": "<b>Fixed in 0.3.0.<\/b> Up to 0.2.3 every look reached the camera with its two colour-difference channels the wrong way round, on the screen and in the saved photo alike. Neutral greys were right, so most films only looked a little off, but a warm shift came out cool and a teal-orange LUT swapped its tints. 0.3.0 hands the camera its looks the way the camera reads them (verified on hardware with a warm white balance), so films look a little different from 0.2.3 - this time as designed.",
+  "i18-notes": "New in 0.2.3 (known issue), still open in 0.3.0. With an autofocus lens the rear screen runs at a different size, so NOVAX9 cannot prepare the menu ahead and the camera's own menu can show for a moment on open, as in 0.2.2. Closing, the viewfinder and manual lenses are not affected. Reports with your lens model help.",
+  "i19-issue": "<b>The camera's own menu showed for a moment as NOVAX9 opened and closed<\/b>",
+  "i19-notes": "<b>Fixed in 0.2.3.<\/b> Since 0.2.2 (the clean menu), holding DISP showed the camera's own menu for a moment before NOVAX9 opened, and again on close. 0.2.3 prepares the menu while you hold DISP and shows it on the very first frame, so NOVAX9 opens and closes with nothing in between (verified on hardware). With an autofocus lens on the rear screen it can still show on open - see the open issue above.",
+  "i20-issue": "<b>The rear screen dimmed or flickered while moving in the menu (bright light, Monitor Luminance AUTO)<\/b>",
+  "i20-notes": "<b>Fixed in 0.2.3.<\/b> On the rear screen in bright light with Monitor Luminance on AUTO, each move in the menu could make the screen dim or flicker for a moment. 0.2.3 draws the menu in a way that no longer disturbs the screen, so it stays steady (verified on hardware).",
+  "by-video": "video",
+  "st-test": "Under test",
+  "st-confirm": "Please confirm",
+  "by-testing": "Found in testing"
+ },
+ "zh": {
+  "foot-explore": "浏览",
+  "foot-project": "项目",
+  "foot-connect": "社区",
+  "nav-gallery": "样片",
+  "nav-guide": "使用指南",
+  "promo-cta": "打开 Fotollection",
+  "nav-convert": "LUT 转换器",
+  "foot-based": "灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
+  "lang-menu": "语言",
+  "to-top": "返回顶部",
+  "foot-lic": "GPLv3 许可证",
+  "meta-title": "已知限制与已知问题｜NOVAX9",
+  "meta-desc": "适用于松下 LUMIX GX9 的 NOVAX9 的已知问题与限制：报告了什么、由谁报告、当前状态，以及在哪个版本中修复。感谢在真机上测试的各位。仅适用于 GX9。",
+  "og-title": "已知限制与已知问题｜NOVAX9",
+  "og-desc": "已知问题、当前状态以及在哪个版本中修复，并向发现问题的各位致谢。",
+  "nav-home": "首页",
+  "nav-start": "快速上手",
+  "nav-install": "安装",
+  "nav-docs": "文档",
+  "nav-faq": "常见问题",
+  "nav-changelog": "更新日志",
+  "nav-limits": "已知限制",
+  "nav-safety": "安全",
+  "nav-contribute": "参与贡献",
+  "nav-tribute": "致谢",
+  "star": "Star",
+  "sponsor": "赞助",
+  "kofi": "Ko-fi",
+  "foot": "面向 LUMIX GX9 的社区胶片风格固件项目",
+  "cr5": "非官方社区项目。与松下无关，亦未获松下认可。不提供任何保证。使用风险自负。",
+  "lim-kicker": "已知问题",
+  "lim-title": "已知限制与已知问题",
+  "lim-lead": "NOVAX9 处于实验阶段，并随着每次发布不断改进。所有已知问题都在此公开列出：问题是什么、由谁发现、当前状态，以及在哪个版本中修复。",
+  "lim-honor": "<b>感谢每一位在真机上测试并反馈的朋友。<\/b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 issue<\/a>，您的名字将列在这里。",
+  "th-issue": "问题",
+  "th-by": "报告者",
+  "th-status": "状态",
+  "th-fixed": "修复版本",
+  "th-notes": "说明",
+  "i5-issue": "<b>保存的照片不跟随胶卷切换（屏幕上的回看也可能显示不正确）<\/b>",
+  "st-prog": "进行中",
+  "i5-fixby": "硬件验证修复主导",
+  "i5-notes": "<b>已在 0.1.3 中修复。<\/b>保存的 JPEG 现在会带上所选的胶卷，并跟随切换（已在真机上验证，并在电脑上查看）。最初，风格能应用到实时取景，但保存的照片一直使用本次开机后的第一款胶卷，屏幕上的回看也可能显示不正确。修复方案让两者都经由同一个硬件通道调色：每款胶卷带有变更签名，设有完成屏障以保证切换后的第一张照片干净无误，并使用无锁双缓冲，使快速切换绝不会产生错乱的画面。硬件验证修复主导：@Muyky 和 @FuchaZ。",
+  "i7-issue": "<b>菜单打开时关机并立即重新开机后，菜单冻结在白色条纹和色带之下<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7<\/a>）",
+  "i7-notes": "<b>已在 0.2.3 中修复。<\/b>在胶卷菜单打开时关机并立即重新开机后，菜单后面的实时取景可能碎裂成明亮的竖直白色条纹和色带，菜单也随之冻结。0.2.0 会在相机复用其屏幕内存时关闭菜单；0.2.3 还会检测每一次新的开机并从干净状态开始，因此在菜单打开时关机再开机，会回到干净的实时取景，与相机自身的菜单一样（已在真机上验证）。在 0.1.3 上报告。",
+  "i2-issue": "<b>相机的对焦框、水平仪和直方图显示在菜单上方（仅影响外观）<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>）",
+  "i17-issue": "<b>从控制面板使用菜单后画面错乱<\/b>",
+  "i17-notes": "<b>已在 0.2.2 中修复。<\/b>在相机显示控制面板（显示全部拍摄设置、没有实时取景的画面）时打开 NOVAX9，然后关闭，可能会使菜单和设置在屏幕上混在一起。现在从该画面打开并关闭 NOVAX9 后，画面保持干净。",
+  "st-open": "未修复",
+  "i2-notes": "<b>已在 0.2.2 中修复。<\/b>相机过去会在 NOVAX9 菜单上方绘制一些自己的实时取景叠加元素：AF 框的四角，以及水平仪和直方图等 DISP 叠加元素。从 0.2.2 起，无论处于哪种 DISP 模式，菜单打开时它们都不再显示。（在 0.2.2 中，NOVAX9 打开和关闭时相机自己的菜单会短暂显示；0.2.3 已消除这一现象。）感谢 @plasmasd 在 <a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a> 中报告了直方图的情况。",
+  "i1-issue": "<b>半按快门自动对焦时实时取景画面被拉伸<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5<\/a>）",
+  "st-fixed": "已修复",
+  "lim-scrollhint": "在手机上，请左右滑动表格以查看所有列。",
+  "i1-notes": "在 0.3.0 中仍未解决。使用某些奥林巴斯镜头时，半按快门钮自动对焦可能使实时取景画面被拉伸；即使没有选择任何胶卷也会出现，因此原因并不在胶片风格本身（色彩保持正确）。在真机上的实地测试（感谢 @kaweewattt）已缩小了范围：只有画面被拉伸（相机的图标和 NOVAX9 标签保持不动）；在明亮光线下（或降低曝光补偿时）出现，在昏暗光线下几乎不会出现；并非每次半按都会出现，通常在对焦锁定后消失；与峰值对焦和 AFS/AFC 无关；目前可在奥林巴斯 12-40mm f2.8 上复现；拔卡时或使用定点 AF 时不会发生。0.1.1 的尝试基于错误的假设，完全禁用了胶片风格，因此已在 0.1.2 中撤回。0.2.0 修复了相关的半按冻结问题；拉伸问题本身仍在处理中。如果发生此问题：请关机；如果相机没有响应，请同时取出电池和卡，等待约 20 秒，然后重试。新的数据点（感谢 @Ameridru，松下徕卡 DG 12-60mm，0.2.0）：手持相机时出现拉伸，而相机放在桌面上时不出现，只剩下亮度闪烁。",
+  "i8-issue": "<b>使用某些镜头时相机在胶卷菜单上冻结<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9<\/a>）",
+  "i8-notes": "在 0.3.0 中仍未解决。使用奥林巴斯 14-150mm f4-5.6 或 12-40mm f2.8 时，打开胶卷菜单可能使相机冻结在胶卷画面上；冻结时更换为其他镜头即可解除。不打开菜单直接应用胶卷没有问题，测试过的其他镜头（奥林巴斯 17mm f1.8、45mm f1.8、松下 12-32mm 套机镜头、20mm f1.7）均无法复现。如果发生此问题：请关机；如果相机没有响应，请同时取出电池和卡，等待约 20 秒，然后重试。附上您镜头型号的报告非常有帮助。在 0.1.0 和 0.1.3 上报告；很可能与下方的自动对焦拉伸问题有关。",
+  "i4-issue": "<b>胶片风格完全没有应用（仅 0.1.1）<\/b>",
+  "i4-notes": "0.1.1 尝试修复 AF 拉伸时，对图像处理流程做了错误的假设，完全禁用了 LUT（实时取景中没有胶片风格）。已在 0.1.2 中撤回，胶片风格恢复正常。AF 拉伸问题重新作为未解决问题列在上方。",
+  "lim-note": "<b>本页面会随问题的报告和修复而更新。<\/b>完整的变更历史请参阅<a href='../changelog.html'>更新日志<\/a>。NOVAX9 是一个非官方社区项目，仅适用于 GX9（MC282）：处于实验阶段，不提供任何保证，使用风险自负。",
+  "i9-issue": "<b>眼睛贴近取景器时画面消失（0.1.2 至 0.1.3）<\/b>",
+  "i9-notes": "<b>已在 0.2.0 中修复。<\/b>从 0.1.2 起，从显示屏切换到取景器（眼睛贴近取景器）时画面可能消失。现在，菜单和实时取景标签会跟随相机在显示屏与取景器之间切换，取景器也使用其自身的完整画面形状。",
+  "i10-issue": "<b>使用某些镜头时，半按快门自动对焦导致相机冻结<\/b>",
+  "i10-notes": "<b>已在 0.2.0 中修复。<\/b>使用某些镜头时，半按快门钮对焦可能使相机冻结，直到取下镜头再重新装上。一位测试者在 0.1.3FIXFREEZE 版本上确认已修复，0.2.0 包含了该修复。半按时实时取景拉伸是另一个问题，仍未解决（见下方）。",
+  "i11-issue": "<b>菜单中的电池图标未显示真实电量<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>）",
+  "i11-notes": "<b>已在 0.2.3 中修复。<\/b>NOVAX9 菜单中的电池图标现在会跟随相机的真实电量，HOME 画面上显示百分比，电量在 20% 或以下时变为红色。已用满电电池检查；如果您在电量即将耗尽时看到错误的电量，请在 <a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a> 中报告。",
+  "i12-issue": "<b>重新开机后未更换胶卷时的胶片风格<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>）",
+  "i12-testby": "测试者",
+  "i12-notes": "<b>已在 0.2.1 中修复。<\/b>代码审查中发现的一种情况：如果在关机再开机之前和之后各选择一次同一款胶卷，保存的照片理论上可能以原厂色彩输出（实时取景不受影响）。一位测试者在 0.2.0 上进行了重启测试，保存的照片没有问题。0.2.1 确保万无一失：NOVAX9 现在会把每一次开机都标记为新的开机，因此相机总会为保存的照片重新加载您选择的胶卷。",
+  "i13-issue": "<b>在菜单中快速按键有时会被忽略<\/b>",
+  "i13-notes": "<b>已在 0.2.1 中改善，但尚未完全消除。<\/b>在 NOVAX9 菜单中快速按方向按钮可能会漏掉一次按键：菜单重绘期间相机不读取按键，因此在重绘过程中开始并结束的一次轻按会丢失。0.2.1 的菜单重绘速度提高了 2.4 倍，因此这种情况少了很多。如果漏掉了一次按键，请再按一次，或按得稍慢一些。相机自身的菜单没有这个问题。",
+  "i14-issue": "<b>开机后立即打开菜单时短暂出现画面异常<\/b>",
+  "i14-notes": "<b>已在 0.2.1 中修复。<\/b>在相机开机后的最初片刻打开 NOVAX9 菜单，可能会在屏幕上短暂出现画面异常，因为屏幕尚未准备就绪。NOVAX9 现在会等屏幕准备就绪后再绘制菜单。感谢 @kaweewattt 在 <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a> 中提供的视频。",
+  "i15-issue": "<b>列表中靠后的胶卷应用起来稍慢<\/b>",
+  "i15-notes": "<b>已在 0.2.3 中修复。<\/b>从后面的标签页应用胶卷，可能比从第一个标签页应用多花约 0.6 秒，因为 NOVAX9 从头读取卡上的胶卷文件。0.2.3 会直接跳到该胶卷，因此每款胶卷都能快速应用（已在真机上验证）。",
+  "i16-issue": "<b>部分胶卷说明被截断（仅影响外观）<\/b>",
+  "i16-notes": "在 0.3.0 中仍未解决。在胶卷画面上，部分较长的胶卷说明一行放不下，以“...”结尾。仅影响外观，胶卷本身不受影响。计划缩短说明，或在胶卷详情画面上增加第二行。",
+  "i18-issue": "<b>在显示屏上使用自动对焦镜头时，打开 NOVAX9 时相机的菜单可能短暂显示<\/b>",
+  "i21-issue": "<b>收藏、配方、浓度和设置不会保存到卡上<\/b>",
+  "by-design": "设计如此（0.3.0）",
+  "i21-notes": "0.3.0 将它们保存在相机的内存中：用电源开关正常关机时会保留，取出电池后会被清除（更新卡上文件后也会如此）。这是有意为之：0.3.0 从不写入卡。保存到卡上的功能将在之后的版本中推出，并配有专门的安全检查（参阅<a href='safety.html#v030'>安全<\/a>）。SETTINGS 中的 Language 一行在 0.3.1 之前只是占位。",
+  "i22-issue": "<b>风格的色偏被镜像显示（暖色变成冷色，青色和橙色互换）<\/b>",
+  "i22-notes": "<b>已在 0.3.0 中修复。<\/b>直到 0.2.3，每种风格传给相机时，其两个色差通道都是反的，屏幕上和保存的照片中都是如此。中性灰是正确的，所以大多数胶卷看起来只是略有偏差，但暖色偏移会变成冷色，青橙 LUT 的色调也会互换。0.3.0 按照相机读取的方式把风格交给相机（已在真机上用偏暖的白平衡验证），因此胶卷看起来与 0.2.3 略有不同，这一次是符合设计的效果。",
+  "i18-notes": "0.2.3 新出现（已知问题），在 0.3.0 中仍未解决。使用自动对焦镜头时，显示屏以不同的尺寸运行，因此 NOVAX9 无法提前准备菜单，打开时相机自身的菜单可能短暂显示，与 0.2.2 相同。关闭菜单、使用取景器以及手动镜头均不受影响。附上您镜头型号的报告会有帮助。",
+  "i19-issue": "<b>NOVAX9 打开和关闭时，相机自身的菜单会短暂显示<\/b>",
+  "i19-notes": "<b>已在 0.2.3 中修复。<\/b>从 0.2.2（干净菜单）起，按住 DISP 时，相机自身的菜单会在 NOVAX9 打开前短暂显示，关闭时也会再次出现。0.2.3 会在您按住 DISP 期间准备好菜单，并在第一帧就显示出来，因此 NOVAX9 打开和关闭时中间不会出现任何其他画面（已在真机上验证）。在显示屏上使用自动对焦镜头时，打开时仍可能出现，请参阅上方的未解决问题。",
+  "i20-issue": "<b>在菜单中移动时显示屏变暗或闪烁（强光下，显示屏亮度为 AUTO）<\/b>",
+  "i20-notes": "<b>已在 0.2.3 中修复。<\/b>在强光下使用显示屏、且显示屏亮度设为 AUTO 时，在菜单中每移动一次，屏幕都可能短暂变暗或闪烁。0.2.3 改变了菜单的绘制方式，不再干扰屏幕，因此画面保持稳定（已在真机上验证）。",
+  "by-video": "视频",
+  "st-test": "测试中",
+  "st-confirm": "请确认",
+  "by-testing": "测试中发现"
+ }
+};
+  </script>
+  <script src="../../assets/js/site.js?v=14"></script>
+</body>
+</html>

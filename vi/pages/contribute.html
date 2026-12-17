@@ -21,6 +21,8 @@
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/vi/pages/contribute.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/contribute.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/contribute.html" />
+<link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/contribute.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/contribute.html" />
 <link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/contribute.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
@@ -33,6 +35,8 @@
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="vi_VN" />
 <meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
@@ -58,7 +62,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Ủng hộ</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Ngôn ngữ"><i data-lucide="languages"></i><span class="lang-code">VI</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/contribute.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/contribute.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Ngôn ngữ"><ul><li><a href="../../pages/contribute.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/contribute.html" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../../ja/pages/contribute.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh/pages/contribute.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -90,7 +94,7 @@
           <div class="card">
             <div class="ic"><i data-lucide="languages"></i></div>
             <h3 data-i="ct-w2t">Dịch thuật</h3>
-            <p data-i="ct-w2p">Trang web song ngữ (Anh và Việt). Cải thiện bản dịch hoặc thêm ngôn ngữ mới bằng cách sửa các cặp mục văn bản.</p>
+            <p data-i="ct-w2p">Trang web có tiếng Anh, tiếng Việt, tiếng Nhật và tiếng Trung giản thể. Cải thiện bản dịch hoặc thêm ngôn ngữ mới: quy tắc và bảng thuật ngữ nằm trong <a href='https://github.com/hoangphi01/novax9/blob/main/docs/LOCALIZATION.md' target='_blank' rel='noopener'>LOCALIZATION.md</a>.</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="film"></i></div>
@@ -105,7 +109,7 @@
           <div class="card">
             <div class="ic"><i data-lucide="pen-tool"></i></div>
             <h3 data-i="ct-w5t">Website &amp; tài liệu</h3>
-            <p data-i="ct-w5p">Câu chữ, thiết kế, khả năng tiếp cận và SEO của trang này đều có thể cải thiện. Giữ mỗi trang song ngữ và tái dùng style sẵn có.</p>
+            <p data-i="ct-w5p">Câu chữ, thiết kế, khả năng tiếp cận và SEO của trang này đều có thể cải thiện. Giữ mọi ngôn ngữ của một trang luôn khớp và tái dùng style sẵn có.</p>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="code"></i></div>
@@ -213,7 +217,7 @@
           </div>
 
           <h2 data-i="ct-h4">Mở một pull request</h2>
-          <p data-i="ct-p4">Fork rồi tạo nhánh từ main, và giữ mỗi pull request tập trung vào một việc. Với câu chữ trên web, sửa cả phần văn bản inline lẫn mục ghép đôi ở cả hai ngôn ngữ để Anh và Việt luôn khớp. Tái dùng style sẵn có thay vì tạo cái mới. Commit theo Conventional Commits, và cập nhật tài liệu trong cùng một thay đổi với code. Không emoji; giữ mọi thứ chỉ-GX9 và trung thực.</p>
+          <p data-i="ct-p4">Fork rồi tạo nhánh từ main, và giữ mỗi pull request tập trung vào một việc. Với câu chữ trên web, sửa trang trong <code>_src/</code>: đổi văn bản ở mọi ngôn ngữ, rồi chạy <code>tools/build-site.py</code>. Tái dùng style sẵn có thay vì tạo cái mới. Commit theo Conventional Commits, và cập nhật tài liệu trong cùng một thay đổi với code. Không emoji; giữ mọi thứ chỉ-GX9 và trung thực.</p>
           <div class="cta">
             <a class="button primary" href="https://github.com/hoangphi01/novax9/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span data-i="ct-p4l">Đọc hướng dẫn đóng góp đầy đủ</span></a>
           </div>
@@ -231,7 +235,7 @@
     </section>
   </main>
 
-<!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
   <footer>
     <div class="wrap">
       <div class="footer-row">
@@ -276,7 +280,7 @@
         </div>
       </div>
       <div class="footer-base">
-        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="Giấy phép GPLv3" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.</span>
         <span class="footer-disc" data-i="cr5">Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
@@ -298,6 +302,7 @@
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
   "to-top": "Back to top",
+  "foot-lic": "GPLv3 licence",
   "meta-title": "Contribute - NOVAX9",
   "meta-desc": "How to help build NOVAX9 for the Panasonic LUMIX GX9 - the public toolkit to start from, ways to help, and the safety line. GX9 (MC282) only.",
   "og-title": "Contribute - NOVAX9",
@@ -324,7 +329,7 @@
   "ct-w1t": "Test on your GX9",
   "ct-w1p": "Install on your own camera, tell us what worked, and share any recovery experience. Real-hardware reports are the most valuable thing you can give.",
   "ct-w2t": "Translate",
-  "ct-w2p": "The site is bilingual (English and Vietnamese). Improve a translation or add a new language by editing the paired text entries.",
+  "ct-w2p": "The site is in English, Vietnamese, Japanese and Simplified Chinese. Improve a translation or add a new language: the rules and the glossary are in <a href='https://github.com/hoangphi01/novax9/blob/main/docs/LOCALIZATION.md' target='_blank' rel='noopener'>LOCALIZATION.md<\/a>.",
   "ct-w3t": "Suggest films",
   "ct-tribute": "Wall of thanks",
   "nav-tribute": "Tribute",
@@ -332,7 +337,7 @@
   "ct-w4t": "Report bugs & FAQ",
   "ct-w4p": "Found something off, or a question that belongs in the FAQ? Open an issue with your camera, firmware, and steps to reproduce.",
   "ct-w5t": "Website & docs",
-  "ct-w5p": "Copy, design, accessibility and SEO on this site are all fair game. Keep each page bilingual and reuse the existing styles.",
+  "ct-w5p": "Copy, design, accessibility and SEO on this site are all fair game. Keep every language of a page in step and reuse the existing styles.",
   "ct-w6t": "Reverse-engineer",
   "ct-w6p": "Disassembly notes, a better model of the display or capture path, or a candidate fix for an open bug - the toolkit below is your starting point.",
   "ct-now-h": "Help needed right now",
@@ -375,7 +380,7 @@
   "ct-safe-l1": "SAFE_RULE.md",
   "ct-safe-l2": "IMPORTANT_NOTICE.md",
   "ct-h4": "Opening a pull request",
-  "ct-p4": "Fork and branch from main, and keep each pull request focused on one thing. For site copy, change both the inline text and its paired entry in both languages so English and Vietnamese stay in sync. Reuse the existing styles instead of inventing new ones. Commit messages follow Conventional Commits, and docs are updated in the same change as the code. No emoji; keep everything GX9-only and honest.",
+  "ct-p4": "Fork and branch from main, and keep each pull request focused on one thing. For site copy, edit the page in <code>_src/<\/code>: change the text in every language entry, then run <code>tools/build-site.py<\/code>. Reuse the existing styles instead of inventing new ones. Commit messages follow Conventional Commits, and docs are updated in the same change as the code. No emoji; keep everything GX9-only and honest.",
   "ct-p4l": "Read the full contributing guide",
   "ct-h5": "Licence",
   "ct-p5": "NOVAX9 is released under GPLv3: you may use, study, modify and share it freely, and forks stay open under the same licence. NOVAX9 is free and we never sell it. By contributing, you agree your contribution ships under the same licence. It is inspired by NOVA by frxncyyy. NOVAX9 is an unofficial community project, GX9 only, not affiliated with or endorsed by Panasonic, with no warranty."
@@ -391,6 +396,7 @@
   "foot-based": "Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
   "lang-menu": "Ngôn ngữ",
   "to-top": "Lên đầu trang",
+  "foot-lic": "Giấy phép GPLv3",
   "meta-title": "Đóng góp - NOVAX9",
   "meta-desc": "Cách cùng xây NOVAX9 cho Panasonic LUMIX GX9 - bộ công cụ công khai để bắt đầu, những cách giúp sức, và lằn ranh an toàn. Chỉ GX9 (MC282).",
   "nav-home": "Trang chủ",
@@ -415,7 +421,7 @@
   "ct-w1t": "Thử trên GX9 của bạn",
   "ct-w1p": "Cài lên máy của bạn, báo lại cái gì chạy được, và chia sẻ kinh nghiệm khôi phục nếu có. Báo cáo từ máy thật là thứ quý giá nhất bạn có thể đóng góp.",
   "ct-w2t": "Dịch thuật",
-  "ct-w2p": "Trang web song ngữ (Anh và Việt). Cải thiện bản dịch hoặc thêm ngôn ngữ mới bằng cách sửa các cặp mục văn bản.",
+  "ct-w2p": "Trang web có tiếng Anh, tiếng Việt, tiếng Nhật và tiếng Trung giản thể. Cải thiện bản dịch hoặc thêm ngôn ngữ mới: quy tắc và bảng thuật ngữ nằm trong <a href='https://github.com/hoangphi01/novax9/blob/main/docs/LOCALIZATION.md' target='_blank' rel='noopener'>LOCALIZATION.md<\/a>.",
   "ct-w3t": "Gợi ý phim",
   "ct-tribute": "Bức tường tri ân",
   "nav-tribute": "Tri ân",
@@ -423,7 +429,7 @@
   "ct-w4t": "Báo lỗi & FAQ",
   "ct-w4p": "Thấy điều gì bất thường, hay một câu hỏi nên nằm trong FAQ? Mở issue kèm thông tin máy, firmware và các bước tái hiện.",
   "ct-w5t": "Website & tài liệu",
-  "ct-w5p": "Câu chữ, thiết kế, khả năng tiếp cận và SEO của trang này đều có thể cải thiện. Giữ mỗi trang song ngữ và tái dùng style sẵn có.",
+  "ct-w5p": "Câu chữ, thiết kế, khả năng tiếp cận và SEO của trang này đều có thể cải thiện. Giữ mọi ngôn ngữ của một trang luôn khớp và tái dùng style sẵn có.",
   "ct-w6t": "Dịch ngược (RE)",
   "ct-w6p": "Ghi chú disassembly, một mô hình tốt hơn về đường hiển thị hay capture, hoặc một bản vá thử cho lỗi đang mở - bộ công cụ bên dưới là điểm khởi đầu.",
   "ct-now-h": "Cần giúp ngay",
@@ -466,7 +472,7 @@
   "ct-safe-l1": "SAFE_RULE.md",
   "ct-safe-l2": "IMPORTANT_NOTICE.md",
   "ct-h4": "Mở một pull request",
-  "ct-p4": "Fork rồi tạo nhánh từ main, và giữ mỗi pull request tập trung vào một việc. Với câu chữ trên web, sửa cả phần văn bản inline lẫn mục ghép đôi ở cả hai ngôn ngữ để Anh và Việt luôn khớp. Tái dùng style sẵn có thay vì tạo cái mới. Commit theo Conventional Commits, và cập nhật tài liệu trong cùng một thay đổi với code. Không emoji; giữ mọi thứ chỉ-GX9 và trung thực.",
+  "ct-p4": "Fork rồi tạo nhánh từ main, và giữ mỗi pull request tập trung vào một việc. Với câu chữ trên web, sửa trang trong <code>_src/<\/code>: đổi văn bản ở mọi ngôn ngữ, rồi chạy <code>tools/build-site.py<\/code>. Tái dùng style sẵn có thay vì tạo cái mới. Commit theo Conventional Commits, và cập nhật tài liệu trong cùng một thay đổi với code. Không emoji; giữ mọi thứ chỉ-GX9 và trung thực.",
   "ct-p4l": "Đọc hướng dẫn đóng góp đầy đủ",
   "ct-h5": "Giấy phép",
   "ct-p5": "NOVAX9 phát hành theo GPLv3: bạn được dùng, nghiên cứu, sửa và chia sẻ thoải mái, và bản fork phải giữ mở theo cùng giấy phép. NOVAX9 miễn phí và chúng tôi không bán. Khi đóng góp, bạn đồng ý phần đóng góp của mình theo cùng giấy phép. Dự án lấy cảm hứng từ NOVA của frxncyyy. NOVAX9 là dự án cộng đồng không chính thức, chỉ dành cho GX9, không liên kết hay được Panasonic chứng thực, không bảo hành."

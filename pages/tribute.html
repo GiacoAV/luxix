@@ -22,6 +22,8 @@
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/tribute.html" />
 <link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/tribute.html" />
 <link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/tribute.html" />
+<link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/tribute.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/tribute.html" />
 <link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/tribute.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
@@ -34,6 +36,8 @@
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 <meta name="twitter:title" content="Tribute - the people behind NOVAX9" />
@@ -328,7 +332,7 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <button class="lang" type="button" popovertarget="lang-menu" aria-label="Language"><i data-lucide="languages"></i><span class="lang-code">EN</span></button>
-        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="../pages/tribute.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../vi/pages/tribute.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li></ul></nav>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="Language"><ul><li><a href="../pages/tribute.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="../vi/pages/tribute.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../ja/pages/tribute.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../zh/pages/tribute.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
       </nav>
     </div>
   </header>
@@ -369,7 +373,7 @@
     </section>
   </main>
 
-<!-- footer:start (generated from assets/_footer.html by tools/build-footer.py - do not edit inline) -->
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
   <footer>
     <div class="wrap">
       <div class="footer-row">
@@ -414,7 +418,7 @@
         </div>
       </div>
       <div class="footer-base">
-        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">Inspired by NOVA by frxncyyy. GPLv3, free and never sold.</span>
         <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
         <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
@@ -426,86 +430,176 @@
   <script>
     /* ONE list of contributors (SSOT for this page). g = group key, w = short line on the wall, d = the longer credit. */
     var GROUPS = [
-      {k:'lead', ic:'hammer', en:'Maintainer', vi:'Người duy trì'},
-      {k:'re', ic:'cpu', en:'Reverse-engineering', vi:'Dịch ngược (RE)'},
-      {k:'test', ic:'camera', en:'Testing and reports', vi:'Thử nghiệm và báo lỗi'},
-      {k:'looks', ic:'palette', en:'Film looks', vi:'Look phim'},
-      {k:'ideas', ic:'megaphone', en:'Ideas', vi:'Ý tưởng'},
-      {k:'base', ic:'history', en:'Foundations and references', vi:'Nền móng và tài liệu tham khảo'}
+      {k:'lead', ic:'hammer', en:'Maintainer', vi:'Người duy trì', ja:'メンテナー', zh:'维护者'},
+      {k:'re', ic:'cpu', en:'Reverse-engineering', vi:'Dịch ngược (RE)', ja:'リバースエンジニアリング', zh:'逆向工程'},
+      {k:'test', ic:'camera', en:'Testing and reports', vi:'Thử nghiệm và báo lỗi', ja:'テストと報告', zh:'测试与报告'},
+      {k:'looks', ic:'palette', en:'Film looks', vi:'Look phim', ja:'フィルムルック', zh:'胶片风格'},
+      {k:'ideas', ic:'megaphone', en:'Ideas', vi:'Ý tưởng', ja:'アイデア', zh:'想法'},
+      {k:'base', ic:'history', en:'Foundations and references', vi:'Nền móng và tài liệu tham khảo', ja:'土台と参考資料', zh:'基础与参考'}
     ];
     var CONTRIB = [
       {u:'hoangphi01', g:'lead',
-       w:['Maintainer, NOVAX9','Người duy trì NOVAX9'],
+       w:['Maintainer, NOVAX9',
+          'Người duy trì NOVAX9',
+          'NOVAX9メンテナー',
+          'NOVAX9 维护者'],
        d:['NOVAX9 for the GX9 and its reverse-engineering, the releases, and this site.',
-          'NOVAX9 cho GX9 và phần dịch ngược, các bản phát hành, và trang web này.']},
+          'NOVAX9 cho GX9 và phần dịch ngược, các bản phát hành, và trang web này.',
+          'GX9向けNOVAX9とそのリバースエンジニアリング、リリース、そしてこのサイト。',
+          '为 GX9 打造的 NOVAX9 及其逆向工程、各个发布版本，以及本网站。']},
       {u:'Muyky', g:'re',
-       w:['Capture-path RE','RE đường chụp ảnh'],
+       w:['Capture-path RE',
+          'RE đường chụp ảnh',
+          '撮影経路の解析',
+          '拍摄路径逆向工程'],
        d:['Hardware-verified capture-path findings behind 0.1.3: the single-funnel grade, the change signature, the lock-free double buffer; and the map of the camera\'s screen-brightness logic that pointed the 0.2.3 flicker fix the right way.',
-          'Những phát hiện về đường chụp ảnh, đã kiểm chứng trên máy, làm nên 0.1.3: tô màu qua một đường duy nhất, dấu nhận biết đổi phim, double-buffer không cần khóa; và bản đồ logic độ sáng màn hình của máy đã chỉ đúng hướng cho bản sửa lỗi chớp ở 0.2.3.']},
+          'Những phát hiện về đường chụp ảnh, đã kiểm chứng trên máy, làm nên 0.1.3: tô màu qua một đường duy nhất, dấu nhận biết đổi phim, double-buffer không cần khóa; và bản đồ logic độ sáng màn hình của máy đã chỉ đúng hướng cho bản sửa lỗi chớp ở 0.2.3.',
+          '「0.1.3」の土台となった、実機で検証済みの撮影経路の知見：単一の合流点でのグレーディング、変更シグネチャ、ロックフリーのダブルバッファ。さらに、カメラの画面輝度ロジックのマップを作り、「0.2.3」のちらつき修正を正しい方向へ導きました。',
+          '0.1.3 背后经硬件验证的拍摄路径发现：单一汇聚点调色、变更签名、无锁双缓冲；以及相机屏幕亮度逻辑的分析图，为 0.2.3 的闪烁修复指明了正确方向。']},
       {u:'FuchaZ', g:'re',
-       w:['Independent GX9 project','Dự án GX9 độc lập'],
+       w:['Independent GX9 project',
+          'Dự án GX9 độc lập',
+          '独立したGX9プロジェクト',
+          '独立的 GX9 项目'],
        d:['An independent GX9 project: the playback split, the completion-barrier catch, a data point for the autofocus stretch (#6), and the power-on check idea behind the clean off/on in 0.2.3.',
-          'Một dự án GX9 độc lập: tách riêng đường xem lại, phát hiện chỗ cần ghi xong bảng màu trước khi chụp, dữ liệu cho lỗi kéo giãn khi lấy nét (#6), và ý tưởng kiểm tra lúc bật máy làm nên việc tắt/bật sạch ở 0.2.3.']},
+          'Một dự án GX9 độc lập: tách riêng đường xem lại, phát hiện chỗ cần ghi xong bảng màu trước khi chụp, dữ liệu cho lỗi kéo giãn khi lấy nét (#6), và ý tưởng kiểm tra lúc bật máy làm nên việc tắt/bật sạch ở 0.2.3.',
+          '独立したGX9プロジェクト。再生処理の分岐、完了バリアの発見、オートフォーカス時の映像の引き伸ばし（#6）のデータ、そして「0.2.3」でのきれいな電源オフ／オンにつながった、電源オン時チェックのアイデア。',
+          '一个独立的 GX9 项目：回放拆分、完成屏障问题的发现、自动对焦时画面拉伸问题的一个数据点（#6），以及 0.2.3 中干净关机／开机背后的开机检查思路。']},
       {u:'xwx-maker', g:'re',
-       w:['nova-gx9 (NOVA X9 Studio)','nova-gx9 (NOVA X9 Studio)'],
+       w:['nova-gx9 (NOVA X9 Studio)',
+          'nova-gx9 (NOVA X9 Studio)',
+          'nova-gx9（NOVA X9 Studio）',
+          'nova-gx9（NOVA X9 Studio）'],
        d:['nova-gx9 (NOVA X9 Studio): the verified GX9 battery reading behind the real battery level (#11) and the background-drawing lead behind the steady menu, both in 0.2.3.',
-          'nova-gx9 (NOVA X9 Studio): số đọc pin GX9 đã kiểm chứng làm nên mức pin thật (#11) và gợi ý vẽ ở nền làm nên menu đứng yên, cả hai ở 0.2.3.']},
+          'nova-gx9 (NOVA X9 Studio): số đọc pin GX9 đã kiểm chứng làm nên mức pin thật (#11) và gợi ý vẽ ở nền làm nên menu đứng yên, cả hai ở 0.2.3.',
+          'nova-gx9（NOVA X9 Studio）：実際のバッテリー残量表示（#11）の元になった、検証済みのGX9バッテリー読み取りと、安定したメニュー表示につながったバックグラウンド描画の手がかり。どちらも「0.2.3」に反映されています。',
+          'nova-gx9（NOVA X9 Studio）：经过验证的 GX9 电池读数，带来了真实的电量显示（#11）；以及后台绘制的线索，带来了稳定的菜单。两者均在 0.2.3 中实现。']},
       {u:'angelevil-code', g:'re',
-       w:['Parallel GX9 project','Dự án GX9 song song'],
+       w:['Parallel GX9 project',
+          'Dự án GX9 song song',
+          '並行するGX9プロジェクト',
+          '并行的 GX9 项目'],
        d:['A parallel GX9 menu and LUT project; spotted the same-film-after-a-restart case that became the #12 test, settled in 0.2.1.',
-          'Một dự án menu và LUT cho GX9 chạy song song; phát hiện trường hợp cùng một phim sau khi khởi động lại, thành bài test #12 và được xử lý dứt điểm ở 0.2.1.']},
+          'Một dự án menu và LUT cho GX9 chạy song song; phát hiện trường hợp cùng một phim sau khi khởi động lại, thành bài test #12 và được xử lý dứt điểm ở 0.2.1.',
+          '並行して進むGX9のメニュー・LUTプロジェクト。再起動後も同じフィルムになるケースを見つけ、それが#12のテストとなり、「0.2.1」で解決しました。',
+          '一个并行的 GX9 菜单与 LUT 项目；发现了重启后仍为同一胶卷的情况，由此形成了 #12 测试，并在 0.2.1 中解决。']},
       {u:'GiacoAV', g:'re',
-       w:['LX100 II research','Nghiên cứu LX100 II'],
+       w:['LX100 II research',
+          'Nghiên cứu LX100 II',
+          'LX100 IIの研究',
+          'LX100 II 研究'],
        d:['Offline reverse-engineering of the LX100 II, a sibling body, shared back for the next person (discussion #10).',
-          'Dịch ngược offline LX100 II, một máy cùng dòng, và chia sẻ lại cho người đi sau (discussion #10).']},
+          'Dịch ngược offline LX100 II, một máy cùng dòng, và chia sẻ lại cho người đi sau (discussion #10).',
+          '兄弟機であるLX100 IIのオフラインでのリバースエンジニアリングを、次の人のために共有してくれました（ディスカッション#10）。',
+          '对同门机型 LX100 II 的离线逆向工程，并回馈分享给后来者（讨论 #10）。']},
       {u:'kaweewattt', g:'test',
-       w:['Lens tests and videos','Test ống kính và video'],
+       w:['Lens tests and videos',
+          'Test ống kính và video',
+          'レンズのテストと動画',
+          '镜头测试与视频'],
        d:['The lens-dependent freeze and stretch, with measurements and videos (#5, #9); the #12 restart test, and the video that showed the early-open glitch fixed in 0.2.1.',
-          'Lỗi đơ và kéo giãn tùy ống kính, kèm số đo và video (#5, #9); bài test khởi động lại #12, và video cho thấy lỗi hình khi mở menu sớm, đã sửa ở 0.2.1.']},
+          'Lỗi đơ và kéo giãn tùy ống kính, kèm số đo và video (#5, #9); bài test khởi động lại #12, và video cho thấy lỗi hình khi mở menu sớm, đã sửa ở 0.2.1.',
+          'レンズによって起こるフリーズと映像の引き伸ばしを、計測と動画で報告（#5、#9）。#12の再起動テスト、そして「0.2.1」で修正された、早く開きすぎる不具合を示した動画。',
+          '与镜头相关的画面冻结和拉伸问题，附有测量数据和视频（#5、#9）；#12 重启测试，以及展示了过早打开故障的视频，该故障已在 0.2.1 中修复。']},
       {u:'JimiZhou', g:'test',
-       w:['Saved-photo results','Kết quả ảnh đã lưu'],
+       w:['Saved-photo results',
+          'Kết quả ảnh đã lưu',
+          '保存写真の結果',
+          '已保存照片的效果'],
        d:['Early tests on a China-market GX9 and the four-film saved-photo sheet on the home page (#2).',
-          'Test sớm trên GX9 bản Trung Quốc và bộ ảnh bốn phim trên trang chủ (#2).']},
+          'Test sớm trên GX9 bản Trung Quốc và bộ ảnh bốn phim trên trang chủ (#2).',
+          '中国市場向けGX9での初期テストと、ホームページにある4種類のフィルムの保存写真シート（#2）。',
+          '在国行 GX9 上的早期测试，以及首页上那张四款胶卷的已保存照片对比图（#2）。']},
       {u:'starcapeJio', g:'test',
-       w:['GX7 Mark III report','Báo cáo GX7 Mark III'],
+       w:['GX7 Mark III report',
+          'Báo cáo GX7 Mark III',
+          'DC-GX7MK3の報告',
+          'GX7 Mark III 报告'],
        d:['On a GX7 Mark III: found that the Japanese body reads its model as DC-GX7MK3 and takes the one-time firmware as GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - the fix and the install note for that camera.',
-          'Trên GX7 Mark III: phát hiện máy bản Nhật đọc tên model là DC-GX7MK3 và nhận firmware nạp một lần dưới tên GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - nguồn của bản sửa và ghi chú cài đặt cho máy này.']},
+          'Trên GX7 Mark III: phát hiện máy bản Nhật đọc tên model là DC-GX7MK3 và nhận firmware nạp một lần dưới tên GX7M3V15.bin (FuchaZ/gx9-nova-lab #4) - nguồn của bản sửa và ghi chú cài đặt cho máy này.',
+          'DC-GX7MK3で、日本向けボディが機種名をDC-GX7MK3として読み取り、初回のみのファームウェアをGX7M3V15.binとして受け付けることを発見しました（FuchaZ/gx9-nova-lab #4）。このカメラ向けの修正と、インストール時の注意につながりました。',
+          '在 GX7 Mark III 上发现：这款日本机身读取到的型号为 DC-GX7MK3，并且仅需一次的固件文件须命名为 GX7M3V15.bin（FuchaZ/gx9-nova-lab #4），由此带来了针对该相机的修复和安装说明。']},
       {u:'Ameridru', g:'test',
-       w:['Live-view reports','Báo lỗi live view'],
+       w:['Live-view reports',
+          'Báo lỗi live view',
+          'ライブビューの報告',
+          '实时取景报告'],
        d:['Hardware reports and photos for the live-view corruption with the menu open (#7), and the handheld-only stretch data with the 12-60mm (#5).',
-          'Báo lỗi và ảnh chụp trên máy thật cho lỗi hình live view khi mở menu (#7), và dữ liệu lỗi kéo giãn chỉ khi cầm tay với ống 12-60mm (#5).']},
+          'Báo lỗi và ảnh chụp trên máy thật cho lỗi hình live view khi mở menu (#7), và dữ liệu lỗi kéo giãn chỉ khi cầm tay với ống 12-60mm (#5).',
+          'メニューを開いたときのライブビューの乱れ（#7）についての実機レポートと写真、そして12-60mmでの手持ち時のみに起こる引き伸ばしのデータ（#5）。',
+          '菜单打开时实时取景画面错乱的硬件报告和照片（#7），以及使用 12-60mm 镜头时仅在手持拍摄时出现拉伸的数据（#5）。']},
       {u:'plasmasd', g:'test',
-       w:['Full test report','Báo cáo test đầy đủ'],
+       w:['Full test report',
+          'Báo cáo test đầy đủ',
+          '完全なテストレポート',
+          '完整测试报告'],
        d:['A full 0.2.1 test report on the 14-42mm power zoom - every known issue checked, the restart test confirmed - and the histogram case that the 0.2.2 clean menu fixed (#15).',
-          'Báo cáo test 0.2.1 đầy đủ với ống 14-42mm power zoom - kiểm từng lỗi đã biết, xác nhận bài test tắt/bật máy - và trường hợp histogram được menu sạch của 0.2.2 sửa (#15).']},
+          'Báo cáo test 0.2.1 đầy đủ với ống 14-42mm power zoom - kiểm từng lỗi đã biết, xác nhận bài test tắt/bật máy - và trường hợp histogram được menu sạch của 0.2.2 sửa (#15).',
+          '14-42mmパワーズームでの「0.2.1」の完全なテストレポート。既知の問題をすべて確認し、再起動テストも確認済み。そして「0.2.2」のクリーンなメニューで直ったヒストグラムのケース（#15）。',
+          '在 14-42mm 电动变焦镜头上完成的完整 0.2.1 测试报告：逐一核查了所有已知问题，确认了重启测试；以及由 0.2.2 的干净菜单修复的直方图问题（#15）。']},
       {u:'zctorbuildsthing', g:'looks',
-       w:['Looks and #7 reports','Look phim và báo lỗi #7'],
+       w:['Looks and #7 reports',
+          'Look phim và báo lỗi #7',
+          'ルックと#7の報告',
+          '风格与 #7 报告'],
        d:['The first community look sets in luts/ - Ricoh GR Street Collection and a Leica-style homage (#13) - and the original #7 report.',
-          'Các bộ look cộng đồng đầu tiên trong luts/ - Ricoh GR Street Collection và một bộ mang phong cách Leica (#13) - và báo lỗi #7 ban đầu.']},
+          'Các bộ look cộng đồng đầu tiên trong luts/ - Ricoh GR Street Collection và một bộ mang phong cách Leica (#13) - và báo lỗi #7 ban đầu.',
+          'luts/にある最初のコミュニティルックセット：Ricoh GR Street CollectionとLeica風のオマージュ（#13）。そして最初の#7の報告。',
+          'luts/ 中的首批社区风格包：Ricoh GR Street Collection 和一套致敬 Leica 风格的作品（#13），以及最初的 #7 报告。']},
       {u:'hxhc', g:'test',
-       w:['First half-press report','Báo lỗi nhấn nửa đầu tiên'],
+       w:['First half-press report',
+          'Báo lỗi nhấn nửa đầu tiên',
+          '最初の半押しの報告',
+          '首个半按快门问题报告'],
        d:['The first report of the screen flash on a shutter half-press (#1).',
-          'Báo lỗi đầu tiên về màn hình nháy khi nhấn nửa nút chụp (#1).']},
+          'Báo lỗi đầu tiên về màn hình nháy khi nhấn nửa nút chụp (#1).',
+          'シャッター半押し時に画面が一瞬光る現象の最初の報告（#1）。',
+          '首次报告半按快门钮时屏幕闪烁的问题（#1）。']},
       {u:'jsunny1998', g:'test',
-       w:['Early beta report','Báo lỗi bản beta sớm'],
+       w:['Early beta report',
+          'Báo lỗi bản beta sớm',
+          '初期ベータの報告',
+          '早期测试版报告'],
        d:['An early beta report: live view worked, but a new look did not apply (#3).',
-          'Báo lỗi bản beta sớm: live view chạy nhưng look mới không được áp (#3).']},
+          'Báo lỗi bản beta sớm: live view chạy nhưng look mới không được áp (#3).',
+          '初期ベータの報告：ライブビューは動作したものの、新しいルックが適用されませんでした（#3）。',
+          '一份早期测试版报告：实时取景正常，但新风格未能生效（#3）。']},
       {u:'stedio', g:'ideas',
-       w:['Noise-reduction idea','Ý tưởng tắt khử nhiễu'],
+       w:['Noise-reduction idea',
+          'Ý tưởng tắt khử nhiễu',
+          'ノイズリダクションのアイデア',
+          '降噪选项的想法'],
        d:['Asked for an option to turn off in-camera noise reduction (#8).',
-          'Đề xuất tùy chọn tắt khử nhiễu trong máy (#8).']},
+          'Đề xuất tùy chọn tắt khử nhiễu trong máy (#8).',
+          'カメラ内のノイズリダクションをオフにするオプションを提案（#8）。',
+          '提议增加关闭相机内降噪的选项（#8）。']},
       {u:'frxncyyy', g:'base', href:'https://github.com/frxncyyy/nova',
-       w:['Original NOVA','NOVA gốc'],
+       w:['Original NOVA',
+          'NOVA gốc',
+          'オリジナルのNOVA',
+          '原版 NOVA'],
        d:['The original NOVA for the GX80 / GX85 / GX7 Mark II - the project that inspired NOVAX9.',
-          'NOVA gốc cho GX80 / GX85 / GX7 Mark II - dự án truyền cảm hứng cho NOVAX9.']},
+          'NOVA gốc cho GX80 / GX85 / GX7 Mark II - dự án truyền cảm hứng cho NOVAX9.',
+          'GX80 / GX85 / GX7 Mark II用のオリジナルのNOVA。NOVAX9が着想を得たプロジェクトです。',
+          '适用于 GX80 / GX85 / GX7 Mark II 的原版 NOVA，也是启发 NOVAX9 的项目。']},
       {u:'flickering-star', g:'base', href:'https://github.com/flickering-star/lumix-firmware-research',
-       w:['Lumix firmware research','Nghiên cứu firmware Lumix'],
+       w:['Lumix firmware research',
+          'Nghiên cứu firmware Lumix',
+          'LUMIXファームウェアの研究',
+          'Lumix 固件研究'],
        d:['lumix-firmware-research: the GX9 native LUT table walk that NOVAX9\'s LUT converter follows, and a reference for the GX9 firmware work.',
-          'lumix-firmware-research: cách duyệt bảng LUT gốc của GX9 mà trình chuyển LUT của NOVAX9 đi theo, và tài liệu tham khảo cho phần firmware GX9.']},
+          'lumix-firmware-research: cách duyệt bảng LUT gốc của GX9 mà trình chuyển LUT của NOVAX9 đi theo, và tài liệu tham khảo cho phần firmware GX9.',
+          'lumix-firmware-research：NOVAX9のLUTコンバーターが準拠する、GX9ネイティブのLUTテーブルの走査手順と、GX9のファームウェア作業の参考資料。',
+          'lumix-firmware-research：NOVAX9 的 LUT 转换器所遵循的 GX9 原生 LUT 表遍历方法，也是 GX9 固件工作的参考资料。']},
       {u:'iampaulc', g:'base', href:'https://github.com/iampaulc/open-camera-firmware',
-       w:['Open camera firmware','Firmware máy ảnh mở'],
+       w:['Open camera firmware',
+          'Firmware máy ảnh mở',
+          'オープンなカメラファームウェア',
+          '开源相机固件'],
        d:['open-camera-firmware, a reference for the GX9 firmware work.',
-          'open-camera-firmware, tài liệu tham khảo cho phần firmware GX9.']}
+          'open-camera-firmware, tài liệu tham khảo cho phần firmware GX9.',
+          'open-camera-firmware：GX9のファームウェア作業の参考資料。',
+          'open-camera-firmware，GX9 固件工作的参考资料。']}
     ];
     window.I18N = {
  "en": {
@@ -519,6 +613,7 @@
   "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
   "lang-menu": "Language",
   "to-top": "Back to top",
+  "foot-lic": "GPLv3 licence",
   "meta-title": "Tribute - the people behind NOVAX9, custom firmware for the LUMIX GX9",
   "meta-desc": "The people behind NOVAX9, the community film-look firmware for the Panasonic LUMIX GX9: testers, reverse-engineers, film-look makers and the projects it builds on. Thank you.",
   "og-title": "Tribute - the people behind NOVAX9",

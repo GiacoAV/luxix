@@ -57,6 +57,7 @@ PAGES = [
     "pages/contribute.html", "pages/tribute.html",
 ]
 TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in _src, never published
+# (the old tools/build-footer.py is folded in here: the footer is assets/_footer.html, {{ROOT}} = path to the site root)
 PARTIAL = {"changelog.html"}  # may fall back to English per key
 OPTIONAL = {"og-title", "og-desc"}  # a language may leave these out (falls back to meta-title / meta-desc)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -452,7 +453,7 @@ def main():
             outputs[l["dir"] + page] = render(page, srcs[page], l, ev[page], foot, footer_tpl, built, problems)
     # templates: footer only, in place
     tpl_out = {}
-    for t in TEMPLATES:
+    for t in TEMPLATES + PAGES:  # keep the footer copy inside each source in step too (one look at _src = the truth)
         p = os.path.join(SRC, t)
         s = open(p, encoding="utf-8").read()
         tpl_out["_src/" + t] = re.sub(r"<!-- footer:start.*?<!-- footer:end -->",

@@ -109,8 +109,9 @@ def evaluate(lits):
 
 
 FILE = re.compile(r"\b[\w-]+(?:\.[\w-]+)*\.(?:BIN|bin|CUB|cub|cube|S5L|py|md|zip|html|TXT|txt|json|sh|exe|dmg|upd|drawio|png|jpg)\b")
-VER = re.compile(r"\b\d+\.\d+(?:\.\d+)?\b")
-NUM = re.compile(r"(?<![\w.#-])\d+(?![\w.])")
+# ASCII boundaries only: in Japanese / Chinese a version or number sits right next to kana / hanzi (0.2.3で, 30秒)
+VER = re.compile(r"(?<![0-9A-Za-z.])\d+\.\d+(?:\.\d+)?(?![0-9A-Za-z])")
+NUM = re.compile(r"(?<![0-9A-Za-z.#-])\d+(?![0-9A-Za-z.])")
 
 
 def invariants(v):
@@ -135,6 +136,8 @@ def missing_invariants(en, tr):
             continue  # a number may be written inside a word in CJK (5个, 30秒)
         elif t.startswith("file:") and t[5:] in tr:
             continue
+        elif t.startswith("ver:") and re.search(r"(?<![0-9])%s(?![0-9])" % re.escape(t[4:]), tr):
+            continue  # Panasonic writes Ver.1.5
         elif t.startswith("ver:") and t.count(".") == 1 and t[4:].replace(".", ",") in tr:
             continue  # a decimal (0.6 s) written with a decimal comma (0,6 giây)
         else:

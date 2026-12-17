@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark" data-lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>制限事項と既知の問題｜NOVAX9</title>
+<meta name="description" content="Panasonic LUMIX GX9（日本名 DC-GX7MK3）用NOVAX9の既知の問題と制限事項。報告された内容、報告者、状況、修正されたバージョンを掲載し、実機でテストしてくださる方々のお名前も記しています。GX9専用です。" />
+<meta name="keywords" content="NOVAX9 known issues, custom firmware for GX9 limitations, Lumix GX9 firmware bugs, GX9 firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/pages/limitations.html" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/limitations.html" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/limitations.html" />
+<link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/limitations.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/limitations.html" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/limitations.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="制限事項と既知の問題｜NOVAX9" />
+<meta property="og:description" content="既知の問題、その状況、修正されたバージョン。見つけてくださった方々への謝辞とともに掲載しています。" />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/ja/pages/limitations.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="../../assets/img/favicon-256.png" />
+<link rel="stylesheet" href="../../assets/css/site.css?v=20" />
+<script src="../../assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">はじめに</a>
+        <a class="nav-link" href="../install.html" data-i="nav-install">インストール</a>
+        <a class="nav-link" href="guide.html" data-i="nav-guide">ガイド</a>
+        <a class="nav-link" href="contribute.html" data-i="nav-contribute">参加・協力</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">よくあるご質問</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">スター</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/limitations.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/limitations.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/limitations.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/limitations.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="clipboard-list"></i><span data-i="lim-kicker">既知の問題</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="lim-title">制限事項と既知の問題</h1>
+        <p class="lead" data-i="lim-lead">NOVAX9は実験的なプロジェクトで、リリースごとに改善を重ねています。既知の問題はすべてここで公開しています。問題の内容、発見者、状況、修正されたバージョンを確認できます。</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <div class="callout ok"><i data-lucide="heart-handshake"></i><p data-i="lim-honor"><b>実機でテストし、報告してくださるすべての方に感謝します。</b>このプロジェクトはコミュニティによって支えられています。以下にお名前を挙げた方々は、問題を見つけて報告することでNOVAX9をより良くしてくれました。何か見つけた場合は、<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>Issueを作成</a>してください。ここにお名前を掲載します。</p></div>
+
+          <div class="tablewrap">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th data-i="th-issue">問題</th>
+                  <th data-i="th-by">報告者</th>
+                  <th data-i="th-status">状況</th>
+                  <th data-i="th-fixed">修正バージョン</th>
+                  <th data-i="th-notes">備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i="i18-issue"><b>モニター表示でAFレンズを使っていると、NOVAX9を開くときにカメラのメニューが一瞬表示されることがある</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修正</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i18-notes">発生バージョン：0.2.3（既知の問題）。現在も未解決です（0.3.0）。AFレンズを装着しているとモニターの表示サイズが異なるため、NOVAX9がメニューを事前に準備できず、旧版（0.2.2）と同様に、開くときにカメラ本来のメニューが一瞬表示されることがあります。閉じるとき、ファインダー使用時、MFレンズでは影響はありません。お使いのレンズの型番を添えて報告していただけると助かります。</td>
+                </tr>
+                <tr>
+                  <td data-i="i13-issue"><b>メニューで素早くボタンを押すと、入力が無視されることがある</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">対応中</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i13-notes"><b>改善済み（0.2.1）、ただし完全には解消していません。</b>NOVAX9のメニューでカーソルボタンを素早く押すと、押した操作が飛ばされることがあります。メニューの再描画中はカメラがボタンを読み取らないため、再描画の間に押して離した操作は失われます。改善版（0.2.1）ではメニューの再描画が速くなり（従来比×2.4）、発生頻度が大幅に下がりました。押した操作が反映されなかった場合は、もう一度押すか、少しゆっくり押してください。カメラ本来のメニューではこの問題は起きません。</td>
+                </tr>
+                <tr>
+                  <td data-i="i16-issue"><b>一部のフィルムの説明文が途中で切れる（見た目のみの問題）</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修正</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i16-notes">現在も未解決です（0.3.0）。フィルム画面で、長めのフィルムの説明文の一部が1行に収まらず、末尾が「...」になります。見た目だけの問題で、フィルム自体には影響しません。説明文の短縮や、フィルムの詳細画面での2行目の表示を予定しています。</td>
+                </tr>
+                <tr>
+                  <td data-i="i21-issue"><b>お気に入り、レシピ、濃度、設定がカードに保存されない</b></td>
+                  <td><span data-i="by-design">仕様（0.3.0）</span></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修正</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i21-notes">現行版（0.3.0）では、これらをカメラのメモリーに保持します。電源スイッチによる通常の電源オフでは残り、バッテリーを抜くと消去されます（カードのアップデート後も同様）。これは意図的なもので、NOVAX9（0.3.0）はカードに一切書き込みません。カードへの保存は、専用の安全チェックを経たうえで今後のリリースで対応します（<a href='safety.html#v030'>安全</a>を参照）。SETTINGSのLanguageの行は、次の版（0.3.1）までは仮の項目です。</td>
+                </tr>
+                <tr>
+                  <td data-i="i22-issue"><b>ルックの色ずれが反転して表示されていた（暖色が寒色になり、ティールとオレンジが入れ替わる）</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.3.0</b></td>
+                  <td data-i="i22-notes"><b>修正済み（0.3.0）。</b>旧版（〜0.2.3）では、すべてのルックが2つの色差チャンネルを逆にした状態でカメラに渡されており、画面表示でも保存される写真でも同じでした。ニュートラルなグレーは正しかったため、ほとんどのフィルムは少しずれて見える程度でしたが、暖色寄りの色ずれは寒色に、ティール＆オレンジのLUTは色味が入れ替わっていました。新版（0.3.0）では、カメラが読み取る形式どおりにルックを渡すようにしたため（暖色寄りのホワイトバランスで実機検証済み）、フィルムの見え方は旧版（0.2.3）と少し異なります。今回は設計どおりの色です。</td>
+                </tr>
+                <tr>
+                  <td data-i="i19-issue"><b>NOVAX9の開閉時に、カメラ本来のメニューが一瞬表示されていた</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i19-notes"><b>修正済み（0.2.3）。</b>旧版（0.2.2〜、メニューがクリーンになった版）では、DISPを長押しするとNOVAX9が開く前にカメラ本来のメニューが一瞬表示され、閉じるときにも同様に表示されていました。修正版（0.2.3）では、DISPを押している間にメニューを準備し、最初のフレームから表示するため、NOVAX9の開閉時に余計な画面が挟まりません（実機で検証済み）。モニター表示でAFレンズを使っている場合は、開くときにまだ表示されることがあります。上記の未解決の問題をご覧ください。</td>
+                </tr>
+                <tr>
+                  <td data-i="i20-issue"><b>メニュー操作中にモニターが暗くなったりちらついたりしていた（明るい場所、［モニター輝度］AUTO）</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i20-notes"><b>修正済み（0.2.3）。</b>明るい場所で［モニター輝度］を［AUTO］にしてモニターを使っていると、メニューで操作するたびに画面が一瞬暗くなったりちらついたりすることがありました。修正版（0.2.3）では、画面に影響しない方法でメニューを描画するため、表示は安定しています（実機で検証済み）。</td>
+                </tr>
+                <tr>
+                  <td data-i="i15-issue"><b>リストの後ろの方にあるフィルムは、適用に少し時間がかかる</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i15-notes"><b>修正済み（0.2.3）。</b>NOVAX9がカード上のフィルムファイルを先頭から読み込んでいたため、後ろのタブにあるフィルムは、最初のタブのフィルムより適用が遅れることがありました（最大で約＋0.6 s）。修正版（0.2.3）では目的のフィルムへ直接移動するため、どのフィルムもすぐに適用されます（実機で検証済み）。</td>
+                </tr>
+                <tr>
+                  <td data-i="i11-issue"><b>メニューのバッテリーアイコンが実際の残量を表示していなかった</b>（<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11</a>）</td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i11-notes"><b>修正済み（0.2.3）。</b>NOVAX9のメニューのバッテリーアイコンが、カメラの実際の残量に追従するようになりました。HOME画面にはパーセント表示もあり、残量が20%以下になると赤く表示されます。満充電のバッテリーで確認済みです。残量がほとんどないバッテリーで表示がおかしい場合は、<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11</a>で報告してください。</td>
+                </tr>
+                <tr>
+                  <td data-i="i7-issue"><b>メニューを開いたまま電源を切ってすぐに入れ直すと、白い帯と縞模様の下でメニューが固まる</b>（<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7</a>）</td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.3</b></td>
+                  <td data-i="i7-notes"><b>修正済み（0.2.3）。</b>フィルムメニューを開いたまま電源を切ってすぐに入れ直すと、背後のライブビューが明るい縦の白い帯と縞模様で乱れ、メニューが固まることがありました。最初の対策（0.2.0）では、カメラが画面用のメモリーを再利用したときにメニューを閉じるようにしました。その後（0.2.3）、電源投入のたびにそれを検出してクリーンな状態から始めるようにしたため、メニューを開いたまま電源を切って入れ直しても、カメラ本来のメニューと同じように正常なライブビューに戻ります（実機で検証済み）。報告時のバージョン：0.1.3。</td>
+                </tr>
+                <tr>
+                  <td data-i="i2-issue"><b>カメラのAF枠、水準器、ヒストグラムがメニューの上に表示されていた（見た目のみの問題）</b>（<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15</a>）</td>
+                  <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a>, <a href="https://github.com/plasmasd" target="_blank" rel="noopener">@plasmasd</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.2</b></td>
+                  <td data-i="i2-notes"><b>修正済み（0.2.2）。</b>以前は、カメラがライブビュー用の表示の一部（AF枠の四隅や、水準器・ヒストグラムなどのDISP表示）をNOVAX9のメニューの上に描画していました。修正後（0.2.2〜）は、DISPの表示モードにかかわらず、メニューを開いている間はこれらが表示されません。なお、旧版（0.2.2）ではNOVAX9の開閉時にカメラ本来のメニューが一瞬表示されていましたが、これも解消済みです（0.2.3）。<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15</a>でヒストグラムのケースを報告してくれた@plasmasdさんに感謝します。</td>
+                </tr>
+                <tr>
+                  <td data-i="i17-issue"><b>コントロールパネルからメニューを使った後に画面が乱れる</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.2</b></td>
+                  <td data-i="i17-notes"><b>修正済み（0.2.2）。</b>カメラがコントロールパネル（ライブビューを表示せず、撮影設定をすべて表示する画面）を表示しているときにNOVAX9を開いて閉じると、メニューと設定が画面上で混ざったまま残ることがありました。現在は、この画面からNOVAX9を開閉しても画面は正常なままです。</td>
+                </tr>
+                <tr>
+                  <td data-i="i14-issue"><b>電源を入れた直後にメニューを開くと、一瞬表示が乱れる</b></td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a> (<span data-i="by-video">動画</span>)</td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.1</b></td>
+                  <td data-i="i14-notes"><b>修正済み（0.2.1）。</b>電源を入れた直後にNOVAX9のメニューを開くと、画面の準備がまだできていないため、一瞬表示が乱れることがありました。現在は、画面の準備ができるまで待ってからメニューを描画します。<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>に動画を投稿してくれた@kaweewatttさんに感謝します。</td>
+                </tr>
+                <tr>
+                  <td data-i="i12-issue"><b>フィルムを変えずに再起動した後のフィルムルック</b>（<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12</a>）</td>
+                  <td><a href="https://github.com/angelevil-code" target="_blank" rel="noopener">@angelevil-code</a>; <span data-i="i12-testby">テスト協力</span>: <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.1</b></td>
+                  <td data-i="i12-notes"><b>修正済み（0.2.1）。</b>レビューで見つかったケースです。電源を切って入れ直す前と後で同じフィルムを1回ずつ選ぶと、理論上、保存される写真が純正の色になる可能性がありました（ライブビューには影響なし）。テスターが旧版（0.2.0）で再起動テストを行ったところ、保存された写真に問題はありませんでした。新版（0.2.1）ではこれを確実にするため、NOVAX9が電源投入のたびに新しい起動として扱うようにしました。これにより、保存される写真には常に選んだフィルムが読み込み直されます。</td>
+                </tr>
+                <tr>
+                  <td data-i="i9-issue"><b>ファインダーをのぞくと表示が消える（0.1.2〜0.1.3）</b></td>
+                  <td><span data-i="by-testing">テストで発見</span></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.0</b></td>
+                  <td data-i="i9-notes"><b>修正済み（0.2.0）。</b>旧版（0.1.2〜）では、モニターからファインダーへ切り換えたとき（ファインダーをのぞいたとき）に、表示が消えることがありました。現在は、カメラがモニターとファインダーを切り換えると、メニューとライブビューのラベルもそれに追従し、ファインダーではファインダー専用の全画面の形状を使います。</td>
+                </tr>
+                <tr>
+                  <td data-i="i10-issue"><b>特定のレンズで、AFのためのシャッター半押し時にカメラがフリーズする</b></td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.2.0</b></td>
+                  <td data-i="i10-notes"><b>修正済み（0.2.0）。</b>一部のレンズで、ピント合わせのためにシャッターボタンを半押しすると、レンズを外して付け直すまでカメラがフリーズすることがありました。テスターがビルド「0.1.3FIXFREEZE」で修正を確認しており、その修正は正式版（0.2.0）に含まれています。半押し時のライブビューの引き伸ばしは別の問題で、現在も未解決です（下記）。</td>
+                </tr>
+                <tr>
+                  <td data-i="i8-issue"><b>特定のレンズで、フィルムメニュー表示中にカメラがフリーズする</b>（<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>）</td>
+                  <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修正</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i8-notes">現在も未解決です（0.3.0）。Olympus 14-150mm f4-5.6、または12-40mm f2.8を装着していると、フィルムメニューを開いたときに、フィルム画面のままカメラがフリーズすることがあります。フリーズ中に別のレンズに付け替えると解除されます。メニューを開かずにフィルムを適用する場合は問題なく、テストしたほかのレンズ（Olympus 17mm f1.8、45mm f1.8、Panasonic 12-32mmキットレンズ、20mm f1.7）では再現しません。発生した場合は電源を切ってください。カメラが反応しない場合は、バッテリーとカードを一緒に取り出し、約20秒待ってから再度お試しください。お使いのレンズの型番を添えて報告していただけると、非常に助かります。報告時のバージョン：0.1.0、0.1.3。下記のAF時の引き伸ばしと関連している可能性があります。</td>
+                </tr>
+                <tr>
+                  <td data-i="i1-issue"><b>AFのためのシャッター半押し中にライブビューが引き伸ばされる</b>（<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>）</td>
+                  <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a>, <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a>, <a href="https://github.com/Ameridru" target="_blank" rel="noopener">@Ameridru</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">未修正</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i1-notes">現在も未解決です（0.3.0）。一部のオリンパス製レンズで、AFのためにシャッターボタンを半押しすると、ライブビューの映像が引き伸ばされることがあります。フィルムを選択していない状態でも起きるため、フィルムルック自体が原因ではありません（色は正しいままです）。実機でのフィールドテスト（@kaweewatttさん、ありがとうございます）により、範囲が絞り込まれました。引き伸ばされるのは映像だけで（カメラのアイコンやNOVAX9のラベルは動きません）、明るい場所（または露出補正をマイナス側にしたとき）で発生し、暗い場所ではほとんど発生しません。半押しのたびに起きるわけではなく、通常はピントが合うと解消します。ピーキングやAFS/AFCの設定とは無関係で、現時点ではOlympus 12-40mm f2.8で再現しており、カードを抜いた状態やピンポイントAFでは発生しません。最初の対策（0.1.1）は誤った前提に基づいており、フィルムルックが完全に無効になってしまったため、取り消しました（0.1.2）。関連する半押し時のフリーズは修正済みです（0.2.0）が、引き伸ばし自体は引き続き対応中です。発生した場合は電源を切ってください。カメラが反応しない場合は、バッテリーとカードを一緒に取り出し、約20秒待ってから再度お試しください。新たなデータ（@Ameridruさん、ありがとうございます。Panasonic Leica DG 12-60mm、0.2.0）：カメラを手で持っているときは引き伸ばしが発生しましたが、テーブルに置いた状態では発生せず、明るさのちらつきだけが残りました。</td>
+                </tr>
+                <tr>
+                  <td data-i="i5-issue"><b>保存した写真がフィルムの切り換えに追従しない（撮影後の確認表示がおかしく見えることもある）</b></td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a>, <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>; <span data-i="i5-fixby">実機検証による修正の主導</span>: <a href="https://github.com/Muyky" target="_blank" rel="noopener">@Muyky</a>, <a href="https://github.com/FuchaZ" target="_blank" rel="noopener">@FuchaZ</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap">0.1.3</td>
+                  <td data-i="i5-notes"><b>修正済み（0.1.3）。</b>保存されるJPEGに選択したフィルムが反映され、切り換えにも追従するようになりました（実機で検証し、パソコン上で確認済み）。当初は、ライブビューにはルックが反映されるものの、保存される写真にはそのセッションで最初に選んだフィルムが残り、撮影後の確認表示もおかしく見えることがありました。この修正では、両方を1つのハードウェア経路でグレーディングし、フィルムごとの変更シグネチャ、切り換え直後の1枚目が正しく仕上がるための完了待ち（バリア）、クイック切り換えでも乱れたフレームが出ないロックフリーのダブルバッファを用いています。実機で検証した修正の主導：@Muykyさん、@FuchaZさん。</td>
+                </tr>
+                <tr>
+                  <td data-i="i4-issue"><b>フィルムルックがまったく適用されない（0.1.1、この版のみ）</b></td>
+                  <td><a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>, <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">修正済み</span></span></td>
+                  <td class="nowrap"><b>0.1.2</b></td>
+                  <td data-i="i4-notes">AF時の引き伸ばしへの対策（0.1.1）は、画像処理パイプラインについて誤った前提に基づいており、LUTが完全に無効になっていました（ライブビューにフィルムルックが反映されない）。この変更は取り消しました（0.1.2）。フィルムルックは再び正常に動作します。AF時の引き伸ばしは、上記の未解決の問題として改めて掲載しています。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="galnote" style="margin-top:12px"><i data-lucide="move-horizontal"></i><span data-i="lim-scrollhint">スマートフォンでは、表を横にスクロールするとすべての列を表示できます。</span></p>
+
+          <div class="callout" style="margin-top:34px"><i data-lucide="info"></i><p data-i="lim-note"><b>このページは、問題の報告や修正に合わせて更新しています。</b>すべての変更履歴は<a href='../changelog.html'>更新履歴</a>をご覧ください。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトです。実験的なものであり、保証はありません。ご自身の責任でご使用ください。</p></div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">はじめに</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">コンテンツ</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">ホーム</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">はじめに</a></li>
+              <li><a href="../install.html" data-i="nav-install">インストール</a></li>
+              <li><a href="../pages/guide.html" data-i="nav-guide">ガイド</a></li>
+              <li><a href="../pages/convert.html" data-i="nav-convert">LUTコンバーター</a></li>
+              <li><a href="../documentation.html" data-i="nav-docs">ドキュメント</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">よくあるご質問</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">ギャラリー</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">更新履歴</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">プロジェクト</div>
+            <ul class="footer-links">
+              <li><a href="../pages/limitations.html" data-i="nav-limits">制限事項</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">安全</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">参加・協力</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">謝辞</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">コミュニティ</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Fotollectionを開く</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 ライセンス" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは関係がなく、パナソニックの承認を受けたものでもありません。保証はありません。ご自身の責任でご使用ください。</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    window.I18N = {
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "to-top": "Back to top",
+  "foot-lic": "GPLv3 licence",
+  "meta-title": "Limitations & Known Issues - NOVAX9",
+  "meta-desc": "Known issues and limitations of NOVAX9 for the Panasonic LUMIX GX9 - what's reported, by whom, the status, and which version fixed it. Crediting the people who test on real hardware. GX9 only.",
+  "og-title": "Limitations & Known Issues - NOVAX9",
+  "og-desc": "Known issues, their status, and which version fixed them - with credit to the people who found them.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "nav-tribute": "Tribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "lim-kicker": "Known issues",
+  "lim-title": "Limitations & known issues",
+  "lim-lead": "NOVAX9 is experimental and improves release by release. Every known issue is listed here openly - what it is, who found it, its status, and which version fixed it.",
+  "lim-honor": "<b>Thank you to everyone who tests on real hardware and reports back.<\/b> This project is community-driven - the people credited below made NOVAX9 better by finding and reporting a problem. Found something? Please <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>open an issue<\/a>; you'll be credited here.",
+  "th-issue": "Issue",
+  "th-by": "Reported by",
+  "th-status": "Status",
+  "th-fixed": "Fixed in",
+  "th-notes": "Notes",
+  "i5-issue": "<b>Saved photos don't follow a film switch (and the on-screen review can look wrong)<\/b>",
+  "st-prog": "In prog",
+  "i5-fixby": "HW-verified fix lead",
+  "i5-notes": "<b>Fixed in 0.1.3.<\/b> Saved JPEGs now carry the selected film and track a switch (verified on real hardware, read on a computer). Originally the look reached live view but the saved photo kept the first film of the session, and the on-screen review could look wrong. The fix grades both from one hardware funnel with a per-film change signature, a completion barrier so the first shot after a switch is clean, and a lock-free double buffer so a quick switch never produces a garbled frame. HW-verified fix lead: @Muyky and @FuchaZ.",
+  "i7-issue": "<b>Menu frozen under white bars & banding after switching off with the menu open and straight back on<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7<\/a>)",
+  "i7-notes": "<b>Fixed in 0.2.3.<\/b> With the film menu open, the live view behind it could break into bright vertical white bars and banding, leaving the menu frozen, after switching the camera off with the menu open and straight back on. 0.2.0 closed the menu when the camera reused its screen memory; 0.2.3 also detects every new power-on and starts clean, so switching off and on with the menu open returns to a clean live view, like the camera's own menu (verified on hardware). Reported on 0.1.3.",
+  "i2-issue": "<b>The camera's focus frame, level gauge and histogram showed over the menu (cosmetic)<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>)",
+  "i17-issue": "<b>Garbled screen after using the menu from the control panel<\/b>",
+  "i17-notes": "<b>Fixed in 0.2.2.<\/b> Opening NOVAX9 while the camera showed its control panel (the screen with all the shooting settings and no live view), then closing it, could leave the menu and the settings mixed together on screen. Opening and closing NOVAX9 from that screen now leaves it clean.",
+  "st-open": "Not fixed",
+  "i2-notes": "<b>Fixed in 0.2.2.<\/b> The camera used to draw some of its own live-view overlays on top of the NOVAX9 menu: the AF frame corners, and DISP overlays such as the level gauge and the histogram. Since 0.2.2 they no longer show while the menu is open, whatever DISP mode you are in. (In 0.2.2 the camera's own menu showed for a moment as NOVAX9 opened and closed; 0.2.3 removed that.) Thanks to @plasmasd for the histogram case on <a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>.",
+  "i1-issue": "<b>Live view stretched during autofocus half-press<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5<\/a>)",
+  "st-fixed": "Fixed",
+  "lim-scrollhint": "On a phone, scroll the table sideways to see every column.",
+  "i1-notes": "Still open in 0.3.0. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the NOVAX9 label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained.",
+  "i8-issue": "<b>Camera freezes on the film menu with certain lenses<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9<\/a>)",
+  "i8-notes": "Still open in 0.3.0. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.",
+  "i4-issue": "<b>Film look not applied at all (0.1.1 only)<\/b>",
+  "i4-notes": "0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
+  "lim-note": "<b>This page is updated as issues are reported and fixed.<\/b> For the full history of changes, see the <a href='../changelog.html'>changelog<\/a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk.",
+  "i9-issue": "<b>Bringing your eye to the viewfinder loses the view (0.1.2 - 0.1.3)<\/b>",
+  "i9-notes": "<b>Fixed in 0.2.0.<\/b> Since 0.1.2, switching from the rear screen to the viewfinder (bringing your eye to the EVF) could lose the view. The menu and the live-view label now follow the camera when it switches between the rear screen and the viewfinder, and the viewfinder uses its own full shape.",
+  "i10-issue": "<b>Camera freezes on autofocus half-press with certain lenses<\/b>",
+  "i10-notes": "<b>Fixed in 0.2.0.<\/b> With some lenses, half-pressing the shutter to focus could freeze the camera until the lens was removed and re-attached. Confirmed fixed by a tester on the 0.1.3FIXFREEZE build, whose fix 0.2.0 includes. The live-view stretch on half-press is a separate issue and is still open (below).",
+  "i11-issue": "<b>The menu's battery icon did not show the real charge<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>)",
+  "i11-notes": "<b>Fixed in 0.2.3.<\/b> The battery icon in the NOVAX9 menu now follows the camera's real charge, with the percentage on the HOME screen, and turns red at 20 % or less. Checked with a full battery; if you see a wrong level on a nearly empty battery, please report it on <a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>.",
+  "i12-issue": "<b>Film look after a restart without changing film<\/b> (<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>)",
+  "i12-testby": "tested by",
+  "i12-notes": "<b>Fixed in 0.2.1.<\/b> A case spotted in review: if you pick the same film once before and once after switching the camera off and on, the saved photo could in theory come out with the stock colours (live view was not affected). A tester ran the restart test on 0.2.0 and the saved photos were fine. 0.2.1 makes sure of it: NOVAX9 now marks every power-on as new, so the camera always reloads the film you pick for the saved photo.",
+  "i13-issue": "<b>A quick button press in the menu is sometimes ignored<\/b>",
+  "i13-notes": "<b>Improved in 0.2.1, not gone yet.<\/b> Pressing the arrow buttons quickly in the NOVAX9 menu can skip a press: while the menu is redrawing, the camera does not read the buttons, so a tap that starts and ends inside a redraw is lost. 0.2.1 redraws the menu 2.4x faster, so it happens much less often. If a press is missed, press again or a little slower. The camera's own menu does not have this.",
+  "i14-issue": "<b>Brief glitch when opening the menu right after switching on<\/b>",
+  "i14-notes": "<b>Fixed in 0.2.1.<\/b> Opening the NOVAX9 menu in the first moments after switching the camera on could show a brief glitch on screen, because the screen was not ready yet. NOVAX9 now waits until the screen is ready before it draws the menu. Thanks to @kaweewattt for the video on <a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>.",
+  "i15-issue": "<b>Films far down the list take a little longer to apply<\/b>",
+  "i15-notes": "<b>Fixed in 0.2.3.<\/b> Applying a film from the later tabs could take up to about 0.6 s longer than one from the first tab, because NOVAX9 read its film file on the card from the start. 0.2.3 jumps straight to the film, so every film applies quickly (verified on hardware).",
+  "i16-issue": "<b>Some film descriptions are cut short (cosmetic)<\/b>",
+  "i16-notes": "Still open in 0.3.0. On the film screen, some longer film descriptions do not fit on one line and end in \"...\". Cosmetic - the film itself is not affected. Shorter descriptions or a second line on a film detail screen are planned.",
+  "i18-issue": "<b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when NOVAX9 opens<\/b>",
+  "i21-issue": "<b>Favorites, recipes, strengths and settings are not saved to the card<\/b>",
+  "by-design": "By design (0.3.0)",
+  "i21-notes": "0.3.0 keeps them in the camera's memory: they stay over a normal power-off with the switch, and are cleared when the battery comes out (also after a card update). This is on purpose - 0.3.0 never writes to the card. Saving them to the card comes in a later release, with its own safety checks (see <a href='safety.html#v030'>Safety<\/a>). The Language row in SETTINGS is a placeholder until 0.3.1.",
+  "i22-issue": "<b>Looks were shown with their colour shift mirrored (warm came out cool, teal and orange swapped)<\/b>",
+  "i22-notes": "<b>Fixed in 0.3.0.<\/b> Up to 0.2.3 every look reached the camera with its two colour-difference channels the wrong way round, on the screen and in the saved photo alike. Neutral greys were right, so most films only looked a little off, but a warm shift came out cool and a teal-orange LUT swapped its tints. 0.3.0 hands the camera its looks the way the camera reads them (verified on hardware with a warm white balance), so films look a little different from 0.2.3 - this time as designed.",
+  "i18-notes": "New in 0.2.3 (known issue), still open in 0.3.0. With an autofocus lens the rear screen runs at a different size, so NOVAX9 cannot prepare the menu ahead and the camera's own menu can show for a moment on open, as in 0.2.2. Closing, the viewfinder and manual lenses are not affected. Reports with your lens model help.",
+  "i19-issue": "<b>The camera's own menu showed for a moment as NOVAX9 opened and closed<\/b>",
+  "i19-notes": "<b>Fixed in 0.2.3.<\/b> Since 0.2.2 (the clean menu), holding DISP showed the camera's own menu for a moment before NOVAX9 opened, and again on close. 0.2.3 prepares the menu while you hold DISP and shows it on the very first frame, so NOVAX9 opens and closes with nothing in between (verified on hardware). With an autofocus lens on the rear screen it can still show on open - see the open issue above.",
+  "i20-issue": "<b>The rear screen dimmed or flickered while moving in the menu (bright light, Monitor Luminance AUTO)<\/b>",
+  "i20-notes": "<b>Fixed in 0.2.3.<\/b> On the rear screen in bright light with Monitor Luminance on AUTO, each move in the menu could make the screen dim or flicker for a moment. 0.2.3 draws the menu in a way that no longer disturbs the screen, so it stays steady (verified on hardware).",
+  "by-video": "video",
+  "st-test": "Under test",
+  "st-confirm": "Please confirm",
+  "by-testing": "Found in testing"
+ },
+ "ja": {
+  "foot-explore": "コンテンツ",
+  "foot-project": "プロジェクト",
+  "foot-connect": "コミュニティ",
+  "nav-gallery": "ギャラリー",
+  "nav-guide": "ガイド",
+  "promo-cta": "Fotollectionを開く",
+  "nav-convert": "LUTコンバーター",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "lang-menu": "言語",
+  "to-top": "ページの先頭へ",
+  "foot-lic": "GPLv3 ライセンス",
+  "meta-title": "制限事項と既知の問題｜NOVAX9",
+  "meta-desc": "Panasonic LUMIX GX9（日本名 DC-GX7MK3）用NOVAX9の既知の問題と制限事項。報告された内容、報告者、状況、修正されたバージョンを掲載し、実機でテストしてくださる方々のお名前も記しています。GX9専用です。",
+  "og-title": "制限事項と既知の問題｜NOVAX9",
+  "og-desc": "既知の問題、その状況、修正されたバージョン。見つけてくださった方々への謝辞とともに掲載しています。",
+  "nav-home": "ホーム",
+  "nav-start": "はじめに",
+  "nav-install": "インストール",
+  "nav-docs": "ドキュメント",
+  "nav-faq": "よくあるご質問",
+  "nav-changelog": "更新履歴",
+  "nav-limits": "制限事項",
+  "nav-safety": "安全",
+  "nav-contribute": "参加・協力",
+  "nav-tribute": "謝辞",
+  "star": "スター",
+  "sponsor": "スポンサー",
+  "kofi": "Ko-fi",
+  "foot": "LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト",
+  "cr5": "非公式のコミュニティプロジェクトです。パナソニックとは関係がなく、パナソニックの承認を受けたものでもありません。保証はありません。ご自身の責任でご使用ください。",
+  "lim-kicker": "既知の問題",
+  "lim-title": "制限事項と既知の問題",
+  "lim-lead": "NOVAX9は実験的なプロジェクトで、リリースごとに改善を重ねています。既知の問題はすべてここで公開しています。問題の内容、発見者、状況、修正されたバージョンを確認できます。",
+  "lim-honor": "<b>実機でテストし、報告してくださるすべての方に感謝します。<\/b>このプロジェクトはコミュニティによって支えられています。以下にお名前を挙げた方々は、問題を見つけて報告することでNOVAX9をより良くしてくれました。何か見つけた場合は、<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>Issueを作成<\/a>してください。ここにお名前を掲載します。",
+  "th-issue": "問題",
+  "th-by": "報告者",
+  "th-status": "状況",
+  "th-fixed": "修正バージョン",
+  "th-notes": "備考",
+  "i5-issue": "<b>保存した写真がフィルムの切り換えに追従しない（撮影後の確認表示がおかしく見えることもある）<\/b>",
+  "st-prog": "対応中",
+  "i5-fixby": "実機検証による修正の主導",
+  "i5-notes": "<b>修正済み（0.1.3）。<\/b>保存されるJPEGに選択したフィルムが反映され、切り換えにも追従するようになりました（実機で検証し、パソコン上で確認済み）。当初は、ライブビューにはルックが反映されるものの、保存される写真にはそのセッションで最初に選んだフィルムが残り、撮影後の確認表示もおかしく見えることがありました。この修正では、両方を1つのハードウェア経路でグレーディングし、フィルムごとの変更シグネチャ、切り換え直後の1枚目が正しく仕上がるための完了待ち（バリア）、クイック切り換えでも乱れたフレームが出ないロックフリーのダブルバッファを用いています。実機で検証した修正の主導：@Muykyさん、@FuchaZさん。",
+  "i7-issue": "<b>メニューを開いたまま電源を切ってすぐに入れ直すと、白い帯と縞模様の下でメニューが固まる<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/7' target='_blank' rel='noopener'>#7<\/a>）",
+  "i7-notes": "<b>修正済み（0.2.3）。<\/b>フィルムメニューを開いたまま電源を切ってすぐに入れ直すと、背後のライブビューが明るい縦の白い帯と縞模様で乱れ、メニューが固まることがありました。最初の対策（0.2.0）では、カメラが画面用のメモリーを再利用したときにメニューを閉じるようにしました。その後（0.2.3）、電源投入のたびにそれを検出してクリーンな状態から始めるようにしたため、メニューを開いたまま電源を切って入れ直しても、カメラ本来のメニューと同じように正常なライブビューに戻ります（実機で検証済み）。報告時のバージョン：0.1.3。",
+  "i2-issue": "<b>カメラのAF枠、水準器、ヒストグラムがメニューの上に表示されていた（見た目のみの問題）<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>）",
+  "i17-issue": "<b>コントロールパネルからメニューを使った後に画面が乱れる<\/b>",
+  "i17-notes": "<b>修正済み（0.2.2）。<\/b>カメラがコントロールパネル（ライブビューを表示せず、撮影設定をすべて表示する画面）を表示しているときにNOVAX9を開いて閉じると、メニューと設定が画面上で混ざったまま残ることがありました。現在は、この画面からNOVAX9を開閉しても画面は正常なままです。",
+  "st-open": "未修正",
+  "i2-notes": "<b>修正済み（0.2.2）。<\/b>以前は、カメラがライブビュー用の表示の一部（AF枠の四隅や、水準器・ヒストグラムなどのDISP表示）をNOVAX9のメニューの上に描画していました。修正後（0.2.2〜）は、DISPの表示モードにかかわらず、メニューを開いている間はこれらが表示されません。なお、旧版（0.2.2）ではNOVAX9の開閉時にカメラ本来のメニューが一瞬表示されていましたが、これも解消済みです（0.2.3）。<a href='https://github.com/hoangphi01/novax9/issues/15' target='_blank' rel='noopener'>#15<\/a>でヒストグラムのケースを報告してくれた@plasmasdさんに感謝します。",
+  "i1-issue": "<b>AFのためのシャッター半押し中にライブビューが引き伸ばされる<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5<\/a>）",
+  "st-fixed": "修正済み",
+  "lim-scrollhint": "スマートフォンでは、表を横にスクロールするとすべての列を表示できます。",
+  "i1-notes": "現在も未解決です（0.3.0）。一部のオリンパス製レンズで、AFのためにシャッターボタンを半押しすると、ライブビューの映像が引き伸ばされることがあります。フィルムを選択していない状態でも起きるため、フィルムルック自体が原因ではありません（色は正しいままです）。実機でのフィールドテスト（@kaweewatttさん、ありがとうございます）により、範囲が絞り込まれました。引き伸ばされるのは映像だけで（カメラのアイコンやNOVAX9のラベルは動きません）、明るい場所（または露出補正をマイナス側にしたとき）で発生し、暗い場所ではほとんど発生しません。半押しのたびに起きるわけではなく、通常はピントが合うと解消します。ピーキングやAFS/AFCの設定とは無関係で、現時点ではOlympus 12-40mm f2.8で再現しており、カードを抜いた状態やピンポイントAFでは発生しません。最初の対策（0.1.1）は誤った前提に基づいており、フィルムルックが完全に無効になってしまったため、取り消しました（0.1.2）。関連する半押し時のフリーズは修正済みです（0.2.0）が、引き伸ばし自体は引き続き対応中です。発生した場合は電源を切ってください。カメラが反応しない場合は、バッテリーとカードを一緒に取り出し、約20秒待ってから再度お試しください。新たなデータ（@Ameridruさん、ありがとうございます。Panasonic Leica DG 12-60mm、0.2.0）：カメラを手で持っているときは引き伸ばしが発生しましたが、テーブルに置いた状態では発生せず、明るさのちらつきだけが残りました。",
+  "i8-issue": "<b>特定のレンズで、フィルムメニュー表示中にカメラがフリーズする<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9<\/a>）",
+  "i8-notes": "現在も未解決です（0.3.0）。Olympus 14-150mm f4-5.6、または12-40mm f2.8を装着していると、フィルムメニューを開いたときに、フィルム画面のままカメラがフリーズすることがあります。フリーズ中に別のレンズに付け替えると解除されます。メニューを開かずにフィルムを適用する場合は問題なく、テストしたほかのレンズ（Olympus 17mm f1.8、45mm f1.8、Panasonic 12-32mmキットレンズ、20mm f1.7）では再現しません。発生した場合は電源を切ってください。カメラが反応しない場合は、バッテリーとカードを一緒に取り出し、約20秒待ってから再度お試しください。お使いのレンズの型番を添えて報告していただけると、非常に助かります。報告時のバージョン：0.1.0、0.1.3。下記のAF時の引き伸ばしと関連している可能性があります。",
+  "i4-issue": "<b>フィルムルックがまったく適用されない（0.1.1、この版のみ）<\/b>",
+  "i4-notes": "AF時の引き伸ばしへの対策（0.1.1）は、画像処理パイプラインについて誤った前提に基づいており、LUTが完全に無効になっていました（ライブビューにフィルムルックが反映されない）。この変更は取り消しました（0.1.2）。フィルムルックは再び正常に動作します。AF時の引き伸ばしは、上記の未解決の問題として改めて掲載しています。",
+  "lim-note": "<b>このページは、問題の報告や修正に合わせて更新しています。<\/b>すべての変更履歴は<a href='../changelog.html'>更新履歴<\/a>をご覧ください。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトです。実験的なものであり、保証はありません。ご自身の責任でご使用ください。",
+  "i9-issue": "<b>ファインダーをのぞくと表示が消える（0.1.2〜0.1.3）<\/b>",
+  "i9-notes": "<b>修正済み（0.2.0）。<\/b>旧版（0.1.2〜）では、モニターからファインダーへ切り換えたとき（ファインダーをのぞいたとき）に、表示が消えることがありました。現在は、カメラがモニターとファインダーを切り換えると、メニューとライブビューのラベルもそれに追従し、ファインダーではファインダー専用の全画面の形状を使います。",
+  "i10-issue": "<b>特定のレンズで、AFのためのシャッター半押し時にカメラがフリーズする<\/b>",
+  "i10-notes": "<b>修正済み（0.2.0）。<\/b>一部のレンズで、ピント合わせのためにシャッターボタンを半押しすると、レンズを外して付け直すまでカメラがフリーズすることがありました。テスターがビルド「0.1.3FIXFREEZE」で修正を確認しており、その修正は正式版（0.2.0）に含まれています。半押し時のライブビューの引き伸ばしは別の問題で、現在も未解決です（下記）。",
+  "i11-issue": "<b>メニューのバッテリーアイコンが実際の残量を表示していなかった<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>）",
+  "i11-notes": "<b>修正済み（0.2.3）。<\/b>NOVAX9のメニューのバッテリーアイコンが、カメラの実際の残量に追従するようになりました。HOME画面にはパーセント表示もあり、残量が20%以下になると赤く表示されます。満充電のバッテリーで確認済みです。残量がほとんどないバッテリーで表示がおかしい場合は、<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11<\/a>で報告してください。",
+  "i12-issue": "<b>フィルムを変えずに再起動した後のフィルムルック<\/b>（<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>）",
+  "i12-testby": "テスト協力",
+  "i12-notes": "<b>修正済み（0.2.1）。<\/b>レビューで見つかったケースです。電源を切って入れ直す前と後で同じフィルムを1回ずつ選ぶと、理論上、保存される写真が純正の色になる可能性がありました（ライブビューには影響なし）。テスターが旧版（0.2.0）で再起動テストを行ったところ、保存された写真に問題はありませんでした。新版（0.2.1）ではこれを確実にするため、NOVAX9が電源投入のたびに新しい起動として扱うようにしました。これにより、保存される写真には常に選んだフィルムが読み込み直されます。",
+  "i13-issue": "<b>メニューで素早くボタンを押すと、入力が無視されることがある<\/b>",
+  "i13-notes": "<b>改善済み（0.2.1）、ただし完全には解消していません。<\/b>NOVAX9のメニューでカーソルボタンを素早く押すと、押した操作が飛ばされることがあります。メニューの再描画中はカメラがボタンを読み取らないため、再描画の間に押して離した操作は失われます。改善版（0.2.1）ではメニューの再描画が速くなり（従来比×2.4）、発生頻度が大幅に下がりました。押した操作が反映されなかった場合は、もう一度押すか、少しゆっくり押してください。カメラ本来のメニューではこの問題は起きません。",
+  "i14-issue": "<b>電源を入れた直後にメニューを開くと、一瞬表示が乱れる<\/b>",
+  "i14-notes": "<b>修正済み（0.2.1）。<\/b>電源を入れた直後にNOVAX9のメニューを開くと、画面の準備がまだできていないため、一瞬表示が乱れることがありました。現在は、画面の準備ができるまで待ってからメニューを描画します。<a href='https://github.com/hoangphi01/novax9/issues/12' target='_blank' rel='noopener'>#12<\/a>に動画を投稿してくれた@kaweewatttさんに感謝します。",
+  "i15-issue": "<b>リストの後ろの方にあるフィルムは、適用に少し時間がかかる<\/b>",
+  "i15-notes": "<b>修正済み（0.2.3）。<\/b>NOVAX9がカード上のフィルムファイルを先頭から読み込んでいたため、後ろのタブにあるフィルムは、最初のタブのフィルムより適用が遅れることがありました（最大で約＋0.6 s）。修正版（0.2.3）では目的のフィルムへ直接移動するため、どのフィルムもすぐに適用されます（実機で検証済み）。",
+  "i16-issue": "<b>一部のフィルムの説明文が途中で切れる（見た目のみの問題）<\/b>",
+  "i16-notes": "現在も未解決です（0.3.0）。フィルム画面で、長めのフィルムの説明文の一部が1行に収まらず、末尾が「...」になります。見た目だけの問題で、フィルム自体には影響しません。説明文の短縮や、フィルムの詳細画面での2行目の表示を予定しています。",
+  "i18-issue": "<b>モニター表示でAFレンズを使っていると、NOVAX9を開くときにカメラのメニューが一瞬表示されることがある<\/b>",
+  "i21-issue": "<b>お気に入り、レシピ、濃度、設定がカードに保存されない<\/b>",
+  "by-design": "仕様（0.3.0）",
+  "i21-notes": "現行版（0.3.0）では、これらをカメラのメモリーに保持します。電源スイッチによる通常の電源オフでは残り、バッテリーを抜くと消去されます（カードのアップデート後も同様）。これは意図的なもので、NOVAX9（0.3.0）はカードに一切書き込みません。カードへの保存は、専用の安全チェックを経たうえで今後のリリースで対応します（<a href='safety.html#v030'>安全<\/a>を参照）。SETTINGSのLanguageの行は、次の版（0.3.1）までは仮の項目です。",
+  "i22-issue": "<b>ルックの色ずれが反転して表示されていた（暖色が寒色になり、ティールとオレンジが入れ替わる）<\/b>",
+  "i22-notes": "<b>修正済み（0.3.0）。<\/b>旧版（〜0.2.3）では、すべてのルックが2つの色差チャンネルを逆にした状態でカメラに渡されており、画面表示でも保存される写真でも同じでした。ニュートラルなグレーは正しかったため、ほとんどのフィルムは少しずれて見える程度でしたが、暖色寄りの色ずれは寒色に、ティール＆オレンジのLUTは色味が入れ替わっていました。新版（0.3.0）では、カメラが読み取る形式どおりにルックを渡すようにしたため（暖色寄りのホワイトバランスで実機検証済み）、フィルムの見え方は旧版（0.2.3）と少し異なります。今回は設計どおりの色です。",
+  "i18-notes": "発生バージョン：0.2.3（既知の問題）。現在も未解決です（0.3.0）。AFレンズを装着しているとモニターの表示サイズが異なるため、NOVAX9がメニューを事前に準備できず、旧版（0.2.2）と同様に、開くときにカメラ本来のメニューが一瞬表示されることがあります。閉じるとき、ファインダー使用時、MFレンズでは影響はありません。お使いのレンズの型番を添えて報告していただけると助かります。",
+  "i19-issue": "<b>NOVAX9の開閉時に、カメラ本来のメニューが一瞬表示されていた<\/b>",
+  "i19-notes": "<b>修正済み（0.2.3）。<\/b>旧版（0.2.2〜、メニューがクリーンになった版）では、DISPを長押しするとNOVAX9が開く前にカメラ本来のメニューが一瞬表示され、閉じるときにも同様に表示されていました。修正版（0.2.3）では、DISPを押している間にメニューを準備し、最初のフレームから表示するため、NOVAX9の開閉時に余計な画面が挟まりません（実機で検証済み）。モニター表示でAFレンズを使っている場合は、開くときにまだ表示されることがあります。上記の未解決の問題をご覧ください。",
+  "i20-issue": "<b>メニュー操作中にモニターが暗くなったりちらついたりしていた（明るい場所、［モニター輝度］AUTO）<\/b>",
+  "i20-notes": "<b>修正済み（0.2.3）。<\/b>明るい場所で［モニター輝度］を［AUTO］にしてモニターを使っていると、メニューで操作するたびに画面が一瞬暗くなったりちらついたりすることがありました。修正版（0.2.3）では、画面に影響しない方法でメニューを描画するため、表示は安定しています（実機で検証済み）。",
+  "by-video": "動画",
+  "st-test": "テスト中",
+  "st-confirm": "要確認",
+  "by-testing": "テストで発見"
+ }
+};
+  </script>
+  <script src="../../assets/js/site.js?v=14"></script>
+</body>
+</html>

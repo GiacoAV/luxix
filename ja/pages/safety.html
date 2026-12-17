@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!-- Safety & anti-brick page. In pages/, so paths use ../ . Reuse existing CSS classes only. -->
+<html lang="ja" data-theme="dark" data-lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>安全と文鎮化対策｜NOVAX9</title>
+<meta name="description" content="NOVAX9がパナソニックのLUMIX GX9（日本名 DC-GX7MK3）を守る仕組み：設計から元に戻せる構成、変更を最小限に抑えたビルド、鍵不要の書き込み安全性検証ツール、決して制限されない復旧手段、オフラインでのテスト。GX9（MC282）専用です。" />
+<meta name="keywords" content="NOVAX9 safety, GX9 custom firmware brick, Lumix GX9 anti-brick, flash safety verifier, GX9 firmware recovery, reversible firmware mod, Panasonic DC-GX9, GX7 Mark III, MC282" />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
+<link rel="alternate" hreflang="en" href="https://hoangphi01.github.io/novax9/pages/safety.html" />
+<link rel="alternate" hreflang="vi" href="https://hoangphi01.github.io/novax9/vi/pages/safety.html" />
+<link rel="alternate" hreflang="ja" href="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://hoangphi01.github.io/novax9/zh/pages/safety.html" />
+<link rel="alternate" hreflang="x-default" href="https://hoangphi01.github.io/novax9/pages/safety.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="安全と文鎮化対策｜NOVAX9" />
+<meta property="og:description" content="設計から元に戻せる構成、変更を最小限に抑えたビルド、鍵不要の書き込み安全性検証ツール、決して制限されない復旧手段。NOVAX9がGX9を守る仕組みです。" />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/ja/pages/safety.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="../../assets/img/favicon-256.png" />
+<link rel="stylesheet" href="../../assets/css/site.css?v=20" />
+<script src="../../assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../get-started.html" data-i="nav-start">はじめに</a>
+        <a class="nav-link" href="../install.html" data-i="nav-install">インストール</a>
+        <a class="nav-link" href="guide.html" data-i="nav-guide">ガイド</a>
+        <a class="nav-link" href="contribute.html" data-i="nav-contribute">参加・協力</a>
+        <a class="nav-link" href="../faq.html" data-i="nav-faq">よくあるご質問</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">スター</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">スポンサー</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <button class="lang" type="button" popovertarget="lang-menu" aria-label="言語"><i data-lucide="languages"></i><span class="lang-code">JA</span></button>
+        <nav class="card lang-menu" id="lang-menu" popover aria-label="言語"><ul><li><a href="../../pages/safety.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../vi/pages/safety.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../../ja/pages/safety.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="../../zh/pages/safety.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li></ul></nav>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="shield-check"></i><span data-i="sf-kicker">安全</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="sf-title">安全と文鎮化対策</h1>
+        <p class="lead" data-i="sf-lead">ファームウェアの改変には現実のリスクが伴います。そのためNOVAX9は、元に戻せること、変更をできるだけ少なくすること、そしてそれをご自身で確認できることを前提に作られています。カメラを守るために私たちが行っていることを、ここですべて説明します。GX9（MC282）専用です。</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+          <h2 id="v030" data-i="sf-v030-h">カメラを守る仕組み（0.3.0）</h2>
+          <p data-i="sf-v030-p">「0.3.0」は、自分のLUT、クイック切り換え、お気に入り、レシピを加えた、NOVAX9でこれまでで最大のアップデートです。そのため、安全のための作業も最も多く入っています。「0.3.0」がカメラを守るために行っていることは次のとおりです。</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="hard-drive"></i></div>
+            <h3 data-i="sf-v1t">カードを抜けば純正状態のGX9</h3>
+            <p data-i="sf-v1p">カードを抜けば、カメラは普通のGX9として起動します。復旧はNOVAX9に依存しません。NOVAX9がなくても、元に戻る方法はすべて機能します。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="shield-check"></i></div>
+            <h3 data-i="sf-v2t">書き込みは一切なし</h3>
+            <p data-i="sf-v2p">「0.3.0」は、カードにもカメラの設定にも一切書き込みません。お気に入り、レシピ、濃度、設定はメモリー上に保持されます。電源スイッチで電源を切っても保持され、バッテリーを抜くと消去されます。カードへの保存は、そのための安全対策（シミュレーター、独立したレビュー、予備カードでのテスト）が整うまで見送っています。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="file-check-2"></i></div>
+            <h3 data-i="sf-v3t">すべてのLUTファイルの検査</h3>
+            <p data-i="sf-v3p">ファイルを使う前に、形式、サイズ、グリッドを検査し、形式にチェックサムがある場合はチェックサムも検査します。壊れたファイル、途中で切れたファイル、別のファイルはメッセージとともに拒否され、それまでのルックがそのまま残ります。そのため、不正なファイルで画像が乱れることはありません。フィルムパックは、NOVAX9自身のものだけを使います。ファイルはバックグラウンドで1段階ずつ読み込まれ、カードを入れた直後で安定していないときや、カードが使用中のときには決して読み込みません。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="cpu"></i></div>
+            <h3 data-i="sf-v4t">固定のメモリー枠</h3>
+            <p data-i="sf-v4p">NOVAX9はカメラのメモリー内に固定の領域を持ち、ビルドのたびにそれを検査します。NOVAX9がその領域を超える場合はビルドが完了せず、残りの余裕が報告されます。すべてのバッファーは最大の使用者に合わせてサイズが決められ、検査されます。「0.3.0」では約24KBの余裕を確保しています。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="monitor-dot"></i></div>
+            <h3 data-i="sf-v5t">危険な表示系には触れない設計</h3>
+            <p data-i="sf-v5p">カメラの表示システムのうち、カメラをクラッシュさせるおそれのある部分には一切書き込みません。ビルドのたびに、シミュレーターのチェックでこれを徹底しています。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="monitor-check"></i></div>
+            <h3 data-i="sf-v6t">テストしていないものはカードに届けない方針</h3>
+            <p data-i="sf-v6p">すべての候補ビルドは、78項目の自動シミュレーターチェックに合格しています。実際のコードをエミュレーター上で動かし、背面モニター（LCD）とファインダー（EVF）の画面をデザインと1ピクセルずつ比較します。ミューテーションテストでわざとコードを壊し、チェックがそれを検出できることを確かめています。また、すべてのビルドオプションをコンパイルしています。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="eye"></i></div>
+            <h3 data-i="sf-v7t">レビューのうえ、実機のGX9でテスト</h3>
+            <p data-i="sf-v7p">新機能は、リリース前に独立したクローズドな安全レビューとデザインレビューを経ています。すべての変更は、リリース前にメンテナーが実機のGX9でテストしています。「0.2.3」は、戻すための安定版として引き続き提供します。</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top:22px">
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="sf-v030-prep"><b>「0.3.0」にアップデートする前に。</b>「0.2.3」の<code>GX9LDR.BIN</code>と<code>NOVALUTS.BIN</code>のコピーを残しておき、新しいファイルを<code>SHA256SUMS</code>と照合し、カードにはNOVAX9のファイルだけを置いてから、バッテリーを抜いてコールドブートしてください。</p></div>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="sf-v030-warn"><b>変更はメモリー上にだけ保持されます。</b>お気に入り、レシピ、濃度、設定は、バッテリーを抜いたときや、カードを更新したあとに消去されます。現時点では、カードに一切書き込まないことの代償です。</p></div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="sf-h1">設計から元に戻せる構成</h2>
+          <p data-i="sf-p1">カード側でNOVAX9が行うことに、一方通行のものはありません。フィルムエンジンは起動のたびにSDカードから読み込まれるので、いつでもワンステップで純正状態に戻れます。</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="hard-drive"></i></div>
+            <h3 data-i="sf-r1t">カードを抜けば純正状態</h3>
+            <p data-i="sf-r1p">SDカードを抜くと、カメラは改変されていない普通のGX9として起動します。読み込むエンジンがそこにないだけです。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="file-x"></i></div>
+            <h3 data-i="sf-r2t">ファイルを1つ削除</h3>
+            <p data-i="sf-r2p">カードからGX9LDR.BINを削除すると、NOVAX9は読み込まれなくなります。カードを入れたままでも、純正状態で起動します。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="power"></i></div>
+            <h3 data-i="sf-r3t">起動時にDISPを長押し</h3>
+            <p data-i="sf-r3p">電源を入れるときにDISPボタンを押したままにすると、カードが入っていても、その起動ではNOVAX9をスキップします。</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="sf-h2">変更は必要なところだけ</h2>
+          <p data-i="sf-p2">ファームウェアイメージは、多数のパーティションでできています。NOVAX9のビルドが変更するのは必要な2つだけで、安全上重要な部分（ブートローダー、カメラの工場出荷時のキャリブレーション、ストレージの構成、データベース）は、すべてパナソニック純正とバイト単位で同一のまま残します。私たちのビルドツールは、それらに触れるイメージの作成を拒否します。</p>
+          <div class="callout ok"><i data-lucide="file-check-2"></i><p data-i="sf-verify"><b>ご自身で確認できます。鍵は不要です。</b>標準ライブラリだけで動く小さなツールを公開しています。どのGX9__V15.binについても、許可されたパーティションだけが変更され、ロックされたパーティションがすべて純正と同一のまま残っていることを検証できます。暗号化されたバイト列のまま検証するのでコンテンツ鍵は不要で、基準となるハッシュはパナソニック自身の純正ファームウェアから再生成できます。完全に監査可能です。</p></div>
+          <div class="cta">
+            <a class="button primary" style="width:auto;height:44px;padding:0 18px" href="https://github.com/hoangphi01/novax9/tree/main/code/verify" target="_blank" rel="noopener"><i data-lucide="shield-check"></i><span data-i="sf-verifybtn">書き込み安全性検証ツールを入手</span></a>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="sf-h3">決して制限されない復旧手段</h2>
+          <p data-i="sf-p3">すべての安全チェックは、インストールを進める方向を守るためのものです。純正状態のカメラに戻る道をふさぐものは1つもありません。100%パナソニック純正の状態に戻る道が、完全にオフラインで、常に開かれています。</p>
+          <div class="callout"><i data-lucide="life-buoy"></i><p data-i="sf-recover">リスクのないものから最後の手段まで、順に次のとおりです：カードを抜く。起動時にDISPを長押しする。起動が止まった場合は、スプラッシュ画面での復旧を使う。そして必要になった場合は、通常の再生ボタンからのアップデートで、パナソニック自身の純正ファームウェアを書き戻す（同じ経路で、NOVAX9による制限は入っていません）。まさにこのために、正常な純正ファームウェアとEEPROMのダンプを保管しておいてください。</p></div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="sf-h4">リリース前のテスト</h2>
+          <p data-i="sf-p4">すべてのビルドは、カメラに届く前にオフラインで検査されます。</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="ic"><i data-lucide="fingerprint"></i></div>
+            <h3 data-i="sf-t1t">プリイメージガード</h3>
+            <p data-i="sf-t1p">各パッチは、想定する純正のバイト列を正確に記録しており、一致しない場合は適用を拒否します。そのため、カメラ、地域、ファームウェアが違っても何も起きないだけで、誤ったパッチが当たることは決してありません。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="cpu"></i></div>
+            <h3 data-i="sf-t2t">オフラインのシミュレーター</h3>
+            <p data-i="sf-t2p">エミュレーターが実際のファームウェアイメージに対してローダーとペイロードを実行し、禁止された表示系やハードウェアのレジスターに触れる場合は、ビルドを失敗させます。</p>
+          </div>
+          <div class="card">
+            <div class="ic"><i data-lucide="monitor-check"></i></div>
+            <h3 data-i="sf-t3t">パソコンでの判定</h3>
+            <p data-i="sf-t3p">結果は、カメラ自身の確認画面ではなく、保存されたファイルをパソコンで読み込んで検証します。そのため、配布されるものは、実際に写真に記録されるものと一致します。</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:44px">
+          <h2 data-i="sf-h5">非公開にしているもの：カメラを守るために</h2>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="sf-private"><b>意図して非公開にしているもの。</b>コンテンツ鍵、ファームウェアの署名鍵、ローダー／ペイロードの完全なソースは公開していません。秘密主義のためではなく、誤った書き込みや誤った鍵は、ご自身のものであれ他の人のものであれ、カメラを恒久的に文鎮化させるおそれがあるからです。私たちの誰も、他の人のカメラが動かなくなる原因にはなりたくありません。公開しているのは、インストール手順、色のリバースエンジニアリング、そして上記の安全のためのツールです。</p></div>
+          <p>
+            <a class="hook" href="https://github.com/hoangphi01/novax9/blob/main/docs/SAFE_RULE.md" target="_blank" rel="noopener" data-i="sf-saferule">安全ルールの全文を読む</a>
+          </p>
+
+          <div class="callout warn" style="margin-top:28px"><i data-lucide="triangle-alert"></i><p data-i="sf-honest"><b>まだ実験段階です。</b>これらの対策があっても、ファームウェアの改変のリスクがなくなるわけではありません。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトで、パナソニックとは無関係であり、パナソニックの承認も受けておらず、保証もありません。本当に元に戻せない唯一の手順は、ファームウェアの書き込みそのものです。必ず満充電のバッテリーで行い、絶対に中断しないでください。</p></div>
+
+          <div class="cta" style="margin-top:40px">
+            <a class="button ghost" href="limitations.html"><i data-lucide="clipboard-list"></i><span data-i="nav-limits">制限事項</span></a>
+            <a class="button ghost" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">はじめに</span></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../../assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">LUMIX GX9のためのコミュニティによるフィルムファームウェアプロジェクト</p>
+          <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">はじめに</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">コンテンツ</div>
+            <ul class="footer-links">
+              <li><a href="../index.html" data-i="nav-home">ホーム</a></li>
+              <li><a href="../get-started.html" data-i="nav-start">はじめに</a></li>
+              <li><a href="../install.html" data-i="nav-install">インストール</a></li>
+              <li><a href="../pages/guide.html" data-i="nav-guide">ガイド</a></li>
+              <li><a href="../pages/convert.html" data-i="nav-convert">LUTコンバーター</a></li>
+              <li><a href="../documentation.html" data-i="nav-docs">ドキュメント</a></li>
+              <li><a href="../faq.html" data-i="nav-faq">よくあるご質問</a></li>
+              <li><a href="../pages/gallery.html" data-i="nav-gallery">ギャラリー</a></li>
+              <li><a href="../changelog.html" data-i="nav-changelog">更新履歴</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">プロジェクト</div>
+            <ul class="footer-links">
+              <li><a href="../pages/limitations.html" data-i="nav-limits">制限事項</a></li>
+              <li><a href="../pages/safety.html" data-i="nav-safety">安全</a></li>
+              <li><a href="../pages/contribute.html" data-i="nav-contribute">参加・協力</a></li>
+              <li><a href="../pages/tribute.html" data-i="nav-tribute">謝辞</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">コミュニティ</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Fotollectionを開く</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 ライセンス" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。</span>
+        <span class="footer-disc" data-i="cr5">非公式のコミュニティプロジェクトです。パナソニックとは無関係であり、パナソニックの承認を受けたものではありません。保証はありません。自己責任でご使用ください。</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    window.I18N = {
+ "en": {
+  "foot-explore": "Explore",
+  "foot-project": "Project",
+  "foot-connect": "Community",
+  "nav-gallery": "Gallery",
+  "nav-guide": "Guide",
+  "promo-cta": "Open Fotollection",
+  "nav-convert": "LUT converter",
+  "foot-based": "Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
+  "lang-menu": "Language",
+  "to-top": "Back to top",
+  "foot-lic": "GPLv3 licence",
+  "meta-title": "Safety & anti-brick - NOVAX9",
+  "meta-desc": "How NOVAX9 keeps your Panasonic LUMIX GX9 safe: reversible by design, minimal-diff builds, a key-free flash-safety verifier, recovery that is never gated, and offline testing. GX9 (MC282) only.",
+  "og-title": "Safety & anti-brick - NOVAX9",
+  "og-desc": "Reversible by design, minimal-diff builds, a key-free flash-safety verifier, recovery that is never gated - how NOVAX9 keeps your GX9 safe.",
+  "nav-home": "Home",
+  "nav-start": "Get Started",
+  "nav-install": "Install",
+  "nav-docs": "Documentation",
+  "nav-faq": "FAQ",
+  "nav-changelog": "Changelog",
+  "nav-limits": "Limitations",
+  "nav-safety": "Safety",
+  "nav-contribute": "Contribute",
+  "nav-tribute": "Tribute",
+  "star": "Star",
+  "sponsor": "Sponsor",
+  "kofi": "Ko-fi",
+  "foot": "A community film-firmware project for the LUMIX GX9",
+  "cr5": "Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+  "sf-kicker": "Safety",
+  "sf-title": "Safety & anti-brick",
+  "sf-lead": "Modifying firmware carries real risk, so NOVAX9 is built to be reversible and to change as little as possible - and to let you check that for yourself. Here is everything we do to keep your camera safe. GX9 (MC282) only.",
+  "sf-v030-h": "How 0.3.0 protects your camera",
+  "sf-v030-p": "0.3.0 is the biggest NOVAX9 update so far - your own LUTs, the quick switch, favorites and recipes - so it carries the most safety work too. This is what it does to protect your camera.",
+  "sf-v1t": "Card out = a stock GX9",
+  "sf-v1p": "Take the card out and the camera starts as a plain GX9. Recovery never depends on NOVAX9: every way back works with NOVAX9 gone.",
+  "sf-v2t": "Nothing is written",
+  "sf-v2p": "0.3.0 never writes to the card or to the camera's settings. Favorites, recipes, strengths and settings live in memory: kept over a power-off with the switch, cleared when the battery comes out. Saving to the card waits for its own safety programme: a simulator, an independent review and tests on spare cards.",
+  "sf-v3t": "Every LUT file is checked",
+  "sf-v3p": "Before a file is used, its format, size, grid and, where the format has one, its checksum are checked. A damaged, cut-short or foreign file is refused with a message and your previous look stays, so a bad file never becomes a garbled picture. The film pack is used only if it is NOVAX9's own. Files are read in the background, one step at a time, never while a freshly inserted card is settling or the card is busy.",
+  "sf-v4t": "A fixed memory budget",
+  "sf-v4p": "NOVAX9 has a fixed space in the camera's memory, checked on every build: the build refuses to finish if NOVAX9 would outgrow it, and reports the margin. Every buffer is sized for its largest user and checked. 0.3.0 keeps about 24 KB in reserve.",
+  "sf-v5t": "Hands off the risky display parts",
+  "sf-v5p": "The parts of the camera's display system that can crash the camera are never written. A simulator check enforces this on every build.",
+  "sf-v6t": "Nothing reaches a card untested",
+  "sf-v6p": "Every candidate build passes 78 automated simulator checks: the real code runs in an emulator, and the rear-screen (LCD) and viewfinder (EVF) screens are compared pixel by pixel with the design. Mutation tests break the code on purpose to prove the checks catch it, and every build option is compiled.",
+  "sf-v7t": "Reviewed, then tested on a real GX9",
+  "sf-v7p": "New features go through independent closed-room safety and design reviews before they ship, and every change is tested on a real GX9 by the maintainer before release. 0.2.3 stays the stable version to fall back to.",
+  "sf-v030-prep": "<b>Before you update to 0.3.0.<\/b> Keep a copy of the 0.2.3 <code>GX9LDR.BIN<\/code> and <code>NOVALUTS.BIN<\/code>, check the new files against <code>SHA256SUMS<\/code>, keep only NOVAX9's files on the card, then pull the battery and cold boot.",
+  "sf-v030-warn": "<b>Your changes live in memory.<\/b> Favorites, recipes, strengths and settings are cleared when the battery comes out or after a card update. That is the price of never writing to the card, for now.",
+  "sf-h1": "Reversible by design",
+  "sf-p1": "Nothing NOVAX9 does is one-way on the card side. The film engine loads from the SD card every boot, so you are always one step from stock.",
+  "sf-r1t": "Card out = stock",
+  "sf-r1p": "Take the SD card out and the camera boots as a plain, unmodified GX9. The engine simply is not there to load.",
+  "sf-r2t": "Delete one file",
+  "sf-r2p": "Delete GX9LDR.BIN from the card and NOVAX9 stops loading - a stock boot, with the card still in.",
+  "sf-r3t": "Hold DISP at boot",
+  "sf-r3p": "Hold the DISP button while the camera powers on to skip NOVAX9 for that boot, even with the card in.",
+  "sf-h2": "We change only what we must",
+  "sf-p2": "A firmware image is made of many partitions. A NOVAX9 build changes only the two it has to, and leaves everything safety-critical - the bootloaders, your camera's factory calibration, the storage layout, the databases - byte-for-byte identical to Panasonic stock. Our build tool refuses to produce an image that touches any of them.",
+  "sf-verify": "<b>Check it yourself - no key needed.<\/b> We publish a tiny, standard-library tool that verifies any GX9__V15.bin changes only the allowed partitions and leaves every locked one identical to stock. It works on the encrypted bytes, so it needs no content key, and the reference hashes are regenerable from Panasonic's own stock firmware - fully auditable.",
+  "sf-verifybtn": "Get the flash-safety verifier",
+  "sf-h3": "Recovery is never gated",
+  "sf-p3": "Every safety check protects the forward install; none of them sits between you and a clean camera. There is always an open path back to 100% Panasonic stock, fully offline.",
+  "sf-recover": "In order, from zero-risk to last resort: take the card out; hold DISP at boot; use the splash-screen recovery if a boot hangs; and, if ever needed, flash Panasonic's own stock firmware back through the normal Playback update - the same path, with no NOVAX9 gate in it. Keep a known-good stock firmware and your EEPROM dumps for exactly this.",
+  "sf-h4": "We test before we ship",
+  "sf-p4": "Every build is checked offline before it ever reaches a camera.",
+  "sf-t1t": "Preimage guard",
+  "sf-t1p": "Every patch records the exact stock bytes it expects and refuses to apply if they do not match - so a wrong camera, region or firmware is a safe no-op, never a mis-patch.",
+  "sf-t2t": "Offline simulator",
+  "sf-t2p": "An emulator runs the loader and payload against the real firmware image and fails the build if it would touch a forbidden display or hardware register.",
+  "sf-t3t": "Judged on a computer",
+  "sf-t3p": "Results are verified by reading the saved files on a computer, not the camera's own review screen - so what ships is what actually lands in your photos.",
+  "sf-h5": "What stays private - to keep cameras safe",
+  "sf-private": "<b>Held back on purpose.<\/b> The content key, the firmware-signing key, and the full loader/payload source are not public - not for secrecy, but because a wrong flash or the wrong key can permanently brick a camera, yours or someone else's. None of us wants to be the reason another person's camera stops working. What is public is the install path, the colour reverse-engineering, and the safety tooling above.",
+  "sf-saferule": "Read the full safety rule",
+  "sf-honest": "<b>Still experimental.<\/b> None of this makes firmware modification risk-free. NOVAX9 is an unofficial community project for the GX9 (MC282) only, not affiliated with or endorsed by Panasonic, with no warranty. The one truly irreversible step is the firmware flash itself - do it on a full battery and never interrupt it."
+ },
+ "ja": {
+  "foot-explore": "コンテンツ",
+  "foot-project": "プロジェクト",
+  "foot-connect": "コミュニティ",
+  "nav-gallery": "ギャラリー",
+  "nav-guide": "ガイド",
+  "promo-cta": "Fotollectionを開く",
+  "nav-convert": "LUTコンバーター",
+  "foot-based": "frxncyyyによるNOVAに着想を得ています。GPLv3、無料、決して販売しません。",
+  "lang-menu": "言語",
+  "to-top": "ページの先頭へ",
+  "foot-lic": "GPLv3 ライセンス",
+  "meta-title": "安全と文鎮化対策｜NOVAX9",
+  "meta-desc": "NOVAX9がパナソニックのLUMIX GX9（日本名 DC-GX7MK3）を守る仕組み：設計から元に戻せる構成、変更を最小限に抑えたビルド、鍵不要の書き込み安全性検証ツール、決して制限されない復旧手段、オフラインでのテスト。GX9（MC282）専用です。",
+  "og-title": "安全と文鎮化対策｜NOVAX9",
+  "og-desc": "設計から元に戻せる構成、変更を最小限に抑えたビルド、鍵不要の書き込み安全性検証ツール、決して制限されない復旧手段。NOVAX9がGX9を守る仕組みです。",
+  "nav-home": "ホーム",
+  "nav-start": "はじめに",
+  "nav-install": "インストール",
+  "nav-docs": "ドキュメント",
+  "nav-faq": "よくあるご質問",
+  "nav-changelog": "更新履歴",
+  "nav-limits": "制限事項",
+  "nav-safety": "安全",
+  "nav-contribute": "参加・協力",
+  "nav-tribute": "謝辞",
+  "star": "スター",
+  "sponsor": "スポンサー",
+  "kofi": "Ko-fi",
+  "foot": "LUMIX GX9のためのコミュニティによるフィルムファームウェアプロジェクト",
+  "cr5": "非公式のコミュニティプロジェクトです。パナソニックとは無関係であり、パナソニックの承認を受けたものではありません。保証はありません。自己責任でご使用ください。",
+  "sf-kicker": "安全",
+  "sf-title": "安全と文鎮化対策",
+  "sf-lead": "ファームウェアの改変には現実のリスクが伴います。そのためNOVAX9は、元に戻せること、変更をできるだけ少なくすること、そしてそれをご自身で確認できることを前提に作られています。カメラを守るために私たちが行っていることを、ここですべて説明します。GX9（MC282）専用です。",
+  "sf-v030-h": "カメラを守る仕組み（0.3.0）",
+  "sf-v030-p": "「0.3.0」は、自分のLUT、クイック切り換え、お気に入り、レシピを加えた、NOVAX9でこれまでで最大のアップデートです。そのため、安全のための作業も最も多く入っています。「0.3.0」がカメラを守るために行っていることは次のとおりです。",
+  "sf-v1t": "カードを抜けば純正状態のGX9",
+  "sf-v1p": "カードを抜けば、カメラは普通のGX9として起動します。復旧はNOVAX9に依存しません。NOVAX9がなくても、元に戻る方法はすべて機能します。",
+  "sf-v2t": "書き込みは一切なし",
+  "sf-v2p": "「0.3.0」は、カードにもカメラの設定にも一切書き込みません。お気に入り、レシピ、濃度、設定はメモリー上に保持されます。電源スイッチで電源を切っても保持され、バッテリーを抜くと消去されます。カードへの保存は、そのための安全対策（シミュレーター、独立したレビュー、予備カードでのテスト）が整うまで見送っています。",
+  "sf-v3t": "すべてのLUTファイルの検査",
+  "sf-v3p": "ファイルを使う前に、形式、サイズ、グリッドを検査し、形式にチェックサムがある場合はチェックサムも検査します。壊れたファイル、途中で切れたファイル、別のファイルはメッセージとともに拒否され、それまでのルックがそのまま残ります。そのため、不正なファイルで画像が乱れることはありません。フィルムパックは、NOVAX9自身のものだけを使います。ファイルはバックグラウンドで1段階ずつ読み込まれ、カードを入れた直後で安定していないときや、カードが使用中のときには決して読み込みません。",
+  "sf-v4t": "固定のメモリー枠",
+  "sf-v4p": "NOVAX9はカメラのメモリー内に固定の領域を持ち、ビルドのたびにそれを検査します。NOVAX9がその領域を超える場合はビルドが完了せず、残りの余裕が報告されます。すべてのバッファーは最大の使用者に合わせてサイズが決められ、検査されます。「0.3.0」では約24KBの余裕を確保しています。",
+  "sf-v5t": "危険な表示系には触れない設計",
+  "sf-v5p": "カメラの表示システムのうち、カメラをクラッシュさせるおそれのある部分には一切書き込みません。ビルドのたびに、シミュレーターのチェックでこれを徹底しています。",
+  "sf-v6t": "テストしていないものはカードに届けない方針",
+  "sf-v6p": "すべての候補ビルドは、78項目の自動シミュレーターチェックに合格しています。実際のコードをエミュレーター上で動かし、背面モニター（LCD）とファインダー（EVF）の画面をデザインと1ピクセルずつ比較します。ミューテーションテストでわざとコードを壊し、チェックがそれを検出できることを確かめています。また、すべてのビルドオプションをコンパイルしています。",
+  "sf-v7t": "レビューのうえ、実機のGX9でテスト",
+  "sf-v7p": "新機能は、リリース前に独立したクローズドな安全レビューとデザインレビューを経ています。すべての変更は、リリース前にメンテナーが実機のGX9でテストしています。「0.2.3」は、戻すための安定版として引き続き提供します。",
+  "sf-v030-prep": "<b>「0.3.0」にアップデートする前に。<\/b>「0.2.3」の<code>GX9LDR.BIN<\/code>と<code>NOVALUTS.BIN<\/code>のコピーを残しておき、新しいファイルを<code>SHA256SUMS<\/code>と照合し、カードにはNOVAX9のファイルだけを置いてから、バッテリーを抜いてコールドブートしてください。",
+  "sf-v030-warn": "<b>変更はメモリー上にだけ保持されます。<\/b>お気に入り、レシピ、濃度、設定は、バッテリーを抜いたときや、カードを更新したあとに消去されます。現時点では、カードに一切書き込まないことの代償です。",
+  "sf-h1": "設計から元に戻せる構成",
+  "sf-p1": "カード側でNOVAX9が行うことに、一方通行のものはありません。フィルムエンジンは起動のたびにSDカードから読み込まれるので、いつでもワンステップで純正状態に戻れます。",
+  "sf-r1t": "カードを抜けば純正状態",
+  "sf-r1p": "SDカードを抜くと、カメラは改変されていない普通のGX9として起動します。読み込むエンジンがそこにないだけです。",
+  "sf-r2t": "ファイルを1つ削除",
+  "sf-r2p": "カードからGX9LDR.BINを削除すると、NOVAX9は読み込まれなくなります。カードを入れたままでも、純正状態で起動します。",
+  "sf-r3t": "起動時にDISPを長押し",
+  "sf-r3p": "電源を入れるときにDISPボタンを押したままにすると、カードが入っていても、その起動ではNOVAX9をスキップします。",
+  "sf-h2": "変更は必要なところだけ",
+  "sf-p2": "ファームウェアイメージは、多数のパーティションでできています。NOVAX9のビルドが変更するのは必要な2つだけで、安全上重要な部分（ブートローダー、カメラの工場出荷時のキャリブレーション、ストレージの構成、データベース）は、すべてパナソニック純正とバイト単位で同一のまま残します。私たちのビルドツールは、それらに触れるイメージの作成を拒否します。",
+  "sf-verify": "<b>ご自身で確認できます。鍵は不要です。<\/b>標準ライブラリだけで動く小さなツールを公開しています。どのGX9__V15.binについても、許可されたパーティションだけが変更され、ロックされたパーティションがすべて純正と同一のまま残っていることを検証できます。暗号化されたバイト列のまま検証するのでコンテンツ鍵は不要で、基準となるハッシュはパナソニック自身の純正ファームウェアから再生成できます。完全に監査可能です。",
+  "sf-verifybtn": "書き込み安全性検証ツールを入手",
+  "sf-h3": "決して制限されない復旧手段",
+  "sf-p3": "すべての安全チェックは、インストールを進める方向を守るためのものです。純正状態のカメラに戻る道をふさぐものは1つもありません。100%パナソニック純正の状態に戻る道が、完全にオフラインで、常に開かれています。",
+  "sf-recover": "リスクのないものから最後の手段まで、順に次のとおりです：カードを抜く。起動時にDISPを長押しする。起動が止まった場合は、スプラッシュ画面での復旧を使う。そして必要になった場合は、通常の再生ボタンからのアップデートで、パナソニック自身の純正ファームウェアを書き戻す（同じ経路で、NOVAX9による制限は入っていません）。まさにこのために、正常な純正ファームウェアとEEPROMのダンプを保管しておいてください。",
+  "sf-h4": "リリース前のテスト",
+  "sf-p4": "すべてのビルドは、カメラに届く前にオフラインで検査されます。",
+  "sf-t1t": "プリイメージガード",
+  "sf-t1p": "各パッチは、想定する純正のバイト列を正確に記録しており、一致しない場合は適用を拒否します。そのため、カメラ、地域、ファームウェアが違っても何も起きないだけで、誤ったパッチが当たることは決してありません。",
+  "sf-t2t": "オフラインのシミュレーター",
+  "sf-t2p": "エミュレーターが実際のファームウェアイメージに対してローダーとペイロードを実行し、禁止された表示系やハードウェアのレジスターに触れる場合は、ビルドを失敗させます。",
+  "sf-t3t": "パソコンでの判定",
+  "sf-t3p": "結果は、カメラ自身の確認画面ではなく、保存されたファイルをパソコンで読み込んで検証します。そのため、配布されるものは、実際に写真に記録されるものと一致します。",
+  "sf-h5": "非公開にしているもの：カメラを守るために",
+  "sf-private": "<b>意図して非公開にしているもの。<\/b>コンテンツ鍵、ファームウェアの署名鍵、ローダー／ペイロードの完全なソースは公開していません。秘密主義のためではなく、誤った書き込みや誤った鍵は、ご自身のものであれ他の人のものであれ、カメラを恒久的に文鎮化させるおそれがあるからです。私たちの誰も、他の人のカメラが動かなくなる原因にはなりたくありません。公開しているのは、インストール手順、色のリバースエンジニアリング、そして上記の安全のためのツールです。",
+  "sf-saferule": "安全ルールの全文を読む",
+  "sf-honest": "<b>まだ実験段階です。<\/b>これらの対策があっても、ファームウェアの改変のリスクがなくなるわけではありません。NOVAX9はGX9（MC282）専用の非公式コミュニティプロジェクトで、パナソニックとは無関係であり、パナソニックの承認も受けておらず、保証もありません。本当に元に戻せない唯一の手順は、ファームウェアの書き込みそのものです。必ず満充電のバッテリーで行い、絶対に中断しないでください。"
+ }
+};
+  </script>
+  <script src="../../assets/js/site.js?v=14"></script>
+</body>
+</html>
