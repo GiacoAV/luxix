@@ -29,13 +29,17 @@ publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photo
 | `docs/WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
 
 ## The website (served by GitHub Pages)
+Edit pages ONLY in `_src/` (same paths). `python3 tools/build-site.py` renders English at the root and `vi/`, `ja/`,
+`zh/` beside it (menu, hreflang, sitemap, per-language meta / JSON-LD); every published `.html` below is that output.
+Languages, rules and the glossary: `docs/LOCALIZATION.md`.
+
 | File | Page / purpose |
 |---|---|
 | `index.html` | Home (0.3.0) - the safety ribbon, the scroll tour "How it works" (`#tour`, sticky stage, one `--p` variable; `.tour-static` fallback for no-JS, <900px and reduced motion; its strings are `ts*` / `cap-*`, the showcase keeps `s1p`..`s4p`), "Is this your camera?" (`#gx9`, real front + back photos), the "New in 0.3.0" showcase, the "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (real GX9 photos + the Gallery button), Open & free (licence), credits. |
 | `get-started.html` | Get Started - what you get, what you need, how it installs and runs, why the GX9 is harder, the flow at a glance, a **Downloads** section (one-time firmware from the `v0.1.0` release + the card runtime from the `v0.3.0` release, with `v0.2.3` as the stable rollback, + `SHA256SUMS`), a "New in 0.3.0" list, and a **Want to help?** block that leads to Contribute. Keep the Downloads release links in step when releases change. |
 | `install.html` | Install - the full step-by-step install, with per-OS commands, the controls table (`#controls`, incl. the 0.3.0 quick switch, favorites, recipes, strength, settings) and the CUSTOM LUTS section (`#custom-luts`: folder, 8.3 names, limits, titles; shown in both the fresh and the update tab). |
 | `documentation.html` | Documentation - what the GX9 is, why a community mod, what NOVAX9 is/does, how it loads, the licence. |
-| `faq.html` | FAQ - common questions, in English and Vietnamese, with FAQ structured data. |
+| `faq.html` | FAQ - common questions, in every site language; its FAQ structured data is generated from the visible questions by the build. |
 | `changelog.html` | Changelog - every release and what changed, starting with 0.1.0. |
 
 ## Subpages (`pages/`)
@@ -71,11 +75,12 @@ The six pages above are published and must never move (their URLs are shared). A
 | `assets/img/v030/` | The 0.3.0 home-page pictures: renders of the real interface (menu screens: png + webp) and the live-view chip / quick-switch bar composited over the owner's GX9 photos (jpg + webp). Re-rendered from the final build by the private `site_shots.py`. |
 | `assets/fonts/be-vietnam-pro/` | The only font: Be Vietnam Pro, self-hosted woff2 (latin / latin-ext / vietnamese subsets; 400-800 + italic 600 / 800) with its SIL OFL licence (`OFL.txt`, keep it beside the files). The `@font-face` rules are at the top of `site.css`; `--serif` and `--sans` both point to it. Never add a Google Fonts `<link>` back: the site must not depend on a third-party font host. |
 | `assets/css/site.css` | One stylesheet for every page (the design system). The `.wall` / `.wall-chip` block is the Tribute wall only (pages/tribute.html); `ul.who` is the credit list inside a `.card`; `.grid.two` = a two-column card grid (one column under 720 px). Bump `?v=` on the pages that use a changed rule. |
-| `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. Also holds `FOOT` - the shared footer strings, merged *under* each page's own `window.I18N` so every footer renders the same. |
-| `assets/_footer.html` | **The one footer, for every page.** Edit it here, never inline. `{{ROOT}}` is the relative path back to the site root. |
-| `tools/build-footer.py` | Run from the site root after editing `assets/_footer.html`: it rewrites the `<footer>` (the `footer:start`..`footer:end` block) in every page listed in its `PAGES` (add a new page there) with the right `{{ROOT}}` per depth. `--check` reports drift without writing. |
+| `assets/js/site.js` | The language menu (popover; a pick is saved as `novax9-lang`), mobile nav, OS tabs, back-to-top. Pages arrive already in their language; scripts that draw text read `window.I18N[NOVA_LANG]`. |
+| `_src/_foot.js` | `FOOT` - the shared footer / menu strings in every language, merged *under* each page's own `window.I18N` by the build. |
+| `assets/_footer.html` | **The one footer, for every page.** Edit it here, never inline. `{{ROOT}}` is the relative path back to the site root; the build writes it into every page (sources included). |
+| `tools/build-site.py` | Run from the site root after any change in `_src/`, `assets/_footer.html` or `_src/_foot.js`: renders every page in every language (a new page: add it to `PAGES`), syncs the footer, writes `sitemap.xml`. `--check` fails on stale output, an HTML or JSON-LD that does not parse, an inline script that does not parse, or a relative link that goes nowhere. |
 | `tools/novalut/` | The custom-LUT tool behind the web converter: `s5l.py` (bake / cub / info / to9), `s5l_slotmap.py` (Luminol MIT data), `vectors.json.gz` (165 golden cases), `test_vectors.py` (Python) and `test_convert.mjs` (the site `convert.js`) - both must print 165/165. `s5l.py` and `convert.js` are mirrors of the private masters: change them only together and re-run both tests. `cube2gx3.py` is NOVA code (frxncyyy): linked from the README, git-ignored here, never committed. |
-| `tools/check-i18n.py` | Run from the site root before a push: fails on a key defined twice in one language (a JS object keeps the LAST one silently, so two sections sharing a key show the wrong text), a key in EN but not VI or the reverse, and a `data-i` key with no string in the page or in the shared FOOT strings of `site.js`. |
+| `tools/check-i18n.py` | Run from the site root before a push: fails on a key defined twice in one language (a JS object keeps the LAST one silently, so two sections sharing a key show the wrong text), a key English has and another language lacks (the changelog may be partial) or the reverse, a `data-i` key with no string in the page or in `_src/_foot.js`, and a translation that changed a `<code>`, link, file name, version or number. |
 | `tools/check-lists.py` | Run from the site root before a push: fails if any `<ol>`/`<ul>` is not styled by a CSS rule (browser-default indent and markers). `.prose ol` styles a list INSIDE `.prose`; a class on the list itself does not count unless its rule sets the indent or markers. |
 | `tools/check-icons.py` | Run from the site root before a push: fails if any page uses a `data-lucide` icon that `assets/js/icons.js` does not contain (those render as empty boxes). |
 | `assets/js/icons.js` | The Lucide icons the site uses, served locally (no CDN; same `lucide.createIcons()` API). Load it in `<head>` before `site.js`. A `data-lucide` name that is not in this file renders as an EMPTY box: **first pick a substitute that is already here** (no `sd-card`? use `hard-drive`; no `wrench`? `hammer`); add a new icon only when nothing here fits. Run `python3 tools/check-icons.py` before every push (it fails on a missing icon). |
@@ -99,18 +104,18 @@ published, an install step changes - update **every** surface in the **same** ch
 stale remains. Do not fix surfaces one at a time as people spot them.
 
 **Sweep checklist (tick what applies):**
-1. The page that owns the fact: the **inline HTML** AND its `data-i` entry in **both** the `en` and `vi` dictionaries.
-2. **changelog.html** - a new entry (EN + VI) when it ships in a version.
-3. **faq.html** - the Q + answer (EN + VI) **and** the matching `<script type="application/ld+json">` FAQ entry.
+1. The page that owns the fact, in `_src/`: the **inline HTML** AND its `data-i` entry in **every** language (`en`, `vi`, `ja`, `zh`), then `tools/build-site.py`.
+2. **changelog.html** - a new entry (every language; older releases may stay English in ja / zh) when it ships in a version.
+3. **faq.html** - the Q + answer (every language); the FAQ structured data follows by itself.
 4. **index.html** - the ribbon / tour steps / "What's new" daily log.
 5. **README.md** - headline note, "What's new", and the **Status** table badge.
-6. **pages/limitations.html** - the issue row: status badge + "Fixed in" column + notes (EN + VI).
-7. **install.html** - any badge or step that mentions it (EN + VI); a control or screen change also updates **pages/guide.html** (EN + VI).
+6. **pages/limitations.html** - the issue row: status badge + "Fixed in" column + notes (every language).
+7. **install.html** - any badge or step that mentions it (every language); a control or screen change also updates **pages/guide.html** (every language).
 8. RE/disclosure facts: **docs/DEVELOPER.md**, **CONTRIBUTING.md**, **DOCS_GUIDE.md**, **docs/SAFE_RULE.md**,
    **docs/IMPORTANT_NOTICE.md** (do not delete a reference map - mark it "Fixed in x.y.z (kept as reference)").
 9. A release: the **GitHub Release** (assets + SHA256SUMS + notes) and the download links that point at a tag.
 10. A **new contributor** (a merged PR, a test result, a hardware report, an RE finding, a look): add one entry to
-    `CONTRIB` in **pages/tribute.html** (EN + VI), in the same change that credits them anywhere else - and the same
+    `CONTRIB` in **pages/tribute.html** (one line per language: en, vi, ja, zh), in the same change that credits them anywhere else - and the same
     person in that page's two SEO copies: the JSON-LD `ItemList` in `<head>` (bump `numberOfItems`) and the
     `<noscript>` list. Every page footer links Tribute (`nav-tribute`, EN "Tribute" / VI "Tri ân").
 11. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)

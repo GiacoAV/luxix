@@ -308,11 +308,13 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 
 ```
 .
++- _src/                 THE SOURCES of every page (edit here, then run tools/build-site.py)
++- vi/  ja/  zh/         The site in Vietnamese, Japanese and Simplified Chinese (built)
 +- index.html            Home (hero, features, gallery, roadmap, licence, credits)
 +- get-started.html      Get Started (what you need, how it installs and runs, the flow)
 +- install.html          Install (full step-by-step, per-OS commands, controls, recovery)
 +- documentation.html    High-level, public-safe project documentation
-+- faq.html              Frequently asked questions (EN/VI, FAQ structured data)
++- faq.html              Frequently asked questions (FAQ structured data)
 +- changelog.html        Every release and what changed
 +- pages/                Subpages (root stays clean; published pages never move)
 |  +- guide.html         Guide (how to use NOVAX9 on the camera, screen by screen)
@@ -322,7 +324,6 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 |  +- safety.html        Safety (how NOVAX9 protects your camera)
 |  +- contribute.html    Contribute (tests and reports that help most)
 |  +- tribute.html       Tribute (credits)
-|  +- _template.html     Copy-me skeleton for a new subpage
 |  +- blog/              Blog posts (the build story, release write-ups) - public-safe only
 +- README.md  CONTRIBUTING.md  DOCS_GUIDE.md
 +- docs/
@@ -334,20 +335,22 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 |  +- GX9-MAPPING.md       GX9 address map (incl. the GXLD card payload header)
 |  +- GX9-DISPLAY.md       GX9 display map
 |  +- CAPTURE-LUT-SPEC.md  The capture-LUT interface + the colour convention (which channel is which)
-+- tools/                Open tooling: gx9_updinfo.py (UPD inspector), novalut/ (s5l.py + golden vectors), site checks
+|  +- LOCALIZATION.md      The site's languages, translation rules and glossary
++- tools/                Open tooling: gx9_updinfo.py (UPD inspector), novalut/ (s5l.py + golden vectors), build-site.py, site checks
 +- code/                 Public capture-path skeleton + the key-free flash-safety verifier
 +- luts/                 Community .cube look sets (credited)
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
 +- assets/
 |  +- css/site.css       Shared design system (one stylesheet for every page)
-|  +- js/site.js         Shared EN/VI i18n, mobile nav, OS tabs, back-to-top
+|  +- js/site.js         Language menu, mobile nav, OS tabs, back-to-top
 |  +- fonts/             Be Vietnam Pro, self-hosted (SIL OFL)
 |  +- img/               banner, favicons, sim_menu, shots/, gallery/, v030/ (0.3.0 screens on the home page)
 +- robots.txt  sitemap.xml  LICENSE
 ```
 
-Every page shares the same header, footer, fonts, CSS variables and EN/VI i18n pattern
-(`data-i` attributes + an `I18N` dictionary + `setLang()`).
+Every page shares the same header, footer, fonts and CSS variables. Each page in `_src/` carries its text in every
+language (`data-i` attributes + one `I18N` dictionary); `tools/build-site.py` renders English at the root and
+`/vi/`, `/ja/`, `/zh/` beside it (see [docs/LOCALIZATION.md](docs/LOCALIZATION.md)).
 
 ## The look NOVAX9 brings
 

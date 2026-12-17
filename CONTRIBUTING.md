@@ -41,8 +41,8 @@ Open a GitHub issue with:
 
 1. Fork, then branch from `main`.
 2. Keep each PR focused on one thing.
-3. For site copy, change **both** the inline HTML and the matching `data-i` entry in **both** the `en` and `vi`
-   dictionaries, so the two languages stay in sync.
+3. For site copy, edit the page in `_src/`: the inline HTML and the matching `data-i` entry in **every** language
+   (`en`, `vi`, `ja`, `zh`), then run `tools/build-site.py` (see `docs/LOCALIZATION.md`).
 4. Reuse the existing CSS classes; do not invent new elements for something a class already covers.
 5. Commit messages follow **Conventional Commits**: `feat:`, `fix:`, `docs:`, `style:`, `chore:`, `refactor:`.
 6. Read [DOCS_GUIDE.md](DOCS_GUIDE.md) first, and update the matching doc in the same change - see

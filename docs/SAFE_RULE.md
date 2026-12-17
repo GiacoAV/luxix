@@ -55,8 +55,8 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
 
 ## 2. Writing and docs
 
-- **English** for all docs, commits and code. (User-facing site copy is bilingual EN/VI through the site's own
-  i18n; these repo docs are English.)
+- **English** for all docs, commits and code. (User-facing site copy is in English, Vietnamese, Japanese and
+  Simplified Chinese through the site's own build, `docs/LOCALIZATION.md`; these repo docs are English.)
 - **No emoji.** Use GitHub alerts or the site's Lucide icons instead.
 - **Short dash** ` - `, never an em dash.
 - **Mind the disclosure line (it is nuanced, not "all private").** The **colour / develop / capture-path**
