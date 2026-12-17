@@ -68,6 +68,34 @@ Copy your 729-node packed table into `sec + 0x0c` and set `mode = 7` and `flags 
 fine - the hardware upload is still skipped when the signature is unchanged (section 5), and `0x0403e990` is called
 at a low cadence. Do **not** touch `sec + 0x00`.
 
+### 4.1 Which channel is which - and the mirrored-colours trap
+
+Published 2026-12-17 (NOVAX9 0.3.0, hardware-verified). This is the one colour convention NOVAX9 uses for every table
+it makes or reads; it is **the same as the GX80's NOVA `lut3d_pack`**, labels included.
+
+- **Node word:** low `u16` = **Y** (6 bit), high `u16` = **Cr | Cb << 6**. In one `u32`: `y | (cr << 16) | (cb << 22)`
+  (the table in section 3). The low six bits of the high half are **Cr**, the high six are **Cb**.
+- **Node order (729 nodes):** outer axis **Y**, middle **Cb**, inner **Cr**: node `(iy*9 + icb)*9 + icr`.
+- **Lattice:** node `n` of every axis sits at code `min(255, 32n)` (0, 32, .., 224, 255); chroma neutral = node 4
+  (code 128). A node value `v` (6 bit) reads as code `4v` up to 56, then `224 + (v - 56)*31/7` (63 -> 255).
+- **Colour space:** BT.601 full range (JPEG), Kr 0.299, Kb 0.114: `R = Y + 1.402 Cr`, `B = Y + 1.772 Cb`.
+
+**The trap.** Swap the two chroma labels and every look is **mirrored** (warm saves cool, a teal look turns
+orange-ish), but nothing looks *broken*: the live view and the saved JPEG are wrong in the same way, and every
+*symmetric* test passes - mono, a full chroma invert, a Cb/Cr swap, a luma invert. NOVAX9 shipped with the labels
+swapped up to 0.2.3; it was caught only when an owner shot "Warmth max" on a GX9 and the JPEG came out cool. Fixed in
+0.3.0.
+
+**A test that catches it** (do this before trusting any new packer, converter or file reader):
+
+1. Build three **asymmetric** looks: *+red only* (raise Cr), *+blue only* (raise Cb), and *warm* (Cr up, Cb down).
+2. Apply each on the camera and save a JPEG. Judge on a computer, not on the camera's review screen.
+3. *+red* must come out red, *+blue* blue, *warm* warm - in the live view **and** in the file. If red and blue trade
+   places, your labels are swapped.
+
+Credit: the convention is the GX80 NOVA pack by frxncyyy; the GX9 node layout was mapped together with the community
+(see Credits).
+
 ## 5. The change-detection signature (`sec + 0xb70`)
 
 The committer only re-uploads a unit's table to the hardware when the 8-byte signature at `sec + 0xb70` differs from

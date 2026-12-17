@@ -40,7 +40,11 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
 **Open tooling.** The repo's [`tools/`](../tools/) folder holds small, read-only helpers. `gx9_updinfo.py` lists
 the components of a Panasonic UPD firmware package (offsets, sizes, load destinations, encryption flags, CBC IVs)
 for any `UPD\0` image - it inspects the container only and does **not** decrypt (that needs the content key, which
-is not included). More tooling opens up in stages; see the Changelog.
+is not included). [`tools/novalut/`](../tools/novalut/) (2026-12-17) is the custom-LUT tool behind the web converter:
+`s5l.py` bakes / checks / inspects `.S5L` and `.CUB` files, and 165 golden vectors (`test_vectors.py`,
+`test_convert.mjs`) prove the Python tool and the site's `convert.js` produce byte-identical files and refuse the
+same broken ones. It uses `cube2gx3.py` from [NOVA by frxncyyy](https://github.com/frxncyyy/nova), which is linked,
+not copied (NOVA keeps its own licence). More tooling opens up in stages; see the Changelog.
 
 ## How NOVAX9 loads (install / boot map)
 
@@ -123,7 +127,8 @@ engine - the public capture-path slice only.
 
 The grading contract itself is written up as a standalone spec: [**CAPTURE-LUT-SPEC.md**](CAPTURE-LUT-SPEC.md) -
 the single apply funnel, the two apply callers (`0x0403f31e` live+capture, `0x0403f7b6` playback), the `sec`
-fields, the `0x07` vs `0x05` luma flag, the `+0xb70` signature byte layout, and the HOT rule. No key, no source -
+fields, the `0x07` vs `0x05` luma flag, the `+0xb70` signature byte layout, the HOT rule, and (section 4.1) which
+chroma channel is which - the GX80-equal Cb/Cr pairing and the asymmetric test that catches mirrored colours. No key, no source -
 an interface an independent project can build against.
 
 > **Community lead - hardware-verified (credit: [@Muyky](https://github.com/Muyky) and

@@ -333,10 +333,15 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 |  +- OPEN-PROBLEMS.md     Open problems and ideas where help is welcome
 |  +- GX9-MAPPING.md       GX9 address map (incl. the GXLD card payload header)
 |  +- GX9-DISPLAY.md       GX9 display map
+|  +- CAPTURE-LUT-SPEC.md  The capture-LUT interface + the colour convention (which channel is which)
++- tools/                Open tooling: gx9_updinfo.py (UPD inspector), novalut/ (s5l.py + golden vectors), site checks
++- code/                 Public capture-path skeleton + the key-free flash-safety verifier
++- luts/                 Community .cube look sets (credited)
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
 +- assets/
 |  +- css/site.css       Shared design system (one stylesheet for every page)
 |  +- js/site.js         Shared EN/VI i18n, mobile nav, OS tabs, back-to-top
+|  +- fonts/             Be Vietnam Pro, self-hosted (SIL OFL)
 |  +- img/               banner, favicons, sim_menu, shots/, gallery/, v030/ (0.3.0 screens on the home page)
 +- robots.txt  sitemap.xml  LICENSE
 ```
