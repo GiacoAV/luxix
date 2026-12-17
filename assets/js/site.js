@@ -4,9 +4,9 @@
   // Shared footer strings, so every page's footer stays identical.
   // A page's own window.I18N overrides these if it defines the same key.
   var FOOT = {
-    en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection",
+    en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter",
          "foot-based":"Inspired by NOVA by frxncyyy. GPLv3, free and never sold." },
-    vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng", "nav-gallery":"Thư viện ảnh", "nav-guide":"Hướng dẫn", "promo-cta":"Mở Fotollection",
+    vi:{ "foot-explore":"Khám phá", "foot-project":"Dự án", "foot-connect":"Cộng đồng", "nav-gallery":"Thư viện ảnh", "nav-guide":"Hướng dẫn", "promo-cta":"Mở Fotollection", "nav-convert":"Chuyển đổi LUT",
          "foot-based":"Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán." }
   };
   function setLang(l){
