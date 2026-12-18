@@ -107,5 +107,21 @@ var FOOT = {
       "aria-menu":"Меню",
       "to-top":"Наверх",
       "foot-lic":"Лицензия GPLv3"
+    },
+    uk: {
+      "foot-explore":"Огляд",
+      "foot-project":"Проєкт",
+      "foot-connect":"Спільнота",
+      "nav-gallery":"Галерея",
+      "nav-guide":"Посібник",
+      "promo-cta":"Відкрити Fotollection",
+      "nav-convert":"Конвертер LUT",
+      "foot-based":"Натхненна NOVA від frxncyyy. GPLv3, безкоштовна й ніколи не продається.",
+      "lang-menu":"Мова",
+      "og-image-alt":"NOVAX9 - плівкові стилі наживо на Panasonic LUMIX GX9",
+      "kofi-line":"NOVAX9 повернула вашу GX9 до життя? Вона безкоштовна й такою залишиться - чашка кави допомагає проєкту рухатися далі.",
+      "aria-menu":"Меню",
+      "to-top":"Нагору",
+      "foot-lic":"Ліцензія GPLv3"
     }
   };

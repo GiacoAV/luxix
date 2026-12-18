@@ -11,6 +11,7 @@ per language, the Fotollection way (one template, one folder per language):
   /it/         Italiano      (html lang it)
   /vi/         Tieng Viet    (html lang vi)
   /ru/         Russian       (html lang ru)
+  /uk/         Ukrainian     (html lang uk)
   /ja/         Japanese      (html lang ja)
   /zh/         Simplified Chinese (html lang zh-Hans)
 
@@ -69,6 +70,7 @@ LANGS = [  # order = the menu order (English first, then by the language's own n
     {"code": "it", "tag": "it", "dir": "it/", "og": "it_IT", "name": "Italiano"},
     {"code": "vi", "tag": "vi", "dir": "vi/", "og": "vi_VN", "name": "Tiếng Việt"},
     {"code": "ru", "tag": "ru", "dir": "ru/", "og": "ru_RU", "name": "Русский"},
+    {"code": "uk", "tag": "uk", "dir": "uk/", "og": "uk_UA", "name": "Українська"},
     {"code": "ja", "tag": "ja", "dir": "ja/", "og": "ja_JP", "name": "日本語"},
     {"code": "zh", "tag": "zh-Hans", "dir": "zh/", "og": "zh_CN", "name": "简体中文"},
 ]
@@ -236,7 +238,7 @@ def relink_all(text, page_dir, depth_extra):
 # ---------------------------------------------------------------- one page, one language
 EXCL = set()      # (page, lang code) built but kept out of search: noindex, no hreflang, not in the sitemap
 CONTRIB = {}      # tribute: GitHub user -> [line per language in tribute LANGS order] (for its JSON-LD)
-TRIBUTE_LANGS = ["en", "vi", "ja", "zh", "de", "fr", "it", "ru"]
+TRIBUTE_LANGS = ["en", "vi", "ja", "zh", "de", "fr", "it", "ru", "uk"]
 
 
 def image_info(rel):

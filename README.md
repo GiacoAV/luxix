@@ -262,7 +262,7 @@ file is in [DOCS_GUIDE.md](DOCS_GUIDE.md).
 ```
 
 Each page in `site/` carries its text in every language (`data-i` attributes + one `I18N` dictionary);
-`tools/build-site.py` renders English at the site root and `/de/`, `/fr/`, `/it/`, `/vi/`, `/ru/`, `/ja/`, `/zh/` beside it (see
+`tools/build-site.py` renders English at the site root and `/de/`, `/fr/`, `/it/`, `/vi/`, `/ru/`, `/uk/`, `/ja/`, `/zh/` beside it (see
 [docs/LOCALIZATION.md](docs/LOCALIZATION.md)). Preview locally: `python3 tools/build-site.py && python3 -m http.server -d _site`.
 
 ## The look NOVAX9 brings

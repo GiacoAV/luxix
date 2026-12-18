@@ -45,7 +45,7 @@ but we cannot take ones that depend on that key material or turnkey source. More
 1. Fork, then branch from `main`.
 2. Keep each PR focused on one thing.
 3. For site copy, edit the page in `site/`: the inline HTML and the matching `data-i` entry in **every** language
-   (`en`, `de`, `fr`, `it`, `vi`, `ru`, `ja`, `zh`), then run `tools/build-site.py` and preview `_site/` (see `docs/LOCALIZATION.md`).
+   (`en`, `de`, `fr`, `it`, `vi`, `ru`, `uk`, `ja`, `zh`), then run `tools/build-site.py` and preview `_site/` (see `docs/LOCALIZATION.md`).
    Never commit `_site/`: GitHub Actions builds and publishes it.
 4. Reuse the existing CSS classes; do not invent new elements for something a class already covers.
 5. Commit messages follow **Conventional Commits**: `feat:`, `fix:`, `docs:`, `style:`, `chore:`, `refactor:`.
