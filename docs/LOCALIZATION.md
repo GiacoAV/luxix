@@ -16,7 +16,7 @@ rules every translation follows, and the shared glossary. The camera's own menu 
 | `zh` | 简体中文 | `/zh/` | `zh-Hans` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room audit 2026-12-18 | not yet - corrections welcome |
 | `fr` | Français | `/fr/` | `fr` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `it` | Italiano | `/it/` | `it` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
-| `ru` | Русский | `/ru/` | `ru` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
+| `ru` | Русский | `/ru/` | `ru` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `uk` | Українська | `/uk/` | `uk` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
 | `es` | Español | `/es/` | `es` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
 | `de` | Deutsch | `/de/` | `de` | every page; the changelog has the newest release only | AI, from the English, with the glossary below | not yet - corrections welcome |
@@ -81,6 +81,12 @@ Spanish (owner, 2026-12-18).
     Russian em dash. NOVAX9 is «вдохновлённая NOVA», never порт / портирование. Memory the battery clears is
     «оперативная память (RAM)», never a bare «память». File names: «до 8 латинских букв или цифр» (the camera shows
     Cyrillic as ?). The header link to the FAQ is «FAQ» (as de / fr / it); the page itself says «Вопросы и ответы».
+    NOVAX9 on its own is feminine, because it is a прошивка («NOVAX9 предназначена», «она загружается»); a sentence
+    that calls it «проект» agrees with проект. In the danger texts the act of flashing is «перепрошивка» (a bare
+    «прошивка» also means the firmware itself). The cursor keys are «кнопки курсора» (never джойстик or стрелки); their
+    directions are written «Вверх / Вниз / Влево / Вправо», with the label printed on the key in brackets
+    («Вправо (WB)»); labels printed on the camera (MENU/SET, DISP., Q.MENU, AF/AE LOCK, PLAY, SET) stay as printed.
+    Half-press = «нажатие кнопки затвора наполовину» («нажатие наполовину» in short labels).
 11. **Ukrainian:** real Ukrainian, not Russian with swapped letters (налаштування, оновлення, вимкніть, якщо, також;
     no russisms such as являється / слідуючий / на протязі). ви in lowercase; imperative steps (Вставте, Натисніть);
     the apostrophe is ’ (пам’ять); «ёлочки»; decimal comma; ` - ` for the dash. NOVAX9 is «натхненна NOVA», never
@@ -129,6 +135,8 @@ reproducción, visor), not yet checked line by line against the DC-GX9 Spanish m
 | install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione | установить / установка | встановити / встановлення | instalar / instalación |
 | white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto | баланс белого / насыщенность / контрастность | баланс білого / насиченість / контрастність | balance de blancos / saturación / contraste |
 | shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск | botón del obturador / botones de cursor / dial trasero |
+| status chip (the SETTINGS row: the look's name in live view) | Status chip | Status chip（状态标签） | Status chip | Status chip (étiquette d'état) | Status chip (etichetta di stato) | плашка стиля (Status chip, once) | мітка стану | Status chip (etiqueta de estado) |
+| flash (the act of writing the firmware) | ファームウェアの書き込み | 刷写固件 | Firmware-Flash | flash du firmware | scrittura del firmware | перепрошивка | прошивка / прошивання | flashear / flasheo |
 | battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор | акумулятор | batería |
 | camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM | оперативная память (RAM) / RAM | оперативна пам’ять (RAM) / RAM | memoria RAM / RAM |
 | the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
