@@ -18,7 +18,7 @@ rules every translation follows, and the shared glossary. The camera's own menu 
 | `it` | Italiano | `/it/` | `it` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `ru` | Русский | `/ru/` | `ru` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `uk` | Українська | `/uk/` | `uk` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
-| `es` | Español | `/es/` | `es` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
+| `es` | Español | `/es/` | `es` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `de` | Deutsch | `/de/` | `de` | every page; the changelog has the newest release only | AI, from the English, with the glossary below | not yet - corrections welcome |
 
 Menu order: English first, then each language by its own name (Deutsch, Español, Français, Italiano, Tiếng Việt, Русский,
@@ -99,7 +99,12 @@ Spanish (owner, 2026-12-18).
     Russian menu), so the camera's menu and screen names stay in English.
 12. **Spanish:** neutral Spanish for Spain and Latin America: usted, imperative steps (Inserte, Pulse); no vosotros,
     no ordenador / computadora (el PC, su equipo), no coger; ¿ ¡ always; ` - ` for the dash. NOVAX9 is "inspirado
-    en NOVA", never portado; memory = "memoria RAM". The header FAQ link is "FAQ".
+    en NOVA", never portado; memory = "memoria RAM". The header FAQ link is "FAQ". Flashing is "flashear / flasheo"
+    (never "grabar", which Panasonic's manuals use for recording photos and video); "actualización del firmware" stays
+    for Panasonic's own update. The cursor directions are written "Arriba / Abajo / Izquierda / Derecha", with the label
+    printed on the key in brackets ("Derecha (WB)"); labels printed on the camera (MENU/SET, DISP., Q.MENU, AF/AE LOCK,
+    PLAY, SET) stay as printed. Hold = "mantenga pulsado"; half-press = "pulsar el botón del obturador hasta la mitad".
+    "vídeo" with the accent, as Panasonic's Spanish manuals write it.
 13. **Tone:** plain and factual, as the English; no hype words the English does not have.
 
 ## 4. Glossary
@@ -108,8 +113,9 @@ Sources: DC-GX7MK3 取扱説明書 活用ガイド (DVQP1461ZB) and DC-GX9 高�
 LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material. Russian: Panasonic's usual Russian manual wording
 (Фотостиль, воспроизведение, видоискатель, задний диск; not yet checked line by line against the DC-GX9 Russian
 manual) and the words Russian photographers use (кастомная прошивка, плёночный стиль). Ukrainian: the same Panasonic terms
-in Ukrainian (Фотостиль, відтворення, видошукач, задній диск, диск вибору режиму, режим приводу), checked against Panasonic's Ukrainian DMC-GX80 manual (there is no Ukrainian DC-GX9 manual). Spanish: Panasonic's Spanish menu words (Estilo foto,
-reproducción, visor), not yet checked line by line against the DC-GX9 Spanish manual.
+in Ukrainian (Фотостиль, відтворення, видошукач, задній диск, диск вибору режиму, режим приводу), checked against Panasonic's Ukrainian DMC-GX80 manual (there is no Ukrainian DC-GX9 manual). Spanish: Panasonic's Spanish menu words (Fotoestilo,
+reproducción, visor, disco trasero, [Vis. versión], [Único], botón [Borrar]), checked against Panasonic's Spanish DC-G9 and DC-GX800
+manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found).
 
 | English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский | Українська | Español |
 |---|---|---|---|---|---|---|---|---|
@@ -125,7 +131,7 @@ reproducción, visor), not yet checked line by line against the DC-GX9 Spanish m
 | quick switch | クイック切り換え | 快速切换 | Schnellwechsel | changement rapide | cambio rapido | быстрое переключение | швидке перемикання | cambio rápido |
 | fine-tune | 微調整 | 微调 | Feinabstimmung | réglage fin | regolazione fine | точная настройка | точне налаштування | ajuste fino |
 | grain | 粒状 | 颗粒 | Körnung | grain | grana | зерно | зерно | grano |
-| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto | Фотостиль | Фотостиль | Estilo foto |
+| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto | Фотостиль | Фотостиль | Fotoestilo |
 | live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view | Live View | Live View | visión en directo (live view) |
 | playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione | воспроизведение | відтворення | reproducción |
 | viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor | видоискатель / монитор | видошукач / монітор | visor / monitor |
@@ -140,11 +146,15 @@ reproducción, visor), not yet checked line by line against the DC-GX9 Spanish m
 | brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino | «кирпич» (окирпичить) / восстановление | «цеглина» / відновлення | brick (cámara inutilizada) / recuperación |
 | install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione | установить / установка | встановити / встановлення | instalar / instalación |
 | white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto | баланс белого / насыщенность / контрастность | баланс білого / насиченість / контрастність | balance de blancos / saturación / contraste |
-| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск | botón del obturador / botones de cursor / dial trasero |
+| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск | botón del obturador / botones de cursor / disco trasero (front: disco frontal) |
 | status chip (the SETTINGS row: the look's name in live view) | Status chip | Status chip（状态标签） | Status chip | Status chip (étiquette d'état) | Status chip (etichetta di stato) | плашка стиля (Status chip, once) | мітка стану | Status chip (etiqueta de estado) |
 | flash (the act of writing the firmware) | ファームウェアの書き込み | 刷写固件 | Firmware-Flash | flash du firmware | scrittura del firmware | перепрошивка | прошивка / прошивання | flashear / flasheo |
 | film box (one cell of the FILMS grid) | フィルム箱 | 胶卷盒 | Filmschachtel | boîte de pellicule | confezione di pellicola | коробка плёнки | коробка плівки (the HOME squares are плитки) | caja de película |
-| mode dial | モードダイヤル | 模式转盘 | Moduswahlrad | molette de mode | ghiera di selezione modalità | диск режимов | диск вибору режиму | dial de modo |
+| mode dial | モードダイヤル | 模式转盘 | Moduswahlrad | molette de mode | ghiera di selezione modalità | диск режимов | диск вибору режиму | disco de modo |
+| Version Disp. (Setup menu) | ［セットアップ］ -> ［バージョン表示］ | ［设置］ -> ［版本显示］ | Setup-Menü -> Versionsanzeige | menu Configuration -> Affichage version | menu Setup -> Visualizz. versione | Setup -> Version Disp. | Setup -> Version Disp. | menú [Conf.] -> [Vis. versión] |
+| drive mode Single | ドライブモード 単写 | 驱动模式 单张 | Auslösemodus Einzelbild | mode d'entraînement Simple | modalità di avanzamento Singolo | режим протяжки Single | режим приводу Single | modo de accionamiento [Único] |
+| Delete (trash) button | 消去ボタン | 删除按钮 | Löschtaste | Trash (corbeille) | Cestino | Trash (корзина) | Trash (кошик) | botón [Borrar] (papelera) |
+| video | 動画 | 视频 | Video | vidéo | video | видео | відео | vídeo |
 | battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор | акумулятор | batería |
 | camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM | оперативная память (RAM) / RAM | оперативна пам’ять (RAM) / RAM | memoria RAM / RAM |
 | the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
