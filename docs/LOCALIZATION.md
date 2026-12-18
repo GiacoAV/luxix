@@ -102,6 +102,8 @@ LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material.
 | white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast |
 | shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad |
 | battery | バッテリー | 电池 | Akku |
+| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) |
+| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM |
 | simulator | シミュレーター | 模拟器 | Simulator |
 | LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter |
 | Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung |
