@@ -17,7 +17,7 @@ rules every translation follows, and the shared glossary. The camera's own menu 
 | `fr` | Français | `/fr/` | `fr` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `it` | Italiano | `/it/` | `it` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `ru` | Русский | `/ru/` | `ru` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
-| `uk` | Українська | `/uk/` | `uk` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
+| `uk` | Українська | `/uk/` | `uk` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `es` | Español | `/es/` | `es` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
 | `de` | Deutsch | `/de/` | `de` | every page; the changelog has the newest release only | AI, from the English, with the glossary below | not yet - corrections welcome |
 
@@ -90,7 +90,13 @@ Spanish (owner, 2026-12-18).
 11. **Ukrainian:** real Ukrainian, not Russian with swapped letters (налаштування, оновлення, вимкніть, якщо, також;
     no russisms such as являється / слідуючий / на протязі). ви in lowercase; imperative steps (Вставте, Натисніть);
     the apostrophe is ’ (пам’ять); «ёлочки»; decimal comma; ` - ` for the dash. NOVAX9 is «натхненна NOVA», never
-    порт / портування; memory = «оперативна пам’ять (RAM)». The header FAQ link is «FAQ».
+    порт / портування; memory = «оперативна пам’ять (RAM)». The header FAQ link is «FAQ». No «при» + condition
+    (за яскравого світла, під час напівнатискання, якщо / коли ...). The card is «карта» on purpose (the community word,
+    and what the pages have used from the start), although Panasonic's Ukrainian manuals write «картка пам’яті»: keep
+    «карта» everywhere, no mixing. The cursor directions are written «Вгору / Вниз / Ліворуч / Праворуч», with the label
+    printed on the key in brackets («Праворуч (WB)»); labels printed on the camera (MENU/SET, DISP., Q.MENU, AF/AE LOCK,
+    PLAY, SET) stay as printed. The camera has no Ukrainian menu language (Panasonic's Ukrainian manuals quote the
+    Russian menu), so the camera's menu and screen names stay in English.
 12. **Spanish:** neutral Spanish for Spain and Latin America: usted, imperative steps (Inserte, Pulse); no vosotros,
     no ordenador / computadora (el PC, su equipo), no coger; ¿ ¡ always; ` - ` for the dash. NOVAX9 is "inspirado
     en NOVA", never portado; memory = "memoria RAM". The header FAQ link is "FAQ".
@@ -102,7 +108,7 @@ Sources: DC-GX7MK3 取扱説明書 活用ガイド (DVQP1461ZB) and DC-GX9 高�
 LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material. Russian: Panasonic's usual Russian manual wording
 (Фотостиль, воспроизведение, видоискатель, задний диск; not yet checked line by line against the DC-GX9 Russian
 manual) and the words Russian photographers use (кастомная прошивка, плёночный стиль). Ukrainian: the same Panasonic terms
-in Ukrainian (Фотостиль, відтворення, видошукач), not yet checked against a Ukrainian Panasonic manual. Spanish: Panasonic's Spanish menu words (Estilo foto,
+in Ukrainian (Фотостиль, відтворення, видошукач, задній диск, диск вибору режиму, режим приводу), checked against Panasonic's Ukrainian DMC-GX80 manual (there is no Ukrainian DC-GX9 manual). Spanish: Panasonic's Spanish menu words (Estilo foto,
 reproducción, visor), not yet checked line by line against the DC-GX9 Spanish manual.
 
 | English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский | Українська | Español |
@@ -123,7 +129,7 @@ reproducción, visor), not yet checked line by line against the DC-GX9 Spanish m
 | live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view | Live View | Live View | visión en directo (live view) |
 | playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione | воспроизведение | відтворення | reproducción |
 | viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor | видоискатель / монитор | видошукач / монітор | visor / monitor |
-| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD | карта памяти SD / карта SD | карта пам’яті SD / карта SD | tarjeta de memoria SD / tarjeta SD |
+| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD | карта памяти SD / карта SD | карта пам’яті SD / карта SD (on purpose; Panasonic writes картка, see rule 11) | tarjeta de memoria SD / tarjeta SD |
 | format (card) | フォーマット | 格式化 | formatieren | formater | formattare | форматировать | форматувати | formatear |
 | firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update | firmware / mise à jour du firmware | firmware / aggiornamento firmware | прошивка / обновление прошивки | прошивка / оновлення прошивки | firmware / actualización del firmware |
 | the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt | l'étape firmware unique | il passaggio firmware una tantum | однократный шаг с прошивкой | одноразовий крок із прошивкою | el paso único de firmware |
@@ -137,6 +143,8 @@ reproducción, visor), not yet checked line by line against the DC-GX9 Spanish m
 | shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск | botón del obturador / botones de cursor / dial trasero |
 | status chip (the SETTINGS row: the look's name in live view) | Status chip | Status chip（状态标签） | Status chip | Status chip (étiquette d'état) | Status chip (etichetta di stato) | плашка стиля (Status chip, once) | мітка стану | Status chip (etiqueta de estado) |
 | flash (the act of writing the firmware) | ファームウェアの書き込み | 刷写固件 | Firmware-Flash | flash du firmware | scrittura del firmware | перепрошивка | прошивка / прошивання | flashear / flasheo |
+| film box (one cell of the FILMS grid) | フィルム箱 | 胶卷盒 | Filmschachtel | boîte de pellicule | confezione di pellicola | коробка плёнки | коробка плівки (the HOME squares are плитки) | caja de película |
+| mode dial | モードダイヤル | 模式转盘 | Moduswahlrad | molette de mode | ghiera di selezione modalità | диск режимов | диск вибору режиму | dial de modo |
 | battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор | акумулятор | batería |
 | camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM | оперативная память (RAM) / RAM | оперативна пам’ять (RAM) / RAM | memoria RAM / RAM |
 | the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
