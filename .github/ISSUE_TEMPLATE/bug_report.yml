@@ -1,0 +1,103 @@
+name: Bug report (GX9)
+description: Something does not work as expected on your GX9 with NOVAX9
+title: "Short description of the problem"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this. NOVAX9 is for the Panasonic LUMIX **GX9 only** (sold in Japan as the DC-GX7MK3).
+        Before you start: check the [FAQ](https://hoangphi01.github.io/novax9/faq.html) and the [known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
+        Ideas and feature requests go to [Discussions - Ideas](https://github.com/hoangphi01/novax9/discussions/categories/ideas), so issues stay for problems.
+
+        **If the camera restarts in a loop or clicks from inside:** take the battery and the SD card out together now, wait about 20 seconds, then put only the battery back. Then report.
+
+  - type: dropdown
+    id: body
+    attributes:
+      label: Camera
+      options:
+        - "--- Select ---"
+        - DC-GX9 (global)
+        - DC-GX9 (China market)
+        - DC-GX7MK3 (Japan)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: NOVAX9 version
+      description: HOME, last tile (About) shows it, for example "NOVAX9 0.3.0 (20261217)".
+      placeholder: "0.3.0 (20261217)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - "--- Select ---"
+        - Install (service mode, back-up, unlock, flash)
+        - Live view (film look, quick switch, status chip)
+        - The NOVAX9 menu (films, custom LUTs, recipes, settings)
+        - Saved photos (the look in the JPEG)
+        - Playback / the camera's own menus
+        - Custom LUTs / the LUT converter
+        - Start-up, restart or power-off
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: lens
+    attributes:
+      label: Lens
+      description: Some problems depend on the lens (autofocus, power zoom). Write the exact lens, or "none / manual lens".
+      placeholder: "LUMIX G 12-32mm f/3.5-5.6"
+    validations:
+      required: true
+
+  - type: input
+    id: card
+    attributes:
+      label: SD card
+      description: Size and format, and whether it was formatted in the camera.
+      placeholder: "32 GB, FAT32, formatted in the camera"
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected to see instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest sequence of button presses that shows it, and how often it happens (every time / sometimes / once).
+      placeholder: |
+        1. Cold boot (battery out and back in)
+        2. Hold DISP
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Photos or a short video
+      description: A phone photo of the screen or a short video helps more than anything. Please remove location data from photos.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I did a cold boot (battery out and back in) after the last card update.
+          required: true
+        - label: The card holds the files of ONE project only (NOVAX9), as the install guide says.
+          required: true

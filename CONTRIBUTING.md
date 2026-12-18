@@ -29,13 +29,16 @@ the shipped binaries, so sharing them helps and enables nothing dangerous on the
 firmware-signing key, and the full loader/payload source are **not** public - so RE contributions are welcome,
 but we cannot take ones that depend on that key material or turnkey source. More opens up as it becomes safe.
 
-## Reporting issues
+## Reporting issues - where things go
 
-Open a GitHub issue with:
-
-- Your camera: confirm it is a **GX9 / GX7 Mark III (MC282)** and its firmware version.
-- For a bug: what you did, what you expected, and what happened (steps to reproduce).
-- For a feature or a film request: a short, concrete description.
+- **Questions** about installing or using NOVAX9 (not a bug, not code): [Discussions - Q&A](https://github.com/hoangphi01/novax9/discussions/categories/q-a).
+- **Ideas and feature or film requests**: [Discussions - Ideas](https://github.com/hoangphi01/novax9/discussions/categories/ideas).
+  [docs/SCOPE.md](docs/SCOPE.md) says what NOVAX9 takes on and what it does not.
+- **Bugs and code**: a GitHub [issue](https://github.com/hoangphi01/novax9/issues/new/choose). The bug form asks for
+  what we always need: the camera (GX9 / DC-GX7MK3), the NOVAX9 version from HOME -> About, the lens, the card, the
+  steps, and a photo or short video. Blank issues are off, so the form is the way in.
+- **Labels** we use: `bug`, `lens-specific`, `install`, `bootloop / IBIS`, `need more info`, `translation`,
+  `help wanted`, `good first issue`, `resolved` (fixed and shipped, kept open for discussion).
 
 ## Pull requests
 

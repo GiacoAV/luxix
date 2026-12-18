@@ -352,6 +352,11 @@ welcome. Start with:
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - what we welcome, how to open issues and PRs, and the commit standard.
 - **[DEVELOPER.md](docs/DEVELOPER.md)** - how NOVAX9 is built, what is public today, and where to focus.
+- **[SCOPE.md](docs/SCOPE.md)** - what NOVAX9 takes on, and what it does not.
+
+Questions about installing or using NOVAX9 go to [Discussions - Q&A](https://github.com/hoangphi01/novax9/discussions/categories/q-a);
+bugs and code go to [issues](https://github.com/hoangphi01/novax9/issues/new/choose) (the bug form asks for the camera,
+version, lens and steps).
 
 The full loader/payload source is not public yet, but the reverse-engineering *maps* are: the colour / capture-path
 RE for the saved-photo bug (fixed in 0.1.3) and the install/boot loader map (see [DEVELOPER.md](docs/DEVELOPER.md)). It opens up

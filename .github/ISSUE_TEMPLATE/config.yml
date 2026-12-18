@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help with the install
+    url: https://github.com/hoangphi01/novax9/discussions/categories/q-a
+    about: Ask in Discussions - Q&A (the FAQ and the install guide answer most questions).
+  - name: Idea or feature request
+    url: https://github.com/hoangphi01/novax9/discussions/categories/ideas
+    about: Share it in Discussions - Ideas. See docs/SCOPE.md for what NOVAX9 does and does not take on.
+  - name: Install guide and FAQ
+    url: https://hoangphi01.github.io/novax9/install.html
+    about: The step-by-step install, recovery and controls, in five languages.
