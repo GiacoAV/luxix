@@ -159,8 +159,13 @@ class Scan(HTMLParser):
                 return
 
 
+ENTITY_AMP = re.compile(r"&(?!(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);)")
+
+
 def esc_text(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    """escape for HTML text / attributes, but keep a real entity (&rarr; &#x27;) as it is: a string written with an
+    entity and no tag (an FAQ answer with "Setup &rarr; Version Disp.") must render the arrow, not the word"""
+    return ENTITY_AMP.sub("&amp;", s).replace("<", "&lt;").replace(">", "&gt;")
 
 
 def esc_attr(s):
@@ -525,6 +530,8 @@ def check_scripts(outputs, problems):
 
 
 def check_output(rel, text, problems):
+    for m in re.finditer(r"&amp;(#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);", text):   # an entity escaped twice shows as text
+        problems.append("%s: double-escaped entity &amp;%s; (shows as text)" % (rel, m.group(1))); break
     try:
         p = Strict(); p.feed(text); p.close()
     except Exception as e:  # noqa: BLE001
