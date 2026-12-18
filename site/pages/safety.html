@@ -850,7 +850,7 @@
       "sf-h5":"Що лишається закритим - щоб камери були в безпеці",
       "sf-private":"<b>Навмисно не публікується.</b> Ключ вмісту, ключ підпису прошивки та повний вихідний код завантажувача й payload не є публічними - не заради секретності, а тому що неправильне прошивання або неправильний ключ можуть назавжди перетворити камеру на «цеглину», вашу чи чужу. Ніхто з нас не хоче стати причиною того, що чиясь камера перестане працювати. Публічні - шлях встановлення, реверс-інжиніринг кольору та інструменти безпеки, описані вище.",
       "sf-saferule":"Прочитати повне правило безпеки",
-      "sf-honest":"<b>Досі експериментальна.</b> Ніщо з цього не робить зміну прошивки безризиковою. NOVAX9 - неофіційний проєкт спільноти лише для GX9 (MC282), не пов’язаний із компанією Panasonic і не схвалений нею, без гарантій. Два кроки справді незворотні - запис EEPROM і прошивання: виконуйте їх лише з повністю зарядженим акумулятором і ніколи не переривайте."
+      "sf-honest":"<b>Досі експериментальна.</b> Ніщо з цього не робить зміну прошивки безризиковою. NOVAX9 - неофіційний проєкт спільноти лише для GX9 (MC282), не пов’язаний із компанією Panasonic і не схвалений нею, без гарантій. Два кроки справді незворотні - запис EEPROM і перепрошивка: виконуйте їх лише з повністю зарядженим акумулятором і ніколи не переривайте."
     },
     es: {
       "meta-title":"Seguridad y anti-brick - Firmware NOVAX9 para la LUMIX GX9",
@@ -904,7 +904,7 @@
       "sf-h2":"Solo cambiamos lo imprescindible",
       "sf-p2":"Una imagen de firmware está formada por muchas particiones. Una compilación de NOVAX9 solo cambia las dos que necesita y deja todo lo crítico para la seguridad (los cargadores de arranque, la calibración de fábrica de su cámara, la estructura de almacenamiento, las bases de datos) idéntico byte a byte al firmware de fábrica de Panasonic. Nuestra herramienta de compilación se niega a producir una imagen que toque cualquiera de ellos.",
       "sf-verify":"<b>Compruébelo usted - sin necesidad de clave.</b> Publicamos una herramienta diminuta, que solo usa la biblioteca estándar, que verifica que cualquier GX9__V15.bin cambia solo las particiones permitidas y deja todas las bloqueadas idénticas a las de fábrica. Trabaja sobre los bytes cifrados, por lo que no necesita la clave de contenido, y los hashes de referencia se pueden regenerar a partir del propio firmware de fábrica de Panasonic: totalmente auditable.",
-      "sf-verifybtn":"Obtener el verificador de seguridad del flasheo",
+      "sf-verifybtn":"Obtener el verificador de flasheo",
       "sf-h3":"La recuperación nunca se bloquea",
       "sf-p3":"Cada comprobación de seguridad protege la instalación hacia delante; ninguna se interpone entre usted y una cámara limpia. Siempre hay una vía abierta de vuelta al 100% de fábrica de Panasonic, totalmente offline.",
       "sf-recover":"Por orden, de riesgo cero a último recurso: retire la tarjeta; mantenga pulsado DISP al arrancar; use la recuperación en la pantalla de inicio (splash) si un arranque se cuelga; y, si alguna vez hace falta, vuelva a flashear el propio firmware de fábrica de Panasonic mediante la actualización normal desde reproducción (Playback): la misma vía, sin ninguna barrera de NOVAX9. Conserve un firmware de fábrica en buen estado y sus volcados de la EEPROM precisamente para esto.",

@@ -96,7 +96,9 @@ Spanish (owner, 2026-12-18).
     «карта» everywhere, no mixing. The cursor directions are written «Вгору / Вниз / Ліворуч / Праворуч», with the label
     printed on the key in brackets («Праворуч (WB)»); labels printed on the camera (MENU/SET, DISP., Q.MENU, AF/AE LOCK,
     PLAY, SET) stay as printed. The camera has no Ukrainian menu language (Panasonic's Ukrainian manuals quote the
-    Russian menu), so the camera's menu and screen names stay in English.
+    Russian menu), so the camera's menu and screen names stay in English. In the danger texts the act of flashing is
+    «перепрошивка» (a bare «прошивка» also means the firmware); the cursor keys are «кнопки курсору», as Panasonic's
+    Ukrainian manual writes them.
 12. **Spanish:** neutral Spanish for Spain and Latin America: usted, imperative steps (Inserte, Pulse); no vosotros,
     no ordenador / computadora (el PC, su equipo), no coger; ¿ ¡ always; ` - ` for the dash. NOVAX9 is "inspirado
     en NOVA", never portado; memory = "memoria RAM". The header FAQ link is "FAQ". Flashing is "flashear / flasheo"
@@ -146,9 +148,9 @@ manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found
 | brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino | «кирпич» (окирпичить) / восстановление | «цеглина» / відновлення | brick (cámara inutilizada) / recuperación |
 | install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione | установить / установка | встановити / встановлення | instalar / instalación |
 | white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto | баланс белого / насыщенность / контрастность | баланс білого / насиченість / контрастність | balance de blancos / saturación / contraste |
-| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск | botón del obturador / botones de cursor / disco trasero (front: disco frontal) |
+| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсору / задній диск | botón del obturador / botones de cursor / disco trasero (front: disco frontal) |
 | status chip (the SETTINGS row: the look's name in live view) | Status chip | Status chip（状态标签） | Status chip | Status chip (étiquette d'état) | Status chip (etichetta di stato) | плашка стиля (Status chip, once) | мітка стану | Status chip (etiqueta de estado) |
-| flash (the act of writing the firmware) | ファームウェアの書き込み | 刷写固件 | Firmware-Flash | flash du firmware | scrittura del firmware | перепрошивка | прошивка / прошивання | flashear / flasheo |
+| flash (the act of writing the firmware) | ファームウェアの書き込み | 刷写固件 | Firmware-Flash | flash du firmware | scrittura del firmware | перепрошивка | перепрошивка | flashear / flasheo |
 | film box (one cell of the FILMS grid) | フィルム箱 | 胶卷盒 | Filmschachtel | boîte de pellicule | confezione di pellicola | коробка плёнки | коробка плівки (the HOME squares are плитки) | caja de película |
 | mode dial | モードダイヤル | 模式转盘 | Moduswahlrad | molette de mode | ghiera di selezione modalità | диск режимов | диск вибору режиму | disco de modo |
 | Version Disp. (Setup menu) | ［セットアップ］ -> ［バージョン表示］ | ［设置］ -> ［版本显示］ | Setup-Menü -> Versionsanzeige | menu Configuration -> Affichage version | menu Setup -> Visualizz. versione | Setup -> Version Disp. | Setup -> Version Disp. | menú [Conf.] -> [Vis. versión] |
