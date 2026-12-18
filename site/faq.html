@@ -145,6 +145,10 @@
             <div class="ans"><p data-i="a-fwfile">The firmware file is still on the card. After the one-time flash, delete <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> on a DC-GX7MK3) from the root of the card: Playback then works normally. NOVAX9 does not need the file after the flash; keep a copy on your computer.</p></div>
           </details>
           <details class="qa">
+            <summary><span data-i="q-ver15">After the flash, Version Disp. still shows 1.5 - did it work?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a-ver15">Yes, that is normal. Ver 1.6 is only the label the update prompt shows, so you can tell the camera is flashing the right NOVAX9 build. The firmware itself is Panasonic's 1.5 with NOVAX9's small changes, so Setup &rarr; Version Disp. keeps showing 1.5. To check that NOVAX9 runs, copy the card files, cold boot, and hold DISP: the film menu opens.</p></div>
+          </details>
+          <details class="qa">
             <summary><span data-i="q6">Do I need a computer to use it?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
             <div class="ans"><p data-i="a6">You need a computer once, for the install (the service-mode steps and the unlock tool gx9_setpolicy.py). After that, no: NOVAX9 runs on the camera itself - you choose and apply looks right on the GX9, with no tethering and no computer needed to shoot.</p></div>
           </details>
@@ -296,7 +300,7 @@
 <script>
   window.I18N = {
     en:{
-        "meta-title":"FAQ - NOVAX9, the First Custom Firmware for the LUMIX GX9", "meta-desc":"Questions about NOVAX9, the first working custom firmware for the LUMIX GX9: which cameras it is for, is it safe, is it free and open source, when is it out.", "q-fwfile":"Playback asks for a firmware update, or says the battery must be fully charged - why?", "a-fwfile":"The firmware file is still on the card. After the one-time flash, delete <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> on a DC-GX7MK3) from the root of the card: Playback then works normally. NOVAX9 does not need the file after the flash; keep a copy on your computer.",
+        "meta-title":"FAQ - NOVAX9, the First Custom Firmware for the LUMIX GX9", "meta-desc":"Questions about NOVAX9, the first working custom firmware for the LUMIX GX9: which cameras it is for, is it safe, is it free and open source, when is it out.", "q-fwfile":"Playback asks for a firmware update, or says the battery must be fully charged - why?", "a-fwfile":"The firmware file is still on the card. After the one-time flash, delete <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> on a DC-GX7MK3) from the root of the card: Playback then works normally. NOVAX9 does not need the file after the flash; keep a copy on your computer.", "q-ver15":"After the flash, Version Disp. still shows 1.5 - did it work?", "a-ver15":"Yes, that is normal. Ver 1.6 is only the label the update prompt shows, so you can tell the camera is flashing the right NOVAX9 build. The firmware itself is Panasonic's 1.5 with NOVAX9's small changes, so Setup &rarr; Version Disp. keeps showing 1.5. To check that NOVAX9 runs, copy the card files, cold boot, and hold DISP: the film menu opens.",
         "og-title":"FAQ - NOVAX9, the First Custom Firmware for the GX9", "og-desc":"Which cameras is it for, is it safe, is it free, when is it out - common questions about NOVAX9.",
       "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
       star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
@@ -368,7 +372,7 @@
     },
     vi: {
       "meta-title":"Hỏi đáp - NOVAX9, custom firmware đầu tiên cho LUMIX GX9",
-      "meta-desc":"Câu hỏi thường gặp về NOVAX9, custom firmware đầu tiên cho LUMIX GX9: dành cho máy nào, có an toàn không, có miễn phí và mã nguồn mở không, khi nào ra.", "q-fwfile":"Bấm Playback thì máy đòi cập nhật firmware, hoặc báo pin phải đầy - vì sao?", "a-fwfile":"Vì file firmware vẫn còn trên thẻ. Sau lần flash duy nhất, hãy xóa <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> trên DC-GX7MK3) khỏi thư mục gốc của thẻ: Playback sẽ hoạt động bình thường. Sau khi flash, NOVAX9 không cần file này nữa; hãy giữ một bản trên máy tính.",
+      "meta-desc":"Câu hỏi thường gặp về NOVAX9, custom firmware đầu tiên cho LUMIX GX9: dành cho máy nào, có an toàn không, có miễn phí và mã nguồn mở không, khi nào ra.", "q-fwfile":"Bấm Playback thì máy đòi cập nhật firmware, hoặc báo pin phải đầy - vì sao?", "a-fwfile":"Vì file firmware vẫn còn trên thẻ. Sau lần flash duy nhất, hãy xóa <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> trên DC-GX7MK3) khỏi thư mục gốc của thẻ: Playback sẽ hoạt động bình thường. Sau khi flash, NOVAX9 không cần file này nữa; hãy giữ một bản trên máy tính.", "q-ver15":"Flash xong mà Version Disp. vẫn hiện 1.5 - đã thành công chưa?", "a-ver15":"Có, điều này bình thường. Ver 1.6 chỉ là nhãn hiện ở lời nhắc cập nhật, để bạn biết máy đang flash đúng bản NOVAX9. Bản chất firmware vẫn là bản 1.5 gốc của Panasonic, chỉ được NOVAX9 chỉnh sửa nhỏ, nên Setup &rarr; Version Disp. vẫn hiện 1.5. Muốn kiểm tra NOVAX9 đã chạy: chép các file lên thẻ, khởi động nguội, rồi giữ DISP: menu phim sẽ mở ra.",
       "nav-home":"Trang chủ",
       "nav-start":"Bắt đầu",
       "nav-install":"Cài đặt",
@@ -455,7 +459,7 @@
     },
     de: {
       "meta-title":"FAQ - NOVAX9, die erste Custom-Firmware für die LUMIX GX9",
-      "meta-desc":"Fragen zu NOVAX9, der ersten funktionierenden Custom-Firmware für die LUMIX GX9: für welche Kameras, ist es sicher, kostenlos, Open Source, wann kommt es?", "q-fwfile":"Wiedergabe bietet ein Firmware-Update an oder verlangt einen vollen Akku: Warum?", "a-fwfile":"Die Firmware-Datei liegt noch auf der Karte. Löschen Sie nach dem einmaligen Flashen <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> bei einer DC-GX7MK3) aus dem Stammverzeichnis der Karte: Danach funktioniert die Wiedergabe normal. NOVAX9 braucht die Datei nach dem Flashen nicht mehr; behalten Sie eine Kopie auf Ihrem Computer.",
+      "meta-desc":"Fragen zu NOVAX9, der ersten funktionierenden Custom-Firmware für die LUMIX GX9: für welche Kameras, ist es sicher, kostenlos, Open Source, wann kommt es?", "q-fwfile":"Wiedergabe bietet ein Firmware-Update an oder verlangt einen vollen Akku: Warum?", "a-fwfile":"Die Firmware-Datei liegt noch auf der Karte. Löschen Sie nach dem einmaligen Flashen <code>GX9__V15.bin</code> (<code>GX7M3V15.bin</code> bei einer DC-GX7MK3) aus dem Stammverzeichnis der Karte: Danach funktioniert die Wiedergabe normal. NOVAX9 braucht die Datei nach dem Flashen nicht mehr; behalten Sie eine Kopie auf Ihrem Computer.", "q-ver15":"Nach dem Flashen zeigt die Versionsanzeige weiterhin 1.5: Hat es funktioniert?", "a-ver15":"Ja, das ist normal. Ver 1.6 ist nur die Bezeichnung, die die Update-Abfrage zeigt, damit Sie sehen, dass die Kamera den richtigen NOVAX9-Build flasht. Die Firmware selbst ist Panasonics 1.5 mit kleinen Änderungen von NOVAX9, daher zeigt Setup &rarr; Versionsanzeige weiterhin 1.5. Ob NOVAX9 läuft, prüfen Sie so: Kartendateien kopieren, Kaltstart, dann DISP gedrückt halten: Das Filmmenü öffnet sich.",
       "og-title":"FAQ - NOVAX9, die erste Custom-Firmware für die GX9",
       "og-desc":"Für welche Kameras, ist es sicher, ist es kostenlos, wann erscheint es: häufige Fragen zu NOVAX9.",
       "nav-home":"Start",
@@ -542,7 +546,7 @@
     },
     zh: {
       "meta-title":"常见问题｜NOVAX9，首个适用于松下 LUMIX GX9 的自定义固件",
-      "meta-desc":"关于 NOVAX9 的常见问题。NOVAX9 是松下 LUMIX GX9 首个可用的自定义固件：适用于哪些相机、是否安全、是否免费开源、何时发布等。", "q-fwfile":"按回放键时提示固件更新，或提示电池必须充满电，这是为什么？", "a-fwfile":"这是因为固件文件仍在卡上。完成一次性刷写后，请从卡的根目录删除 <code>GX9__V15.bin</code>（DC-GX7MK3 上为 <code>GX7M3V15.bin</code>），回放即可恢复正常。刷写后 NOVAX9 不再需要这个文件，请在电脑上保留一份副本。",
+      "meta-desc":"关于 NOVAX9 的常见问题。NOVAX9 是松下 LUMIX GX9 首个可用的自定义固件：适用于哪些相机、是否安全、是否免费开源、何时发布等。", "q-fwfile":"按回放键时提示固件更新，或提示电池必须充满电，这是为什么？", "a-fwfile":"这是因为固件文件仍在卡上。完成一次性刷写后，请从卡的根目录删除 <code>GX9__V15.bin</code>（DC-GX7MK3 上为 <code>GX7M3V15.bin</code>），回放即可恢复正常。刷写后 NOVAX9 不再需要这个文件，请在电脑上保留一份副本。", "q-ver15":"刷写后［版本显示］仍显示 1.5，这样成功了吗？", "a-ver15":"是的，这很正常。Ver 1.6 只是更新提示中显示的标签，用来告诉您相机正在刷写正确的 NOVAX9 版本。固件本身仍是松下的 1.5，只加入了 NOVAX9 的少量修改，所以［设置］&rarr;［版本显示］会一直显示 1.5。要确认 NOVAX9 已在运行：请复制卡上的文件，冷启动，然后按住 DISP，胶卷菜单就会打开。",
       "og-title":"常见问题｜NOVAX9，首个 GX9 自定义固件",
       "og-desc":"适用于哪些相机、是否安全、是否免费、何时发布：关于 NOVAX9 的常见问题。",
       "nav-home":"首页",
@@ -629,7 +633,7 @@
     },
     ja: {
       "meta-title":"よくあるご質問｜NOVAX9：LUMIX GX9初のカスタムファームウェア",
-      "meta-desc":"LUMIX GX9（日本名 DC-GX7MK3）初のカスタムファームウェアNOVAX9のよくあるご質問。対応カメラ、安全性、無料・オープンソースか、公開時期など。", "q-fwfile":"再生ボタンを押すとファームウェアアップデートを促される、またはバッテリーの満充電が必要と表示されるのはなぜですか？", "a-fwfile":"ファームウェアファイルがカードに残っているためです。一度だけの書き込みが終わったら、カードのルートから<code>GX9__V15.bin</code>（DC-GX7MK3では<code>GX7M3V15.bin</code>）を削除してください。再生は通常どおり使えるようになります。書き込み後、NOVAX9にこのファイルは不要です。パソコンにコピーを残しておいてください。",
+      "meta-desc":"LUMIX GX9（日本名 DC-GX7MK3）初のカスタムファームウェアNOVAX9のよくあるご質問。対応カメラ、安全性、無料・オープンソースか、公開時期など。", "q-fwfile":"再生ボタンを押すとファームウェアアップデートを促される、またはバッテリーの満充電が必要と表示されるのはなぜですか？", "a-fwfile":"ファームウェアファイルがカードに残っているためです。一度だけの書き込みが終わったら、カードのルートから<code>GX9__V15.bin</code>（DC-GX7MK3では<code>GX7M3V15.bin</code>）を削除してください。再生は通常どおり使えるようになります。書き込み後、NOVAX9にこのファイルは不要です。パソコンにコピーを残しておいてください。", "q-ver15":"書き込み後も［バージョン表示］が1.5のままですが、成功していますか？", "a-ver15":"はい、正常です。Ver 1.6はアップデートの確認画面に出る表示名にすぎず、カメラが正しいNOVAX9のビルドを書き込んでいることを示すものです。ファームウェアの中身はパナソニックの1.5にNOVAX9の小さな変更を加えたものなので、［セットアップ］&rarr;［バージョン表示］は1.5のままです。NOVAX9が動いているか確かめるには、カード用のファイルをコピーしてコールドブートし、DISPを長押ししてください。フィルムメニューが開きます。",
       "og-title":"よくあるご質問｜NOVAX9：GX9初のカスタムファームウェア",
       "og-desc":"対応カメラは？安全？無料？いつ公開？NOVAX9についてよくあるご質問です。",
       "nav-home":"ホーム",

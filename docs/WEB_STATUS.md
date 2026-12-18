@@ -50,7 +50,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 | `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance, Downloads, "New in 0.3.0", Want to help? | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
 | `documentation.html` | Public-safe docs: the GX9, why a community mod, what NOVAX9 is/does, how it loads, compatibility, licence | Live |
-| `faq.html` | 26 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
+| `faq.html` | 27 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
 | `changelog.html` | Every release and what changed (0.3.0 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
 | `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser) | Live |
