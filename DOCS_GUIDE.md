@@ -115,7 +115,8 @@ stale remains. Do not fix surfaces one at a time as people spot them.
 2. **changelog.html** - a new entry (every language; older releases may stay English in ja / zh) when it ships in a version.
 3. **faq.html** - the Q + answer (every language); the FAQ structured data follows by itself.
 4. **index.html** - the ribbon / tour steps / "What's new" daily log.
-5. **README.md** - headline note, "What's new", and the **Status** table badge.
+5. **README.md** - headline note, "What's new" (only the TWO latest days; when a new day is added, drop the oldest - the
+   changelog keeps the history), and the **Status** table badge.
 6. **pages/limitations.html** - the issue row: status badge + "Fixed in" column + notes (every language).
 7. **install.html** - any badge or step that mentions it (every language); a control or screen change also updates **pages/guide.html** (every language).
 8. RE/disclosure facts: **docs/DEVELOPER.md**, **CONTRIBUTING.md**, **DOCS_GUIDE.md**, **docs/SAFE_RULE.md**,

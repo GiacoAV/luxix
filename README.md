@@ -31,10 +31,15 @@
 
 ## What's new
 
-A short daily log of what's happening (updated as we go). Full history:
-[Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
-[Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
+The two latest updates. Everything before them - every release and what changed - is in the
+[Changelog](https://hoangphi01.github.io/novax9/changelog.html) (and the [known issues](https://hoangphi01.github.io/novax9/pages/limitations.html)).
 
+- **2026-12-18 - the site in five languages, and Lightroom presets in the converter.** The site now reads in English,
+  German, Vietnamese, Japanese and Simplified Chinese; the Japanese and Chinese camera terms follow Panasonic's own manuals. The
+  [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) also takes Lightroom presets (`.xmp`,
+  `.lrtemplate`) - converted approximately, because Adobe does not publish how its sliders work; a `.cube` converts
+  exactly. The install guide and FAQ gained the service-menu step (MENU/SET opens ROM BACKUP), the capital `GX9F.TXT`
+  rule, and "delete the firmware file after the flash".
 - **2026-12-17 - [0.3.0 released](https://github.com/hoangphi01/novax9/releases/tag/v0.3.0): your own looks, one press away.** CUSTOM LUTS: up to 16 `.S5L` +
   16 `.CUB` files from a `CUSTLUTS` folder on the card, names of at most 8 letters (rename `.cube` to `.CUB`), each
   shown by its title, on live view and saved photos. A quick switch in live view: hold AF/AE LOCK, the rear dial
@@ -43,78 +48,6 @@ A short daily log of what's happening (updated as we go). Full history:
   switch shows no camera menu in between. Everything you change lives in memory - 0.3.0 never writes to the card
   ([how 0.3.0 protects your camera](https://hoangphi01.github.io/novax9/pages/safety.html#v030)). Card-only;
   **0.2.3 stays the stable version**. See the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-16 - [0.2.3 (Stable) released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.3): the menu opens
-  instantly, and the screen stays steady.** Holding DISP opens NOVAX9 straight away and closing goes straight back to
-  live view - the camera's own menu no longer shows in between. Moving around the menu no longer dims or flickers the
-  rear screen in bright light (Monitor Luminance AUTO). Films far down the list apply as fast as the first ones. The
-  battery icon shows the real charge ([#11](https://github.com/hoangphi01/novax9/issues/11)). Power off and on with
-  the menu open returns to a clean live view ([#7](https://github.com/hoangphi01/novax9/issues/7)). New About page
-  (HOME, last tile). Known: with an autofocus lens on the rear screen the camera's menu may still show for a moment
-  on open. Card-only. Marked **stable**: the version to come back to. Thanks to @Muyky, @FuchaZ and @xwx-maker. See
-  the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-15 - [0.2.2 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.2): a clean menu.** The
-  camera's own AF frame corners and DISP overlays such as the level gauge and the histogram no longer show on top of the
-  NOVAX9 menu, in every DISP mode. When you hold DISP the camera's own menu shows for a moment before NOVAX9 opens, and
-  again for a moment when you close it - that is normal. Opened from the camera's menu, Photo Style or the control
-  panel, NOVAX9 opens right there and closes back to that screen. Fixed: opening the menu from the control panel and
-  closing it could leave a garbled screen. Card-only (replace `GX9LDR.BIN`; `NOVALUTS.BIN` is unchanged). Thanks to
-  @plasmasd for the full 0.2.1 test report and the histogram case ([#15](https://github.com/hoangphi01/novax9/issues/15))
-  and @Ameridru for the handheld stretch data ([#5](https://github.com/hoangphi01/novax9/issues/5)). See the
-  [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-14 - [0.2.1 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.1): menu redraw 2.4x
-  faster.** Each move in the film menu takes 2.4x less work to draw, with exactly the same pixels, so quick presses no
-  longer get lost. New navigation: the arrows stay inside the grid and carry on into the neighbouring tab at the edges,
-  either dial changes the tab (each tab remembers your place), a half-press of the shutter goes straight back to live
-  view, holding Q.MENU (trash) closes from any screen, and holding DISP reopens where you left. Fixed: a brief glitch
-  when opening the menu right after switching on, and every power-on is now marked as new, so the camera always reloads
-  the film you pick for the saved photo ([#12](https://github.com/hoangphi01/novax9/issues/12) - tested fine on 0.2.0
-  too). Card-only (replace `GX9LDR.BIN`; `NOVALUTS.BIN` is unchanged). Thanks to @kaweewattt and @angelevil-code. See
-  the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-13 (evening) - the first community film looks.** @zctorbuildsthing contributed two `.cube` LUT sets:
-  five looks after the Ricoh GR "Street Collection" recipes and three Leica-style looks
-  ([#13](https://github.com/hoangphi01/novax9/pull/13)). They now live in the new [`luts/`](luts/) folder, open to anyone
-  who builds looks. They work in desktop editors today; NOVAX9 cannot load your own `.cube` files in-camera yet.
-- **2026-12-13 (later) - three ways to help, no reverse-engineering needed.** A read-only tester build,
-  [0.2.0BATT](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0-batt), shows where the camera may keep its
-  battery level - photos with a full and a nearly empty battery finish the menu's battery icon
-  ([#11](https://github.com/hoangphi01/novax9/issues/11)). A restart test for saved photos is open on 0.2.0
-  ([#12](https://github.com/hoangphi01/novax9/issues/12)), and the autofocus stretch now looks independent of the film
-  look - retests on 0.2.0 help ([#5](https://github.com/hoangphi01/novax9/issues/5)). New on the page: saved-photo
-  results by @JimiZhou, and the third batch of [field notes](docs/IMPORTANT_NOTICE.md).
-- **2026-12-13 - [0.2.0 released](https://github.com/hoangphi01/novax9/releases/tag/v0.2.0): a completely new
-  interface.** The film menu is redesigned - hold DISP for a HOME screen with the active look, then a FILMS shelf of
-  film-box flaps (brand, name, ISO) in six tabs, with the selected film's process and description at the bottom;
-  larger, clearer type and true shapes on the rear screen and in the viewfinder. Fixed: bringing your eye to the
-  viewfinder no longer loses the view (a regression since 0.1.2), and autofocus half-press no longer freezes the camera
-  (tester-confirmed on 0.1.3FIXFREEZE). Switching off with the menu open and straight back on should no longer leave the
-  menu frozen under white stripes ([#7](https://github.com/hoangphi01/novax9/issues/7)) - please report if you still
-  see it. Still open: the camera's focus-frame corners and DISP overlays can show over the menu (cosmetic), and some
-  Olympus lenses can still freeze the menu or stretch live view ([#9](https://github.com/hoangphi01/novax9/issues/9),
-  [#5](https://github.com/hoangphi01/novax9/issues/5)). Card-only (replace `GX9LDR.BIN`; `NOVALUTS.BIN` is unchanged).
-  Thanks to @kaweewattt, @Ameridru, @zctorbuildsthing and @JimiZhou. See the
-  [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-11 - [0.1.3 released](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3): the film look now saves to
-  your photos.** The saved-photo bug - saved JPEGs not carrying the look, and freezing on the first film after a switch
-  - is fixed and verified on real hardware; the occasional garbled frame on a quick switch is gone too. Card-only
-  update (replace `GX9LDR.BIN`, no re-flash). It took ~25 card builds and ~8 abandoned directions; the fix converged
-  with hardware-verified findings from @Muyky and @FuchaZ. See the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-11** - Acknowledged the saved-photo / on-screen-review colour issue and added a temporary workaround to the
-  install guide (turn the camera off and on before shooting a new film). Opened the colour/capture-path
-  reverse-engineering so contributors can help: a "where to start" map in
-  [docs/DEVELOPER.md](docs/DEVELOPER.md), the help-wanted issues
-  [#4](https://github.com/hoangphi01/novax9/issues/4) and [#5](https://github.com/hoangphi01/novax9/issues/5), a
-  [`contrib/`](contrib/) folder for PRs, and the original [GX80 NOVA source](https://github.com/frxncyyy/nova) as a
-  reference. Huge thanks to @zctorbuildsthing, @JimiZhou, @Muyky and @FuchaZ - the saved-JPEG fix is closing in (a
-  shared "change-detection signature" finding, independently confirmed on real hardware). Later the same day:
-  published the **install/boot loader map** (how the flashed firmware runs the engine from the SD card every boot -
-  NOVAX9's persistence design, and the first *persistent* custom firmware for the GX9) in
-  [docs/DEVELOPER.md](docs/DEVELOPER.md#how-novax9-loads), a public capture-path [`code/`](code/) skeleton, and the
-  first batch of build field notes in [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md); and folded in @Muyky's and
-  @FuchaZ's hardware-verified findings (one capture funnel, the full-channel apply flag, an SMP-safe cache, and a
-  playback guard), crediting the fellow GX9 reverse-engineers.
-- **2026-12-10** - Public launch: v0.1.0, then two card-only fixes v0.1.1 / v0.1.2 (film look restored). First
-  community issues and hardware testers.
-- **2026-12-09** - Announced.
 
 ## Running on a real GX9
 
