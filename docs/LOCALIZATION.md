@@ -18,13 +18,14 @@ rules every translation follows, and the shared glossary. The camera's own menu 
 | `it` | Italiano | `/it/` | `it` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `ru` | Русский | `/ru/` | `ru` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
 | `uk` | Українська | `/uk/` | `uk` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
+| `es` | Español | `/es/` | `es` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
 | `de` | Deutsch | `/de/` | `de` | every page; the changelog has the newest release only | AI, from the English, with the glossary below | not yet - corrections welcome |
 
-Menu order: English first, then each language by its own name (Deutsch, Français, Italiano, Tiếng Việt, Русский,
+Menu order: English first, then each language by its own name (Deutsch, Español, Français, Italiano, Tiếng Việt, Русский,
 Українська, 日本語, 简体中文; Latin names A-Z, then Cyrillic, then CJK). Simplified Chinese only (no Traditional yet). German addresses the reader as Sie and spells with ß; French
-uses vous; Russian and Ukrainian use вы / ви (lowercase). French and Italian were added for the largest audiences the site had no
-language for (Analytics 2026-12-18: Italy 79, France 62 users); Russian for the size of the Russian-speaking market and
-Ukrainian (owner, 2026-12-18).
+uses vous; Russian and Ukrainian use вы / ви (lowercase); Spanish uses usted. French and Italian were added for the largest audiences the site had no
+language for (Analytics 2026-12-18: Italy 79, France 62 users); Russian for the size of the Russian-speaking market, Ukrainian and
+Spanish (owner, 2026-12-18).
 
 ## 2. How a page is built
 
@@ -84,7 +85,10 @@ Ukrainian (owner, 2026-12-18).
     no russisms such as являється / слідуючий / на протязі). ви in lowercase; imperative steps (Вставте, Натисніть);
     the apostrophe is ’ (пам’ять); «ёлочки»; decimal comma; ` - ` for the dash. NOVAX9 is «натхненна NOVA», never
     порт / портування; memory = «оперативна пам’ять (RAM)». The header FAQ link is «FAQ».
-12. **Tone:** plain and factual, as the English; no hype words the English does not have.
+12. **Spanish:** neutral Spanish for Spain and Latin America: usted, imperative steps (Inserte, Pulse); no vosotros,
+    no ordenador / computadora (el PC, su equipo), no coger; ¿ ¡ always; ` - ` for the dash. NOVAX9 is "inspirado
+    en NOVA", never portado; memory = "memoria RAM". The header FAQ link is "FAQ".
+13. **Tone:** plain and factual, as the English; no hype words the English does not have.
 
 ## 4. Glossary
 
@@ -92,48 +96,49 @@ Sources: DC-GX7MK3 取扱説明書 活用ガイド (DVQP1461ZB) and DC-GX9 高�
 LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material. Russian: Panasonic's usual Russian manual wording
 (Фотостиль, воспроизведение, видоискатель, задний диск; not yet checked line by line against the DC-GX9 Russian
 manual) and the words Russian photographers use (кастомная прошивка, плёночный стиль). Ukrainian: the same Panasonic terms
-in Ukrainian (Фотостиль, відтворення, видошукач), not yet checked against a Ukrainian Panasonic manual.
+in Ukrainian (Фотостиль, відтворення, видошукач), not yet checked against a Ukrainian Panasonic manual. Spanish: Panasonic's Spanish menu words (Estilo foto,
+reproducción, visor), not yet checked line by line against the DC-GX9 Spanish manual.
 
-| English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский | Українська |
-|---|---|---|---|---|---|---|---|
-| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 |
-| custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware | firmware personnalisé | firmware personalizzato | кастомная прошивка | кастомна прошивка |
-| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) | mod (chargé depuis la carte SD) | mod (caricata dalla scheda SD) | мод (загружается с карты SD) | мод (завантажується з карти SD) |
-| film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look | rendu argentique / rendu | look pellicola / look | плёночный стиль / стиль | плівковий стиль / стиль |
-| film (one built-in look) | フィルム | 胶卷 | Film | pellicule | pellicola | плёнка | плівка |
-| custom LUT | カスタムLUT | 自定义 LUT | eigene LUT (Bildschirm: CUSTOM LUTS) | LUT personnalisée (écran : CUSTOM LUTS) | LUT personalizzata (schermata: CUSTOM LUTS) | пользовательская LUT (экран: CUSTOM LUTS) | користувацька LUT (екран: CUSTOM LUTS) |
-| strength | 濃度 | 浓度 | Stärke | intensité | intensità | интенсивность | інтенсивність |
-| recipe | レシピ | 配方 | Rezept | recette | ricetta | рецепт | рецепт |
-| favourites | お気に入り | 收藏 | Favoriten | favoris | preferiti | избранное | обране |
-| quick switch | クイック切り換え | 快速切换 | Schnellwechsel | changement rapide | cambio rapido | быстрое переключение | швидке перемикання |
-| fine-tune | 微調整 | 微调 | Feinabstimmung | réglage fin | regolazione fine | точная настройка | точне налаштування |
-| grain | 粒状 | 颗粒 | Körnung | grain | grana | зерно | зерно |
-| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto | Фотостиль | Фотостиль |
-| live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view | Live View | Live View |
-| playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione | воспроизведение | відтворення |
-| viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor | видоискатель / монитор | видошукач / монітор |
-| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD | карта памяти SD / карта SD | карта пам’яті SD / карта SD |
-| format (card) | フォーマット | 格式化 | formatieren | formater | formattare | форматировать | форматувати |
-| firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update | firmware / mise à jour du firmware | firmware / aggiornamento firmware | прошивка / обновление прошивки | прошивка / оновлення прошивки |
-| the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt | l'étape firmware unique | il passaggio firmware una tantum | однократный шаг с прошивкой | одноразовий крок із прошивкою |
-| version | バージョン | 版本 | Version | version | versione | версия | версія |
-| service mode | サービスモード | 工程模式 | Service-Modus | mode service | modalità di servizio | сервисный режим | сервісний режим |
-| cold boot (battery out) | コールドブート（バッテリーを抜いて入れ直す） | 冷启动（取出电池再装回） | Kaltstart (Akku heraus- und wieder einsetzen) | démarrage à froid (retirer puis remettre la batterie) | avvio a freddo (togli e reinserisci la batteria) | холодный старт (вынуть и снова вставить аккумулятор) | холодний старт (вийняти й знову вставити акумулятор) |
-| stock camera / card out = stock | 純正状態 / カードを抜けば純正状態 | 原厂状态 / 拔卡即原厂 | Originalzustand / Karte raus = Originalzustand | état d'origine / carte retirée = état d'origine | fotocamera di serie / senza scheda = GX9 di serie | заводское состояние / без карты = заводская камера | заводський стан / без карти = заводська камера |
-| brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino | «кирпич» (окирпичить) / восстановление | «цеглина» / відновлення |
-| install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione | установить / установка | встановити / встановлення |
-| white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto | баланс белого / насыщенность / контрастность | баланс білого / насиченість / контрастність |
-| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск |
-| battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор | акумулятор |
-| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM | оперативная память (RAM) / RAM | оперативна пам’ять (RAM) / RAM |
-| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
-| simulator | シミュレーター | 模拟器 | Simulator | simulateur | simulatore | симулятор | симулятор |
-| LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT | конвертер LUT | конвертер LUT |
-| Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida | Начало работы / Установка / Руководство | Початок роботи / Встановлення / Посібник |
-| FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche | FAQ (Вопросы и ответы) / Документация / Журнал изменений | FAQ (Питання та відповіді) / Документація / Журнал змін |
-| Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni | Безопасность / Ограничения | Безпека / Обмеження |
-| Contribute / Gallery / Tribute | 参加・協力 / ギャラリー / 謝辞 | 参与贡献 / 样片 / 致谢 | Mitmachen / Galerie / Danksagung | Contribuer / Galerie / Remerciements | Contribuisci / Galleria / Ringraziamenti | Участие / Галерея / Благодарности | Долучитися / Галерея / Подяки |
-| open source, free | オープンソース・無料 | 开源、免费 | Open Source, kostenlos | open source, gratuit | open source, gratuito | открытый исходный код, бесплатно | відкритий вихідний код, безкоштовно |
+| English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский | Українська | Español |
+|---|---|---|---|---|---|---|---|---|
+| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 |
+| custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware | firmware personnalisé | firmware personalizzato | кастомная прошивка | кастомна прошивка | firmware personalizado |
+| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) | mod (chargé depuis la carte SD) | mod (caricata dalla scheda SD) | мод (загружается с карты SD) | мод (завантажується з карти SD) | mod (se carga desde la tarjeta SD) |
+| film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look | rendu argentique / rendu | look pellicola / look | плёночный стиль / стиль | плівковий стиль / стиль | look de película / look |
+| film (one built-in look) | フィルム | 胶卷 | Film | pellicule | pellicola | плёнка | плівка | película |
+| custom LUT | カスタムLUT | 自定义 LUT | eigene LUT (Bildschirm: CUSTOM LUTS) | LUT personnalisée (écran : CUSTOM LUTS) | LUT personalizzata (schermata: CUSTOM LUTS) | пользовательская LUT (экран: CUSTOM LUTS) | користувацька LUT (екран: CUSTOM LUTS) | LUT personalizada (pantalla: CUSTOM LUTS) |
+| strength | 濃度 | 浓度 | Stärke | intensité | intensità | интенсивность | інтенсивність | intensidad |
+| recipe | レシピ | 配方 | Rezept | recette | ricetta | рецепт | рецепт | receta |
+| favourites | お気に入り | 收藏 | Favoriten | favoris | preferiti | избранное | обране | favoritos |
+| quick switch | クイック切り換え | 快速切换 | Schnellwechsel | changement rapide | cambio rapido | быстрое переключение | швидке перемикання | cambio rápido |
+| fine-tune | 微調整 | 微调 | Feinabstimmung | réglage fin | regolazione fine | точная настройка | точне налаштування | ajuste fino |
+| grain | 粒状 | 颗粒 | Körnung | grain | grana | зерно | зерно | grano |
+| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto | Фотостиль | Фотостиль | Estilo foto |
+| live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view | Live View | Live View | visión en directo (live view) |
+| playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione | воспроизведение | відтворення | reproducción |
+| viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor | видоискатель / монитор | видошукач / монітор | visor / monitor |
+| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD | карта памяти SD / карта SD | карта пам’яті SD / карта SD | tarjeta de memoria SD / tarjeta SD |
+| format (card) | フォーマット | 格式化 | formatieren | formater | formattare | форматировать | форматувати | formatear |
+| firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update | firmware / mise à jour du firmware | firmware / aggiornamento firmware | прошивка / обновление прошивки | прошивка / оновлення прошивки | firmware / actualización del firmware |
+| the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt | l'étape firmware unique | il passaggio firmware una tantum | однократный шаг с прошивкой | одноразовий крок із прошивкою | el paso único de firmware |
+| version | バージョン | 版本 | Version | version | versione | версия | версія | versión |
+| service mode | サービスモード | 工程模式 | Service-Modus | mode service | modalità di servizio | сервисный режим | сервісний режим | modo de servicio |
+| cold boot (battery out) | コールドブート（バッテリーを抜いて入れ直す） | 冷启动（取出电池再装回） | Kaltstart (Akku heraus- und wieder einsetzen) | démarrage à froid (retirer puis remettre la batterie) | avvio a freddo (togli e reinserisci la batteria) | холодный старт (вынуть и снова вставить аккумулятор) | холодний старт (вийняти й знову вставити акумулятор) | arranque en frío (quitar y volver a colocar la batería) |
+| stock camera / card out = stock | 純正状態 / カードを抜けば純正状態 | 原厂状态 / 拔卡即原厂 | Originalzustand / Karte raus = Originalzustand | état d'origine / carte retirée = état d'origine | fotocamera di serie / senza scheda = GX9 di serie | заводское состояние / без карты = заводская камера | заводський стан / без карти = заводська камера | estado de fábrica / sin tarjeta = cámara de fábrica |
+| brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino | «кирпич» (окирпичить) / восстановление | «цеглина» / відновлення | brick (cámara inutilizada) / recuperación |
+| install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione | установить / установка | встановити / встановлення | instalar / instalación |
+| white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto | баланс белого / насыщенность / контрастность | баланс білого / насиченість / контрастність | balance de blancos / saturación / contraste |
+| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск | кнопка затвора / кнопки курсора / задній диск | botón del obturador / botones de cursor / dial trasero |
+| battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор | акумулятор | batería |
+| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM | оперативная память (RAM) / RAM | оперативна пам’ять (RAM) / RAM | memoria RAM / RAM |
+| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
+| simulator | シミュレーター | 模拟器 | Simulator | simulateur | simulatore | симулятор | симулятор | simulador |
+| LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT | конвертер LUT | конвертер LUT | conversor de LUT |
+| Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida | Начало работы / Установка / Руководство | Початок роботи / Встановлення / Посібник | Primeros pasos / Instalación / Guía |
+| FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche | FAQ (Вопросы и ответы) / Документация / Журнал изменений | FAQ (Питання та відповіді) / Документація / Журнал змін | FAQ (Preguntas frecuentes) / Documentación / Registro de cambios |
+| Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni | Безопасность / Ограничения | Безпека / Обмеження | Seguridad / Limitaciones |
+| Contribute / Gallery / Tribute | 参加・協力 / ギャラリー / 謝辞 | 参与贡献 / 样片 / 致谢 | Mitmachen / Galerie / Danksagung | Contribuer / Galerie / Remerciements | Contribuisci / Galleria / Ringraziamenti | Участие / Галерея / Благодарности | Долучитися / Галерея / Подяки | Contribuir / Galería / Agradecimientos |
+| open source, free | オープンソース・無料 | 开源、免费 | Open Source, kostenlos | open source, gratuit | open source, gratuito | открытый исходный код, бесплатно | відкритий вихідний код, безкоштовно | código abierto, gratuito |
 
 ## 5. Adding or changing a language
 
