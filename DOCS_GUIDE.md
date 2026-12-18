@@ -111,6 +111,7 @@ published, an install step changes - update **every** surface in the **same** ch
 stale remains. Do not fix surfaces one at a time as people spot them.
 
 **Sweep checklist (tick what applies):**
+0. Every new or changed string in **all five languages** (rules + glossary: `docs/LOCALIZATION.md`); `tools/check-i18n.py` must be clean. Strings a page script draws (the Tribute `GROUPS` / `CONTRIB` arrays) need every language too.
 1. The page that owns the fact, in `site/`: the **inline HTML** AND its `data-i` entry in **every** language (`en`, `de`, `vi`, `ja`, `zh`), then `tools/build-site.py`.
 2. **changelog.html** - a new entry (every language; older releases may stay English in ja / zh) when it ships in a version.
 3. **faq.html** - the Q + answer (every language); the FAQ structured data follows by itself.
