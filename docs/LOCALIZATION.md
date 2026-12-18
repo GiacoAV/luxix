@@ -14,10 +14,14 @@ rules every translation follows, and the shared glossary. The camera's own menu 
 | `vi` | Tiếng Việt | `/vi/` | `vi` | every page | the maintainer | yes (the maintainer) |
 | `ja` | 日本語 | `/ja/` | `ja` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room audit 2026-12-18 | not yet - corrections welcome |
 | `zh` | 简体中文 | `/zh/` | `zh-Hans` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room audit 2026-12-18 | not yet - corrections welcome |
+| `fr` | Français | `/fr/` | `fr` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
+| `it` | Italiano | `/it/` | `it` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `de` | Deutsch | `/de/` | `de` | every page; the changelog has the newest release only | AI, from the English, with the glossary below | not yet - corrections welcome |
 
-Menu order: English first, then each language by its own name (Deutsch, Tiếng Việt, 日本語, 简体中文). Simplified Chinese
-only (no Traditional yet). German addresses the reader as Sie and spells with ß.
+Menu order: English first, then each language by its own name (Deutsch, Français, Italiano, Tiếng Việt, 日本語,
+简体中文). Simplified Chinese only (no Traditional yet). German addresses the reader as Sie and spells with ß; French
+uses vous. Added for the largest audiences the site had no language for (Analytics 2026-12-18: Italy 79, France 62
+users).
 
 ## 2. How a page is built
 
@@ -71,46 +75,46 @@ only (no Traditional yet). German addresses the reader as Sie and spells with ß
 Sources: DC-GX7MK3 取扱説明書 活用ガイド (DVQP1461ZB) and DC-GX9 高级功能使用说明书 (DVQP1484ZA, panasonic.cn); German: Panasonic's usual German menu wording (not yet checked against the DC-GX9 Bedienungsanleitung);
 LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material.
 
-| English | 日本語 | 简体中文 | Deutsch |
-|---|---|---|---|
-| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 |
-| custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware |
-| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) |
-| film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look |
-| film (one built-in look) | フィルム | 胶卷 | Film |
-| custom LUT | カスタムLUT | 自定义 LUT | eigene LUT (Bildschirm: CUSTOM LUTS) |
-| strength | 濃度 | 浓度 | Stärke |
-| recipe | レシピ | 配方 | Rezept |
-| favourites | お気に入り | 收藏 | Favoriten |
-| quick switch | クイック切り換え | 快速切换 | Schnellwechsel |
-| fine-tune | 微調整 | 微调 | Feinabstimmung |
-| grain | 粒状 | 颗粒 | Körnung |
-| Photo Style | フォトスタイル | 照片格调 | Bildstil |
-| live view | ライブビュー | 实时取景 | Live-View |
-| playback | 再生 | 回放 | Wiedergabe |
-| viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor |
-| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte |
-| format (card) | フォーマット | 格式化 | formatieren |
-| firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update |
-| the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt |
-| version | バージョン | 版本 | Version |
-| service mode | サービスモード | 工程模式 | Service-Modus |
-| cold boot (battery out) | コールドブート（バッテリーを抜いて入れ直す） | 冷启动（取出电池再装回） | Kaltstart (Akku heraus- und wieder einsetzen) |
-| stock camera / card out = stock | 純正状態 / カードを抜けば純正状態 | 原厂状态 / 拔卡即原厂 | Originalzustand / Karte raus = Originalzustand |
-| brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung |
-| install | インストール | 安装 | installieren / Installation |
-| white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast |
-| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad |
-| battery | バッテリー | 电池 | Akku |
-| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) |
-| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM |
-| simulator | シミュレーター | 模拟器 | Simulator |
-| LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter |
-| Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung |
-| FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll |
-| Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen |
-| Contribute / Gallery / Tribute | 参加・協力 / ギャラリー / 謝辞 | 参与贡献 / 样片 / 致谢 | Mitmachen / Galerie / Danksagung |
-| open source, free | オープンソース・無料 | 开源、免费 | Open Source, kostenlos |
+| English | 日本語 | 简体中文 | Deutsch | Français | Italiano |
+|---|---|---|---|---|---|
+| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 |
+| custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware | firmware personnalisé | firmware personalizzato |
+| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) | mod (chargé depuis la carte SD) | mod (caricata dalla scheda SD) |
+| film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look | rendu argentique / rendu | look pellicola / look |
+| film (one built-in look) | フィルム | 胶卷 | Film | pellicule | pellicola |
+| custom LUT | カスタムLUT | 自定义 LUT | eigene LUT (Bildschirm: CUSTOM LUTS) | LUT personnalisée (écran : CUSTOM LUTS) | LUT personalizzata (schermata: CUSTOM LUTS) |
+| strength | 濃度 | 浓度 | Stärke | intensité | intensità |
+| recipe | レシピ | 配方 | Rezept | recette | ricetta |
+| favourites | お気に入り | 收藏 | Favoriten | favoris | preferiti |
+| quick switch | クイック切り換え | 快速切换 | Schnellwechsel | changement rapide | cambio rapido |
+| fine-tune | 微調整 | 微调 | Feinabstimmung | réglage fin | regolazione fine |
+| grain | 粒状 | 颗粒 | Körnung | grain | grana |
+| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto |
+| live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view |
+| playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione |
+| viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor |
+| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD |
+| format (card) | フォーマット | 格式化 | formatieren | formater | formattare |
+| firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update | firmware / mise à jour du firmware | firmware / aggiornamento firmware |
+| the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt | l'étape firmware unique | il passaggio firmware una tantum |
+| version | バージョン | 版本 | Version | version | versione |
+| service mode | サービスモード | 工程模式 | Service-Modus | mode service | modalità di servizio |
+| cold boot (battery out) | コールドブート（バッテリーを抜いて入れ直す） | 冷启动（取出电池再装回） | Kaltstart (Akku heraus- und wieder einsetzen) | démarrage à froid (retirer puis remettre la batterie) | avvio a freddo (togli e reinserisci la batteria) |
+| stock camera / card out = stock | 純正状態 / カードを抜けば純正状態 | 原厂状态 / 拔卡即原厂 | Originalzustand / Karte raus = Originalzustand | état d'origine / carte retirée = état d'origine | fotocamera di serie / senza scheda = GX9 di serie |
+| brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino |
+| install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione |
+| white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto |
+| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore |
+| battery | バッテリー | 电池 | Akku | batterie | batteria |
+| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM |
+| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
+| simulator | シミュレーター | 模拟器 | Simulator | simulateur | simulatore |
+| LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT |
+| Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida |
+| FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche |
+| Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni |
+| Contribute / Gallery / Tribute | 参加・協力 / ギャラリー / 謝辞 | 参与贡献 / 样片 / 致谢 | Mitmachen / Galerie / Danksagung | Contribuer / Galerie / Remerciements | Contribuisci / Galleria / Ringraziamenti |
+| open source, free | オープンソース・無料 | 开源、免费 | Open Source, kostenlos | open source, gratuit | open source, gratuito |
 
 ## 5. Adding or changing a language
 

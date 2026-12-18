@@ -17,7 +17,7 @@ instead, where it has no published URL yet and nothing breaks.
 2. Fill in the title, description, canonical URL, and the content. Reuse the existing CSS classes - do not invent
    new ones (see `../docs/SAFE_RULE.md`).
 3. Keep **every language** in step: the inline HTML and the matching `data-i` entry in each dictionary (`en`, `vi`,
-   `ja`, `zh`, `de`), then run `tools/build-site.py` (rules: `../docs/LOCALIZATION.md`).
+   `ja`, `zh`, `de`, `fr`, `it`), then run `tools/build-site.py` (rules: `../docs/LOCALIZATION.md`).
 4. **Paths:** a page in `pages/` reaches assets and the main pages with `../`; a blog post in `pages/blog/` uses
    `../../`. The templates are already wired this way.
 5. **Nav:** give the header link of the page you are on `class="nav-link active"` (gold). A page that is not in the

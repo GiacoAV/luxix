@@ -7,6 +7,8 @@ per language, the Fotollection way (one template, one folder per language):
 
   /            English       (html lang en)
   /de/         Deutsch       (html lang de)
+  /fr/         Francais      (html lang fr)
+  /it/         Italiano      (html lang it)
   /vi/         Tieng Viet    (html lang vi)
   /ja/         Japanese      (html lang ja)
   /zh/         Simplified Chinese (html lang zh-Hans)
@@ -62,6 +64,8 @@ SITE_URL = "https://hoangphi01.github.io/novax9/"
 LANGS = [  # order = the menu order (English first, then by the language's own name as Fotollection does)
     {"code": "en", "tag": "en", "dir": "", "og": "en_US", "name": "English"},
     {"code": "de", "tag": "de", "dir": "de/", "og": "de_DE", "name": "Deutsch"},
+    {"code": "fr", "tag": "fr", "dir": "fr/", "og": "fr_FR", "name": "Français"},
+    {"code": "it", "tag": "it", "dir": "it/", "og": "it_IT", "name": "Italiano"},
     {"code": "vi", "tag": "vi", "dir": "vi/", "og": "vi_VN", "name": "Tiếng Việt"},
     {"code": "ja", "tag": "ja", "dir": "ja/", "og": "ja_JP", "name": "日本語"},
     {"code": "zh", "tag": "zh-Hans", "dir": "zh/", "og": "zh_CN", "name": "简体中文"},
@@ -230,7 +234,7 @@ def relink_all(text, page_dir, depth_extra):
 # ---------------------------------------------------------------- one page, one language
 EXCL = set()      # (page, lang code) built but kept out of search: noindex, no hreflang, not in the sitemap
 CONTRIB = {}      # tribute: GitHub user -> [line per language in tribute LANGS order] (for its JSON-LD)
-TRIBUTE_LANGS = ["en", "vi", "ja", "zh", "de"]
+TRIBUTE_LANGS = ["en", "vi", "ja", "zh", "de", "fr", "it"]
 
 
 def image_info(rel):

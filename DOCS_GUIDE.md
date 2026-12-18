@@ -30,7 +30,7 @@ publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photo
 
 ## The website (built by GitHub Actions, served by GitHub Pages)
 Edit pages ONLY in `site/` (the paths below are relative to `site/`). `python3 tools/build-site.py` renders English at
-the site root and `de/`, `vi/`, `ja/`, `zh/` beside it into `_site/` (git-ignored), with the menu, hreflang, the
+the site root and `de/`, `fr/`, `it/`, `vi/`, `ja/`, `zh/` beside it into `_site/` (git-ignored), with the menu, hreflang, the
 sitemap and per-language meta / JSON-LD, and copies `demo/`, `luts/`, `docs/`, `code/`, `contrib/` in. On every push
 to `main`, `.github/workflows/pages.yml` runs the checks and the build and publishes `_site/`; the built pages are
 never committed. Preview: `python3 tools/build-site.py && python3 -m http.server -d _site`.
@@ -111,8 +111,8 @@ published, an install step changes - update **every** surface in the **same** ch
 stale remains. Do not fix surfaces one at a time as people spot them.
 
 **Sweep checklist (tick what applies):**
-0. Every new or changed string in **all five languages** (rules + glossary: `docs/LOCALIZATION.md`); `tools/check-i18n.py` must be clean. Strings a page script draws (the Tribute `GROUPS` / `CONTRIB` arrays) need every language too.
-1. The page that owns the fact, in `site/`: the **inline HTML** AND its `data-i` entry in **every** language (`en`, `de`, `vi`, `ja`, `zh`), then `tools/build-site.py`.
+0. Every new or changed string in **every site language** (en, de, fr, it, vi, ja, zh) (rules + glossary: `docs/LOCALIZATION.md`); `tools/check-i18n.py` must be clean. Strings a page script draws (the Tribute `GROUPS` / `CONTRIB` arrays) need every language too.
+1. The page that owns the fact, in `site/`: the **inline HTML** AND its `data-i` entry in **every** language (`en`, `de`, `fr`, `it`, `vi`, `ja`, `zh`), then `tools/build-site.py`.
 2. **changelog.html** - a new entry (every language; older releases may stay English in ja / zh) when it ships in a version.
 3. **faq.html** - the Q + answer (every language); the FAQ structured data follows by itself.
 4. **index.html** - the ribbon / tour steps / "What's new" daily log.
@@ -124,7 +124,7 @@ stale remains. Do not fix surfaces one at a time as people spot them.
    **docs/IMPORTANT_NOTICE.md** (do not delete a reference map - mark it "Fixed in x.y.z (kept as reference)").
 9. A release: the **GitHub Release** (assets + SHA256SUMS + notes) and the download links that point at a tag.
 10. A **new contributor** (a merged PR, a test result, a hardware report, an RE finding, a look): add one entry to
-    `CONTRIB` in **pages/tribute.html** (one line per language: en, vi, ja, zh, de), in the same change that credits them anywhere else - and the same
+    `CONTRIB` in **pages/tribute.html** (one line per language, in the order of the page's LANGS: en, vi, ja, zh, de, fr, it), in the same change that credits them anywhere else - and the same
     person in that page's two SEO copies: the JSON-LD `ItemList` in `<head>` (bump `numberOfItems`) and the
     `<noscript>` list. Every page footer links Tribute (`nav-tribute`, EN "Tribute" / VI "Tri ân").
 11. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)

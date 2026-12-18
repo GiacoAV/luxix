@@ -59,5 +59,37 @@ var FOOT = {
       "aria-menu":"メニュー",
       "to-top":"ページの先頭へ",
       "foot-lic":"GPLv3ライセンス"
+    },
+    fr: {
+      "foot-explore":"Explorer",
+      "foot-project":"Projet",
+      "foot-connect":"Communauté",
+      "nav-gallery":"Galerie",
+      "nav-guide":"Guide",
+      "promo-cta":"Ouvrir Fotollection",
+      "nav-convert":"Convertisseur de LUT",
+      "foot-based":"Inspiré de NOVA par frxncyyy. GPLv3, gratuit et jamais vendu.",
+      "lang-menu":"Langue",
+      "og-image-alt":"NOVAX9 - des rendus argentiques en direct sur le Panasonic LUMIX GX9",
+      "kofi-line":"NOVAX9 a redonné vie à votre GX9 ? Il est gratuit et le restera - un café aide à le faire vivre.",
+      "aria-menu":"Menu",
+      "to-top":"Haut de page",
+      "foot-lic":"Licence GPLv3"
+    },
+    it: {
+      "foot-explore":"Esplora",
+      "foot-project":"Progetto",
+      "foot-connect":"Comunità",
+      "nav-gallery":"Galleria",
+      "nav-guide":"Guida",
+      "promo-cta":"Apri Fotollection",
+      "nav-convert":"Convertitore LUT",
+      "foot-based":"Ispirato a NOVA di frxncyyy. GPLv3, gratuito e mai in vendita.",
+      "lang-menu":"Lingua",
+      "og-image-alt":"NOVAX9 - look pellicola dal vivo sulla Panasonic LUMIX GX9",
+      "kofi-line":"NOVAX9 ha ridato vita alla tua GX9? È gratuito e lo sarà sempre: un caffè aiuta a farlo andare avanti.",
+      "aria-menu":"Menu",
+      "to-top":"Torna su",
+      "foot-lic":"Licenza GPLv3"
     }
   };
