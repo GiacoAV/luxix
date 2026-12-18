@@ -33,6 +33,19 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
 - **Service vs normal boot:** service mode shows a **black screen** and enumerates over USB as PID **`2370`**
   (vendor class `ff/a0/b0`). If you instead see live view or a "USB Mode" menu, you are in a normal boot
   (PID `2374` PTP / `2372` MSC) - the combo did not catch; power off and redo the timing.
+- **The first service screen is not the menu.** Service mode opens on a page of counters (shutter count, power-on
+  count and similar). Press **MENU/SET** to open the service menu; **ROM BACKUP** is on the wrench (setup) tab, last
+  page, next to entries such as Level Gauge Adjust, Screen Capture and Version Info Disp. (Found and shared by
+  EGuitarStar on Reddit.)
+- **ROM BACKUP (DSC -> SD) writes three files** to the card root: `GX9F.TXT`, `GX9A.TXT` and `GX9U.TXT`. Keep all
+  three safe on a computer. NOVAX9 only needs `GX9F.TXT`: the policy tool edits one byte of it, and the restore reads
+  that exact name back - in capitals, `.TXT` included; a lowercase `.txt` gives a read error, and on a Mac a rename
+  that only changes the case may not stick (rename to another name first). The restore entry is in the same ROM BACKUP
+  menu (SD -> DSC); follow the install guide's wording for your body.
+- **No USB needed for the back-up.** The dump goes straight to the card, so the install never needs the service USB
+  link; the USB notes below are for researchers only.
+- **A yellow triangle at switch-off after service mode is a harmless service flag**, not damage. It is cleared from a
+  separate service menu; the FAQ has the exact steps, and leaving it is fine.
 - **Plug straight into the computer, not a hub** - over a hub the service device often does not enumerate
   reliably.
 - **macOS:** no Zadig needed (that is a Windows tool); `pip install --user pyusb libusb-package` is enough.
@@ -115,6 +128,34 @@ and other researchers without exposing the dangerous internals. More are added a
   enough: a still-held shutter reaches the camera on the next scan and can fire autofocus or a capture you did not want.
   Hold the key suppressed on every scan until the keypad is idle, and confirm the next fresh press passes through. (This
   is behind the half-press-to-exit in 0.2.1.)
+- **A file with the right name is not necessarily your file.** Other GX9 mods use the same card file names, so a
+  reader that trusts the name or a 4-byte magic can feed a foreign or damaged table straight into the camera's colour
+  hardware. Check the header against what you shipped and every record against a checksum of the released one; on a
+  mismatch, write nothing, keep the previous look and say so on screen.
+- **Identify a record by its index, never by its content.** A film pack can hold the same table twice. A test that
+  damaged "the record with this table" hit a duplicate and proved nothing; map the slot to its record through the
+  code's own mapping, or damage every copy.
+- **macOS leaves "._" twins on FAT cards.** Every file the Finder or `cp` copies to a FAT32 card gets a hidden 4 KB
+  `._name` companion. A file list on the camera sees them as ordinary entries, so they can crowd out a capped list:
+  skip any name that starts with `._`.
+- **A scratch buffer shared by two features must be sized for the largest one.** A display strip grew by a few rows
+  and ran past its shared buffer into the next variables; the result was full-screen striped noise in live view after
+  an unrelated action. Size shared buffers for their largest user, and assert it at build time.
+- **A key press belongs to the screen where it started.** When one screen acts on the press and the next on the
+  release, a single press can act twice (open a screen, then apply and close it). Record where a press began and
+  ignore its release anywhere else.
+- **Every way into a screen must use the same opening path.** A shortcut that copied only half of the main opening
+  sequence let the camera's own menu flash for a moment; the fix was one shared open function for every entry.
+- **On a payload with a fixed memory ceiling, measure the free space after every feature.** Memory decides what can be
+  added, so it is a design input like colour or layout: read the build's free-space line after each change and decide
+  what a new feature pays with before drawing it.
+- **A colour test must be asymmetric.** Swapping the two chroma channels leaves grey, mono, "invert both" and "swap
+  both" looks unchanged, so those tests cannot catch it; only a warm or a teal-orange look shows the mirror. (Our
+  0.2.x builds shipped with the channels swapped for exactly this reason; the convention is in CAPTURE-LUT-SPEC 4.1.)
+- **Prove a code path runs before fixing it.** A fix applied to a path that had been disabled weeks earlier changed
+  nothing on the camera; find the installer of a hook and confirm it is called before calling a bug fixed.
+- **A file picker's accepted types are only a hint.** Drag and drop ignores them, so a converter must check the name,
+  size and content itself before reading a file, and refuse what the camera's own parser would refuse.
 - **An on/off flag is not the identity of the thing.** A state flag that only says "a film is active / none" cannot
   tell film A from film B, so a "did the film change?" check that reads only that flag fires on on-to-off but never on
   an A-to-B switch. Change detection has to compare the real identity (which film), not the on/off flag - the same trap
