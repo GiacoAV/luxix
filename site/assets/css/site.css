@@ -59,6 +59,15 @@ em{font-style:italic;color:var(--brand)}
 :lang(ja) em,:lang(zh-Hans) em{font-style:normal}
 :lang(ja) :is(.kicker,.wip,.footer-head,.dtable thead th,.badge,.date),:lang(zh-Hans) :is(.kicker,.wip,.footer-head,.dtable thead th,.badge,.date){letter-spacing:.02em}
 :lang(ja) .lead,:lang(zh-Hans) .lead{text-wrap:pretty}
+/* Russian (2026-12-18): Be Vietnam Pro has no Cyrillic, and a per-glyph fallback would set Latin and Cyrillic in two
+   faces inside one sentence. So Cyrillic pages use the system sans throughout (no font is downloaded, as for CJK):
+   San Francisco / Segoe UI / Roboto / Noto all carry Cyrillic. The NOVAX9 wordmark keeps Be Vietnam Pro; small
+   uppercase labels get less tracking (wide-spaced Cyrillic capitals read poorly); long words may hyphenate. */
+:root:lang(ru){--serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;--sans:var(--serif)}
+@media (min-width:1100px){:lang(ru) :is(.nav-link,.nav-right a,.nav-right button){white-space:nowrap}} /* narrower: the labels wrap rather than push the bar off-screen */
+:lang(ru) .logo{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+:lang(ru) :is(.kicker,.wip,.footer-head,.dtable thead th,.badge,.date){letter-spacing:.06em}
+:lang(ru) :is(h1,h2,h3){hyphens:auto;overflow-wrap:break-word;text-wrap:balance}
 .cl-older{margin:34px 0 -6px;color:var(--muted);font-size:14px}
 .cl-older:empty{display:none} /* only the partial changelog languages say "older releases are in English" */
 

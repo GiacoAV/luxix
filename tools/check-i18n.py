@@ -14,7 +14,7 @@ Run from the site root: python3 tools/check-i18n.py
 """
 import glob, json, re, subprocess, sys
 
-LANGS = ("en", "vi", "ja", "zh", "de", "fr", "it")
+LANGS = ("en", "vi", "ja", "zh", "de", "fr", "it", "ru")
 PARTIAL = {"site/changelog.html"}
 OPTIONAL = {"og-title", "og-desc"}
 

@@ -1,6 +1,6 @@
 # Localization - the NOVAX9 site
 
-> Status: living. Last reviewed: 2026-12-17.
+> Status: living. Last reviewed: 2026-12-18.
 
 This page is the single source for the site's languages: which languages exist, how a page is built in each, the
 rules every translation follows, and the shared glossary. The camera's own menu languages are a separate track
@@ -16,16 +16,18 @@ rules every translation follows, and the shared glossary. The camera's own menu 
 | `zh` | 简体中文 | `/zh/` | `zh-Hans` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room audit 2026-12-18 | not yet - corrections welcome |
 | `fr` | Français | `/fr/` | `fr` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
 | `it` | Italiano | `/it/` | `it` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; closed-room review 2026-12-18 | not yet - corrections welcome |
+| `ru` | Русский | `/ru/` | `ru` | every page; the changelog has the newest release only | AI, from the English, with the glossary below; no native review yet | not yet - corrections welcome |
 | `de` | Deutsch | `/de/` | `de` | every page; the changelog has the newest release only | AI, from the English, with the glossary below | not yet - corrections welcome |
 
-Menu order: English first, then each language by its own name (Deutsch, Français, Italiano, Tiếng Việt, 日本語,
-简体中文). Simplified Chinese only (no Traditional yet). German addresses the reader as Sie and spells with ß; French
-uses vous. Added for the largest audiences the site had no language for (Analytics 2026-12-18: Italy 79, France 62
-users).
+Menu order: English first, then each language by its own name (Deutsch, Français, Italiano, Tiếng Việt, Русский,
+日本語, 简体中文; Latin names A-Z, then Cyrillic, then CJK). Simplified Chinese only (no Traditional yet). German addresses the reader as Sie and spells with ß; French
+uses vous; Russian uses вы (lowercase). French and Italian were added for the largest audiences the site had no
+language for (Analytics 2026-12-18: Italy 79, France 62 users); Russian for the size of the Russian-speaking market
+(owner, 2026-12-18).
 
 ## 2. How a page is built
 
-- Edit pages only in `site/`. Each page carries its text in `window.I18N = { en:{...}, vi:{...}, ja:{...}, zh:{...}, de:{...} }`
+- Edit pages only in `site/`. Each page carries its text in `window.I18N = { en:{...}, vi:{...}, ..., ru:{...} }` (one block per language)
   next to the markup, so one fact is changed in every language in one place. Shared footer and menu strings live in
   `site/_foot.js`.
 - `python3 tools/build-site.py` renders every page once per language into `_site/` (English at the root, the others
@@ -43,6 +45,10 @@ users).
   `og-image-alt` (in `site/_foot.js`) is the alt text of the share image in each language.
 - No font is downloaded for Japanese or Chinese: kana and hanzi come from the reader's system fonts
   (`:lang(ja)` / `:lang(zh-Hans)` rules in `site/assets/css/site.css`), so the site works behind any firewall.
+- Be Vietnam Pro has no Cyrillic. Russian pages set `--serif` / `--sans` to the system sans (San Francisco, Segoe UI,
+  Roboto, Noto Sans - all carry Cyrillic; `:root:lang(ru)` in `site.css`) instead of mixing two faces in one sentence;
+  nothing is downloaded. The NOVAX9 wordmark keeps Be Vietnam Pro; small uppercase labels get less tracking; headings
+  may hyphenate; the header labels stay on one line from 1100 px up.
 
 ## 3. Rules for every translation
 
@@ -68,57 +74,66 @@ users).
    named once per page as 「LUMIX GX9（日本名 DC-GX7MK3）」, then GX9.
 9. **Simplified Chinese:** the reader is 您; steps begin with 请. A space between Chinese and Latin letters or
    digits (SD 卡, 0.3.0 版本). The body is 松下 LUMIX DC-GX9; mention once that the Japanese model is DC-GX7MK3.
-10. **Tone:** plain and factual, as the English; no hype words the English does not have.
+10. **Russian:** вы in lowercase; steps in the imperative (Вставьте, Нажмите); «ёлочки» quotes; ё written where it
+    belongs (плёнка); a decimal comma (0,6 с) and a space before units; the house short dash ` - ` instead of the
+    Russian em dash. NOVAX9 is «вдохновлённая NOVA», never порт / портирование. Memory the battery clears is
+    «оперативная память (RAM)», never a bare «память». File names: «до 8 латинских букв или цифр» (the camera shows
+    Cyrillic as ?). The header link to the FAQ is «FAQ» (as de / fr / it); the page itself says «Вопросы и ответы».
+11. **Tone:** plain and factual, as the English; no hype words the English does not have.
 
 ## 4. Glossary
 
 Sources: DC-GX7MK3 取扱説明書 活用ガイド (DVQP1461ZB) and DC-GX9 高级功能使用说明书 (DVQP1484ZA, panasonic.cn); German: Panasonic's usual German menu wording (not yet checked against the DC-GX9 Bedienungsanleitung);
-LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material.
+LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material. Russian: Panasonic's usual Russian manual wording
+(Фотостиль, воспроизведение, видоискатель, задний диск; not yet checked line by line against the DC-GX9 Russian
+manual) and the words Russian photographers use (кастомная прошивка, плёночный стиль).
 
-| English | 日本語 | 简体中文 | Deutsch | Français | Italiano |
-|---|---|---|---|---|---|
-| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 |
-| custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware | firmware personnalisé | firmware personalizzato |
-| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) | mod (chargé depuis la carte SD) | mod (caricata dalla scheda SD) |
-| film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look | rendu argentique / rendu | look pellicola / look |
-| film (one built-in look) | フィルム | 胶卷 | Film | pellicule | pellicola |
-| custom LUT | カスタムLUT | 自定义 LUT | eigene LUT (Bildschirm: CUSTOM LUTS) | LUT personnalisée (écran : CUSTOM LUTS) | LUT personalizzata (schermata: CUSTOM LUTS) |
-| strength | 濃度 | 浓度 | Stärke | intensité | intensità |
-| recipe | レシピ | 配方 | Rezept | recette | ricetta |
-| favourites | お気に入り | 收藏 | Favoriten | favoris | preferiti |
-| quick switch | クイック切り換え | 快速切换 | Schnellwechsel | changement rapide | cambio rapido |
-| fine-tune | 微調整 | 微调 | Feinabstimmung | réglage fin | regolazione fine |
-| grain | 粒状 | 颗粒 | Körnung | grain | grana |
-| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto |
-| live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view |
-| playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione |
-| viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor |
-| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD |
-| format (card) | フォーマット | 格式化 | formatieren | formater | formattare |
-| firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update | firmware / mise à jour du firmware | firmware / aggiornamento firmware |
-| the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt | l'étape firmware unique | il passaggio firmware una tantum |
-| version | バージョン | 版本 | Version | version | versione |
-| service mode | サービスモード | 工程模式 | Service-Modus | mode service | modalità di servizio |
-| cold boot (battery out) | コールドブート（バッテリーを抜いて入れ直す） | 冷启动（取出电池再装回） | Kaltstart (Akku heraus- und wieder einsetzen) | démarrage à froid (retirer puis remettre la batterie) | avvio a freddo (togli e reinserisci la batteria) |
-| stock camera / card out = stock | 純正状態 / カードを抜けば純正状態 | 原厂状态 / 拔卡即原厂 | Originalzustand / Karte raus = Originalzustand | état d'origine / carte retirée = état d'origine | fotocamera di serie / senza scheda = GX9 di serie |
-| brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino |
-| install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione |
-| white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto |
-| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore |
-| battery | バッテリー | 电池 | Akku | batterie | batteria |
-| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM |
-| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
-| simulator | シミュレーター | 模拟器 | Simulator | simulateur | simulatore |
-| LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT |
-| Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida |
-| FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche |
-| Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni |
-| Contribute / Gallery / Tribute | 参加・協力 / ギャラリー / 謝辞 | 参与贡献 / 样片 / 致谢 | Mitmachen / Galerie / Danksagung | Contribuer / Galerie / Remerciements | Contribuisci / Galleria / Ringraziamenti |
-| open source, free | オープンソース・無料 | 开源、免费 | Open Source, kostenlos | open source, gratuit | open source, gratuito |
+| English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский |
+|---|---|---|---|---|---|---|
+| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 |
+| custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware | firmware personnalisé | firmware personalizzato | кастомная прошивка |
+| mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) | mod (chargé depuis la carte SD) | mod (caricata dalla scheda SD) | мод (загружается с карты SD) |
+| film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look | rendu argentique / rendu | look pellicola / look | плёночный стиль / стиль |
+| film (one built-in look) | フィルム | 胶卷 | Film | pellicule | pellicola | плёнка |
+| custom LUT | カスタムLUT | 自定义 LUT | eigene LUT (Bildschirm: CUSTOM LUTS) | LUT personnalisée (écran : CUSTOM LUTS) | LUT personalizzata (schermata: CUSTOM LUTS) | пользовательская LUT (экран: CUSTOM LUTS) |
+| strength | 濃度 | 浓度 | Stärke | intensité | intensità | интенсивность |
+| recipe | レシピ | 配方 | Rezept | recette | ricetta | рецепт |
+| favourites | お気に入り | 收藏 | Favoriten | favoris | preferiti | избранное |
+| quick switch | クイック切り換え | 快速切换 | Schnellwechsel | changement rapide | cambio rapido | быстрое переключение |
+| fine-tune | 微調整 | 微调 | Feinabstimmung | réglage fin | regolazione fine | точная настройка |
+| grain | 粒状 | 颗粒 | Körnung | grain | grana | зерно |
+| Photo Style | フォトスタイル | 照片格调 | Bildstil | Style photo | Stile foto | Фотостиль |
+| live view | ライブビュー | 实时取景 | Live-View | visée en direct | live view | Live View |
+| playback | 再生 | 回放 | Wiedergabe | lecture (mode Lecture) | riproduzione | воспроизведение |
+| viewfinder (LVF) / rear screen | ファインダー / モニター | 取景器 / 显示屏 | Sucher / Monitor | viseur / écran | mirino / monitor | видоискатель / монитор |
+| SD memory card | SDメモリーカード / SDカード | SD 卡（记忆卡） | SD-Speicherkarte / SD-Karte | carte mémoire SD / carte SD | scheda di memoria SD / scheda SD | карта памяти SD / карта SD |
+| format (card) | フォーマット | 格式化 | formatieren | formater | formattare | форматировать |
+| firmware / firmware update | ファームウェア / ファームウェアアップデート | 固件 / 固件更新 | Firmware / Firmware-Update | firmware / mise à jour du firmware | firmware / aggiornamento firmware | прошивка / обновление прошивки |
+| the one-time firmware step | 初回のみのファームウェアアップデート | 仅需一次的固件更新 | der einmalige Firmware-Schritt | l'étape firmware unique | il passaggio firmware una tantum | однократный шаг с прошивкой |
+| version | バージョン | 版本 | Version | version | versione | версия |
+| service mode | サービスモード | 工程模式 | Service-Modus | mode service | modalità di servizio | сервисный режим |
+| cold boot (battery out) | コールドブート（バッテリーを抜いて入れ直す） | 冷启动（取出电池再装回） | Kaltstart (Akku heraus- und wieder einsetzen) | démarrage à froid (retirer puis remettre la batterie) | avvio a freddo (togli e reinserisci la batteria) | холодный старт (вынуть и снова вставить аккумулятор) |
+| stock camera / card out = stock | 純正状態 / カードを抜けば純正状態 | 原厂状态 / 拔卡即原厂 | Originalzustand / Karte raus = Originalzustand | état d'origine / carte retirée = état d'origine | fotocamera di serie / senza scheda = GX9 di serie | заводское состояние / без карты = заводская камера |
+| brick / recovery | 文鎮化 / 復旧 | 变砖 / 恢复 | Brick / Wiederherstellung | brick / récupération | brick / ripristino | «кирпич» (окирпичить) / восстановление |
+| install | インストール | 安装 | installieren / Installation | installer / installation | installare / installazione | установить / установка |
+| white balance / saturation / contrast | ホワイトバランス / 彩度 / コントラスト | 白平衡 / 饱和度 / 对比度 | Weißabgleich / Sättigung / Kontrast | balance des blancs / saturation / contraste | bilanciamento del bianco / saturazione / contrasto | баланс белого / насыщенность / контрастность |
+| shutter button / cursor buttons / rear dial | シャッターボタン / カーソルボタン / 後ダイヤル | 快门钮 / 光标按钮 / 后转盘 | Auslöser / Cursortasten / hinteres Einstellrad | déclencheur / touches de curseur / molette arrière | pulsante di scatto / pulsanti cursore / selettore posteriore | кнопка затвора / кнопки курсора / задний диск |
+| battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор |
+| camera memory that the battery clears (never just "memory") | メモリー（RAM） / RAM | 内存（RAM） | Arbeitsspeicher (RAM) | mémoire vive (RAM) / RAM | memoria RAM / RAM | оперативная память (RAM) / RAM |
+| the protected setting store (the unlock) | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM | EEPROM |
+| simulator | シミュレーター | 模拟器 | Simulator | simulateur | simulatore | симулятор |
+| LUT converter | LUTコンバーター | LUT 转换器 | LUT-Konverter | convertisseur de LUT | convertitore LUT | конвертер LUT |
+| Get started / Install / Guide | はじめに / インストール / ガイド | 快速上手 / 安装 / 使用指南 | Erste Schritte / Installation / Anleitung | Premiers pas / Installation / Guide | Per iniziare / Installazione / Guida | Начало работы / Установка / Руководство |
+| FAQ / Documentation / Changelog | よくあるご質問 / ドキュメント / 更新履歴 | 常见问题 / 文档 / 更新日志 | FAQ / Dokumentation / Änderungsprotokoll | FAQ / Documentation / Journal des modifications | FAQ / Documentazione / Registro modifiche | FAQ (Вопросы и ответы) / Документация / Журнал изменений |
+| Safety / Limitations | 安全 / 制限事項 | 安全 / 已知限制 | Sicherheit / Einschränkungen | Sécurité / Limitations | Sicurezza / Limitazioni | Безопасность / Ограничения |
+| Contribute / Gallery / Tribute | 参加・協力 / ギャラリー / 謝辞 | 参与贡献 / 样片 / 致谢 | Mitmachen / Galerie / Danksagung | Contribuer / Galerie / Remerciements | Contribuisci / Galleria / Ringraziamenti | Участие / Галерея / Благодарности |
+| open source, free | オープンソース・無料 | 开源、免费 | Open Source, kostenlos | open source, gratuit | open source, gratuito | открытый исходный код, бесплатно |
 
 ## 5. Adding or changing a language
 
-1. Add the language to `LANGS` in `tools/build-site.py` and `tools/check-i18n.py`, and its `:lang()` type rules.
+1. Add the language to `LANGS` in `tools/build-site.py` and `tools/check-i18n.py`, and its `:lang()` type rules (check
+   the font has the script; if not, a system stack as for ru / ja / zh). The private helpers in `developer/tools/site/`
+   carry the Tribute array order (`export.py` ORDER, `merge.py` order) - append the code there too.
 2. Add a `xx:{...}` block to every page in `site/` and to `site/_foot.js`, and the contributor lines in
    `site/pages/tribute.html` (and the code to `LANGS` there).
 3. `python3 tools/check-i18n.py` and `python3 tools/build-site.py --check` must pass; look at the pages at desktop and

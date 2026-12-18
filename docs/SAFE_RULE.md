@@ -56,7 +56,7 @@ The site is built from `site/` by GitHub Actions and served by GitHub Pages. The
 
 ## 2. Writing and docs
 
-- **English** for all docs, commits and code. (User-facing site copy is in English, German, French, Italian, Vietnamese, Japanese
+- **English** for all docs, commits and code. (User-facing site copy is in English, German, French, Italian, Vietnamese, Russian, Japanese
   and Simplified Chinese through the site's own build, `docs/LOCALIZATION.md`; these repo docs are English.)
 - **No emoji.** Use GitHub alerts or the site's Lucide icons instead.
 - **Short dash** ` - `, never an em dash.

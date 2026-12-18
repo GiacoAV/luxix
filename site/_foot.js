@@ -91,5 +91,21 @@ var FOOT = {
       "aria-menu":"Menu",
       "to-top":"Torna su",
       "foot-lic":"Licenza GPLv3"
+    },
+    ru: {
+      "foot-explore":"Обзор",
+      "foot-project":"Проект",
+      "foot-connect":"Сообщество",
+      "nav-gallery":"Галерея",
+      "nav-guide":"Руководство",
+      "promo-cta":"Открыть Fotollection",
+      "nav-convert":"Конвертер LUT",
+      "foot-based":"Вдохновлено NOVA от frxncyyy. GPLv3, бесплатно и никогда не продаётся.",
+      "lang-menu":"Язык",
+      "og-image-alt":"NOVAX9 - плёночные стили вживую на Panasonic LUMIX GX9",
+      "kofi-line":"NOVAX9 вернула вашу GX9 к жизни? Она бесплатна и всегда будет бесплатной - чашка кофе помогает проекту жить дальше.",
+      "aria-menu":"Меню",
+      "to-top":"Наверх",
+      "foot-lic":"Лицензия GPLv3"
     }
   };
