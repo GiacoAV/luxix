@@ -80,7 +80,7 @@ header{position:sticky;top:0;z-index:30;
 .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
 /* the bar: logo pushes everything else right; on a phone the nav leaves the flow, so the language button sits next to
    the hamburger (owner 2026-12-19); on a wide screen it follows the nav as before (-3 px: the nav's own 9 px gap) */
-.bar>.logo{margin-right:auto} .bar>.lang{margin-left:-3px}
+.bar>.logo{margin-right:auto} .bar>.lang,.bar>.tip{margin-left:-3px}   /* bar gap 12 - 3 = the nav's 9 */
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.01em}
 .logo .m{width:30px;height:30px;border-radius:8px;display:block;box-shadow:var(--lift)}
 /* The language menu (ported from Fotollection's lang-menu, owner 2026-12-17): one button in the bar opens a popover
@@ -323,9 +323,11 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
   .nav-link{padding:12px 12px;border-radius:10px}
   .nav-btn{height:46px;justify-content:center}
   .nav-btn span{display:inline!important}
-  .bar>.lang{margin-left:0} .hamburger{order:2}
+  .bar>.lang,.bar>.tip{margin-left:0} .hamburger{order:2}
+  .bar>.tip{height:38px;padding:0 13px}
 }
 @media (max-width:480px){
+  .bar>.tip span{display:none!important} .bar>.tip{width:42px;padding:0}   /* icon only: logo, Ko-fi, language, menu fit 360 px */
   .wrap{padding:0 18px}
   section.block{padding:60px 0 10px}
   .hero{padding:34px 0 10px}
