@@ -21,8 +21,19 @@
       if(top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
       langMenu.style.left = Math.max(8, left) + 'px'; langMenu.style.right = 'auto'; langMenu.style.top = top + 'px';
     }
-    langMenu.addEventListener('beforetoggle', function(e){ if(e.newState === 'open') place(180, 180); });   // estimate first
-    langMenu.addEventListener('toggle', function(e){ if(e.newState === 'open') place(langMenu.offsetWidth, langMenu.offsetHeight); });
+    // The size is only known once the popover is open (it is display:none before), and 'toggle' fires a frame later.
+    // A guessed size drew the menu below a low phone button for one frame, then jumped ~475 px up (owner 2026-12-19:
+    // "giat" on the phone). So: stay invisible until placed with the REAL size, and remember that size for next time.
+    var size = null;
+    langMenu.addEventListener('beforetoggle', function(e){
+      if(e.newState !== 'open') return;
+      if(size) place(size[0], size[1]); else langMenu.style.visibility = 'hidden';
+    });
+    langMenu.addEventListener('toggle', function(e){
+      if(e.newState !== 'open') return;
+      size = [langMenu.offsetWidth, langMenu.offsetHeight];
+      place(size[0], size[1]); langMenu.style.visibility = '';
+    });
     langMenu.addEventListener('click', function(e){
       var a = e.target.closest('a[data-lang]');
       if(a) try{ localStorage.setItem('novax9-lang', a.getAttribute('data-lang')); }catch(err){}
