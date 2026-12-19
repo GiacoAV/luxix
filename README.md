@@ -282,12 +282,13 @@ file is in [DOCS_GUIDE.md](DOCS_GUIDE.md).
 +- docs/                 Developer and site docs (DEVELOPER, SAFE_RULE, LOCALIZATION, GX9 maps, CAPTURE-LUT-SPEC ...)
 +- tools/                build-site.py (renders every language into _site/), site checks, gx9_updinfo.py,
 |                        novalut/ (s5l.py, lr.py + golden vectors)
-+- code/                 Public capture-path skeleton + the key-free flash-safety verifier
++- code/                 colour/ (the NOVAX9 colour engine, the same C as the camera build), the public
+|                        capture-path skeleton + the key-free flash-safety verifier
 +- luts/                 Community .cube look sets (credited)
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
 +- contrib/              Contributor material
 +- .github/workflows/    pages.yml: build, check and publish the site
-+- README.md  CONTRIBUTING.md  DOCS_GUIDE.md  LICENSE
++- README.md  CONTRIBUTING.md  DOCS_GUIDE.md  LICENSE  NOTICE.md
 ```
 
 Each page in `site/` carries its text in every language (`data-i` attributes + one `I18N` dictionary);
@@ -320,7 +321,12 @@ Questions about installing or using NOVAX9 go to [Discussions - Q&A](https://git
 bugs and code go to [issues](https://github.com/hoangphi01/novax9/issues/new/choose) (the bug form asks for the camera,
 version, lens and steps).
 
-The full loader/payload source is not public yet, but the reverse-engineering *maps* are: the colour / capture-path
+**Source code, part 1 (2026-12-20):** the NOVAX9 colour engine is public in [`code/colour/`](code/colour/) - the
+same C the camera build links (looks, Strength, FINE-TUNE, recipes and the colour wheel, the `.CUB` / `.S5L` readers,
+the GX9 LUT packer) with its host tests. Every file says where it comes from: NOVAX9's own code is GPLv3; the few
+files from NOVA keep NOVA's licence and are listed in [NOTICE.md](NOTICE.md).
+
+The rest of the loader/payload source is not public yet, but the reverse-engineering *maps* are: the colour / capture-path
 RE for the saved-photo bug (fixed in 0.1.3) and the install/boot loader map (see [DEVELOPER.md](docs/DEVELOPER.md)). It opens up
 in stages, for safety - the content key, the firmware-signing key and the full source stay private for now. More
 opens up with each release.

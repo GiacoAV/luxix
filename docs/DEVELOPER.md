@@ -28,11 +28,11 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
   see "Where to start" below, the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below, and - new on 2026-12-15 - the **display map**
   ([GX9-DISPLAY.md](GX9-DISPLAY.md)): how the menu reaches the screen, the no-race descriptor patch, the lens
-  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, HDMI / TV output (how to tell it apart and decline, added 2026-12-19), and the display hazards. Testers are already disassembling our shipped `GX9__V15.bin`
+  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, HDMI / TV output (how to tell it apart and decline, added 2026-12-19), and the display hazards. **Source code, part 1 (2026-12-20):** the NOVAX9 colour engine in [`../code/colour/`](../code/colour/) - the same C the camera build links (look table, Strength, FINE-TUNE, recipes and the colour wheel, the `.CUB` / `.S5L` readers, the GX9 LUT packer), with host tests; each file says whether it is NOVAX9's own (GPLv3) or from NOVA ([NOTICE.md](../NOTICE.md)). Testers are already disassembling our shipped `GX9__V15.bin`
   and `GX9LDR.BIN` themselves (and have independently published the loader addresses), so documenting them here
   matches what is already out and exposes nothing that was really hidden.
-- **Still private:** the recovered **content key**, the **firmware-signing private key**, and the **full
-  loader/payload source** (plus the simulator code and build tools). Those are key material or carry real brick
+- **Still private:** the recovered **content key**, the **firmware-signing private key**, and the **rest of the
+  loader/payload source** (the runtime: hooks, display, interface, card loader - next, after 0.3.2) (plus the simulator code and build tools). Those are key material or carry real brick
   risk if handed over as turnkey code, so they open up only in stages once safe. The loader map and the
   colour-path RE are shared because they are already derivable from the public binaries and enable nothing
   dangerous on their own.

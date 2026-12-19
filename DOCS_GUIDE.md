@@ -20,6 +20,7 @@ publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photo
 | File | What it is |
 |---|---|
 | `README.md` | Project overview, "Its own firmware, not a port" (what NOVAX9 built for the GX9; NOVA credited as the idea), the Status table, download + install links, and why the GX9 is harder than the GX80. |
+| `NOTICE.md` | The files that come from NOVA (MIT + Commons Clause), with what NOVAX9 changed; everything else is NOVAX9's own (GPLv3). Keep it in step whenever a NOVA-derived file is published. |
 | `CONTRIBUTING.md` | How to contribute: what we welcome, issues, PRs, the commit standard, and the boundaries. |
 | `DOCS_GUIDE.md` | This index. |
 
@@ -72,6 +73,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | File | What it is |
 |---|---|
 | `code/README.md` + `code/HOWTO.md` | The starter kit landing + the step-by-step method (toolchain -> build -> candidate fix -> offline check -> PR). |
+| `code/colour/` | **The NOVAX9 colour engine (public 2026-12-20, source part 1):** `src/` = the same C the GX9 payload links - `lutc` (from NOVA, unchanged), `plat.h` + `cube` (based on NOVA; the NOVAX9 push parser between `NOVAX9 addition` markers), `recipe`, `s5l`, `lutnative` (NOVAX9 own code); `test/run.sh` + `recipe_host.c`. Every file carries an origin header; `README.md` has the origin table. |
 | `code/payload/` | The buildable ARMv7 payload skeleton: `hook_skeleton.c`, `gx9_public.h` (published addresses + safety line), `preimage.h`, `build.sh`, `payload.ld`. |
 | `code/emu/sim_check.py` | Pure-Python offline invariant check (the capture-path freeze). |
 | `code/verify/` | **Key-free flash-safety verifier**: `verify_flash_safety.py` + `stock_partitions.json` - checks a `GX9__V15.bin` only changes the allowed partitions and leaves every locked one byte-identical to Panasonic stock. No content key needed. |

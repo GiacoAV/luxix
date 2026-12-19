@@ -10,6 +10,9 @@ vectors that keep the two in step. GX9 only (model MC282, NOVAX9 0.3.0 or later)
 | `s5l_slotmap.py` | A data table from [LumiMod/Luminol](https://github.com/LumiMod) (MIT, notice inside), so `.S5L` files also work on a Luminol S5. |
 | `vectors.json.gz` | 195 golden cases: inline `.cube` files and the sets in [`luts/`](../../luts/), with the SHA-256 and 8.3 name of the expected output - or the fact that the camera refuses the file; plus 30 Lightroom preset cases (title, warnings, the model on the 9x9x9 grid, the outputs) - 43 refusals in all. |
 | `test_vectors.py` | Replays every case through `s5l.py` (and `lr.py` for presets). Byte-identical or FAIL. |
+| `test_s5l.py` | (2026-12-20) Builds the camera's own S5L reader [`code/colour/src/s5l.c`](../../code/colour/src/s5l.c) on the host and checks it against `s5l.py` for every `luts/` set and every read-chunk size. |
+| `test_cube_push.py` | (2026-12-20) The camera's push `.cube` parser ([`code/colour/src/cube.c`](../../code/colour/src/cube.c), NOVAX9 block) builds the same table as NOVA's `cube_convert` for every chunking, fails closed, reads a last line without a newline, a BOM and the `#LUMIXPHOTOSTYLE` tag. |
+| `nlut.py` | (2026-12-20) Read and write the NOVALUTS film-pack format (`NOVALUTS.BIN`). |
 | `test_convert.mjs` | Replays every case through the site's [`convert.js`](../../site/assets/js/convert.js) and [`preset.js`](../../site/assets/js/preset.js). Byte-identical or FAIL; a preset's model must match within 2e-6 (float maths), and when its cube text is identical the converted files must be too. |
 
 ## You also need `cube2gx3.py` from the original NOVA
