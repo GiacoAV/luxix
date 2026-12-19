@@ -74,9 +74,9 @@ em{font-style:italic;color:var(--brand)}
 
 /* header */
 /* No backdrop-filter: a blur re-samples everything that scrolls under the sticky bar on every frame (-35% compositor draw
-   desktop, -62% phone, measured 2026-12-19). A near-opaque bar keeps the look. */
+   desktop, -62% phone, measured 2026-12-19). A 97 % bar (as the phone menu panel) keeps the look: at 94 % text scrolling under it showed as a sharp ghost. */
 header{position:sticky;top:0;z-index:30;
-  background:color-mix(in srgb, var(--bg) 94%, transparent);border-bottom:1px solid var(--line)}
+  background:color-mix(in srgb, var(--bg) 97%, transparent);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.01em}
 .logo .m{width:30px;height:30px;border-radius:8px;display:block;box-shadow:var(--lift)}
