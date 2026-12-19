@@ -4,9 +4,9 @@ Panasonic LUMIX DC-GX9 (MC282), firmware 1.5. Published 2026-12-15. This is the 
 menu: where the picture comes from, how a full-screen menu gets onto it without fighting the camera, why it froze
 with some lenses and how that was fixed, how LCD and viewfinder differ, and how the camera's own focus frame and
 overlays are kept off the menu. It is a map, not code: the payload source, the simulator and the keys stay private
-(see [DEVELOPER.md](DEVELOPER.md) "What is public today").
+(see [DEVELOPER.md](DEVELOPER.md) "What is public today"). Section 6 (HDMI / TV output) added 2026-12-19.
 
-> **Read [the hazards](#6-hazards-never-write-these) before you touch anything here.** On this camera a wrong write
+> **Read [the hazards](#7-hazards-never-write-these) before you touch anything here.** On this camera a wrong write
 > in the display path does not just glitch the screen: it can restart-loop the camera and audibly drive the in-body
 > stabiliser (IBIS). Every address below was found by static reverse-engineering and then measured on a real GX9, but
 > treat them as a map to verify, not as a recipe. Read before you write; test in a simulator first.
@@ -126,7 +126,38 @@ The firmware's per-frame source of truth for slot 0 is a **fixed global descript
   DISP hold and shows it on the first frame of the camera's menu, so nothing shows in between (except with an
   autofocus lens on the LCD, where the screen size differs and the old path is used).
 
-## 6. Hazards: never write these
+## 6. HDMI / TV output: know which output you are on, and decline the rest
+
+An overlay or menu built for the LCD and viewfinder has to know when the camera is feeding an HDMI monitor instead.
+Everything below is read-only.
+
+- **Which output - one read:** the video-format config block at **`0x05ec4650`** (12 words; `AVIO_ChangeVFmt_by_AVJ`
+  `0x041b455e`, getter `0x041b45ec`; same layout as GX80's `0x01d766c4`): `+0` LCD / EVF, `+4` size, `+8` NTSC / PAL,
+  **`+0xc` ext**. The HDMI sequencer branches on ext == 3 (`0x041d8382`), so **`[0x05ec465c] == 3` means HDMI**. It
+  reads 0 on the LCD and in the viewfinder (measured on a real GX9). Read it, never write it.
+- **Your per-frame hook keeps running on HDMI.** The VD event `0x03f6f5d2` calls the HDMI sequencer `0x041d834c` when
+  its event flag is set, then the LCD / EVF sequencer `0x041d82ae` every time, which reaches the tail hook of section 4
+  (`0x041d8348`). Nothing upstream stops your drawing code: it has to check the output itself.
+- **The TV screen goes through slot 0.** TV screen entry `0x07f98280` (screen 1 of the array at `0x07f98248`, the
+  GX80 TV-screen twin); its installer `0x047f1fca` calls SetGfx with code 6 = slot 0. TV sizes in the ROM table
+  `0x03f1b640`: 720 x 480, 720 x 576, 1920 x 1080, 1280 x 720. The origin reader `0x0406e60a` knows only the LCD and
+  EVF origins, so any other output reads as "LCD". Not yet proven on hardware: that plugging HDMI rewrites the slot-0
+  descriptor with a TV geometry - write your code as if it does.
+- **The trap: a refused geometry must not leave the last good one behind.** If your geometry check rejects a
+  1920 x 1080 / 7680-byte plane (too big for your buffer) but keeps the LCD stride, width and height it captured
+  before, the next frame passes a "stride != 0" guard on stale values and pins your buffer under a plane that scans
+  ~8.3 MB: the display reads past your buffer, the same freeze class as the lens reconfigure in section 4. Rules:
+  clear the captured geometry BEFORE you validate; when a geometry is refused, decline - never substitute a default
+  (such as height = 480); release the descriptor at once and close the menu.
+- **What NOVAX9 does (from 0.3.1):** ext == 3 -> no live-view chip, no menu open (hold DISP. does nothing, no key
+  injection), and a menu that is open closes; any refused geometry releases the descriptor at once and closes the
+  menu about 30 frames later. Measured on a real GX9 (2026-12-18): HDMI monitor plugged at power-on -> the camera's
+  own clean HDMI picture, no NOVAX9 chip, no freeze; hold DISP. while plugged -> nothing opens; unplug -> the chip comes
+  back and hold DISP. opens the menu. Drawing NOVAX9 on the HDMI picture is not done yet (section 8).
+- **GX80 for comparison:** NOVA's HUD is off on HDMI too ("different raster, not handled"); the GX80's ext == 3 means
+  HDMI the same way, and a 1080p monitor gives a 1920 x 1080 / 7680 surface there as well.
+
+## 7. Hazards: never write these
 
 Measured on hardware, each of these restart-looped the camera, drove the IBIS, or both:
 
@@ -140,11 +171,14 @@ Measured on hardware, each of these restart-looped the camera, drove the IBIS, o
 If a test ever makes the camera click and restart over and over: take the battery **and** the card out together, wait
 ~20 s, put the battery back alone. Card out = stock.
 
-## 7. Open problems
+## 8. Open problems
 
 - **LCD backlight dip on menu moves** in strong light with Monitor Luminance AUTO (section 4). Next steps: redraw only
   the bands that changed (the GX80 band-hash approach), or render outside the display hook entirely.
 - **AF half-press stretch with some lenses** (#5): partly the reconfigure above; a new report shows it only handheld.
+- **Drawing on HDMI** (section 6): which descriptor the TV scans, whether SetGfx `0x0405f850` routes code 6 from
+  screen 1 into mirror slot 0, and the hot-plug side (`CEC_hdmihotplug 0x041f4e6c`, `avio_hdmi_callback 0x041b339c`,
+  `AVIO_MOVR_HDMI_Notice 0x041b4870`, VD event flag 224). Whether the film look reaches the HDMI feed is not measured.
 - See [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) for the live list.
 
 ## Credits

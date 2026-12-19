@@ -28,7 +28,7 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
   see "Where to start" below, the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below, and - new on 2026-12-15 - the **display map**
   ([GX9-DISPLAY.md](GX9-DISPLAY.md)): how the menu reaches the screen, the no-race descriptor patch, the lens
-  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, and the display hazards. Testers are already disassembling our shipped `GX9__V15.bin`
+  freeze/stretch reconfigure, LCD vs EVF, the focus-frame buffer-screen rule, HDMI / TV output (how to tell it apart and decline, added 2026-12-19), and the display hazards. Testers are already disassembling our shipped `GX9__V15.bin`
   and `GX9LDR.BIN` themselves (and have independently published the loader addresses), so documenting them here
   matches what is already out and exposes nothing that was really hidden.
 - **Still private:** the recovered **content key**, the **firmware-signing private key**, and the **full

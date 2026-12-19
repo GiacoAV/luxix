@@ -113,7 +113,7 @@ you and everyone who tries your work safe. Read [IMPORTANT_NOTICE.md](IMPORTANT_
   sites only.
 - **Never write display-compositor / OSD plane-enable or IBIS-related registers.** These can trigger a boot/
   restart loop and actuate the IBIS unit - see the IBIS boot-loop rule above and the measured list in
-  [GX9-DISPLAY.md](GX9-DISPLAY.md) section 6. If a boot loop clicks/clunks, pull
+  [GX9-DISPLAY.md](GX9-DISPLAY.md) section 7. If a boot loop clicks/clunks, pull
   battery + card together, wait ~20s, reinsert battery only.
 - **Say what you tested on.** In your PR/report, give the camera model region (CN `国行` vs other), the firmware
   file you flashed (`MC282.upd` / `MC282e.upd`), and how you verified (pixel-check the saved file, not just camera
