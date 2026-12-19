@@ -401,8 +401,8 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
     # The language button lives in the BAR, right after the nav (owner 2026-12-19: on a phone it sits next to the
     # hamburger, visible without opening the menu). The source keeps its <!--lang-menu--> marker inside the nav; the
     # build moves it past that nav's </nav>. On a wide screen the bar reads logo .. nav, language - as before.
-    # The nav's Ko-fi button moves out with it (owner 2026-12-19: on a phone Ko-fi sits next to the hamburger too),
-    # placed before the language button, so a wide screen still reads .. Sponsor, Ko-fi, language.
+    # The nav's coffee (support) button moves out with it (owner 2026-12-19: on a phone it sits next to the hamburger too),
+    # placed before the language button, so a wide screen still reads .. Sponsor, Coffee, language.
     i = src.find("<!--lang-menu-->")
     if i >= 0:
         j = src.find("</nav>", i)
@@ -411,7 +411,7 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
         tip = ""
         if k >= 0:
             e = src.find("</a>", k) + len("</a>")
-            tip = src[k:e].replace('<a class="nav-btn tip"', '<a class="nav-btn tip" aria-label="Ko-fi"', 1) + "\n      "
+            tip = src[k:e].replace('<a class="nav-btn tip"', '<a class="nav-btn tip" aria-label="Buy me a coffee"', 1) + "\n      "
             src = src[:k].rstrip(" ") + src[e:].lstrip("\n")
             i = src.find("<!--lang-menu-->"); j = src.find("</nav>", i)
         text = src[:i].rstrip(" ") + src[i + len("<!--lang-menu-->"):j].lstrip("\n") + "</nav>\n      " + tip + lm + src[j + len("</nav>"):]

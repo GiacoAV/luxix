@@ -13,7 +13,7 @@
   <img alt="Released 19 Dec 2026" src="https://img.shields.io/badge/released-19%20Dec%202026-c98a52?style=flat-square">
   <img alt="Inspired by NOVA by frxncyyy" src="https://img.shields.io/badge/inspired%20by-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: GPLv3" src="https://img.shields.io/badge/licence-GPLv3-blue?style=flat-square">
-  <a href="https://ko-fi.com/hoangphi01"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/support-Ko--fi-FF5E5B?style=flat-square&logo=kofi&logoColor=white"></a>
+  <a href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a-coffee-635BFF?style=flat-square&logo=stripe&logoColor=white"></a>
 </p>
 
 ---
@@ -336,8 +336,8 @@ opens up with each release.
 
 ## Support
 
-NOVAX9 is free and always will be. If it brought your GX9 back to life, a coffee on
-[Ko-fi](https://ko-fi.com/hoangphi01) (or [GitHub Sponsors](https://github.com/sponsors/hoangphi01)) helps keep it going.
+NOVAX9 is free and always will be. If it brought your GX9 back to life, a
+[coffee](https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000) (card or wallet through Stripe, any amount; or [GitHub Sponsors](https://github.com/sponsors/hoangphi01)) helps keep it going.
 A star, a test report or a shared photo helps just as much.
 
 ## Credits and licence

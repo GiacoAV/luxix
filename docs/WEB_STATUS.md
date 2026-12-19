@@ -93,9 +93,11 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   `tools/build-site.py` (one dictionary per page, every language; hreflang + sitemap alternates; JA / ZH use system
   CJK fonts, RU / UK the system sans - Be Vietnam Pro has no Cyrillic). The English home sends a first visit to the reader's saved or browser language; the menu choice and the
   install-guide OS tab are remembered in `localStorage`. Rules + glossary: `docs/LOCALIZATION.md`.
-- **Navbar**: logo + Get Started + Install + Guide + Contribute + FAQ + Star + Sponsor + Ko-fi + the language menu (Gallery and
-  Documentation in the footer). Collapses to a hamburger at <=860px; Ko-fi and the language button stay in the bar next to
-  the hamburger (2026-12-19; Ko-fi is icon-only under 480 px), the menu panel keeps the links + Star + Sponsor.
+- **Navbar**: logo + Get Started + Install + Guide + Contribute + FAQ + Star + Sponsor + Coffee + the language menu (Gallery and
+  Documentation in the footer). Collapses to a hamburger at <=860px; Coffee and the language button stay in the bar next to
+  the hamburger (2026-12-19; Coffee is icon-only under 480 px), the menu panel keeps the links + Star + Sponsor.
+  Coffee (and the FAQ's "Buy me a coffee", the Install / Changelog support line) opens a Stripe payment link where
+  the visitor picks the amount; it replaced Ko-fi on 2026-12-20 to skip Ko-fi's fee. Key names stay `kofi` / `faq-kofi`.
 - **Download count (home, 2026-12-19)**: under Get started, "449 downloads" with a download icon (as Fotollection): every release asset download / 3, written at build time, rebuilt daily.
 - **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
   the close button and the notice runs full width on row 2 (2026-12-19).

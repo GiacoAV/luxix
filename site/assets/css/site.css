@@ -327,7 +327,7 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
   .bar>.tip{height:38px;padding:0 13px}
 }
 @media (max-width:480px){
-  .bar>.tip span{display:none!important} .bar>.tip{width:42px;padding:0}   /* icon only: logo, Ko-fi, language, menu fit 360 px */
+  .bar>.tip span{display:none!important} .bar>.tip{width:42px;padding:0}   /* icon only: logo, coffee (Stripe), language, menu fit 360 px */
   .wrap{padding:0 18px}
   section.block{padding:60px 0 10px}
   .hero{padding:34px 0 10px}
