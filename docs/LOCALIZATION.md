@@ -1,6 +1,6 @@
 # Localization - the NOVAX9 site
 
-> Status: living. Last reviewed: 2026-12-18.
+> Status: living. Last reviewed: 2026-12-19.
 
 This page is the single source for the site's languages: which languages exist, how a page is built in each, the
 rules every translation follows, and the shared glossary. The camera's own menu languages are a separate track
@@ -108,6 +108,11 @@ Spanish (owner, 2026-12-18).
     PLAY, SET) stay as printed. Hold = "mantenga pulsado"; half-press = "pulsar el botón del obturador hasta la mitad".
     "vídeo" with the accent, as Panasonic's Spanish manuals write it.
 13. **Tone:** plain and factual, as the English; no hype words the English does not have.
+14. **A button fits a phone.** A button label is one line (`.button` does not wrap), so with its icon it must fit a
+    390 px screen. When a translation is longer, shorten the wording and keep the meaning; do not change the CSS. Shortened
+    on 2026-12-19: the Safety verifier button (de «Flash-Prüfwerkzeug holen», it, ru), the Install FAQ button (ja) and
+    one-time firmware button (fr), the Gallery Fotollection button (fr), the home Gallery button (it) and the Contribute
+    guide button (ru).
 
 ## 4. Glossary
 
