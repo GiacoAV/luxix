@@ -78,6 +78,9 @@ em{font-style:italic;color:var(--brand)}
 header{position:sticky;top:0;z-index:30;
   background:color-mix(in srgb, var(--bg) 97%, transparent);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+/* the bar: logo pushes everything else right; on a phone the nav leaves the flow, so the language button sits next to
+   the hamburger (owner 2026-12-19); on a wide screen it follows the nav as before (-3 px: the nav's own 9 px gap) */
+.bar>.logo{margin-right:auto} .bar>.lang{margin-left:-3px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.01em}
 .logo .m{width:30px;height:30px;border-radius:8px;display:block;box-shadow:var(--lift)}
 /* The language menu (ported from Fotollection's lang-menu, owner 2026-12-17): one button in the bar opens a popover
@@ -320,7 +323,7 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
   .nav-link{padding:12px 12px;border-radius:10px}
   .nav-btn{height:46px;justify-content:center}
   .nav-btn span{display:inline!important}
-  .lang{align-self:flex-start;margin-top:4px;height:46px}
+  .bar>.lang{margin-left:0} .hamburger{order:2}
 }
 @media (max-width:480px){
   .wrap{padding:0 18px}

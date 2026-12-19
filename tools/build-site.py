@@ -398,7 +398,16 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
         fallback = set()
     menu_foot = dict(foot.get("en", {})); menu_foot.update(foot.get(code, {}))
 
-    text = src.replace("<!--lang-menu-->", lang_menu(page, lang, menu_foot, built_langs))
+    # The language button lives in the BAR, right after the nav (owner 2026-12-19: on a phone it sits next to the
+    # hamburger, visible without opening the menu). The source keeps its <!--lang-menu--> marker inside the nav; the
+    # build moves it past that nav's </nav>. On a wide screen the bar reads logo .. nav, language - as before.
+    i = src.find("<!--lang-menu-->")
+    if i >= 0:
+        j = src.find("</nav>", i)
+        lm = lang_menu(page, lang, menu_foot, built_langs)
+        text = src[:i].rstrip(" ") + src[i + len("<!--lang-menu-->"):j].lstrip("\n") + "</nav>\n      " + lm + src[j + len("</nav>"):]
+    else:
+        text = src
     # footer
     depth = page.count("/")
     text = re.sub(r"<!-- footer:start.*?<!-- footer:end -->", lambda _: footer_tpl.replace("{{ROOT}}", "../" * depth).rstrip("\n"),
