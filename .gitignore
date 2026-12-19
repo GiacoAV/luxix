@@ -1,2 +1,6 @@
 _site/
 __pycache__/
+
+# local working folders of the public tools
+i18n-work/
+code/ui/out/

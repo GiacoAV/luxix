@@ -282,8 +282,9 @@ file is in [DOCS_GUIDE.md](DOCS_GUIDE.md).
 +- docs/                 Developer and site docs (DEVELOPER, SAFE_RULE, LOCALIZATION, GX9 maps, CAPTURE-LUT-SPEC ...)
 +- tools/                build-site.py (renders every language into _site/), site checks, gx9_updinfo.py,
 |                        novalut/ (s5l.py, lr.py + golden vectors)
-+- code/                 colour/ (the NOVAX9 colour engine, the same C as the camera build), the public
-|                        capture-path skeleton + the key-free flash-safety verifier
++- code/                 colour/ (the NOVAX9 colour engine, the same C as the camera build), ui/ (design tokens +
+|                        GX9 font bake), payload-api/ (interface headers), the capture-path skeleton + the
+|                        key-free flash-safety verifier
 +- luts/                 Community .cube look sets (credited)
 +- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
 +- contrib/              Contributor material
@@ -323,7 +324,9 @@ version, lens and steps).
 
 **Source code, part 1 (2026-12-20):** the NOVAX9 colour engine is public in [`code/colour/`](code/colour/) - the
 same C the camera build links (looks, Strength, FINE-TUNE, recipes and the colour wheel, the `.CUB` / `.S5L` readers,
-the GX9 LUT packer) with its host tests. Every file says where it comes from: NOVAX9's own code is GPLv3; the few
+the GX9 LUT packer) with its host tests - together with the design tokens and the GX9 font bake
+([`code/ui/`](code/ui/)), the payload interface headers ([`code/payload-api/`](code/payload-api/)) and the site's
+translation tools ([`tools/site/`](tools/site/)). Every file says where it comes from: NOVAX9's own code is GPLv3; the few
 files from NOVA keep NOVA's licence and are listed in [NOTICE.md](NOTICE.md).
 
 The rest of the loader/payload source is not public yet, but the reverse-engineering *maps* are: the colour / capture-path

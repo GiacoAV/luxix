@@ -21,6 +21,12 @@ and `verify/` holds a key-free flash-safety check anyone can run on a firmware i
 ```
 code/
   HOWTO.md              Start here. Toolchain -> build -> target -> fix -> offline check -> PR.
+  colour/               (2026-12-20) The NOVAX9 colour engine - the same C the camera build links, with host tests.
+                        Each file says whether it is NOVAX9's own or from NOVA (see colour/README.md, ../NOTICE.md).
+  ui/                   (2026-12-20) The design tokens (ui_tokens.py -> nova_style.h, tokens.css, UI_TOKENS.md) and the
+                        GX9 font bake (mkassets_gx9.py, fontpack.h, Barlow under the SIL OFL).
+  payload-api/          (2026-12-20) The payload interface headers (looks, FINE-TUNE, recipes, quick switch, settings,
+                        custom-LUT loader) and the film-pack identity (gen_packcrc.py -> nova_packcrc.h).
   payload/              The ARMv7 payload you compile.
     hook_skeleton.c       Freestanding stub: an empty cap_hook body + a preimage-guarded install. Fill in the TODO.
     gx9_public.h          Published capture/develop-path addresses + the hard safety line (copy of the docs/DEVELOPER.md map, which is authoritative).
@@ -35,8 +41,8 @@ code/
 
 ## What is NOT here (and must not be added)
 
-The **install / flash / boot** internals (the firmware hook site, the loader install mechanism) and the **full
-loader/payload source**. Those stay private for safety - a wrong flash can brick a camera.
+The **install / flash / boot** internals (the firmware hook site, the loader install mechanism) and the **rest of the
+loader/payload source** (the runtime behind `payload-api/`: hooks, display, interface, card loader - next, after 0.3.2). Those stay private for safety - a wrong flash can brick a camera.
 
 The **content key is not something we hand out, and you should not want ours.** Cameras differ, so the safe path
 is to **recover your own key material from your own GX9** and work with that - a key lifted from someone else's
