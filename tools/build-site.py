@@ -320,6 +320,56 @@ def lang_menu(page, lang, foot, built):
             % (label, lang["code"].upper(), label, "".join(items)))
 
 
+# Be Vietnam Pro files the FIRST screen of every page needs, per language, preloaded so the text does not reflow when the
+# web font arrives (FAQ CLS 0.106 -> 0.036 when measured 2026-12-19). Measured on every page at 1440 and 390 px: the text
+# in the first viewport, by weight and by the unicode-range subset each character falls in. ru / uk set their text in
+# the system sans (only the NOVAX9 wordmark is Be Vietnam Pro, 800); ja / zh set Latin letters and figures in it.
+# vi also needs latin-ext + vietnamese (700 / 800 of those are not on every page's first screen, so they are not listed).
+# 500 and the italics are on no first screen except the home hero's <em> (italic 800). Re-measure when a page's top changes.
+FONT_DIR = "assets/fonts/be-vietnam-pro/bvp-%s.woff2"
+FONT_PRELOAD = {"ru": ["latin-800"], "uk": ["latin-800"],
+                "vi": ["latin-400", "latin-600", "latin-700", "latin-800", "latin-ext-400", "latin-ext-600", "vietnamese-400",
+                       "vietnamese-600"]}
+FONT_PRELOAD_DEFAULT = ["latin-400", "latin-600", "latin-700", "latin-800"]   # en de es fr it ja zh
+FONT_PRELOAD_PAGE = {("index.html", c): ["latin-800i"] for c in ("en", "de", "es", "fr", "it")}
+FONT_PRELOAD_PAGE[("index.html", "vi")] = ["latin-800i", "vietnamese-800i"]
+
+
+def font_preloads(page, code):
+    files = FONT_PRELOAD.get(code, FONT_PRELOAD_DEFAULT) + FONT_PRELOAD_PAGE.get((page, code), [])
+    return "".join('\n<link rel="preload" href="%s%s" as="font" type="font/woff2" crossorigin />' % ("../" * page.count("/"), FONT_DIR % f)
+                   for f in files)
+
+
+# Lucide icons drawn at build time: the same <svg> lucide.createIcons() (assets/js/icons.js) makes in the browser, so a
+# page no longer spends its first main-thread task swapping every <i data-lucide> (87 ms on a phone, measured 2026-12-19)
+# and icons show without JavaScript. createIcons() stays for icons a script adds later (the back-to-top arrow).
+ICON_BASE = [("xmlns", "http://www.w3.org/2000/svg"), ("width", "24"), ("height", "24"), ("viewBox", "0 0 24 24"), ("fill", "none"),
+             ("stroke", "currentColor"), ("stroke-width", "2"), ("stroke-linecap", "round"), ("stroke-linejoin", "round"),
+             ("aria-hidden", "true")]
+ICON_TAG = re.compile(r"<i\b([^<>]*\bdata-lucide=\"([a-z0-9-]+)\"[^<>]*)></i>")
+ICON_ATTR = re.compile(r'([^\s=/>]+)(?:="([^"]*)")?')
+ICONS = {}
+
+
+def inline_icons(text):
+    def svg(m):
+        body = ICONS.get(m.group(2))
+        if body is None:            # not in icons.js: left as it is (tools/check-icons.py fails on it)
+            return m.group(0)
+        attrs = dict(ICON_BASE)     # createIcons(): base attributes, then the <i>'s own (class last, prefixed)
+        cls = ""
+        for a in ICON_ATTR.finditer(m.group(1)):
+            if a.group(1) == "class":
+                cls = a.group(2) or ""
+            else:
+                attrs[a.group(1)] = a.group(2) or ""
+        attrs["class"] = ("lucide lucide-%s %s" % (m.group(2), cls)).strip()
+        return "<svg %s>%s</svg>" % (" ".join('%s="%s"' % kv for kv in attrs.items()), body)
+    parts = re.split(r"(<script\b.*?</script>)", text, flags=re.S)   # never inside a script (strings scripts insert later)
+    return "".join(p if i % 2 else ICON_TAG.sub(svg, p) for i, p in enumerate(parts))
+
+
 REDIRECT = """<script>
 /* First visit (Fotollection's rule): the English home sends a reader to the home in the language they picked in the
    menu, or else the first of their browser's languages the site has. Never a crawler (it reads every version through
@@ -497,6 +547,9 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
         lit = json.dumps(keep, ensure_ascii=False, indent=1).replace("</", "<\\/")
         text = text[:span[0]] + lit + text[span[1]:]
 
+    text = re.sub(r'(<link rel="stylesheet" href="[^"]*assets/css/site\.css[^"]*" />)', lambda m: m.group(1) + font_preloads(page, code),
+                  text, count=1)
+    text = inline_icons(text)
     return relink_all(text, posixpath.dirname(page), 1 if lang["dir"] else 0)
 
 
@@ -564,7 +617,8 @@ def main():
     check = "--check" in sys.argv
     footer_tpl = open(os.path.join(SRC, "assets", "_footer.html"), encoding="utf-8").read()
     foot_src = open(os.path.join(SRC, "_foot.js"), encoding="utf-8").read()
-    srcs, lits = {}, {"__foot": foot_src[slice(*find_dict(foot_src, "FOOT"))]}
+    icons_src = open(os.path.join(SRC, "assets", "js", "icons.js"), encoding="utf-8").read()
+    srcs, lits = {}, {"__foot": foot_src[slice(*find_dict(foot_src, "FOOT"))], "__icons": icons_src[slice(*find_dict(icons_src, "var ICONS"))]}
     for page in PAGES:
         s = open(os.path.join(SRC, page), encoding="utf-8").read()
         srcs[page] = s
@@ -574,6 +628,7 @@ def main():
         lits[page] = s[span[0]:span[1]]
     ev = eval_literals(lits)
     foot = ev.pop("__foot")
+    ICONS.update(ev.pop("__icons"))
     built = [l for l in LANGS if all(l["code"] in ev[p] for p in PAGES)]
     # a partial page (the changelog) that is still mostly English in a language stays out of search for that language
     for page in PARTIAL:
