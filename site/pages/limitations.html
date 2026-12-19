@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<!-- Google Analytics 4: the queue below records the page view now; the gtag library (the largest file of every page,
+     two long tasks on a phone) is fetched only after the page has loaded, when the browser is idle. Same tag, same events. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
+  addEventListener('load', function(){
+    function ga(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL'; document.head.appendChild(s); }
+    if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
+  });
 </script>
 <title>Limitations & Known Issues - NOVAX9</title>
 <meta name="description" content="Known issues and limitations of NOVAX9 for the Panasonic LUMIX GX9 - what's reported, by whom, the status, and which version fixed it. Crediting the people who test on real hardware. GX9 only." />

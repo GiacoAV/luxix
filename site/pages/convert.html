@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<!-- Google Analytics 4: the queue below records the page view now; the gtag library (the largest file of every page,
+     two long tasks on a phone) is fetched only after the page has loaded, when the browser is idle. Same tag, same events. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
+  addEventListener('load', function(){
+    function ga(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL'; document.head.appendChild(s); }
+    if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
+  });
 </script>
 <title>LUT converter - NOVAX9</title>
 <meta name="description" content="Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded." />

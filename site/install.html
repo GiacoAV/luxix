@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<!-- Google Analytics 4: the queue below records the page view now; the gtag library (the largest file of every page,
+     two long tasks on a phone) is fetched only after the page has loaded, when the browser is idle. Same tag, same events. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-6S9X5DN7GL');
+  addEventListener('load', function(){
+    function ga(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL'; document.head.appendChild(s); }
+    if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
+  });
 </script>
 <title>Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
 <meta name="description" content="How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only." />
