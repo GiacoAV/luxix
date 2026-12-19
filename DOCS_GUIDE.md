@@ -19,7 +19,7 @@ publish; the home page was redesigned for 0.3.0 (sim renders + the owner's photo
 ## Start here (repo root)
 | File | What it is |
 |---|---|
-| `README.md` | Project overview, the Status table, download + install links, and why the GX9 is harder than the GX80. |
+| `README.md` | Project overview, "Its own firmware, not a port" (what NOVAX9 built for the GX9; NOVA credited as the idea), the Status table, download + install links, and why the GX9 is harder than the GX80. |
 | `CONTRIBUTING.md` | How to contribute: what we welcome, issues, PRs, the commit standard, and the boundaries. |
 | `DOCS_GUIDE.md` | This index. |
 

@@ -30,6 +30,26 @@
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
 > more follows with each release.
 
+## Its own firmware, not a port
+
+NOVAX9 began with the idea behind [NOVA](https://github.com/frxncyyy/nova) by frxncyyy, film looks inside the
+camera, and gladly credits it. But NOVAX9 is not NOVA moved to another camera. The GX9 is a different body running
+different firmware, and almost everything that makes NOVAX9 work on it was written for the GX9, in its own direction:
+
+- **Getting in and staying in:** the one-time policy unlock and the SD-card loader that starts NOVAX9 on every cold
+  boot - the first custom firmware to run on the GX9. Card out = a stock GX9.
+- **The display:** its own way to draw a full-screen menu on the GX9's rear screen and viewfinder without flicker
+  ([GX9-DISPLAY.md](docs/GX9-DISPLAY.md)).
+- **The colour path:** looks reach live view and the saved JPEG through the GX9's own LUT stage
+  ([CAPTURE-LUT-SPEC.md](docs/CAPTURE-LUT-SPEC.md)).
+- **The interface:** its own design - HOME, the FILMS shelf of film boxes, DETAIL, FINE-TUNE, the colour wheel,
+  recipes, favorites and the quick switch.
+- **Your own looks:** custom LUTs (`.CUB` / `.S5L`), the in-browser LUT converter and Lightroom presets.
+- **Safety:** minimal-diff builds, a key-free flash-safety verifier and recovery that never depends on NOVAX9
+  ([safety](https://hoangphi01.github.io/novax9/pages/safety.html)).
+
+NOVA stays the project for the GX80 / GX85 / GX7 Mark II; NOVAX9 is for the GX9 only.
+
 ## What's new
 
 The two latest updates. Everything before them - every release and what changed - is in the
