@@ -99,7 +99,7 @@ the camera (NOVAX9 0.1.3, China-market GX9). Photos: <a href="https://github.com
 > AF/AE LOCK), favorites, colour recipes, a strength for every look, and settings. New in 0.3.1: a film DETAIL screen,
 > FINE-TUNE with a colour wheel for every look, and an info box on every item. With an autofocus lens the camera's
 > menu may still show for a moment on open. Card out = stock GX9.
-> This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
+> NOVAX9 is **experimental** - read the install guide fully; a firmware flash can brick a camera.
 
 ## Status (updated 2026-12-19)
 

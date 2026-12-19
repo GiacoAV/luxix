@@ -4,10 +4,18 @@ Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
 <https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-20
 
 **Current versions:** latest **0.3.1** (released 19 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
+
+## Post-release stale sweep (2026-12-20)
+
+Pre-release wording removed now that 0.3.1 is out: the FAQ question "When is it coming out?" is now "Is it out yet?
+Where do I download it?" and the FAQ meta description says where to download it, in every language; the home's 0.2.0
+HOME caption no longer carries the "(in 0.3.0 every tile opens)" note; README says "experimental" (no longer
+"experimental pre-release"). The tour stage images `gx9-home`, `gx9-homebar`, `gx9-custluts` now show the 0.3.1
+screens (HOME page 1 with PHOTO / VIDEO "soon" and the page dots); the quick-switch screen is unchanged in 0.3.1.
 
 ## 0.3.1 sweep (2026-12-19)
 
