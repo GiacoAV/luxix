@@ -28,8 +28,8 @@ body:
     id: version
     attributes:
       label: NOVAX9 version
-      description: HOME, last tile (About) shows it, for example "NOVAX9 0.3.0 (20261217)".
-      placeholder: "0.3.0 (20261217)"
+      description: SETTINGS > About NOVAX9 shows it, for example "NOVAX9 0.3.1 (20261219)" (up to 0.3.0, About was the last tile on HOME).
+      placeholder: "0.3.1 (20261219)"
     validations:
       required: true
 

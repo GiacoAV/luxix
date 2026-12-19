@@ -4,10 +4,25 @@ Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
 <https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-19
 
-**Current versions:** latest **0.3.0** (released 17 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
+**Current versions:** latest **0.3.1** (released 19 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
+
+## 0.3.1 sweep (2026-12-19)
+
+Swept for 0.3.1 in every site language (en, vi, ja, zh, de, fr, it, ru, uk, es): `changelog.html` (0.3.1 Latest entry
+`#v031`, 0.3.0 keeps its dated entry, "What is next - 0.3.2"), `get-started.html` ("New in 0.3.1", v0.3.1 download link,
+0.2.3 stable rollback unchanged), `install.html` (update steps: About NOVAX9 now under SETTINGS; 5 new `#controls`
+rows - DETAIL, FINE-TUNE, page 2 wheel + Reset all..., the dial rule, DISP. info), `pages/guide.html` (12 sections: new
+DETAIL, FINE-TUNE, colour wheel and quick-switch FINE-TUNE; screens re-rendered into `assets/img/v031/`), `faq.html`
+(new "Can I fine-tune a look?" Q&A, version answers to 0.3.1; JSON-LD generated from the visible Q&A), `index.html`
+(the "New in 0.3.1" showcase, carousel pictures, safety stats 0.3.1 / 109 checks, JSON-LD version),
+`pages/safety.html` ("How 0.3.1 protects your camera", anchor `#v030` kept; HDMI hands-off; reserve and checks
+updated), `pages/limitations.html` (cut-short film descriptions fixed in 0.3.1; #5 could not be reproduced by a
+tester on 0.3.0, still open; #9 and the AF-lens flash still open in 0.3.1), `documentation.html`,
+`pages/contribute.html`, `README.md`, `docs/OPEN-PROBLEMS.md`, `DOCS_GUIDE.md`. `0.3.0` stays where it states
+history ("since 0.3.0", the 0.3.0 changelog, the converter's format note).
 
 ## 0.3.0 sweep (published 2026-12-17)
 
@@ -46,17 +61,17 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 | Page | Purpose | Status |
 |---|---|---|
-| `index.html` | Home (0.3.0): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
-| `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance, Downloads, "New in 0.3.0", Want to help? | Live |
+| `index.html` | Home (0.3.1): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
+| `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance, Downloads, "New in 0.3.1", Want to help? | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
 | `documentation.html` | Public-safe docs: the GX9, why a community mod, what NOVAX9 is/does, how it loads, compatibility, licence | Live |
-| `faq.html` | 27 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
-| `changelog.html` | Every release and what changed (0.3.0 Latest, 0.2.3 Stable) | Live |
+| `faq.html` | 28 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
+| `changelog.html` | Every release and what changed (0.3.1 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
 | `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser) | Live |
 | `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
 | `pages/limitations.html` | Known limitations and issues, with status and fixed-in version | Live |
-| `pages/safety.html` | Safety and anti-brick, incl. "How 0.3.0 protects your camera" | Live |
+| `pages/safety.html` | Safety and anti-brick, incl. "How 0.3.1 protects your camera" | Live |
 | `pages/contribute.html` | Ways to help and the public toolkits | Live |
 | `pages/tribute.html` | Tribute wall of everyone who helped | Live |
 
@@ -92,7 +107,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 ## Honesty guardrails (keep)
 
-- 0.3.0 is the latest release (0.2.3 stays the stable version): download + install guide are live; experimental; firmware flashing can brick
+- 0.3.1 is the latest release (0.2.3 stays the stable version): download + install guide are live; experimental; firmware flashing can brick
   a camera; at your own risk.
 - GX9 only (MC282 / GX7 Mark III); explicitly NOT for GX80 / GX85 / GX7 Mark II.
 - Not affiliated with / endorsed by Panasonic. No warranty.
@@ -104,8 +119,9 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 ## NEXT / TODO
 
 - [ ] A tiny "watch / notify" call-to-action.
-- [ ] 0.3.1 sweep (film DETAIL screen + FINE-TUNE + Language) when it ships.
-- [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.0 latest, 0.2.3 stable).
+- [x] 0.3.1 sweep (film DETAIL screen + FINE-TUNE), 2026-12-19.
+- [ ] 0.3.2 sweep (the camera's menus in Vietnamese, then Chinese and Japanese) when it ships.
+- [x] Download/release live (0.1.0 one-time firmware; card runtime 0.3.1 latest, 0.2.3 stable).
 - [x] Gallery is real GX9 photos (`pages/gallery.html`).
 - [x] Get Started + Install pages + OS tabs.
 

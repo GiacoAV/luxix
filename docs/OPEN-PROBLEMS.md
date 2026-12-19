@@ -19,7 +19,8 @@ addresses), the [developer guide](DEVELOPER.md), and
   by @plasmasd ([#15](https://github.com/hoangphi01/novax9/issues/15)). Kept here as a record.
 - **Retest the autofocus stretch on the latest build ([#5](https://github.com/hoangphi01/novax9/issues/5)).** With an
   autofocus lens (for example an Olympus 12-40 or 14-150), half-press and watch live view, and report whether the
-  stretch or flicker still happens on the current release. A short clip helps. New lead (@Ameridru, Panasonic Leica
+  stretch or flicker still happens on the current release. A tester could not reproduce it on 0.3.0, so a report
+  from 0.3.1 - seen or not seen - tells us the most. A short clip helps. New lead (@Ameridru, Panasonic Leica
   DG 12-60mm): the stretch showed handheld but not with the camera resting on a table - try both.
 
 ## Reverse-engineering wanted
@@ -39,18 +40,20 @@ addresses), the [developer guide](DEVELOPER.md), and
 
 ## Features and polish
 
-- **Next - 0.3.1: a film DETAIL screen, FINE-TUNE (contrast, highlight, shadow, saturation) and Language.** In
-  progress.
+- **Film DETAIL screen and FINE-TUNE - done in 0.3.1.** PLAY on a film shows it up close; PLAY again tunes strength,
+  contrast, highlight, shadow, saturation and a 12-hue colour wheel for any look. Kept here as a record.
+- **Next - 0.3.2: the camera's menus in Vietnamese, then Chinese and Japanese.** In progress.
 - **Disable in-camera noise reduction ([#8](https://github.com/hoangphi01/novax9/issues/8)).** A requested option;
   needs the NR control located.
 - **Film grain ([#16](https://github.com/hoangphi01/novax9/issues/16)).** A requested idea. A 3D LUT cannot carry
   grain, so it would need its own step in the image path; idea stage.
-- **Long film descriptions are cut short.** Cosmetic: longer descriptions end in "..." on the film screen.
+- **Long film descriptions are cut short - done in 0.3.1.** DISP. on a film opens its full description. Kept here as
+  a record.
 - **Quick presses can be missed while the menu redraws.** Improving, not gone.
 - **Custom LUTs from the card - done in 0.3.0.** Up to 16 `.S5L` + 16 `.CUB` files load from `A:\CUSTLUTS` (names of
   at most 8 letters; see the [install guide](https://hoangphi01.github.io/novax9/install.html#custom-luts)). Kept here
   as a record.
-- **Save favorites, recipes and settings to the card.** In 0.3.0 they live in memory only: kept over the power
+- **Save fine-tune values, favorites, recipes and settings to the card.** In 0.3.1 they live in memory only: kept over the power
   switch, cleared when the battery comes out. Writing to the card is the riskiest thing a mod can do, so it gets its
   own safety programme (a simulator, an independent review, spare-card tests) before it ships. No date yet.
 

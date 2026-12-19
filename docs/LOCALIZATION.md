@@ -4,7 +4,7 @@
 
 This page is the single source for the site's languages: which languages exist, how a page is built in each, the
 rules every translation follows, and the shared glossary. The camera's own menu languages are a separate track
-(0.3.1 Vietnamese, 0.3.2 Chinese + Japanese); they will reuse this glossary.
+(0.3.2: Vietnamese first, then Chinese + Japanese); they will reuse this glossary.
 
 ## 1. Languages
 

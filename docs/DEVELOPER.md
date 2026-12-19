@@ -23,7 +23,7 @@ The project **opens up in stages**, because the GX9 is far harder and riskier to
 the hardened, proven parts first means opening up never puts anyone's camera at risk.
 
 - **Public now:** this landing site (edit it freely), the install guide, the release binaries (the one-time firmware
-  in 0.1.0, the latest card runtime in 0.3.0 (0.2.3 stays the stable version)) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
+  in 0.1.0, the latest card runtime in 0.3.1 (0.2.3 stays the stable version)) + the one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
   **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
   see "Where to start" below, the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below, and - new on 2026-12-15 - the **display map**
@@ -93,7 +93,7 @@ The current unsolved problems, with where each stands and what would move it, ar
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
 | **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other projects. |
-| **Quick hardware tests (no RE)** | Two open asks anyone with a GX9 can do: on 0.3.0, check the menu's battery level against the camera's own icon with a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); retest the autofocus stretch / menu freeze on 0.3.0 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). (The white-stripes case, [#7](https://github.com/hoangphi01/novax9/issues/7), is fixed in 0.2.3.) |
+| **Quick hardware tests (no RE)** | Two open asks anyone with a GX9 can do: on 0.3.1, check the menu's battery level against the camera's own icon with a nearly empty battery ([#11](https://github.com/hoangphi01/novax9/issues/11)); retest the autofocus stretch / menu freeze on 0.3.1 with an Olympus 12-40 or 14-150 ([#5](https://github.com/hoangphi01/novax9/issues/5)). (The white-stripes case, [#7](https://github.com/hoangphi01/novax9/issues/7), is fixed in 0.2.3.) |
 | **Firmware RE: the status bar** | The menu clock is live, and since 0.2.3 so is the **battery level** (the camera's live battery voltage). The earlier leads are kept as a record - see [The status bar: clock and battery](#the-status-bar-clock-and-battery-11) below. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
 
@@ -252,7 +252,7 @@ The NOVAX9 menu header shows a clock and a battery icon. All addresses are runti
   `0x05ec6900..0x05ec696f`, 16 bytes per row in **memory order** (each group of 8 hex digits = 4 consecutive bytes,
   not a little-endian word). So `gWlvBattState` is the third group of row `W4E20`. The byte that steps with the
   camera's own battery bars between a full and a nearly empty battery is the answer.
-- **How to help.** On 0.3.0, if the menu's battery level disagrees with the camera's own icon on a nearly empty
+- **How to help.** On 0.3.1, if the menu's battery level disagrees with the camera's own icon on a nearly empty
   battery, post a photo of both on [#11](https://github.com/hoangphi01/novax9/issues/11). Read-only: never write these
   addresses.
 
@@ -268,7 +268,7 @@ a GX9 **and an autofocus lens**, you can move this forward in a way we currently
   put); it is lens-dependent (Olympus 12-40mm f2.8), shows in bright light or with exposure compensation lowered, and
   does **not** happen with the card out or with pin-point AF. So it is how NOVAX9 reacts to the camera's AF
   live-view switch, not the film look and not a focus failure. 0.2.0 fixes the related half-press freeze; retests of
-  the stretch on 0.3.0 are welcome on #5. A newer report (@Ameridru, Panasonic Leica DG 12-60mm, 0.2.0)
+  the stretch on 0.3.1 are welcome on #5 (a tester could not reproduce it on 0.3.0). A newer report (@Ameridru, Panasonic Leica DG 12-60mm, 0.2.0)
   saw the stretch only handheld, not with the camera resting on a table - a lead worth testing.
 - **Mapped since (2026-12-15):** the freeze half of this family is a live-view geometry reconfigure (864x480 <->
   1280x720) racing our display patch; the mechanism, the addresses and the fix are in
