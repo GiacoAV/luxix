@@ -149,6 +149,10 @@
   .tour-text .lead{max-width:34em;margin:14px auto 0}
   .tour-text .cta{justify-content:center;margin-top:20px}
   .tour-risk{margin-top:12px;font-size:13px;color:var(--muted)}
+.cta-go{display:flex;flex-direction:column;align-items:center;gap:8px}   /* release downloads under Get started (owner 2026-12-19) */
+.cta-go .dl{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:1.05rem;color:var(--ink-2);font-variant-numeric:tabular-nums}   /* as Fotollection's count */
+.cta-go .dl svg{width:18px;height:18px}
+@media(max-width:480px){.cta-go{width:100%}}
   .tour-risk a{color:var(--ink-2);text-decoration:underline}
   .cam-wrap{position:absolute;left:50%;top:74%;width:min(62vw,1000px);aspect-ratio:1200/698;z-index:2;
     transform:translate(calc(-50% - var(--e) * 13vw), calc(-50% - var(--e) * 42% + (1 - var(--e)) * var(--dy,0px)))}
@@ -245,7 +249,7 @@
           <a class="tour-pill" href="changelog.html#v031"><span data-i="st-pill"><b>New</b> 0.3.1 - film DETAIL, FINE-TUNE, a colour wheel for every look</span></a>
           <h1><span data-i="h1a">Film looks, </span><em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
           <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
-          <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><a class="button ghost" href="changelog.html#v031"><span data-i="st-new">What's new in 0.3.1</span></a></div>
+          <div class="cta"><span class="cta-go"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><span class="dl"><i data-lucide="download"></i><span data-i="st-dl">{DL} downloads</span></span></span><a class="button ghost" href="changelog.html#v031"><span data-i="st-new">What's new in 0.3.1</span></a></div>
           <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
         </div>
         <div class="cam-wrap"><div class="cam-float">
@@ -281,7 +285,7 @@
         <a class="tour-pill" href="changelog.html#v031"><span data-i="st-pill"><b>New</b> 0.3.1 - film DETAIL, FINE-TUNE, a colour wheel for every look</span></a>
         <h1><span data-i="h1a">Film looks, </span><em data-i="h1b">live</em><span data-i="h1c">.</span></h1>
         <p class="lead" data-i="st-lead">A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.</p>
-        <div class="cta"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><a class="button ghost" href="changelog.html#v031"><span data-i="st-new">What's new in 0.3.1</span></a></div>
+        <div class="cta"><span class="cta-go"><a class="button primary" href="get-started.html"><i data-lucide="rocket"></i><span data-i="cta2">Get started</span></a><span class="dl"><i data-lucide="download"></i><span data-i="st-dl">{DL} downloads</span></span></span><a class="button ghost" href="changelog.html#v031"><span data-i="st-new">What's new in 0.3.1</span></a></div>
         <p class="tour-risk" data-i="st-risk">GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.</p>
       </div>
       <figure class="cam-flat"><div class="cam-box"><img src="assets/img/v030/stage/gx9-creative.webp" width="1200" height="698" alt="A LUMIX GX9 from the back, the NOVAX9 film menu on its screen" data-i-alt="alt-2"><span class="num" aria-hidden="true" style="left:84.4%;top:88.9%">1</span><span class="num" aria-hidden="true" style="left:87.7%;top:31.5%">2</span><span class="num" aria-hidden="true" style="left:75.0%;top:4.5%">3</span><span class="num" aria-hidden="true" style="left:71.7%;top:26.6%">4</span></div>
@@ -497,7 +501,7 @@
       "st-pill":"<b>New</b> 0.3.1 - film DETAIL, FINE-TUNE, a colour wheel for every look",
       "st-lead":"A free film-look mod for the LUMIX GX9 only: 96 film looks and your own LUTs, live in the viewfinder and in every JPEG. Take the card out and it is a stock GX9 again.",
       "st-new":"What's new in 0.3.1",
-      "st-risk":"GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.",
+      "st-risk":"GX9 only. Installing flashes camera firmware - read the <a href='pages/safety.html'>safety notes</a> first.", "st-dl":"{DL} downloads",
       "st-kick":"How it works",
       "st-h2":"A few buttons. That's all.",
       "s1l":"<b>Hold DISP</b> - open NOVAX9",
@@ -619,7 +623,7 @@
       "st-pill":"<b>Mới</b> 0.3.1 - DETAIL cho phim, FINE-TUNE, bánh xe màu cho mọi look",
       "st-lead":"Mod màu phim miễn phí, chỉ dành cho LUMIX GX9: 96 màu phim và LUT của riêng bạn, thấy ngay trong khung ngắm và trong mọi ảnh JPEG. Rút thẻ ra là máy về nguyên bản.",
       "st-new":"Có gì mới ở 0.3.1",
-      "st-risk":"Chỉ dành cho GX9. Cài đặt sẽ flash firmware của máy - hãy đọc <a href='pages/safety.html'>ghi chú an toàn</a> trước.",
+      "st-risk":"Chỉ dành cho GX9. Cài đặt sẽ flash firmware của máy - hãy đọc <a href='pages/safety.html'>ghi chú an toàn</a> trước.", "st-dl":"{DL} lượt tải",
       "st-kick":"Cách dùng",
       "st-h2":"Vài nút bấm. Chỉ vậy thôi.",
       "s1l":"<b>Giữ DISP</b> - mở NOVAX9",
@@ -769,7 +773,7 @@
       "st-pill":"<b>Neu</b> 0.3.1 - Film-DETAIL, FINE-TUNE, ein Farbrad für jeden Look",
       "st-lead":"Ein kostenloser Filmlook-Mod nur für die LUMIX GX9: 96 Filmlooks und Ihre eigenen LUTs, live im Sucher und in jedem JPEG. Nehmen Sie die Karte heraus, und sie ist wieder eine originale GX9.",
       "st-new":"Neu in 0.3.1",
-      "st-risk":"Nur für die GX9. Bei der Installation wird Kamera-Firmware geflasht: Lesen Sie zuerst die <a href='pages/safety.html'>Sicherheitshinweise</a>.",
+      "st-risk":"Nur für die GX9. Bei der Installation wird Kamera-Firmware geflasht: Lesen Sie zuerst die <a href='pages/safety.html'>Sicherheitshinweise</a>.", "st-dl":"{DL} Downloads",
       "st-kick":"So funktioniert es",
       "st-h2":"Ein paar Tasten. Mehr nicht.",
       "s1l":"<b>DISP gedrückt halten</b> - NOVAX9 öffnen",
@@ -917,7 +921,7 @@
       "st-pill":"<b>新</b> 0.3.1：胶卷 DETAIL、FINE-TUNE、每种风格都有色轮",
       "st-lead":"一款免费的胶片风格 MOD（从 SD 卡加载的扩展），仅适用于 LUMIX GX9：96 种胶片风格和您自己的 LUT，在取景器中实时呈现，并写入每一张 JPEG。取出 SD 卡，它就又是一台原厂 GX9。",
       "st-new":"0.3.1 新功能",
-      "st-risk":"仅限 GX9。安装时需要刷写相机固件，请先阅读<a href='pages/safety.html'>安全须知</a>。",
+      "st-risk":"仅限 GX9。安装时需要刷写相机固件，请先阅读<a href='pages/safety.html'>安全须知</a>。", "st-dl":"{DL} 次下载",
       "st-kick":"工作原理",
       "st-h2":"几个按钮，仅此而已。",
       "s1l":"<b>按住 DISP</b>：打开 NOVAX9",
@@ -1065,7 +1069,7 @@
       "st-pill":"<b>新機能</b> 0.3.1：フィルムのDETAIL、FINE-TUNE、すべてのルックにカラーホイール",
       "st-lead":"LUMIX GX9（日本名 DC-GX7MK3）専用の、無料のフィルムルックMOD（SDカードから読み込む拡張）です。96種類のフィルムルックと自分のLUTを、ファインダーでリアルタイムに確認でき、すべてのJPEGにも反映されます。カードを抜けば、純正状態のGX9に戻ります。",
       "st-new":"0.3.1の新機能",
-      "st-risk":"GX9専用です。インストールではカメラのファームウェアを書き換えます。必ず先に<a href='pages/safety.html'>安全上のご注意</a>をお読みください。",
+      "st-risk":"GX9専用です。インストールではカメラのファームウェアを書き換えます。必ず先に<a href='pages/safety.html'>安全上のご注意</a>をお読みください。", "st-dl":"{DL} 回ダウンロード",
       "st-kick":"使い方",
       "st-h2":"操作はボタン数個だけ。",
       "s1l":"<b>DISPを長押し</b>：NOVAX9を開く",
@@ -1236,7 +1240,7 @@
       "st-pill":"<b>Nouveau</b> 0.3.1 - DETAIL des pellicules, FINE-TUNE, une roue chromatique pour chaque rendu",
       "st-lead":"Un mod gratuit de rendus argentiques pour le LUMIX GX9 uniquement : 96 rendus argentiques et vos propres LUT, en direct dans le viseur et dans chaque JPEG. Retirez la carte et vous retrouvez un GX9 d'origine.",
       "st-new":"Les nouveautés de la 0.3.1",
-      "st-risk":"GX9 uniquement. L'installation flashe le firmware de l'appareil - lisez d'abord les <a href='pages/safety.html'>consignes de sécurité</a>.",
+      "st-risk":"GX9 uniquement. L'installation flashe le firmware de l'appareil - lisez d'abord les <a href='pages/safety.html'>consignes de sécurité</a>.", "st-dl":"{DL} téléchargements",
       "st-kick":"Comment ça marche",
       "st-h2":"Quelques touches. C'est tout.",
       "s1l":"<b>Maintenir DISP</b> - ouvrir NOVAX9",
@@ -1385,7 +1389,7 @@
       "st-pill":"<b>Novità</b> 0.3.1 - DETAIL delle pellicole, FINE-TUNE, una ruota dei colori per ogni look",
       "st-lead":"Una mod gratuita di look pellicola solo per la LUMIX GX9: 96 look pellicola e le tue LUT, dal vivo nel mirino e in ogni JPEG. Togli la scheda ed è di nuovo una GX9 di serie.",
       "st-new":"Le novità della 0.3.1",
-      "st-risk":"Solo GX9. L'installazione scrive il firmware della fotocamera: leggi prima le <a href='pages/safety.html'>note sulla sicurezza</a>.",
+      "st-risk":"Solo GX9. L'installazione scrive il firmware della fotocamera: leggi prima le <a href='pages/safety.html'>note sulla sicurezza</a>.", "st-dl":"{DL} download",
       "st-kick":"Come funziona",
       "st-h2":"Pochi tasti. Tutto qui.",
       "s1l":"<b>Tieni premuto DISP</b> - apre NOVAX9",
@@ -1534,7 +1538,7 @@
       "st-pill":"<b>Новое</b> 0.3.1 - DETAIL плёнок, FINE-TUNE, цветовое колесо для каждого стиля",
       "st-lead":"Бесплатный плёночный мод только для LUMIX GX9: 96 плёночных стилей и ваши собственные LUT - прямо в видоискателе и в каждом JPEG. Выньте карту, и это снова заводская GX9.",
       "st-new":"Что нового в 0.3.1",
-      "st-risk":"Только GX9. При установке перепрошивается камера - сначала прочитайте <a href='pages/safety.html'>правила безопасности</a>.",
+      "st-risk":"Только GX9. При установке перепрошивается камера - сначала прочитайте <a href='pages/safety.html'>правила безопасности</a>.", "st-dl":"Загрузок: {DL}",
       "st-kick":"Как это работает",
       "st-h2":"Несколько кнопок. Вот и всё.",
       "s1l":"<b>Удерживайте DISP</b> - открыть NOVAX9",
@@ -1683,7 +1687,7 @@
       "st-pill":"<b>Нове</b> 0.3.1 - DETAIL плівок, FINE-TUNE, коло кольорів для кожного стилю",
       "st-lead":"Безкоштовний мод плівкових стилів лише для LUMIX GX9: 96 плівкових стилів і ваші власні LUT, наживо у видошукачі та в кожному JPEG. Вийміть карту - і це знову заводська GX9.",
       "st-new":"Що нового в 0.3.1",
-      "st-risk":"Лише GX9. Встановлення перепрошиває камеру - спершу прочитайте <a href='pages/safety.html'>примітки щодо безпеки</a>.",
+      "st-risk":"Лише GX9. Встановлення перепрошиває камеру - спершу прочитайте <a href='pages/safety.html'>примітки щодо безпеки</a>.", "st-dl":"Завантажень: {DL}",
       "st-kick":"Як це працює",
       "st-h2":"Кілька кнопок. Ось і все.",
       "s1l":"<b>Утримуйте DISP</b> - відкрити NOVAX9",
@@ -1832,7 +1836,7 @@
       "st-pill":"<b>Nuevo</b> 0.3.1 - DETAIL de películas, FINE-TUNE, una rueda de color para cada look",
       "st-lead":"Un mod gratuito de looks de película solo para la LUMIX GX9: 96 looks de película y sus propias LUT, en directo en el visor y en cada JPEG. Retire la tarjeta y vuelve a ser una GX9 de fábrica.",
       "st-new":"Novedades de la 0.3.1",
-      "st-risk":"Solo GX9. La instalación reescribe el firmware de la cámara - lea primero las <a href='pages/safety.html'>notas de seguridad</a>.",
+      "st-risk":"Solo GX9. La instalación reescribe el firmware de la cámara - lea primero las <a href='pages/safety.html'>notas de seguridad</a>.", "st-dl":"{DL} descargas",
       "st-kick":"Cómo funciona",
       "st-h2":"Unos pocos botones. Nada más.",
       "s1l":"<b>Mantenga pulsado DISP</b> - abre NOVAX9",

@@ -88,6 +88,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 - **Navbar**: logo + Get Started + Install + Guide + Contribute + FAQ + Star + Sponsor + Ko-fi + the language menu (Gallery and
   Documentation in the footer). Collapses to a hamburger at <=860px; Ko-fi and the language button stay in the bar next to
   the hamburger (2026-12-19; Ko-fi is icon-only under 480 px), the menu panel keeps the links + Star + Sponsor.
+- **Download count (home, 2026-12-19)**: under Get started, "449 downloads" with a download icon (as Fotollection): every release asset download / 3, written at build time, rebuilt daily.
 - **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
   the close button and the notice runs full width on row 2 (2026-12-19).
 - **Mobile**: responsive at <=820px (hero stacks), <=860px (nav collapses), <=480px (tighter, full-width buttons).

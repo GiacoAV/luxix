@@ -568,7 +568,53 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
     text = re.sub(r'(<link rel="stylesheet" href="[^"]*assets/css/site\.css[^"]*" />)', lambda m: m.group(1) + font_preloads(page, code),
                   text, count=1)
     text = inline_icons(text)
+    text = put_downloads(text, code)
     return relink_all(text, posixpath.dirname(page), 1 if lang["dir"] else 0)
+
+
+# Release downloads on the home page (owner 2026-12-19): GitHub counts every FILE, and one install or one update takes
+# about three (GX9__V15.bin once + GX9LDR.BIN + NOVALUTS.BIN + SHA256SUMS), so the page shows total / 3 (integer, the
+# whole number, as Fotollection: "1.164 luot tai"). Cross-check 2026-12-19: total 1,348 / 3 = 449 vs GX9__V15.bin alone 425 (~6 %). Read once
+# per build (GITHUB_TOKEN in Actions; anonymous works too). Shown under Get started as "449 downloads", nothing else
+# (owner). No answer -> the count is left out, the build does not fail.
+DL_REPO = "hoangphi01/novax9"
+DL_SEP = {"en": ",", "de": ".", "es": ".", "fr": "\u202f", "it": ".", "vi": ".", "ru": "\u202f", "uk": "\u202f", "ja": ",", "zh": ","}
+_dl = []
+
+
+def downloads():
+    if _dl:
+        return _dl[0]
+    n = None
+    if os.environ.get("NOVAX9_NO_NET") != "1":
+        import urllib.request
+        try:
+            total, page = 0, 1
+            while True:
+                req = urllib.request.Request("https://api.github.com/repos/%s/releases?per_page=100&page=%d" % (DL_REPO, page),
+                                             headers={"Accept": "application/vnd.github+json", "User-Agent": "novax9-site-build"})
+                tok = os.environ.get("GITHUB_TOKEN")
+                if tok:
+                    req.add_header("Authorization", "Bearer " + tok)
+                rel = json.load(urllib.request.urlopen(req, timeout=10))
+                total += sum(a.get("download_count", 0) for r in rel for a in r.get("assets", []))
+                if len(rel) < 100:
+                    break
+                page += 1
+            n = total // 3
+        except Exception as e:
+            print("WARN: release downloads not read (%s) - the home page leaves the line out" % e)
+    _dl.append(n if n and n >= 10 else None)
+    return _dl[0]
+
+
+def put_downloads(text, code):
+    if "{DL}" not in text:
+        return text
+    n = downloads()
+    if n is None:
+        return re.sub(r'<span class="dl">.*?</span></span>', "", text, flags=re.S)
+    return text.replace("{DL}", "{:,}".format(n).replace(",", DL_SEP.get(code, ",")))
 
 
 def strip_tags(s):
