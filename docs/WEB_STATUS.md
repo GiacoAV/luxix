@@ -86,7 +86,10 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   CJK fonts, RU / UK the system sans - Be Vietnam Pro has no Cyrillic). The English home sends a first visit to the reader's saved or browser language; the menu choice and the
   install-guide OS tab are remembered in `localStorage`. Rules + glossary: `docs/LOCALIZATION.md`.
 - **Navbar**: logo + Get Started + Install + Guide + Contribute + FAQ + Star + Sponsor + Ko-fi + the language menu (Gallery and
-  Documentation in the footer). Collapses to a hamburger at <=860px.
+  Documentation in the footer). Collapses to a hamburger at <=860px; Ko-fi and the language button stay in the bar next to
+  the hamburger (2026-12-19; Ko-fi is icon-only under 480 px), the menu panel keeps the links + Star + Sponsor.
+- **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
+  the close button and the notice runs full width on row 2 (2026-12-19).
 - **Mobile**: responsive at <=820px (hero stacks), <=860px (nav collapses), <=480px (tighter, full-width buttons).
 - **Home tour**: one sticky stage driven by a single CSS variable `--p` (scroll progress, set in a rAF loop by the
   page script); the camera tilts in 3D and turns flat, then 5 steps swap the screen image and ring the buttons. It
@@ -97,7 +100,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   `robots.txt` + a generated `sitemap.xml` (listed in the host root robots.txt of hoangphi01.github.io, the one crawlers read; 13 pages x 10 languages less the changelogs still mostly English, with `xhtml:link` alternates); `hreflang` on every page.
 - **Analytics**: GA4 tag `G-6S9X5DN7GL` on every page. The `dataLayer` queue (page view) runs in `<head>`; the gtag library is
   fetched only after the page's `load`, when the browser is idle (2026-12-19: it was the largest file and two long tasks on a phone).
-- **Performance (2026-12-19)**: the sticky header has no `backdrop-filter` (94 % opaque bar instead); fonts the first
+- **Performance (2026-12-19)**: the sticky header has no `backdrop-filter` (97 % opaque bar instead; 94 % let scrolling text show through); fonts the first
   screen needs are preloaded and Lucide icons are drawn at build time (`tools/build-site.py`); the tour's `.cam-shadow`
   moves by `transform`, not `bottom`; Gallery / home real-hardware photos have 720 px webp + `srcset`.
 - **Structure**: media under `site/assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
