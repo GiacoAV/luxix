@@ -19,6 +19,7 @@
 <meta name="description" content="NOVAX9 is the FIRST working custom firmware for the Panasonic LUMIX DC-GX9: film looks and a film menu live in the viewfinder. Free &amp; open source. Version 0.3.1 out now (0.2.3 stays the stable version)." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/" />
 <meta name="theme-color" content="#1c1712" />
+<script>/* Christmas theme, landing page only (owner 2026-12-20): on unless the visitor picked Classic */(function(){var t;try{t=localStorage.getItem("novax9-theme")}catch(e){}if(t!=="classic"){document.documentElement.classList.add("xmas");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#0b1a12"}})()</script>
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 
@@ -208,6 +209,21 @@
   .ctl-guide a{color:var(--brand)}
   .yc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:34px;align-items:end}
   .shot.yc img{border:0;box-shadow:none;background:none;border-radius:0}
+  /* CHRISTMAS THEME (landing page only, owner 2026-12-20): html.xmas re-points the site variables to the camera theme
+     (evergreen surfaces, snow ink, gold still the accent, red for the wordmark and decoration only). Garland on the
+     header and footer, slow snow behind the content (static under reduced motion). Switch: #theme-btn in the nav. */
+  html.xmas{--bg:#0b1a12;--surface:#13201a;--surface-2:#1a2b22;--ink:#f2f5ef;--ink-2:#cbd6cd;--muted:#a8b5ab;--line:#2f4a3a;--accent:#d0343f;--glow:16%}
+  html.xmas header::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,#d0343f 0 14px,#f2f5ef 14px 28px)}
+  html.xmas footer{border-top:4px solid transparent;border-image:repeating-linear-gradient(90deg,#f2f5ef 0 14px,#d0343f 14px 28px) 4}
+  html.xmas .logo{color:#e5484d}
+  html.xmas body::after{content:"";position:fixed;left:0;right:0;top:-480px;height:calc(100% + 480px);z-index:-1;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(2px 2px at 30px 40px,#f2f5ef,transparent),radial-gradient(1.5px 1.5px at 150px 120px,#f2f5ef,transparent),
+      radial-gradient(2px 2px at 260px 210px,#f2f5ef,transparent),radial-gradient(3px 3px at 90px 300px,#d0343f,transparent),
+      radial-gradient(1.5px 1.5px at 210px 380px,#f2f5ef,transparent),radial-gradient(2px 2px at 330px 450px,#f2f5ef,transparent);
+    background-size:360px 480px;animation:xsnow 40s linear infinite}
+  @keyframes xsnow{to{transform:translateY(480px)}}
+  @media (prefers-reduced-motion:reduce){html.xmas body::after{animation:none}}
+  #theme-btn .th-c{display:none} html:not(.xmas) #theme-btn .th-x{display:none} html:not(.xmas) #theme-btn .th-c{display:inline}
 </style>
 <script src="assets/js/icons.js?v=1"></script>
 </head>
@@ -228,10 +244,12 @@
         <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a>
+        <button type="button" class="nav-btn" id="theme-btn"><i class="th-x" data-lucide="palette"></i><span class="th-x" data-i="th-classic">Classic</span><i class="th-c" data-lucide="sparkles"></i><span class="th-c" data-i="th-xmas">Christmas</span></button>
         <!--lang-menu-->
       </nav>
     </div>
   </header>
+  <script>(function(){var b=document.getElementById("theme-btn");if(!b)return;b.addEventListener("click",function(){var h=document.documentElement,on=h.classList.toggle("xmas");try{localStorage.setItem("novax9-theme",on?"xmas":"classic")}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1a12":"#1c1712"});})();</script>
 
   <main>
     <div class="rel-ribbon rb-danger" id="mix-ribbon">
@@ -539,6 +557,8 @@
       "nav-install":"Install",
       "nav-docs":"Documentation",
       "nav-faq":"FAQ",
+      "th-classic":"Classic",
+      "th-xmas":"Christmas",
       "nav-changelog":"Changelog",
       "nav-limits":"Limitations",
       "nav-safety":"Safety",
@@ -662,6 +682,8 @@
       "nav-install":"Cài đặt",
       "nav-docs":"Tài liệu",
       "nav-faq":"Hỏi đáp",
+      "th-classic":"Cổ điển",
+      "th-xmas":"Giáng sinh",
       "nav-changelog":"Changelog",
       "nav-limits":"Giới hạn",
       "nav-safety":"An toàn",
@@ -813,6 +835,8 @@
       "nav-install":"Installation",
       "nav-docs":"Dokumentation",
       "nav-faq":"FAQ",
+      "th-classic":"Klassisch",
+      "th-xmas":"Weihnachten",
       "nav-changelog":"Änderungsprotokoll",
       "nav-limits":"Einschränkungen",
       "nav-safety":"Sicherheit",
@@ -962,6 +986,8 @@
       "nav-install":"安装",
       "nav-docs":"文档",
       "nav-faq":"常见问题",
+      "th-classic":"经典",
+      "th-xmas":"圣诞",
       "nav-changelog":"更新日志",
       "nav-limits":"已知限制",
       "nav-safety":"安全",
@@ -1111,6 +1137,8 @@
       "nav-install":"インストール",
       "nav-docs":"ドキュメント",
       "nav-faq":"よくあるご質問",
+      "th-classic":"クラシック",
+      "th-xmas":"クリスマス",
       "nav-changelog":"更新履歴",
       "nav-limits":"制限事項",
       "nav-safety":"安全",
@@ -1283,6 +1311,8 @@
       "nav-install":"Installation",
       "nav-docs":"Documentation",
       "nav-faq":"FAQ",
+      "th-classic":"Classique",
+      "th-xmas":"Noël",
       "nav-changelog":"Journal des modifications",
       "nav-limits":"Limitations",
       "nav-safety":"Sécurité",
@@ -1433,6 +1463,8 @@
       "nav-install":"Installazione",
       "nav-docs":"Documentazione",
       "nav-faq":"FAQ",
+      "th-classic":"Classico",
+      "th-xmas":"Natale",
       "nav-changelog":"Registro modifiche",
       "nav-limits":"Limitazioni",
       "nav-safety":"Sicurezza",
@@ -1583,6 +1615,8 @@
       "nav-install":"Установка",
       "nav-docs":"Документация",
       "nav-faq":"FAQ",
+      "th-classic":"Классика",
+      "th-xmas":"Рождество",
       "nav-changelog":"Журнал изменений",
       "nav-limits":"Ограничения",
       "nav-safety":"Безопасность",
@@ -1733,6 +1767,8 @@
       "nav-install":"Встановлення",
       "nav-docs":"Документація",
       "nav-faq":"FAQ",
+      "th-classic":"Класика",
+      "th-xmas":"Різдво",
       "nav-changelog":"Журнал змін",
       "nav-limits":"Обмеження",
       "nav-safety":"Безпека",
@@ -1883,6 +1919,8 @@
       "nav-install":"Instalación",
       "nav-docs":"Documentación",
       "nav-faq":"FAQ",
+      "th-classic":"Clásico",
+      "th-xmas":"Navidad",
       "nav-changelog":"Registro de cambios",
       "nav-limits":"Limitaciones",
       "nav-safety":"Seguridad",
