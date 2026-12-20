@@ -103,6 +103,8 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   On the home page only, `kofi-why` adds what a coffee pays for, with numbers as of 0.3.1: 12 firmware flashes on
   the maintainer's GX9, 27 test builds on the camera (numbered card swaps), nearly 200 hours in 16 days (clock hours
   with a commit, 2026-12-05..20). Sources: the private TALLY + git log; refresh the figures at each release.
+  Every support box (home, Install Step 6, Changelog) ends with `kofi-pay` (site/_foot.js): the Stripe checkout
+  shows the account name Fotollection, the maintainer's other project, so the box says so (owner 2026-12-20).
 - **Download count (home, 2026-12-19)**: under Get started, "449 downloads" with a download icon (as Fotollection): every release asset download / 3, written at build time, rebuilt daily.
 - **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
   the close button and the notice runs full width on row 2 (2026-12-19).

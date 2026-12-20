@@ -338,6 +338,7 @@ opens up with each release.
 
 NOVAX9 is free and always will be. If it brought your GX9 back to life, a
 [coffee](https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000) (card or wallet through Stripe, any amount; or [GitHub Sponsors](https://github.com/sponsors/hoangphi01)) helps keep it going.
+The checkout page shows **Fotollection**: that is the maintainer's other project ([fotollection.org](https://fotollection.org)), same maker.
 A star, a test report or a shared photo helps just as much.
 
 ## Credits and licence

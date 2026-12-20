@@ -3,7 +3,7 @@
 var FOOT = {
   en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter",
        "foot-based":"Inspired by NOVA by frxncyyy. GPLv3, free and never sold.",
-       "lang-menu":"Language", "og-image-alt":"NOVAX9 - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did NOVAX9 bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
+       "lang-menu":"Language", "og-image-alt":"NOVAX9 - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did NOVAX9 bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "kofi-pay":"The checkout shows Fotollection - my other project, same maker.", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
     vi: {
       "foot-explore":"Khám phá",
       "foot-project":"Dự án",
@@ -13,7 +13,7 @@ var FOOT = {
       "promo-cta":"Mở Fotollection",
       "nav-convert":"Chuyển đổi LUT",
       "foot-based":"Lấy cảm hứng từ NOVA của frxncyyy. GPLv3, miễn phí, không bán.",
-      "lang-menu":"Ngôn ngữ", "og-image-alt":"NOVAX9 - màu phim trực tiếp trên Panasonic LUMIX GX9", "kofi-line":"NOVAX9 đã giúp chiếc GX9 của bạn sống lại? Dự án miễn phí và sẽ luôn miễn phí - một ly cà phê giúp dự án đi tiếp.",
+      "lang-menu":"Ngôn ngữ", "og-image-alt":"NOVAX9 - màu phim trực tiếp trên Panasonic LUMIX GX9", "kofi-line":"NOVAX9 đã giúp chiếc GX9 của bạn sống lại? Dự án miễn phí và sẽ luôn miễn phí - một ly cà phê giúp dự án đi tiếp.", "kofi-pay":"Trang thanh toán hiện tên Fotollection - dự án khác của tôi, cùng một tác giả.",
       "aria-menu":"Menu",
       "to-top":"Lên đầu trang",
       "foot-lic":"Giấy phép GPLv3"
@@ -27,7 +27,7 @@ var FOOT = {
       "promo-cta":"Fotollection öffnen",
       "nav-convert":"LUT-Konverter",
       "foot-based":"Inspiriert von NOVA von frxncyyy. GPLv3, kostenlos und wird nie verkauft.",
-      "lang-menu":"Sprache", "og-image-alt":"NOVAX9 - Filmlooks live auf der Panasonic LUMIX GX9", "kofi-line":"Hat NOVAX9 Ihrer GX9 neues Leben geschenkt? Es ist kostenlos und bleibt es. Ein Kaffee hilft, das Projekt weiterzuführen.",
+      "lang-menu":"Sprache", "og-image-alt":"NOVAX9 - Filmlooks live auf der Panasonic LUMIX GX9", "kofi-line":"Hat NOVAX9 Ihrer GX9 neues Leben geschenkt? Es ist kostenlos und bleibt es. Ein Kaffee hilft, das Projekt weiterzuführen.", "kofi-pay":"Beim Bezahlen steht dort Fotollection - mein anderes Projekt, derselbe Entwickler.",
       "to-top":"Nach oben",
       "foot-lic":"GPLv3-Lizenz",
       "aria-menu":"Menü"
@@ -41,7 +41,7 @@ var FOOT = {
       "promo-cta":"打开 Fotollection",
       "nav-convert":"LUT 转换器",
       "foot-based":"灵感来自 frxncyyy 的 NOVA。GPLv3 许可证，免费且永不出售。",
-      "lang-menu":"语言", "og-image-alt":"NOVAX9：在松下 LUMIX GX9 上实时呈现胶片风格", "kofi-line":"NOVAX9 让您的 GX9 重获新生了吗？它免费，并将一直免费。请一杯咖啡，能帮助项目继续走下去。",
+      "lang-menu":"语言", "og-image-alt":"NOVAX9：在松下 LUMIX GX9 上实时呈现胶片风格", "kofi-line":"NOVAX9 让您的 GX9 重获新生了吗？它免费，并将一直免费。请一杯咖啡，能帮助项目继续走下去。", "kofi-pay":"付款页面上显示的是 Fotollection，那是我的另一个项目，同一位作者。",
       "aria-menu":"菜单",
       "to-top":"返回顶部",
       "foot-lic":"GPLv3 许可证"
@@ -55,7 +55,7 @@ var FOOT = {
       "promo-cta":"Fotollectionを開く",
       "nav-convert":"LUTコンバーター",
       "foot-based":"frxncyyyによるNOVAに着想を得ています。GPLv3・無料で、販売は一切しません。",
-      "lang-menu":"言語", "og-image-alt":"NOVAX9：パナソニック LUMIX GX9でフィルムルックをライブで", "kofi-line":"NOVAX9でGX9がよみがえりましたか？NOVAX9はこれからもずっと無料です。コーヒーを一杯ごちそうしていただけると、開発を続ける力になります。",
+      "lang-menu":"言語", "og-image-alt":"NOVAX9：パナソニック LUMIX GX9でフィルムルックをライブで", "kofi-line":"NOVAX9でGX9がよみがえりましたか？NOVAX9はこれからもずっと無料です。コーヒーを一杯ごちそうしていただけると、開発を続ける力になります。", "kofi-pay":"支払い画面には Fotollection と表示されます。私のもう一つのプロジェクトで、作者は同じです。",
       "aria-menu":"メニュー",
       "to-top":"ページの先頭へ",
       "foot-lic":"GPLv3ライセンス"
@@ -71,7 +71,7 @@ var FOOT = {
       "foot-based":"Inspiré de NOVA par frxncyyy. GPLv3, gratuit et jamais vendu.",
       "lang-menu":"Langue",
       "og-image-alt":"NOVAX9 - des rendus argentiques en direct sur le Panasonic LUMIX GX9",
-      "kofi-line":"NOVAX9 a redonné vie à votre GX9 ? Il est gratuit et le restera - un café aide à le faire vivre.",
+      "kofi-line":"NOVAX9 a redonné vie à votre GX9 ? Il est gratuit et le restera - un café aide à le faire vivre.", "kofi-pay":"La page de paiement affiche Fotollection - mon autre projet, même auteur.",
       "aria-menu":"Menu",
       "to-top":"Haut de page",
       "foot-lic":"Licence GPLv3"
@@ -87,7 +87,7 @@ var FOOT = {
       "foot-based":"Ispirato a NOVA di frxncyyy. GPLv3, gratuito e mai in vendita.",
       "lang-menu":"Lingua",
       "og-image-alt":"NOVAX9 - look pellicola dal vivo sulla Panasonic LUMIX GX9",
-      "kofi-line":"NOVAX9 ha ridato vita alla tua GX9? È gratuito e lo sarà sempre: un caffè aiuta a farlo andare avanti.",
+      "kofi-line":"NOVAX9 ha ridato vita alla tua GX9? È gratuito e lo sarà sempre: un caffè aiuta a farlo andare avanti.", "kofi-pay":"Nella pagina di pagamento compare Fotollection: è il mio altro progetto, stesso autore.",
       "aria-menu":"Menu",
       "to-top":"Torna su",
       "foot-lic":"Licenza GPLv3"
@@ -103,7 +103,7 @@ var FOOT = {
       "foot-based":"Вдохновлено NOVA от frxncyyy. GPLv3, бесплатно и никогда не продаётся.",
       "lang-menu":"Язык",
       "og-image-alt":"NOVAX9 - плёночные стили вживую на Panasonic LUMIX GX9",
-      "kofi-line":"NOVAX9 вернула вашу GX9 к жизни? Она бесплатна и всегда будет бесплатной - чашка кофе помогает проекту жить дальше.",
+      "kofi-line":"NOVAX9 вернула вашу GX9 к жизни? Она бесплатна и всегда будет бесплатной - чашка кофе помогает проекту жить дальше.", "kofi-pay":"На странице оплаты указано Fotollection - это мой другой проект, тот же автор.",
       "aria-menu":"Меню",
       "to-top":"Наверх",
       "foot-lic":"Лицензия GPLv3"
@@ -119,7 +119,7 @@ var FOOT = {
       "foot-based":"Натхненна NOVA від frxncyyy. GPLv3, безкоштовна й ніколи не продається.",
       "lang-menu":"Мова",
       "og-image-alt":"NOVAX9 - плівкові стилі наживо на Panasonic LUMIX GX9",
-      "kofi-line":"NOVAX9 повернула вашу GX9 до життя? Вона безкоштовна й такою залишиться - чашка кави допомагає проєкту рухатися далі.",
+      "kofi-line":"NOVAX9 повернула вашу GX9 до життя? Вона безкоштовна й такою залишиться - чашка кави допомагає проєкту рухатися далі.", "kofi-pay":"На сторінці оплати вказано Fotollection - це мій інший проєкт, той самий автор.",
       "aria-menu":"Меню",
       "to-top":"Нагору",
       "foot-lic":"Ліцензія GPLv3"
@@ -135,7 +135,7 @@ var FOOT = {
       "foot-based":"Inspirado en NOVA de frxncyyy. GPLv3, gratuito y nunca a la venta.",
       "lang-menu":"Idioma",
       "og-image-alt":"NOVAX9 - looks de película en directo en la Panasonic LUMIX GX9",
-      "kofi-line":"¿NOVAX9 le ha devuelto la vida a su GX9? Es gratuito y siempre lo será - un café ayuda a que siga adelante.",
+      "kofi-line":"¿NOVAX9 le ha devuelto la vida a su GX9? Es gratuito y siempre lo será - un café ayuda a que siga adelante.", "kofi-pay":"En la página de pago aparece Fotollection: es mi otro proyecto, el mismo autor.",
       "aria-menu":"Menú",
       "to-top":"Volver arriba",
       "foot-lic":"Licencia GPLv3"
