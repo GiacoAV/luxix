@@ -100,6 +100,9 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   the visitor picks the amount; it replaced Ko-fi on 2026-12-20 to skip Ko-fi's fee. Key names stay `kofi` / `faq-kofi`.
   The same support box (callout, `kofi-line` + the Coffee button) also sits on the home page, after the
   "second life" story in A gift to the community (2026-12-20, after a look at how M-Film asks).
+  On the home page only, `kofi-why` adds what a coffee pays for, with numbers as of 0.3.1: 12 firmware flashes on
+  the maintainer's GX9, 27 test builds on the camera (numbered card swaps), nearly 200 hours in 16 days (clock hours
+  with a commit, 2026-12-05..20). Sources: the private TALLY + git log; refresh the figures at each release.
 - **Download count (home, 2026-12-19)**: under Get started, "449 downloads" with a download icon (as Fotollection): every release asset download / 3, written at build time, rebuilt daily.
 - **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
   the close button and the notice runs full width on row 2 (2026-12-19).
