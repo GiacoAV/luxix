@@ -223,7 +223,10 @@
     background-size:360px 480px;animation:xsnow 40s linear infinite}
   @keyframes xsnow{to{transform:translateY(480px)}}
   @media (prefers-reduced-motion:reduce){html.xmas body::after{animation:none}}
-  #theme-btn .th-c{display:none} html:not(.xmas) #theme-btn .th-x{display:none} html:not(.xmas) #theme-btn .th-c{display:inline}
+  /* icon only (owner: save nav room), like .bar>.tip on a phone; the label spans stay as the translated name source:
+     the script below copies the one that applies into aria-label + title */
+  #theme-btn{width:38px;padding:0;justify-content:center} #theme-btn span{display:none}
+  #theme-btn .th-c{display:none} html:not(.xmas) #theme-btn .th-x:not(span){display:none} html:not(.xmas) #theme-btn .th-c:not(span){display:inline}
 </style>
 <script src="assets/js/icons.js?v=1"></script>
 </head>
@@ -249,7 +252,7 @@
       </nav>
     </div>
   </header>
-  <script>(function(){var b=document.getElementById("theme-btn");if(!b)return;b.addEventListener("click",function(){var h=document.documentElement,on=h.classList.toggle("xmas");try{localStorage.setItem("novax9-theme",on?"xmas":"classic")}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1a12":"#1c1712"});})();</script>
+  <script>(function(){var b=document.getElementById("theme-btn");if(!b)return;var h=document.documentElement;function nm(){var l=b.querySelector(h.classList.contains("xmas")?"span.th-x":"span.th-c").textContent;b.setAttribute("aria-label",l);b.title=l}nm();b.addEventListener("click",function(){var on=h.classList.toggle("xmas");try{localStorage.setItem("novax9-theme",on?"xmas":"classic")}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1a12":"#1c1712";nm()});})();</script>
 
   <main>
     <div class="rel-ribbon rb-danger" id="mix-ribbon">
