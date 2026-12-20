@@ -108,6 +108,9 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   The home and Changelog boxes also have a Star button (the nav's `nav-btn` + `star` key) next to Coffee (owner 2026-12-20).
   In A gift to the community the two story paragraphs and the support box share the prose column (max-width 46rem,
   736 px), so the box no longer sticks out past the text (owner 2026-12-20).
+  Every other page ends with the same box (kofi-line + Coffee + Star + kofi-pay), just above the footer: it lives in
+  site/assets/_footer.html between `support:start` / `support:end`; build-site.py drops it on the pages with their own
+  ask (`SUPPORT_OWN` = home, Install, Changelog, FAQ) so no page asks twice (owner 2026-12-20).
 - **Download count (home, 2026-12-19)**: under Get started, "N downloads" with a download icon (as Fotollection): the exact sum of every release asset download (downloads, not people - so never divided; owner 2026-12-20, it was / 3 before), written at build time, rebuilt daily.
 - **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
   the close button and the notice runs full width on row 2 (2026-12-19).

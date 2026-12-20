@@ -82,6 +82,16 @@ PAGES = [
     "pages/contribute.html", "pages/tribute.html",
 ]
 TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in site/, never published
+# The end-of-page support box (owner 2026-12-20: "box coffee nen o cuoi moi subpage") lives in the footer template between
+# <!-- support:start --> and <!-- support:end -->. Pages that already carry their own box (home: in A gift to the community;
+# Install: Step 6; Changelog: at the top; FAQ: Sponsor + Buy me a coffee at the end) drop it here, so no page asks twice.
+SUPPORT_OWN = {"index.html", "install.html", "changelog.html", "faq.html"}
+
+
+def footer_for(tpl, page):
+    if page in SUPPORT_OWN:
+        tpl = re.sub(r"  <!-- support:start.*?<!-- support:end -->\n", "", tpl, count=1, flags=re.S)
+    return tpl.replace("{{ROOT}}", "../" * page.count("/")).rstrip("\n")
 # (the old tools/build-footer.py is folded in here: the footer is assets/_footer.html, {{ROOT}} = path to the site root)
 PARTIAL = {"changelog.html"}  # may fall back to English per key
 OPTIONAL = {"og-title", "og-desc"}  # a language may leave these out (falls back to meta-title / meta-desc)
@@ -419,8 +429,7 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
         text = src
     # footer
     depth = page.count("/")
-    text = re.sub(r"<!-- footer:start.*?<!-- footer:end -->", lambda _: footer_tpl.replace("{{ROOT}}", "../" * depth).rstrip("\n"),
-                  text, count=1, flags=re.S)
+    text = re.sub(r"<!-- footer:start.*?<!-- footer:end -->", lambda _: footer_for(footer_tpl, page), text, count=1, flags=re.S)
 
     scan = Scan(text)
     head_end = text.find("</head>")
@@ -724,7 +733,7 @@ def main():
         p = os.path.join(SRC, t)
         s = open(p, encoding="utf-8").read()
         tpl_out["site/" + t] = re.sub(r"<!-- footer:start.*?<!-- footer:end -->",
-                                      lambda _: footer_tpl.replace("{{ROOT}}", "../" * t.count("/")).rstrip("\n"), s, count=1, flags=re.S)
+                                      lambda _: footer_for(footer_tpl, t), s, count=1, flags=re.S)
     outputs.update(tpl_out)
     outputs["sitemap.xml"] = sitemap(built)
     for rel, text in outputs.items():
