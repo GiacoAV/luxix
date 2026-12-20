@@ -108,7 +108,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
   The home and Changelog boxes also have a Star button (the nav's `nav-btn` + `star` key) next to Coffee (owner 2026-12-20).
   In A gift to the community the two story paragraphs and the support box share the prose column (max-width 46rem,
   736 px), so the box no longer sticks out past the text (owner 2026-12-20).
-- **Download count (home, 2026-12-19)**: under Get started, "449 downloads" with a download icon (as Fotollection): every release asset download / 3, written at build time, rebuilt daily.
+- **Download count (home, 2026-12-19)**: under Get started, "N downloads" with a download icon (as Fotollection): the exact sum of every release asset download (downloads, not people - so never divided; owner 2026-12-20, it was / 3 before), written at build time, rebuilt daily.
 - **SAFETY ribbon (home)**: one line on a wide screen; on a phone (<=620 px) the SAFETY badge and "Why" share row 1 with
   the close button and the notice runs full width on row 2 (2026-12-19).
 - **Mobile**: responsive at <=820px (hero stacks), <=860px (nav collapses), <=480px (tighter, full-width buttons).

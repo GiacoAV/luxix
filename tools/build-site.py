@@ -572,10 +572,10 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
     return relink_all(text, posixpath.dirname(page), 1 if lang["dir"] else 0)
 
 
-# Release downloads on the home page (owner 2026-12-19): GitHub counts every FILE, and one install or one update takes
-# about three (GX9__V15.bin once + GX9LDR.BIN + NOVALUTS.BIN + SHA256SUMS), so the page shows total / 3 (integer, the
-# whole number, as Fotollection: "1.164 luot tai"). Cross-check 2026-12-19: total 1,348 / 3 = 449 vs GX9__V15.bin alone 425 (~6 %). Read once
-# per build (GITHUB_TOKEN in Actions; anonymous works too). Shown under Get started as "449 downloads", nothing else
+# Release downloads on the home page (owner 2026-12-19; exact count since 2026-12-20): the sum of GitHub's
+# download_count over every asset of every release, as is. It counts DOWNLOADS, not people (one install takes several
+# files), so it is shown exact, never divided or estimated (owner 2026-12-20; it was total / 3 on 2026-12-19). Read once
+# per build (GITHUB_TOKEN in Actions; anonymous works too). Shown under Get started as "N downloads", nothing else
 # (owner). No answer -> the count is left out, the build does not fail.
 DL_REPO = "hoangphi01/novax9"
 DL_SEP = {"en": ",", "de": ".", "es": ".", "fr": "\u202f", "it": ".", "vi": ".", "ru": "\u202f", "uk": "\u202f", "ja": ",", "zh": ","}
@@ -601,7 +601,7 @@ def downloads():
                 if len(rel) < 100:
                     break
                 page += 1
-            n = total // 3
+            n = total
         except Exception as e:
             print("WARN: release downloads not read (%s) - the home page leaves the line out" % e)
     _dl.append(n if n and n >= 10 else None)
