@@ -120,8 +120,8 @@ Sources: DC-GX7MK3 取扱説明書 活用ガイド (DVQP1461ZB) and DC-GX9 高�
 LUT words from Panasonic's LUMIX S9 / G9M2 / LUMIX Lab material. Russian: Panasonic's usual Russian manual wording
 (Фотостиль, воспроизведение, видоискатель, задний диск; not yet checked line by line against the DC-GX9 Russian
 manual) and the words Russian photographers use (кастомная прошивка, плёночный стиль). Ukrainian: the same Panasonic terms
-in Ukrainian (Фотостиль, відтворення, видошукач, задній диск, диск вибору режиму, режим приводу), checked against Panasonic's Ukrainian DMC-GX80 manual (there is no Ukrainian DC-GX9 manual). Spanish: Panasonic's Spanish menu words (Fotoestilo,
-reproducción, visor, disco trasero, [Vis. versión], [Único], botón [Borrar]), checked against Panasonic's Spanish DC-G9 and DC-GX800
+in Ukrainian (Фотостиль, відтворення, видошукач, задній диск, диск вибору режиму), checked against Panasonic's Ukrainian DMC-GX80 manual (there is no Ukrainian DC-GX9 manual). Spanish: Panasonic's Spanish menu words (Fotoestilo,
+reproducción, visor, disco trasero, [Vis. versión], botón [Borrar]), checked against Panasonic's Spanish DC-G9 and DC-GX800
 manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found).
 
 | English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский | Українська | Español |
@@ -159,7 +159,6 @@ manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found
 | film box (one cell of the FILMS grid) | フィルム箱 | 胶卷盒 | Filmschachtel | boîte de pellicule | confezione di pellicola | коробка плёнки | коробка плівки (the HOME squares are плитки) | caja de película |
 | mode dial | モードダイヤル | 模式转盘 | Moduswahlrad | molette de mode | ghiera di selezione modalità | диск режимов | диск вибору режиму | disco de modo |
 | Version Disp. (Setup menu) | ［セットアップ］ -> ［バージョン表示］ | ［设置］ -> ［版本显示］ | Setup-Menü -> Versionsanzeige | menu Configuration -> Affichage version | menu Setup -> Visualizz. versione | Setup -> Version Disp. | Setup -> Version Disp. | menú [Conf.] -> [Vis. versión] |
-| drive mode Single | ドライブモード 単写 | 驱动模式 单张 | Auslösemodus Einzelbild | mode d'entraînement Simple | modalità di avanzamento Singolo | режим протяжки Single | режим приводу Single | modo de accionamiento [Único] |
 | Delete (trash) button | 消去ボタン | 删除按钮 | Löschtaste | Trash (corbeille) | Cestino | Trash (корзина) | Trash (кошик) | botón [Borrar] (papelera) |
 | video | 動画 | 视频 | Video | vidéo | video | видео | відео | vídeo |
 | battery | バッテリー | 电池 | Akku | batterie | batteria | аккумулятор | акумулятор | batería |
