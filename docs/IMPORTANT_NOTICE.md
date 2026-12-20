@@ -41,7 +41,7 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
   three safe on a computer. NOVAX9 only needs `GX9F.TXT`: the policy tool edits one byte of it, and the restore reads
   that exact name back - in capitals, `.TXT` included; a lowercase `.txt` gives a read error, and on a Mac a rename
   that only changes the case may not stick (rename to another name first). The restore entry is in the same ROM BACKUP
-  menu (SD -> DSC); follow the install guide's wording for your body.
+  menu (SD(ALL) -> DSC); follow the install guide's wording for your body.
 - **No USB needed for the back-up.** The dump goes straight to the card, so the install never needs the service USB
   link; the USB notes below are for researchers only.
 - **A yellow triangle at switch-off after service mode is a harmless service flag**, not damage. It is cleared from a
