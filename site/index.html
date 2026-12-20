@@ -227,6 +227,9 @@
      the script below copies the one that applies into aria-label + title */
   #theme-btn{width:38px;padding:0;justify-content:center} #theme-btn span{display:none}
   #theme-btn .th-c{display:none} html:not(.xmas) #theme-btn .th-x:not(span){display:none} html:not(.xmas) #theme-btn .th-c:not(span){display:inline}
+  /* phone menu (site.css max-width 860px: full-width .nav-btn rows with labels): a full row with the one label that applies */
+  @media (max-width:860px){#theme-btn{width:auto;padding:0 15px} #theme-btn span.th-x{display:inline!important} #theme-btn span.th-c{display:none!important}
+    html:not(.xmas) #theme-btn span.th-x{display:none!important} html:not(.xmas) #theme-btn span.th-c{display:inline!important}}
 </style>
 <script src="assets/js/icons.js?v=1"></script>
 </head>
