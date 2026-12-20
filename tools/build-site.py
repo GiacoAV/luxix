@@ -61,7 +61,7 @@ SITEMAP_META = {"index.html": ("weekly", "1.0"), "get-started.html": ("weekly", 
                 "pages/guide.html": ("monthly", "0.8"), "pages/convert.html": ("monthly", "0.7"),
                 "pages/gallery.html": ("monthly", "0.7"), "pages/safety.html": ("monthly", "0.7"),
                 "pages/limitations.html": ("weekly", "0.6"), "pages/contribute.html": ("monthly", "0.7"),
-                "pages/tribute.html": ("monthly", "0.6")}
+                "pages/tribute.html": ("monthly", "0.6"), "pages/christmas.html": ("monthly", "0.5")}
 SITE_URL = "https://hoangphi01.github.io/novax9/"
 
 LANGS = [  # order = the menu order (English first, then by the language's own name as Fotollection does)
@@ -79,7 +79,7 @@ LANGS = [  # order = the menu order (English first, then by the language's own n
 PAGES = [
     "index.html", "get-started.html", "install.html", "faq.html", "documentation.html", "changelog.html",
     "pages/guide.html", "pages/convert.html", "pages/gallery.html", "pages/safety.html", "pages/limitations.html",
-    "pages/contribute.html", "pages/tribute.html",
+    "pages/contribute.html", "pages/tribute.html", "pages/christmas.html",
 ]
 TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer-synced in site/, never published
 # The end-of-page support box (owner 2026-12-20: "box coffee nen o cuoi moi subpage") lives in the footer template between

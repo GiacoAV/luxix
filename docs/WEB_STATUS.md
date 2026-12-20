@@ -10,13 +10,15 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 stays in the 0.1.0 release.
 
 ## Christmas theme, landing page only (2026-12-20)
-- `site/index.html` only; every subpage stays Classic. `html.xmas` re-points the site variables to the camera theme
+- The theme CSS lives in `site/assets/css/site.css` (the `CHRISTMAS THEME` block, site.css v=25). The landing page turns it
+  on with its switch; `pages/christmas.html` (12 Christmas screens from the real payload, `assets/img/xmas/`) has
+  `<html class="xmas">` fixed, no switch. Every other subpage stays Classic. `html.xmas` re-points the site variables to the camera theme
   (evergreen surfaces, snow ink, gold stays the accent, red for the wordmark and decoration). Garland on the header and
   footer, slow snow behind the content (static under reduced motion).
 - On by default. The icon-only nav button `#theme-btn` (reuses `.nav-btn`; palette / sparkles; its translated name goes to aria-label + title) switches to Classic and back;
   the choice is kept in `localStorage` `novax9-theme`. Labels `th-classic` / `th-xmas` in all 10 languages.
-- To retire after the season: delete the pre-paint script under `theme-color`, the `CHRISTMAS THEME` CSS block, the
-  button and its script, and the two dict keys.
+- To retire after the season: on the landing page delete the pre-paint script under `theme-color`, the button, its
+  script and the two dict keys; the CSS block in site.css can stay for pages/christmas.html.
 
 ## Post-release stale sweep (2026-12-20)
 

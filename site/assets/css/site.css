@@ -437,3 +437,24 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
   .showcase-row.flip{grid-template-columns:1fr 2fr}
   .showcase-row.flip .shot{order:2}
 }
+/* CHRISTMAS THEME (owner 2026-12-20; the landing page with its #theme-btn switch, pages/christmas.html fixed on): html.xmas re-points the site variables to the camera theme
+   (evergreen surfaces, snow ink, gold still the accent, red for the wordmark and decoration only). Garland on the
+   header and footer, slow snow behind the content (static under reduced motion). Switch: #theme-btn in the nav. */
+html.xmas{--bg:#0b1a12;--surface:#13201a;--surface-2:#1a2b22;--ink:#f2f5ef;--ink-2:#cbd6cd;--muted:#a8b5ab;--line:#2f4a3a;--accent:#d0343f;--glow:16%}
+html.xmas header::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,#d0343f 0 14px,#f2f5ef 14px 28px)}
+html.xmas footer{border-top:4px solid transparent;border-image:repeating-linear-gradient(90deg,#f2f5ef 0 14px,#d0343f 14px 28px) 4}
+html.xmas .logo{color:#e5484d}
+html.xmas body::after{content:"";position:fixed;left:0;right:0;top:-480px;height:calc(100% + 480px);z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2px 2px at 30px 40px,#f2f5ef,transparent),radial-gradient(1.5px 1.5px at 150px 120px,#f2f5ef,transparent),
+    radial-gradient(2px 2px at 260px 210px,#f2f5ef,transparent),radial-gradient(3px 3px at 90px 300px,#d0343f,transparent),
+    radial-gradient(1.5px 1.5px at 210px 380px,#f2f5ef,transparent),radial-gradient(2px 2px at 330px 450px,#f2f5ef,transparent);
+  background-size:360px 480px;animation:xsnow 40s linear infinite}
+@keyframes xsnow{to{transform:translateY(480px)}}
+@media (prefers-reduced-motion:reduce){html.xmas body::after{animation:none}}
+/* icon only (owner: save nav room), like .bar>.tip on a phone; the label spans stay as the translated name source:
+   the script below copies the one that applies into aria-label + title */
+#theme-btn{width:38px;padding:0;justify-content:center} #theme-btn span{display:none}
+#theme-btn .th-c{display:none} html:not(.xmas) #theme-btn .th-x:not(span){display:none} html:not(.xmas) #theme-btn .th-c:not(span){display:inline}
+/* phone menu (site.css max-width 860px: full-width .nav-btn rows with labels): a full row with the one label that applies */
+@media (max-width:860px){#theme-btn{width:auto;padding:0 15px} #theme-btn span.th-x{display:inline!important} #theme-btn span.th-c{display:none!important}
+  html:not(.xmas) #theme-btn span.th-x{display:none!important} html:not(.xmas) #theme-btn span.th-c{display:inline!important}}
