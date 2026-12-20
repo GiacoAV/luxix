@@ -9,11 +9,11 @@
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
   <img alt="Latest release: 0.3.1" src="https://img.shields.io/badge/latest-0.3.1-3fae6e?style=flat-square">
+  <a href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a-coffee-635BFF?style=flat-square&logo=stripe&logoColor=white"></a>
   <img alt="Stable release: 0.2.3" src="https://img.shields.io/badge/stable-0.2.3-3fb950?style=flat-square">
   <img alt="Released 19 Dec 2026" src="https://img.shields.io/badge/released-19%20Dec%202026-c98a52?style=flat-square">
   <img alt="Inspired by NOVA by frxncyyy" src="https://img.shields.io/badge/inspired%20by-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: GPLv3" src="https://img.shields.io/badge/licence-GPLv3-blue?style=flat-square">
-  <a href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a-coffee-635BFF?style=flat-square&logo=stripe&logoColor=white"></a>
 </p>
 
 ---
