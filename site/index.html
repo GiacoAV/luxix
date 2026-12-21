@@ -2059,6 +2059,34 @@
     tick();
   })();
   </script>
+  <script>
+  /* Live release downloads (owner 2026-12-21): the build bakes the count into "N downloads" as the fallback; the
+     visitor's browser then reads GitHub's download_count (sum over every asset of every release, as the build does)
+     and swaps in the fresh number. Anonymous API = 60 calls an hour per visitor IP; cached 10 min per tab session.
+     Any failure keeps the baked number. Separators match DL_SEP in tools/build-site.py. */
+  (function(){
+    var els=document.querySelectorAll('.dl [data-i="st-dl"]'); if(!els.length || !window.fetch) return;
+    var SEP={en:",",de:".",es:".",fr:"\u202f",it:".",vi:".",ru:"\u202f",uk:"\u202f",ja:",",zh:","};
+    var lang=document.documentElement.getAttribute('data-lang')||'en', KEY='novax9-dl', TTL=600000;
+    function show(n){
+      if(!(n>=10)) return;
+      var s=String(n).replace(/\B(?=(\d{3})+(?!\d))/g, SEP[lang]||",");
+      els.forEach(function(e){ e.textContent=e.textContent.replace(/\d[\d.,\u202f\u00a0]*/, s); });
+    }
+    try{ var c=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(c && Date.now()-c.t<TTL){ show(c.n); return; } }catch(e){}
+    var total=0;
+    function page(p){
+      return fetch('https://api.github.com/repos/hoangphi01/novax9/releases?per_page=100&page='+p,{headers:{Accept:'application/vnd.github+json'}})
+        .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
+        .then(function(rel){
+          rel.forEach(function(x){ (x.assets||[]).forEach(function(a){ total+=a.download_count||0; }); });
+          return rel.length<100 ? total : page(p+1);
+        });
+    }
+    page(1).then(function(n){ show(n); try{ sessionStorage.setItem(KEY, JSON.stringify({n:n,t:Date.now()})); }catch(e){} })
+      .catch(function(){});
+  })();
+  </script>
   <script src="assets/js/site.js?v=16"></script>
 <script src="assets/js/carousel.js?v=1" defer></script>
 </body>

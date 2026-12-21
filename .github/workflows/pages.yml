@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * *"   # daily rebuild: refreshes the release download count on the home page
+    - cron: "17 5 * * *"   # daily rebuild: refreshes the baked download count (the fallback; the home page reads it live)
 
 permissions:
   contents: read
