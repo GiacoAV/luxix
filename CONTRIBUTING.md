@@ -13,6 +13,11 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 - **Film suggestions and looks** - film stocks or looks to add to the library, as a short description in an issue or
   as `.cube` LUT sets in the [`luts/`](luts/) folder (see [luts/README.md](luts/README.md)).
 - **Bug reports and FAQ additions.**
+- **Other LUMIX bodies (GX8, G90, ...)** - read-only research only. NOVAX9 itself stays GX9 only, but the colour
+  engine ([`code/colour`](code/colour)), the design tokens ([`code/ui`](code/ui)), the payload interface headers and the LUT
+  tools are not tied to the GX9: try them on a computer today. Run `tools/gx9_updinfo.py` on your body's firmware file
+  and post the result in [Discussions - Ideas](https://github.com/hoangphi01/novax9/discussions/categories/ideas).
+  **Never put NOVAX9 files on another camera** - they are built for the GX9's addresses and can leave it unable to start.
 - **Reverse-engineering** on the open bugs. The current open work is the live-view **geometry / display** bugs -
   the autofocus half-press stretch and the menu corruption/freeze (both look like a plane geometry value latched
   once and going stale) - tracked on the [issue tracker](https://github.com/hoangphi01/novax9/issues).

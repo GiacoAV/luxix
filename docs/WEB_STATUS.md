@@ -91,7 +91,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 | `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
 | `pages/limitations.html` | Known limitations and issues, with status and fixed-in version | Live |
 | `pages/safety.html` | Safety and anti-brick, incl. "How 0.3.1 protects your camera" | Live |
-| `pages/contribute.html` | Ways to help and the public toolkits | Live |
+| `pages/contribute.html` | Ways to help and the public toolkits; "Other LUMIX bodies" (what carries over, try the public parts, read-only first steps, never put NOVAX9 files on another camera) | Live |
 | `pages/tribute.html` | Tribute wall of everyone who helped | Live |
 
 ## What the site has
