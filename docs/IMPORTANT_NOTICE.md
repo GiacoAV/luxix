@@ -160,6 +160,47 @@ and other researchers without exposing the dangerous internals. More are added a
   tell film A from film B, so a "did the film change?" check that reads only that flag fires on on-to-off but never on
   an A-to-B switch. Change detection has to compare the real identity (which film), not the on/off flag - the same trap
   as the saved-file change signature above.
+- **A model check must list every regional name of the same camera.** The GX9 is sold in Japan as the GX7 Mark III:
+  the same board and the same firmware file, but the camera reports its model as "DC-GX7MK3", not "DC-GX9". A gate
+  that tests only "DC-GX9" (or just its first characters) refuses a real GX7 Mark III and lets any "DC-GX9-something"
+  through. Match whole names from an exact list of every regional variant, and trust a report from real hardware over
+  what the firmware image seems to say. (Thanks to @starcapeJio for the GX7 Mark III report.)
+- **Custom content is added to the built-ins, never a replacement for them.** One mod read the built-in film pack only
+  when no custom file was found, so a single stray custom LUT on the card hid every built-in film. Always load the
+  built-ins, and keep custom lists separate with their own counts.
+- **"Present" is not "valid" - list every file that opens, and show the bad ones.** Counting only valid files made a
+  folder of damaged LUTs look empty, so the user would have seen "no LUTs" instead of "this file is damaged". Check
+  each header when the list is read, not only when a look is applied, and show a damaged file greyed out with the
+  reason.
+- **Remember a file by its name, not by its place in a list.** The camera lists custom LUTs sorted A-Z, so adding a
+  file on a computer moves everything after it. A favourite or a cached label saved as "slot 5" then quietly points at
+  another LUT. Keep the file name as the identity, find the slot again by name, and show "missing" when the file is
+  gone. We broke this rule a second time one day later with a cache: before keying any table, ask what the key means
+  after the card changes.
+- **What live view shows after a power-on must come from state that survives the power-on.** A soft power-off kept the
+  applied colour table in memory but cleared the file names until the menu read them again, so the on-screen label
+  fell back to a code ("C11") while the look itself was right. Keep the label with the thing it describes.
+- **Clear per-press state wherever a screen ends.** Button state kept inside one screen's code is never reset when
+  that screen is closed from somewhere else (a half-press exit, another key). A press that started on one screen and
+  was released while the menu was closed came back as a phantom press on the next open. Clear it on every path that
+  closes the screen, and test closing from every closer in the middle of a press.
+- **Two requests on one mailbox must not cancel each other.** A background job (reading file names) and a user action
+  (applying a LUT) shared one request slot, and each new request replaced the running one, so neither ever finished:
+  hundreds of card reads, nothing applied. Give the slot a priority - background work never replaces anything, a user
+  action waits for a running background job. Only a test that ran the real keys, task and loader together showed it.
+- **When a default flips or shared code is refactored, build every variant.** Flipping a build default silently turned
+  the tests of the old mechanism into tests of the new one; a refactor put a declaration inside one feature's `#if`
+  block, so the build with that feature off stopped compiling. Pin the flags each test depends on, prove the new
+  default is byte-identical to the explicit variant, and build every flag combination before the test run.
+- **Search the neighbours before reverse-engineering or a hardware read.** Two of our agents spent half an hour finding
+  an address that another GX9 project had published a week earlier, together with a real camera's memory dump that
+  already answered one of the hardware reads we were about to ask for. Before any RE task, search your own notes, then
+  fresh copies of the other GX9 and GX80 projects, for the address, the function and the subsystem word (in Chinese
+  too). Only what is still unknown goes to RE; only what RE cannot settle goes to hardware.
+- **A test must take its colours from the build under test.** A colour check had the default theme's colour written
+  into it, so a second colour theme failed 4 of 62 screens that were drawn correctly. Detecting the theme from a
+  string in the binary did not work either: the compiler turns a short string into plain instructions. Pass the build
+  flags to the tests and read colours from the same token table the build uses - never a colour literal in a check.
 
 ---
 
