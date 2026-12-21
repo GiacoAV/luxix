@@ -74,7 +74,7 @@ and other researchers without exposing the dangerous internals. More are added a
   change on the real saved files.
 - **A card-only update needs a real cold boot.** The GX9's power switch is a soft power-off that keeps memory, so if an
   older NOVAX9 build is still in RAM the loader skips reloading the new card file and you may see no change at all.
-  After swapping `GX9LDR.BIN`, take the battery out for about 30 seconds, then switch on, so memory clears and the new
+  After swapping `GX9LDR.BIN`, take the battery out for 30 seconds to 1 minute, then switch on, so memory clears and the new
   build loads fresh.
 - **Prove the binary changed before blaming the code.** When something "stopped working," first rebuild the last-good
   version and confirm its checksum reproduces, then compare. A deterministic build turns "did my change break it?" into
