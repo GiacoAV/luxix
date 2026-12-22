@@ -158,6 +158,9 @@
             <figure class="shotcard"><picture><source type="image/webp" srcset="assets/img/install/service-menu.webp"><img src="assets/img/install/service-menu.jpg" alt="The GX9 service menu on the wrench tab, page 4 of 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode and Format." data-i-alt="alt-svc" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="in-fig-svc"><b>Service menu, wrench tab, last page.</b> ROM BACKUP is the second line.</figcaption></figure>
             <figure class="shotcard"><picture><source type="image/webp" srcset="assets/img/install/rom-backup.webp"><img src="assets/img/install/rom-backup.jpg" alt="The ROM BACKUP menu: DSC to SD, SDALL to DSC (ID CHECK), SDALL to DSC (FORCE), SDUSER to DSC (FORCE), ! to LUMIX and ADJFLAG to ALL F." data-i-alt="alt-rom" width="720" height="480" loading="lazy" decoding="async"></picture><figcaption data-i="in-fig-rom"><b>The ROM BACKUP menu.</b> DSC &rarr; SD makes the backup (Step 2). SDALL &rarr; DSC (ID CHECK) writes your edited file back (Step 3).<br><small>Photo: Nunzio Tonnara</small></figcaption></figure>
           </div>
+          <pre class="filetree">GX9F.TXT       <b data-i="ft-dumpf">the file Step 3 edits</b>
+GX9A.TXT       <b data-i="ft-dumpa">your camera's calibration</b>
+GX9U.TXT       <b data-i="ft-dumpu">your camera settings</b></pre>
           <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>The dump produces three files - GX9F.TXT, GX9A.TXT and GX9U.TXT. Save all three somewhere safe, off the flash card.</b> Together they are your only route back to stock settings and your way to reinstall or recover later, so do not lose them. GX9F.TXT in particular carries your policy and calibration.</p></div>
 
           <h2 data-i="in-h3">Step 3 - Set the policy (the one-time unlock)</h2>
@@ -346,7 +349,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
 <script>
   window.I18N = {
     en:{
-        "meta-title":"Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"How to install NOVAX9 on the Panasonic LUMIX GX9: download, back up, set the policy, flash GX9__V15.bin, add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only.", "ft-s5l":"an .S5L file", "ft-cube":"a .cube, renamed", "ft-own":"your own LUTs", "ft-pack":"the film + LUT pack", "ft-runtime":"the NOVAX9 runtime", "ft-photos":"your photos and videos", "fl-title":"NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock", "fl-17":"card out, any time", "fl-16":"Stock GX9", "fl-15":"hold DISP for the film menu", "fl-14":"Film look live in view", "fl-13":"battery out and back in", "fl-12":"6 · Cold boot", "fl-11":"runtime + film pack to a FAT32 SD", "fl-10":"5 · Copy card files", "fl-9":"GX9__V15.bin · shows Ver 1.6", "fl-8":"4 · Flash firmware", "fl-7":"set policy via the on-card service menu", "fl-6":"3 · Unlock (one-time)", "fl-5":"save factory settings to the card", "fl-4":"2 · Back up", "fl-3":"GX9 / MC282 · firmware 1.5", "fl-2":"1 · Check camera", "fl-1":"card out", "alt-1":"The back of the Panasonic LUMIX GX9 with its buttons", "alt-svc":"The GX9 service menu on the wrench tab, page 4 of 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode and Format.", "alt-rom":"The ROM BACKUP menu: DSC to SD, SDALL to DSC (ID CHECK), SDALL to DSC (FORCE), SDUSER to DSC (FORCE), ! to LUMIX and ADJFLAG to ALL F.", "aria-os":"Operating system", "aria-itype":"Install type",
+        "meta-title":"Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"How to install NOVAX9 on the Panasonic LUMIX GX9: download, back up, set the policy, flash GX9__V15.bin, add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only.", "ft-s5l":"an .S5L file", "ft-cube":"a .cube, renamed", "ft-own":"your own LUTs", "ft-pack":"the film + LUT pack", "ft-runtime":"the NOVAX9 runtime", "ft-photos":"your photos and videos", "ft-dumpf":"the file Step 3 edits", "ft-dumpa":"your camera's calibration", "ft-dumpu":"your camera settings", "fl-title":"NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock", "fl-17":"card out, any time", "fl-16":"Stock GX9", "fl-15":"hold DISP for the film menu", "fl-14":"Film look live in view", "fl-13":"battery out and back in", "fl-12":"6 · Cold boot", "fl-11":"runtime + film pack to a FAT32 SD", "fl-10":"5 · Copy card files", "fl-9":"GX9__V15.bin · shows Ver 1.6", "fl-8":"4 · Flash firmware", "fl-7":"set policy via the on-card service menu", "fl-6":"3 · Unlock (one-time)", "fl-5":"save factory settings to the card", "fl-4":"2 · Back up", "fl-3":"GX9 / MC282 · firmware 1.5", "fl-2":"1 · Check camera", "fl-1":"card out", "alt-1":"The back of the Panasonic LUMIX GX9 with its buttons", "alt-svc":"The GX9 service menu on the wrench tab, page 4 of 4: Level Gauge Adjust., ROM BACKUP, SCREEN CAPTURE, VERSION INFO DISP, ERR CODE DISP, Demo Mode and Format.", "alt-rom":"The ROM BACKUP menu: DSC to SD, SDALL to DSC (ID CHECK), SDALL to DSC (FORCE), SDUSER to DSC (FORCE), ! to LUMIX and ADJFLAG to ALL F.", "aria-os":"Operating system", "aria-itype":"Install type",
         "og-title":"Install - NOVAX9 for the Panasonic LUMIX GX9", "og-desc":"Download, back up, set the policy, flash, add the card files, cold boot. GX9 only.",
       "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
       star:"Star", sponsor:"Sponsor", kofi:"Coffee",
@@ -636,7 +639,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-16":"GX9 nguyên bản",
       "fl-17":"rút thẻ, bất cứ lúc nào",
       "fl-title":"Quy trình cài NOVAX9: kiểm tra máy, sao lưu, mở khóa, nạp firmware, chép file thẻ, cold boot, màu phim trên live view - rút thẻ là GX9 về nguyên bản",
-      "ft-photos":"ảnh và video của bạn",
+      "ft-photos":"ảnh và video của bạn", "ft-dumpf":"file mà Bước 3 sửa", "ft-dumpa":"hiệu chuẩn của máy bạn", "ft-dumpu":"cài đặt của máy bạn",
       "ft-runtime":"runtime NOVAX9",
       "ft-pack":"gói phim + LUT",
       "ft-own":"LUT của riêng bạn",
@@ -817,7 +820,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-16":"Originale GX9",
       "fl-17":"Karte raus, jederzeit",
       "fl-title":"Installationsablauf von NOVAX9: Kamera prüfen, sichern, freischalten, flashen, Kartendateien kopieren, Kaltstart, Filmlook live - Karte raus, und die GX9 ist wieder im Originalzustand",
-      "ft-photos":"Ihre Fotos und Videos",
+      "ft-photos":"Ihre Fotos und Videos", "ft-dumpf":"die Datei für Schritt 3", "ft-dumpa":"Kalibrierung Ihrer Kamera", "ft-dumpu":"Ihre Kameraeinstellungen",
       "ft-runtime":"die NOVAX9-Laufzeit",
       "ft-pack":"das Film-LUT-Paket",
       "ft-own":"Ihre eigenen LUTs",
@@ -980,7 +983,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"您自己的 LUT",
       "ft-pack":"胶卷 + LUT 包",
       "ft-runtime":"NOVAX9 运行程序",
-      "ft-photos":"您的照片和视频",
+      "ft-photos":"您的照片和视频", "ft-dumpf":"第 3 步要修改的文件", "ft-dumpa":"相机自身的校准数据", "ft-dumpu":"相机设置",
       "fl-title":"NOVAX9 安装流程：检查相机、备份、解锁、刷写、复制卡文件、冷启动、实时胶片风格；拔卡即恢复原厂 GX9",
       "fl-17":"随时拔卡",
       "fl-16":"原厂 GX9",
@@ -1175,7 +1178,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "fl-15":"DISP長押しでフィルムメニュー",
       "fl-16":"純正状態のGX9",
       "fl-17":"カードを抜けばいつでも",
-      "ft-photos":"写真と動画",
+      "ft-photos":"写真と動画", "ft-dumpf":"ステップ3で編集するファイル", "ft-dumpa":"カメラ固有の調整データ", "ft-dumpu":"カメラの設定",
       "ft-runtime":"NOVAX9ランタイム",
       "ft-pack":"フィルム＋LUTパック",
       "ft-own":"自分のLUT",
@@ -1190,7 +1193,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"vos propres LUT",
       "ft-pack":"le pack de pellicules et de LUT",
       "ft-runtime":"le runtime NOVAX9",
-      "ft-photos":"vos photos et vidéos",
+      "ft-photos":"vos photos et vidéos", "ft-dumpf":"le fichier de l'étape 3", "ft-dumpa":"l'étalonnage de l'appareil", "ft-dumpu":"vos réglages d'appareil",
       "fl-title":"Processus d'installation de NOVAX9 : vérifier l'appareil, sauvegarder, déverrouiller, flasher, copier les fichiers sur la carte, démarrage à froid, rendu argentique en direct - carte retirée, le GX9 retrouve son état d'origine",
       "fl-17":"carte retirée, à tout moment",
       "fl-16":"GX9 d'origine",
@@ -1371,7 +1374,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"le tue LUT",
       "ft-pack":"il pacchetto pellicole + LUT",
       "ft-runtime":"il runtime NOVAX9",
-      "ft-photos":"le tue foto e i tuoi video",
+      "ft-photos":"le tue foto e i tuoi video", "ft-dumpf":"il file del passaggio 3", "ft-dumpa":"calibrazione fotocamera", "ft-dumpu":"impostazioni fotocamera",
       "fl-title":"Percorso di installazione di NOVAX9: controllo della fotocamera, backup, sblocco, scrittura del firmware, copia dei file sulla scheda, avvio a freddo, look pellicola dal vivo - senza scheda la GX9 torna di serie",
       "fl-17":"senza scheda, in qualsiasi momento",
       "fl-16":"GX9 di serie",
@@ -1552,7 +1555,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"ваши собственные LUT",
       "ft-pack":"пакет плёнок и LUT",
       "ft-runtime":"среда выполнения NOVAX9",
-      "ft-photos":"ваши фото и видео",
+      "ft-photos":"ваши фото и видео", "ft-dumpf":"файл для шага 3", "ft-dumpa":"калибровка камеры", "ft-dumpu":"настройки камеры",
       "fl-title":"Схема установки NOVAX9: проверка камеры, резервная копия, разблокировка, прошивка, копирование файлов на карту, холодный старт, плёночный стиль в Live View - без карты GX9 снова заводская",
       "fl-17":"извлечь карту, в любой момент",
       "fl-16":"Заводская GX9",
@@ -1733,7 +1736,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"ваші власні LUT",
       "ft-pack":"пакет плівок і LUT",
       "ft-runtime":"програма NOVAX9 на карті",
-      "ft-photos":"ваші фото й відео",
+      "ft-photos":"ваші фото й відео", "ft-dumpf":"файл для кроку 3", "ft-dumpa":"калібрування камери", "ft-dumpu":"налаштування камери",
       "fl-title":"Схема встановлення NOVAX9: перевірка камери, резервна копія, розблокування, прошивка, копіювання файлів на карту, холодний старт, плівковий стиль у Live View - без карти GX9 знову заводська",
       "fl-17":"без карти, будь-коли",
       "fl-16":"Заводська GX9",
@@ -1914,7 +1917,7 @@ NOVALUTS.BIN   <b data-i="ft-pack">the film + LUT pack</b></pre>
       "ft-own":"sus propias LUT",
       "ft-pack":"el paquete de películas + LUT",
       "ft-runtime":"el programa de NOVAX9",
-      "ft-photos":"sus fotos y vídeos",
+      "ft-photos":"sus fotos y vídeos", "ft-dumpf":"el archivo del paso 3", "ft-dumpa":"calibración de su cámara", "ft-dumpu":"ajustes de su cámara",
       "fl-title":"Flujo de instalación de NOVAX9: comprobar la cámara, copia de seguridad, desbloqueo, flasheo, copiar los archivos de la tarjeta, arranque en frío, look de película en directo - sin tarjeta, la GX9 vuelve al estado de fábrica",
       "fl-17":"sin tarjeta, en cualquier momento",
       "fl-16":"GX9 de fábrica",
