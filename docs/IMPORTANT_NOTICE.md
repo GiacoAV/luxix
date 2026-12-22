@@ -37,11 +37,14 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
   count and similar). Press **MENU/SET** to open the service menu; **ROM BACKUP** is on the wrench (setup) tab, last
   page, next to entries such as Level Gauge Adjust, Screen Capture and Version Info Disp. (Found and shared by
   EGuitarStar on Reddit.)
-- **ROM BACKUP (DSC -> SD) writes three files** to the card root: `GX9F.TXT`, `GX9A.TXT` and `GX9U.TXT`. Keep all
-  three safe on a computer. NOVAX9 only needs `GX9F.TXT`: the policy tool edits one byte of it, and the restore reads
-  that exact name back - in capitals, `.TXT` included; a lowercase `.txt` gives a read error, and on a Mac a rename
-  that only changes the case may not stick (rename to another name first). The restore entry is in the same ROM BACKUP
-  menu (SD(ALL) -> DSC); follow the install guide's wording for your body.
+- **ROM BACKUP (DSC -> SD) writes three files** to the card root: `GX9F.TXT`, `GX9A.TXT` and `GX9U.TXT` (on a GX7
+  Mark III the names start with `GX7M3`, for example `GX7M3F.TXT`; reported by a GX7 Mark III owner). Keep all three
+  safe on a computer. NOVAX9 only needs the `F` file: the policy tool edits one byte of it, and the restore reads that
+  exact name back - in capitals, `.TXT` included; a lowercase `.txt` can give a read error (one user got one, another
+  did not), and on a Mac a rename that only changes the case may not stick (rename to another name first).
+- **The restore entry is `SDALL -> DSC (ID CHECK)`**, in the same ROM BACKUP menu. We set the policy that way on our
+  own GX9 and checked it with a second back-up: only the policy byte had changed. A user has since done the same.
+  `SDALL -> DSC (FORCE)` also worked for one user, but it skips the ID check, so it is not needed.
 - **No USB needed for the back-up.** The dump goes straight to the card, so the install never needs the service USB
   link; the USB notes below are for researchers only.
 - **A yellow triangle at switch-off after service mode is a harmless service flag**, not damage. It is cleared from a
