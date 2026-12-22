@@ -4,7 +4,7 @@
   One level deeper than pages/: every path back to the site root is ../../ (as in blog posts), pages/ is ../.
   Screens: assets/img/themes/sblight/ (the Christmas page's file names and captions). Model: pages/christmas.html.
 -->
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" class="theme-sblight">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,7 @@
 <title>Strawberry Light theme - NOVAX9 for the LUMIX GX9</title>
 <meta name="description" content="The NOVAX9 Strawberry Light theme for the LUMIX GX9: milk menus, plum text, a pink lace edge, polka dots and a raspberry focus." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/theme/strawberry_light.html" />
-<meta name="theme-color" content="#1c1712" />
+<meta name="theme-color" content="#fff3f6" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
@@ -50,6 +50,29 @@
   /* Buy button in the theme's own focus colour (data, not a site colour: per button custom properties on .button.primary);
      disabled until the theme's Stripe link exists. */
   .button.primary[aria-disabled="true"]{cursor:default;box-shadow:inset 0 1px 0 rgb(255 255 255 / .25)}
+  /* Strawberry Light page skin (owner 2026-12-22: "each theme page in its own theme, like Christmas"): the one light
+     page of the site - the variables re-pointed to the camera theme (nova_theme_sblight.h: milk surfaces, plum ink,
+     raspberry focus), soft plum shadows, a pink lace edge under the header, a dotted hem on the footer and sparse
+     polka dots. Ink on milk measured >= 4.5:1 (plum #3a1626 / #5a2a40 / #7a4a60 on #fff3f6 .. #fad7e3). --accent is also a
+     TEXT colour on this site (active language, pills): a deeper raspberry #b42c64 (5.1:1 on #ffe6ee), not the camera's light pink. */
+  html.theme-sblight{--bg:#fff3f6;--surface:#ffe6ee;--surface-2:#fff0f4;--ink:#3a1626;--ink-2:#5a2a40;--muted:#7a4a60;
+    --line:#e3a3ba;--brand:#a3245b;--brand-ink:#fff3f6;--accent:#b42c64;--glow:9%;
+    --shadow:0 1px 2px rgb(58 22 38 / 10%), 0 16px 40px rgb(58 22 38 / 12%);--lift:0 1px 2px rgb(58 22 38 / 10%), 0 10px 26px rgb(58 22 38 / 12%)}
+  html.theme-sblight{color-scheme:light}
+  html.theme-sblight .logo{color:#a3245b}
+  html.theme-sblight .shotcard{background:#ffe6ee;box-shadow:0 1px 2px rgb(58 22 38 / 10%)}
+  html.theme-sblight .card{box-shadow:0 1px 2px rgb(58 22 38 / 8%)}
+  html.theme-sblight .wip.done{color:#1f7a43;background:color-mix(in srgb,#1f7a43 10%,transparent);border-color:color-mix(in srgb,#1f7a43 35%,var(--line))}
+  html.theme-sblight header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;pointer-events:none;
+    background:radial-gradient(circle at 7px 0,#f7a8c4 5.5px,transparent 6px) 0 0/14px 7px repeat-x}
+  html.theme-sblight footer{position:relative;border-top:0}
+  html.theme-sblight footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:radial-gradient(circle,#e36a98 1.6px,transparent 2.1px) 0 0/12px 4px repeat-x}
+  html.theme-sblight body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(3px 3px at 30px 40px,#f7a8c4,transparent),radial-gradient(2.5px 2.5px at 150px 130px,#e36a98,transparent),
+      radial-gradient(3px 3px at 260px 60px,#f7a8c4,transparent),radial-gradient(2.5px 2.5px at 90px 230px,#f7a8c4,transparent),
+      radial-gradient(3px 3px at 220px 280px,#e36a98,transparent);
+    background-size:320px 320px}
 </style>
 <script src="../../assets/js/icons.js?v=1"></script>
 </head>

@@ -4,7 +4,7 @@
   One level deeper than pages/: every path back to the site root is ../../ (as in blog posts), pages/ is ../.
   Screens: assets/img/themes/darknight/ (the Christmas page's file names and captions). Model: pages/christmas.html.
 -->
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="theme-darknight">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,7 @@
 <title>DARK NIGHT theme - NOVAX9 for the LUMIX GX9</title>
 <meta name="description" content="The NOVAX9 DARK NIGHT theme for the LUMIX GX9: black and graphite menus, silver text, searchlight beams, small stars and a lemon-yellow focus." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/theme/dark_night.html" />
-<meta name="theme-color" content="#1c1712" />
+<meta name="theme-color" content="#101113" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
@@ -50,6 +50,25 @@
   /* Buy button in the theme's own focus colour (data, not a site colour: per button custom properties on .button.primary);
      disabled until the theme's Stripe link exists. */
   .button.primary[aria-disabled="true"]{cursor:default;box-shadow:inset 0 1px 0 rgb(255 255 255 / .25)}
+  /* DARK NIGHT page skin (owner 2026-12-22: "each theme page in its own theme, like Christmas"): the site variables
+     re-pointed to the camera theme (nova_theme_darknight.h: graphite surfaces, silver ink, lemon focus), a silver
+     line on the header and footer, a quiet star field and two faint searchlight beams behind the content. */
+  html.theme-darknight{--bg:#101113;--surface:#1a1b1f;--surface-2:#222328;--ink:#f2f2f0;--ink-2:#c9cbcf;--muted:#a6a9af;
+    --line:#3d3f47;--brand:#f7da4a;--brand-ink:#141414;--accent:#c9cbcf;--glow:8%}
+  html.theme-darknight .logo{color:#e6e7ea}
+  html.theme-darknight header::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,transparent,#c9cbcf 30%,#f2f2f0 50%,#c9cbcf 70%,transparent)}
+  html.theme-darknight footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#c9cbcf 30%,#f2f2f0 50%,#c9cbcf 70%,transparent) 2}
+  html.theme-darknight body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(118deg,transparent 38%,rgb(246 241 214 / 5%) 46%,transparent 54%),
+      linear-gradient(62deg,transparent 52%,rgb(246 241 214 / 4%) 58%,transparent 64%),
+      radial-gradient(1.5px 1.5px at 40px 60px,#e6e7ea,transparent),radial-gradient(1px 1px at 170px 140px,#c9cbcf,transparent),
+      radial-gradient(1.5px 1.5px at 290px 40px,#f6f1d6,transparent),radial-gradient(1px 1px at 110px 260px,#c9cbcf,transparent),
+      radial-gradient(1.5px 1.5px at 330px 300px,#e6e7ea,transparent);
+    background-size:100% 100%,100% 100%,380px 340px,380px 340px,380px 340px,380px 340px,380px 340px;
+    opacity:.8;animation:dnstar 7s ease-in-out infinite alternate}
+  @keyframes dnstar{to{opacity:.5}}
+  @media (prefers-reduced-motion:reduce){html.theme-darknight body::after{animation:none}}
 </style>
 <script src="../../assets/js/icons.js?v=1"></script>
 </head>

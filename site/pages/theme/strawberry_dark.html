@@ -4,7 +4,7 @@
   One level deeper than pages/: every path back to the site root is ../../ (as in blog posts), pages/ is ../.
   Screens: assets/img/themes/sbdark/ (the Christmas page's file names and captions). Model: pages/christmas.html.
 -->
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="theme-sbdark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,7 @@
 <title>Strawberry Dark theme - NOVAX9 for the LUMIX GX9</title>
 <meta name="description" content="The NOVAX9 Strawberry Dark theme for the LUMIX GX9: ripe-berry menus, milk-white text, a lace edge, polka dots and a light-pink focus." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/theme/strawberry_dark.html" />
-<meta name="theme-color" content="#1c1712" />
+<meta name="theme-color" content="#1a0c14" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
@@ -50,6 +50,22 @@
   /* Buy button in the theme's own focus colour (data, not a site colour: per button custom properties on .button.primary);
      disabled until the theme's Stripe link exists. */
   .button.primary[aria-disabled="true"]{cursor:default;box-shadow:inset 0 1px 0 rgb(255 255 255 / .25)}
+  /* Strawberry Dark page skin (owner 2026-12-22: "each theme page in its own theme, like Christmas"): the site variables
+     re-pointed to the camera theme (nova_theme_sbdark.h: ripe-berry surfaces, milk ink, light-pink focus), a milk lace
+     edge under the header, a dotted hem on the footer and sparse polka dots behind the content. */
+  html.theme-sbdark{--bg:#1a0c14;--surface:#2a1622;--surface-2:#33192a;--ink:#fff1f5;--ink-2:#f2d3df;--muted:#d9b3c3;
+    --line:#5a2e46;--brand:#ff8fb8;--brand-ink:#2a0f1c;--accent:#ff8fb8;--glow:10%}
+  html.theme-sbdark .logo{color:#ff8fb8}
+  html.theme-sbdark header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;pointer-events:none;
+    background:radial-gradient(circle at 7px 0,#fff1f5 5.5px,transparent 6px) 0 0/14px 7px repeat-x;opacity:.85}
+  html.theme-sbdark footer{position:relative;border-top:0}
+  html.theme-sbdark footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:radial-gradient(circle,#ff8fb8 1.6px,transparent 2.1px) 0 0/12px 4px repeat-x}
+  html.theme-sbdark body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(3px 3px at 30px 40px,#ff8fb8,transparent),radial-gradient(2.5px 2.5px at 150px 130px,#fff1f5,transparent),
+      radial-gradient(3px 3px at 260px 60px,#ff8fb8,transparent),radial-gradient(2.5px 2.5px at 90px 230px,#ff8fb8,transparent),
+      radial-gradient(3px 3px at 220px 280px,#fff1f5,transparent);
+    background-size:320px 320px}
 </style>
 <script src="../../assets/js/icons.js?v=1"></script>
 </head>
