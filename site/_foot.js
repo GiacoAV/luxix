@@ -1,13 +1,13 @@
 /* Shared strings for the footer, the language menu and the back-to-top button (tools/build-site.py reads this;
    never published - the build writes them into each page). A page's own window.I18N overrides a key here. */
 var FOOT = {
-  en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter",
+  en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "foot-res":"Resources", "nav-themes":"Themes", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter",
        "foot-based":"GPLv3, free and always will be.",
        "lang-menu":"Language", "og-image-alt":"NOVAX9 - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did NOVAX9 bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "kofi-pay":"The checkout shows Fotollection - my other project, same maker.", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
     vi: {
       "foot-explore":"Khám phá",
       "foot-project":"Dự án",
-      "foot-connect":"Cộng đồng",
+      "foot-connect":"Cộng đồng", "foot-res":"Tài nguyên", "nav-themes":"Theme",
       "nav-gallery":"Thư viện ảnh",
       "nav-guide":"Hướng dẫn",
       "promo-cta":"Mở Fotollection",
@@ -21,7 +21,7 @@ var FOOT = {
     de: {
       "foot-explore":"Entdecken",
       "foot-project":"Projekt",
-      "foot-connect":"Community",
+      "foot-connect":"Community", "foot-res":"Ressourcen", "nav-themes":"Themes",
       "nav-gallery":"Galerie",
       "nav-guide":"Anleitung",
       "promo-cta":"Fotollection öffnen",
@@ -35,7 +35,7 @@ var FOOT = {
     zh: {
       "foot-explore":"浏览",
       "foot-project":"项目",
-      "foot-connect":"社区",
+      "foot-connect":"社区", "foot-res":"资源", "nav-themes":"主题",
       "nav-gallery":"样片",
       "nav-guide":"使用指南",
       "promo-cta":"打开 Fotollection",
@@ -49,7 +49,7 @@ var FOOT = {
     ja: {
       "foot-explore":"コンテンツ",
       "foot-project":"プロジェクト",
-      "foot-connect":"コミュニティ",
+      "foot-connect":"コミュニティ", "foot-res":"リソース", "nav-themes":"テーマ",
       "nav-gallery":"ギャラリー",
       "nav-guide":"ガイド",
       "promo-cta":"Fotollectionを開く",
@@ -63,7 +63,7 @@ var FOOT = {
     fr: {
       "foot-explore":"Explorer",
       "foot-project":"Projet",
-      "foot-connect":"Communauté",
+      "foot-connect":"Communauté", "foot-res":"Ressources", "nav-themes":"Thèmes",
       "nav-gallery":"Galerie",
       "nav-guide":"Guide",
       "promo-cta":"Ouvrir Fotollection",
@@ -79,7 +79,7 @@ var FOOT = {
     it: {
       "foot-explore":"Esplora",
       "foot-project":"Progetto",
-      "foot-connect":"Comunità",
+      "foot-connect":"Comunità", "foot-res":"Risorse", "nav-themes":"Temi",
       "nav-gallery":"Galleria",
       "nav-guide":"Guida",
       "promo-cta":"Apri Fotollection",
@@ -95,7 +95,7 @@ var FOOT = {
     ru: {
       "foot-explore":"Обзор",
       "foot-project":"Проект",
-      "foot-connect":"Сообщество",
+      "foot-connect":"Сообщество", "foot-res":"Ресурсы", "nav-themes":"Темы",
       "nav-gallery":"Галерея",
       "nav-guide":"Руководство",
       "promo-cta":"Открыть Fotollection",
@@ -111,7 +111,7 @@ var FOOT = {
     uk: {
       "foot-explore":"Огляд",
       "foot-project":"Проєкт",
-      "foot-connect":"Спільнота",
+      "foot-connect":"Спільнота", "foot-res":"Ресурси", "nav-themes":"Теми",
       "nav-gallery":"Галерея",
       "nav-guide":"Посібник",
       "promo-cta":"Відкрити Fotollection",
@@ -127,7 +127,7 @@ var FOOT = {
     es: {
       "foot-explore":"Explorar",
       "foot-project":"Proyecto",
-      "foot-connect":"Comunidad",
+      "foot-connect":"Comunidad", "foot-res":"Recursos", "nav-themes":"Temas",
       "nav-gallery":"Galería",
       "nav-guide":"Guía",
       "promo-cta":"Abrir Fotollection",

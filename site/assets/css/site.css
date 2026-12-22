@@ -289,7 +289,8 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
 .footer-row{display:grid;grid-template-columns:minmax(220px,1.05fr) 2fr;gap:40px 48px;align-items:start}
 .footer-brand .logo{margin-bottom:12px;color:var(--ink-2);font-size:17px}
 .footer-tag{font-size:13px;color:var(--muted);line-height:1.6;max-width:300px;margin:0 0 16px}
-.footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:26px 32px}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px}   /* four groups of 4-5 links (2026-12-22: one 9-link column looked lopsided on a phone) */
+@media (max-width:1000px){.footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* 2 x 2 below 1000 px */
 .footer-head{font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;
   letter-spacing:.09em;color:var(--ink-2);margin-bottom:13px}
 .footer-links{list-style:none;display:grid;gap:9px}
