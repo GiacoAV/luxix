@@ -85,7 +85,10 @@ TEMPLATES = ["pages/_template.html", "pages/blog/_post-template.html"]  # footer
 # The end-of-page support box (owner 2026-12-20: "box coffee nen o cuoi moi subpage") lives in the footer template between
 # <!-- support:start --> and <!-- support:end -->. Pages that already carry their own box (home: in A gift to the community;
 # Install: Step 6; Changelog: at the top; FAQ: Sponsor + Buy me a coffee at the end) drop it here, so no page asks twice.
-SUPPORT_OWN = {"index.html", "install.html", "changelog.html", "faq.html"}
+# The theme pages carry none (owner 2026-12-22: a theme you buy is already the contribution, so no coffee box there).
+SUPPORT_OWN = {"index.html", "install.html", "changelog.html", "faq.html",
+               "pages/theme.html", "pages/theme/dark_night.html", "pages/theme/strawberry_dark.html",
+               "pages/theme/strawberry_light.html"}
 
 
 def footer_for(tpl, page):
