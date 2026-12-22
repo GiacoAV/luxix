@@ -40,6 +40,15 @@
 <link rel="icon" type="image/png" sizes="256x256" href="../assets/img/favicon-256.png?v=2" />
 <link rel="apple-touch-icon" href="../assets/img/favicon-256.png?v=2" />
 <link rel="stylesheet" href="../assets/css/site.css?v=25" />
+<style>
+  /* Theme buy buttons (owner 2026-12-22): each one wears its theme's focus colour from the camera. A theme colour is data,
+     not a site design-system colour, so it comes per button as --accent / --brand / --brand-ink on the existing
+     .button.primary (text contrast >= 6:1 for all four). .buy-row = a card's buy + "See the screens" pair, half the width
+     each; auto-fit drops it to one column where a half would be too narrow for its label (phones, two-column tablets). */
+  .buy-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px;margin-top:18px}
+  .buy-row .button{width:100%;padding:0 14px}
+  .button.primary[aria-disabled="true"]{cursor:default;box-shadow:inset 0 1px 0 rgb(255 255 255 / .25)}
+</style>
 <script src="../assets/js/icons.js?v=1"></script>
 </head>
 <body>
@@ -89,31 +98,34 @@
             <h3 data-i="th-xmas-n">Christmas</h3>
             <p data-i="th-xmas-p">Evergreen screens, snow-white text, a red and white garland and a little snow in the margins. Gold marks the focus, as in the regular NOVAX9.</p>
             <span class="wip done"><i data-lucide="circle-check"></i><span data-i="th-avail">Available - €5</span></span>
-            <a class="button ghost" style="margin-top:18px" href="christmas.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a>
+            <div class="buy-row"><a class="button primary" style="--accent:#C98A52;--brand:#C98A52;--brand-ink:#1C1712" href="https://buy.stripe.com/dRmeVd4wYeaF2Yn6vwes001" target="_blank" rel="noopener"><i data-lucide="gift"></i><span data-i="th-buy">Buy - €5</span></a><a class="button ghost" href="christmas.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a></div>
           </div>
           <div class="card">
             <a href="theme/dark_night.html" style="display:block;margin-bottom:18px"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/themes/darknight/home.webp"><img src="../assets/img/themes/darknight/home.png" alt="HOME screen in the DARK NIGHT theme" data-i-alt="th-alt-dn" width="720" height="480" loading="lazy"></picture></figure></a>
             <h3 data-i="th-dn-n">DARK NIGHT</h3>
             <p data-i="th-dn-p">Black and graphite screens, silver text, a lemon-yellow focus, two soft searchlight beams, small stars and a crescent moon.</p>
-            <!-- DRAFT: no price or buy link yet (owner to decide); the status flips when it goes on sale. -->
-            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">Coming soon</span></span>
-            <a class="button ghost" style="margin-top:18px" href="theme/dark_night.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a>
+            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">€5 - coming soon</span></span>
+            <!-- DRAFT: Stripe link - paste this theme's buy link as href="..." (target="_blank" rel="noopener"), drop
+                 aria-disabled and switch the label to th-buy / the badge to th-avail when it goes on sale. -->
+            <div class="buy-row"><a class="button primary" style="--accent:#F7DA4A;--brand:#F7DA4A;--brand-ink:#141414" aria-disabled="true"><i data-lucide="gift"></i><span data-i="th-buy-soon">Buy - €5 (soon)</span></a><a class="button ghost" href="theme/dark_night.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a></div>
           </div>
           <div class="card">
             <a href="theme/strawberry_dark.html" style="display:block;margin-bottom:18px"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/themes/sbdark/home.webp"><img src="../assets/img/themes/sbdark/home.png" alt="HOME screen in the Strawberry Dark theme" data-i-alt="th-alt-sbd" width="720" height="480" loading="lazy"></picture></figure></a>
             <h3 data-i="th-sbd-n">Strawberry Dark</h3>
             <p data-i="th-sbd-p">Ripe-berry screens, milk-white text, a light-pink focus, a lace edge, polka dots in the margins and a little heart.</p>
-            <!-- DRAFT: no price or buy link yet (owner to decide); the status flips when it goes on sale. -->
-            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">Coming soon</span></span>
-            <a class="button ghost" style="margin-top:18px" href="theme/strawberry_dark.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a>
+            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">€5 - coming soon</span></span>
+            <!-- DRAFT: Stripe link - paste this theme's buy link as href="..." (target="_blank" rel="noopener"), drop
+                 aria-disabled and switch the label to th-buy / the badge to th-avail when it goes on sale. -->
+            <div class="buy-row"><a class="button primary" style="--accent:#FF8FB8;--brand:#FF8FB8;--brand-ink:#2A0F1C" aria-disabled="true"><i data-lucide="gift"></i><span data-i="th-buy-soon">Buy - €5 (soon)</span></a><a class="button ghost" href="theme/strawberry_dark.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a></div>
           </div>
           <div class="card">
             <a href="theme/strawberry_light.html" style="display:block;margin-bottom:18px"><figure class="shot"><picture><source type="image/webp" srcset="../assets/img/themes/sblight/home.webp"><img src="../assets/img/themes/sblight/home.png" alt="HOME screen in the Strawberry Light theme" data-i-alt="th-alt-sbl" width="720" height="480" loading="lazy"></picture></figure></a>
             <h3 data-i="th-sbl-n">Strawberry Light</h3>
             <p data-i="th-sbl-p">Milk screens, plum text, a raspberry focus, a pink lace edge, polka dots in the margins and a little heart.</p>
-            <!-- DRAFT: no price or buy link yet (owner to decide); the status flips when it goes on sale. -->
-            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">Coming soon</span></span>
-            <a class="button ghost" style="margin-top:18px" href="theme/strawberry_light.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a>
+            <span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="th-soon">€5 - coming soon</span></span>
+            <!-- DRAFT: Stripe link - paste this theme's buy link as href="..." (target="_blank" rel="noopener"), drop
+                 aria-disabled and switch the label to th-buy / the badge to th-avail when it goes on sale. -->
+            <div class="buy-row"><a class="button primary" style="--accent:#A3245B;--brand:#A3245B;--brand-ink:#FFF3F6" aria-disabled="true"><i data-lucide="gift"></i><span data-i="th-buy-soon">Buy - €5 (soon)</span></a><a class="button ghost" href="theme/strawberry_light.html"><i data-lucide="images"></i><span data-i="th-see">See the screens</span></a></div>
           </div>
         </div>
       </div>
@@ -217,7 +229,9 @@
       "th-sbl-n":"Strawberry Light",
       "th-sbl-p":"Milk screens, plum text, a raspberry focus, a pink lace edge, polka dots in the margins and a little heart.",
       "th-avail":"Available - €5",
-      "th-soon":"Coming soon",
+      "th-soon":"€5 - coming soon",
+      "th-buy":"Buy - €5",
+      "th-buy-soon":"Buy - €5 (soon)",
       "th-see":"See the screens",
       "th-alt-xmas":"HOME screen in the Christmas theme",
       "th-alt-dn":"HOME screen in the DARK NIGHT theme",
@@ -261,7 +275,9 @@
       "th-sbl-n":"Strawberry Light",
       "th-sbl-p":"Màn hình màu sữa, chữ màu mận, focus hồng mâm xôi, viền ren hồng, chấm bi ở hai lề và một trái tim nhỏ.",
       "th-avail":"Đang bán - 5 €",
-      "th-soon":"Sắp ra mắt",
+      "th-soon":"5 € - sắp ra mắt",
+      "th-buy":"Mua - 5 €",
+      "th-buy-soon":"Mua - 5 € (sắp có)",
       "th-see":"Xem các màn hình",
       "th-alt-xmas":"Màn hình HOME với theme Giáng sinh",
       "th-alt-dn":"Màn hình HOME với theme DARK NIGHT",
