@@ -19,7 +19,8 @@ instead, where it has no published URL yet and nothing breaks.
 3. Keep **every language** in step: the inline HTML and the matching `data-i` entry in each dictionary (`en`, `vi`,
    `ja`, `zh`, `de`, `fr`, `it`, `ru`, `uk`, `es`), then run `tools/build-site.py` (rules: `../docs/LOCALIZATION.md`).
 4. **Paths:** a page in `pages/` reaches assets and the main pages with `../`; a blog post in `pages/blog/` uses
-   `../../`. The templates are already wired this way.
+   `../../`. The templates are already wired this way. A theme page in `pages/theme/` is one level deeper too: `../../`
+   to the site root and the assets, `../` to the other subpages (`../guide.html`, `../theme.html`).
 5. **Nav:** give the header link of the page you are on `class="nav-link active"` (gold). A page that is not in the
    nav marks its parent instead (Tribute marks Contribute). Keep the nav labels the same as the root pages in both
    dictionaries (VI: Bắt đầu / Cài đặt / Hướng dẫn / Đóng góp / Hỏi đáp).

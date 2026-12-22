@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+  DRAFT theme page (2026-12-22): noindex, out of PAGES, not linked from any published page.
+  One level deeper than pages/: every path back to the site root is ../../ (as in blog posts), pages/ is ../.
+  Screens: assets/img/themes/sblight/ (the Christmas page's file names and captions). Model: pages/christmas.html.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google Analytics 4: the queue below records the page view now; the gtag library (the largest file of every page,
+     two long tasks on a phone) is fetched only after the page has loaded, when the browser is idle. Same tag, same events. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+  addEventListener('load', function(){
+    function ga(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL'; document.head.appendChild(s); }
+    if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
+  });
+</script>
+<title>Strawberry Light theme - NOVAX9 for the LUMIX GX9</title>
+<meta name="description" content="The NOVAX9 Strawberry Light theme for the LUMIX GX9: milk menus, plum text, a pink lace edge, polka dots and a raspberry focus." />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/theme/strawberry_light.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="noindex, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Strawberry Light theme - NOVAX9 for the LUMIX GX9" />
+<meta property="og:description" content="The NOVAX9 Strawberry Light theme for the LUMIX GX9: milk menus, plum text, a pink lace edge, polka dots and a raspberry focus." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/pages/theme/strawberry_light.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/themes/sblight/home.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/themes/sblight/home.png" />
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=2" />
+<link rel="icon" type="image/png" sizes="256x256" href="../../assets/img/favicon-256.png?v=2" />
+<link rel="apple-touch-icon" href="../../assets/img/favicon-256.png?v=2" />
+<link rel="stylesheet" href="../../assets/css/site.css?v=25" />
+<style>
+  .shots .shotcard img{cursor:zoom-in}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:1000;padding:24px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:var(--shadow);cursor:default}
+  .lb-close{position:absolute;top:14px;right:20px;color:#fff;font-size:34px;line-height:1;background:none;border:0;cursor:pointer;opacity:.8}
+  .lb-close:hover{opacity:1}
+</style>
+<script src="../../assets/js/icons.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="../../"><img class="m" src="../../assets/img/favicon.svg?v=2" alt="" width="30" height="30" />NOVAX9</a>
+      <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="../../get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link" href="../../install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="../guide.html" data-i="nav-guide">Guide</a>
+        <a class="nav-link" href="../contribute.html" data-i="nav-contribute">Contribute</a>
+        <a class="nav-link" href="../../faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a>
+        <!--lang-menu-->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="heart"></i><span data-i="tp-kicker">Strawberry Light theme</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="tp-title">NOVAX9, sweet and light</h1>
+        <p class="lead" data-i="tp-lead">A light skin for NOVAX9 0.3.1: milk screens, plum text, a pink lace edge, polka dots in the margins and a little heart. A raspberry focus marks where you are, so every screen works as before.</p>
+        <!-- DRAFT: no price and no buy link yet (owner to decide). When this theme goes on sale, replace the placeholder
+             below with its own Stripe link, as pages/christmas.html does ("Get the theme - EUR x"), and reword tp-req. -->
+        <div class="cta" style="margin-top:22px"><span class="button ghost" style="opacity:.6;cursor:default" aria-disabled="true"><i data-lucide="gift"></i><span data-i="tp-soon">Coming soon</span></span><a class="button ghost" href="../theme.html"><i data-lucide="layout-grid"></i><span data-i="tp-all">All themes</span></a></div>
+        <p class="small" style="margin-top:10px;color:var(--muted)" data-i="tp-req">For NOVAX9 0.3.x on the LUMIX GX9. Price and release date to come.</p>
+        <div class="prose" style="margin-top:0"><p class="small" style="font-size:13px;margin-top:6px;color:var(--muted)" data-i="tp-free">The regular NOVAX9 is free and always will be - <a href="../../get-started.html">get it here</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="grid" style="margin-top:0">
+          <div class="card"><div class="ic"><i data-lucide="palette"></i></div><h3 data-i="tp-colours-h">Colours</h3><p data-i="tp-colours">Milk-pink surfaces with plum text and a raspberry focus - the only light theme. The colour wheel and the tone curve sit in a dark window, so their colours read true.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="sparkles"></i></div><h3 data-i="tp-deco-h">Decoration</h3><p data-i="tp-deco">A pink lace edge along the top, a dotted hem at the bottom, pink polka dots in the side margins and a little heart after the version on HOME. The decoration never sits under text.</p></div>
+          <div class="card"><div class="ic"><i data-lucide="shield-check"></i></div><h3 data-i="tp-same-h">What stays the same</h3><p data-i="tp-same">Every screen, film, control and safety check is exactly as in the regular NOVAX9 of the same version - only the colours change. The film boxes keep their real colours.</p></div>
+        </div>
+        <!-- DRAFT: the chip and quick-switch pictures are composited over the owner's gallery photos from the current theme
+             build; re-render every picture after the final theme build (command in the release log). -->
+        <div class="shots">
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/home.webp"><img src="../../assets/img/themes/sblight/home.png" alt="HOME" data-i-alt="tp-c-home" width="720" height="480" loading="eager" fetchpriority="high"></picture><figcaption data-i="tp-c-home">HOME</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/chip.webp"><img src="../../assets/img/themes/sblight/chip.jpg" alt="Live view - the name chip of the look in use" data-i-alt="tp-c-chip" width="1440" height="960" loading="lazy"></picture><figcaption data-i="tp-c-chip">Live view - the name chip of the look in use</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/qs.webp"><img src="../../assets/img/themes/sblight/qs.jpg" alt="Quick switch, over live view" data-i-alt="tp-c-qs" width="1440" height="960" loading="lazy"></picture><figcaption data-i="tp-c-qs">Quick switch, over live view</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/films.webp"><img src="../../assets/img/themes/sblight/films.png" alt="FILMS" data-i-alt="tp-c-films" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-films">FILMS</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/detail.webp"><img src="../../assets/img/themes/sblight/detail.png" alt="DETAIL" data-i-alt="tp-c-detail" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-detail">DETAIL</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/finetune.webp"><img src="../../assets/img/themes/sblight/finetune.png" alt="FINE-TUNE" data-i-alt="tp-c-finetune" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-finetune">FINE-TUNE</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/wheel.webp"><img src="../../assets/img/themes/sblight/wheel.png" alt="RECIPES - the colour WHEEL" data-i-alt="tp-c-wheel" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-wheel">RECIPES - the colour WHEEL</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/recipes.webp"><img src="../../assets/img/themes/sblight/recipes.png" alt="RECIPES" data-i-alt="tp-c-recipes" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-recipes">RECIPES</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/custluts.webp"><img src="../../assets/img/themes/sblight/custluts.png" alt="CUSTOM LUTS" data-i-alt="tp-c-custluts" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-custluts">CUSTOM LUTS</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/settings.webp"><img src="../../assets/img/themes/sblight/settings.png" alt="SETTINGS" data-i-alt="tp-c-settings" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-settings">SETTINGS</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/about.webp"><img src="../../assets/img/themes/sblight/about.png" alt="ABOUT" data-i-alt="tp-c-about" width="720" height="480" loading="lazy"></picture><figcaption data-i="tp-c-about">ABOUT</figcaption></figure>
+          <figure class="shotcard"><picture><source type="image/webp" srcset="../../assets/img/themes/sblight/evf.webp"><img src="../../assets/img/themes/sblight/evf.png" alt="The viewfinder (EVF)" data-i-alt="tp-c-evf" width="1280" height="720" loading="lazy"></picture><figcaption data-i="tp-c-evf">The viewfinder (EVF)</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo" data-i-aria-label="aria-photo">
+    <button type="button" class="lb-close" aria-label="Close" data-i-aria-label="aria-close">&times;</button>
+    <img id="lb-img" src="" alt="" />
+  </div>
+
+<!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
+  <!-- support:start (the end-of-page support box; build-site.py drops it on pages that carry their own: SUPPORT_OWN) -->
+  <div class="wrap" style="margin-top:-16px;padding-bottom:40px"><div class="callout" style="max-width:46rem"><i data-lucide="coffee"></i><p><span data-i="kofi-line">Did NOVAX9 bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.</span><br><a class="nav-btn tip" style="margin-top:12px" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a> <a class="nav-btn" style="margin-top:12px;margin-left:6px" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a><span style="display:block;margin-top:10px;font-size:13px;color:var(--muted)" data-i="kofi-pay">The checkout shows Fotollection - my other project, same maker.</span></p></div></div>
+  <!-- support:end -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="logo"><img class="m" src="../../assets/img/favicon.svg?v=2" alt="" width="30" height="30" />NOVAX9</div>
+          <p class="footer-tag" data-i="foot">A community film-firmware project for the LUMIX GX9</p>
+          <a class="promo-btn" href="../../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Get Started</span></a>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-head" data-i="foot-explore">Explore</div>
+            <ul class="footer-links">
+              <li><a href="../../index.html" data-i="nav-home">Home</a></li>
+              <li><a href="../../get-started.html" data-i="nav-start">Get Started</a></li>
+              <li><a href="../../install.html" data-i="nav-install">Install</a></li>
+              <li><a href="../../pages/guide.html" data-i="nav-guide">Guide</a></li>
+              <li><a href="../../pages/convert.html" data-i="nav-convert">LUT converter</a></li>
+              <li><a href="../../documentation.html" data-i="nav-docs">Documentation</a></li>
+              <li><a href="../../faq.html" data-i="nav-faq">FAQ</a></li>
+              <li><a href="../../pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
+              <li><a href="../../changelog.html" data-i="nav-changelog">Changelog</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-project">Project</div>
+            <ul class="footer-links">
+              <li><a href="../../pages/limitations.html" data-i="nav-limits">Limitations</a></li>
+              <li><a href="../../pages/safety.html" data-i="nav-safety">Safety</a></li>
+              <li><a href="../../pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
+              <li><a href="../../pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head" data-i="foot-connect">Community</div>
+            <ul class="footer-links">
+              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Open Fotollection</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence" data-i-aria-label="foot-lic"><img src="../../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <span class="footer-based" data-i="foot-based">GPLv3, free and always will be.</span>
+        <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+      </div>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+  <script>
+    // DRAFT: only en + vi for now (as pages/_template.html). Before this page goes into PAGES in tools/build-site.py,
+    // add the other 8 languages (de, es, fr, it, ru, uk, ja, zh): the build publishes only the languages EVERY page
+    // in PAGES has, so a page with en + vi alone would drop the other 8 from the whole site.
+    window.I18N = {
+    en: {
+      "meta-title":"Strawberry Light theme - NOVAX9 for the LUMIX GX9",
+      "meta-desc":"The NOVAX9 Strawberry Light theme for the LUMIX GX9: milk menus, plum text, a pink lace edge, polka dots and a raspberry focus.",
+      "aria-close":"Close",
+      "aria-photo":"Enlarged photo",
+      "nav-home":"Home",
+      "nav-start":"Get Started",
+      "nav-install":"Install",
+      "nav-docs":"Documentation",
+      "nav-faq":"FAQ",
+      "nav-changelog":"Changelog",
+      "nav-limits":"Limitations",
+      "nav-safety":"Safety",
+      "nav-contribute":"Contribute",
+      "nav-tribute":"Tribute",
+      "star":"Star",
+      "sponsor":"Sponsor",
+      "kofi":"Coffee",
+      "foot":"A community film-firmware project for the LUMIX GX9",
+      "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+      "tp-kicker":"Strawberry Light theme",
+      "tp-title":"NOVAX9, sweet and light",
+      "tp-lead":"A light skin for NOVAX9 0.3.1: milk screens, plum text, a pink lace edge, polka dots in the margins and a little heart. A raspberry focus marks where you are, so every screen works as before.",
+      "tp-colours":"Milk-pink surfaces with plum text and a raspberry focus - the only light theme. The colour wheel and the tone curve sit in a dark window, so their colours read true.",
+      "tp-deco":"A pink lace edge along the top, a dotted hem at the bottom, pink polka dots in the side margins and a little heart after the version on HOME. The decoration never sits under text.",
+      "tp-soon":"Coming soon",
+      "tp-req":"For NOVAX9 0.3.x on the LUMIX GX9. Price and release date to come.",
+      "tp-free":"The regular NOVAX9 is free and always will be - <a href='../../get-started.html'>get it here</a>.",
+      "tp-all":"All themes",
+      "tp-colours-h":"Colours",
+      "tp-deco-h":"Decoration",
+      "tp-same-h":"What stays the same",
+      "tp-same":"Every screen, film, control and safety check is exactly as in the regular NOVAX9 of the same version - only the colours change. The film boxes keep their real colours.",
+      "tp-c-home":"HOME",
+      "tp-c-chip":"Live view - the name chip of the look in use",
+      "tp-c-qs":"Quick switch, over live view",
+      "tp-c-films":"FILMS",
+      "tp-c-detail":"DETAIL",
+      "tp-c-finetune":"FINE-TUNE",
+      "tp-c-wheel":"RECIPES - the colour WHEEL",
+      "tp-c-recipes":"RECIPES",
+      "tp-c-custluts":"CUSTOM LUTS",
+      "tp-c-settings":"SETTINGS",
+      "tp-c-about":"ABOUT",
+      "tp-c-evf":"The viewfinder (EVF)"
+    },
+    vi: {
+      "meta-title":"Theme Strawberry Light - NOVAX9 cho LUMIX GX9",
+      "meta-desc":"Theme Strawberry Light của NOVAX9 cho LUMIX GX9: menu màu sữa, chữ màu mận, viền ren hồng, chấm bi và focus hồng mâm xôi.",
+      "aria-close":"Đóng",
+      "aria-photo":"Ảnh phóng to",
+      "nav-home":"Trang chủ",
+      "nav-start":"Bắt đầu",
+      "nav-install":"Cài đặt",
+      "nav-docs":"Tài liệu",
+      "nav-faq":"Hỏi đáp",
+      "nav-changelog":"Changelog",
+      "nav-limits":"Giới hạn",
+      "nav-safety":"An toàn",
+      "nav-contribute":"Đóng góp",
+      "nav-tribute":"Tri ân",
+      "star":"Star",
+      "sponsor":"Ủng hộ",
+      "kofi":"Cà phê",
+      "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
+      "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+      "tp-kicker":"Theme Strawberry Light",
+      "tp-title":"NOVAX9, ngọt ngào và sáng",
+      "tp-lead":"Một lớp áo sáng cho NOVAX9 0.3.1: màn hình màu sữa, chữ màu mận, viền ren hồng, chấm bi ở hai lề và một trái tim nhỏ. Focus hồng mâm xôi đánh dấu chỗ bạn đang đứng, nên mọi màn hình dùng y như cũ.",
+      "tp-colours":"Nền màu sữa hồng với chữ màu mận và focus hồng mâm xôi - theme sáng duy nhất. Vòng màu và đường cong tông màu nằm trong một ô cửa tối, nên màu của chúng hiện đúng.",
+      "tp-deco":"Viền ren hồng ở mép trên, đường gấu chấm ở mép dưới, chấm bi hồng ở hai lề và một trái tim nhỏ sau số phiên bản ở HOME. Họa tiết không bao giờ nằm dưới chữ.",
+      "tp-soon":"Sắp ra mắt",
+      "tp-req":"Dành cho NOVAX9 0.3.x trên LUMIX GX9. Giá và ngày phát hành sẽ có sau.",
+      "tp-free":"Bản NOVAX9 thường luôn miễn phí và sẽ mãi như vậy - <a href='../../get-started.html'>tải tại đây</a>.",
+      "tp-all":"Tất cả theme",
+      "tp-colours-h":"Màu sắc",
+      "tp-deco-h":"Họa tiết",
+      "tp-same-h":"Những gì giữ nguyên",
+      "tp-same":"Mọi màn hình, film, phím bấm và lớp kiểm tra an toàn y hệt bản NOVAX9 thường cùng phiên bản - chỉ màu sắc thay đổi. Các hộp film giữ đúng màu thật của chúng.",
+      "tp-c-home":"HOME",
+      "tp-c-chip":"Live view - nhãn tên của look đang dùng",
+      "tp-c-qs":"Quick switch, trên live view",
+      "tp-c-films":"FILMS",
+      "tp-c-detail":"DETAIL",
+      "tp-c-finetune":"FINE-TUNE",
+      "tp-c-wheel":"RECIPES - vòng màu WHEEL",
+      "tp-c-recipes":"RECIPES",
+      "tp-c-custluts":"CUSTOM LUTS",
+      "tp-c-settings":"SETTINGS",
+      "tp-c-about":"ABOUT",
+      "tp-c-evf":"Kính ngắm (EVF)"
+    }
+  };
+  </script>
+  <script src="../../assets/js/site.js?v=16"></script>
+  <script>
+    (function(){
+      var lb=document.getElementById('lb'), img=document.getElementById('lb-img');
+      if(!lb||!img) return;
+      document.querySelectorAll('.shots .shotcard img').forEach(function(el){
+        el.addEventListener('click',function(){ img.src=el.src; img.alt=el.alt; lb.classList.add('open'); });
+      });
+      function close(){ lb.classList.remove('open'); img.src=''; }
+      lb.addEventListener('click',close);
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+    })();
+  </script>
+</body>
+</html>
