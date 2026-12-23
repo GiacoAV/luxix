@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="LuxIX - The First Custom Firmware for Panasonic LUMIX GX9" src="site/assets/img/banner-luxix.png" width="820">
+  <img alt="LUXIX - The First Custom Firmware for Panasonic LUMIX GX9" src="site/assets/img/banner-luxix.png" width="820">
 </p>
 
 <h3 align="center">The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9: film looks, Real-Time LUTs and a film menu, live in the viewfinder</h3>
@@ -19,7 +19,7 @@
 ---
 
 > [!NOTE]
-> **From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on LUMIX: its
+> **From 2026-12-23 the project is renamed LUXIX, with a direction focused on LUMIX: its
 > own interface and bespoke features.** Still for the GX9 / GX7 Mark III (MC282) only.
 > [Why the new name](#from-novax9-to-luxix).
 

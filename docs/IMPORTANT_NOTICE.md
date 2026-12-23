@@ -1,6 +1,6 @@
 # IMPORTANT NOTICE
 
-> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
 > LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
 
 **Read this before using anything here.** NOVAX9 is an unofficial, community firmware mod for the Panasonic

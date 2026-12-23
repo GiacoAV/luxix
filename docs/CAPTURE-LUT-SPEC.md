@@ -1,6 +1,6 @@
 # GX9 capture-LUT interface spec
 
-> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
 > LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
 
 A standalone spec of the hardware 3D-LUT interface on the Panasonic LUMIX **GX9 (model MC282), firmware 1.5

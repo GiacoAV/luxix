@@ -83,6 +83,7 @@ header{position:sticky;top:0;z-index:30;
 .bar>.logo{margin-right:auto} .bar>.lang,.bar>.tip{margin-left:-3px}   /* bar gap 12 - 3 = the nav's 9 */
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.01em}
 .logo .m{width:30px;height:30px;border-radius:8px;display:block;box-shadow:var(--lift)}
+.logo .brand{color:var(--brand)}   /* LUXIX: the IX in the brand gold, in every theme (owner 2026-12-23) */
 /* The language menu (ported from Fotollection's lang-menu, owner 2026-12-17): one button in the bar opens a popover
    list of every language, each named in its own words, linking this page in that language (tools/build-site.py). */
 .lang{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:10px;cursor:pointer;

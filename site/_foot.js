@@ -3,7 +3,7 @@
 var FOOT = {
   en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "foot-res":"Resources", "nav-themes":"Themes", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter", "nav-about":"About", "nav-known":"Known issues",
        "foot-based":"GPLv3, free and always will be.",
-       "lang-menu":"Language", "og-image-alt":"LuxIX - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did LuxIX bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "kofi-pay":"The checkout shows Fotollection - my other project, same maker.", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
+       "lang-menu":"Language", "og-image-alt":"LUXIX - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did LUXIX bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "kofi-pay":"The checkout shows Fotollection - my other project, same maker.", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
     vi: {
       "foot-explore":"Khám phá",
       "foot-project":"Dự án",
@@ -13,7 +13,7 @@ var FOOT = {
       "promo-cta":"Mở Fotollection",
       "nav-convert":"Chuyển đổi LUT", "nav-about":"Giới thiệu", "nav-known":"Vấn đề đã biết",
       "foot-based":"GPLv3, miễn phí và sẽ luôn như vậy.",
-      "lang-menu":"Ngôn ngữ", "og-image-alt":"LuxIX - màu phim trực tiếp trên Panasonic LUMIX GX9", "kofi-line":"LuxIX đã giúp chiếc GX9 của bạn sống lại? Dự án miễn phí và sẽ luôn miễn phí - một ly cà phê giúp dự án đi tiếp.", "kofi-pay":"Trang thanh toán hiện tên Fotollection - dự án khác của tôi, cùng một tác giả.",
+      "lang-menu":"Ngôn ngữ", "og-image-alt":"LUXIX - màu phim trực tiếp trên Panasonic LUMIX GX9", "kofi-line":"LUXIX đã giúp chiếc GX9 của bạn sống lại? Dự án miễn phí và sẽ luôn miễn phí - một ly cà phê giúp dự án đi tiếp.", "kofi-pay":"Trang thanh toán hiện tên Fotollection - dự án khác của tôi, cùng một tác giả.",
       "aria-menu":"Menu",
       "to-top":"Lên đầu trang",
       "foot-lic":"Giấy phép GPLv3"
@@ -25,9 +25,9 @@ var FOOT = {
       "nav-gallery":"Galerie",
       "nav-guide":"Anleitung",
       "promo-cta":"Fotollection öffnen",
-      "nav-convert":"LUT-Konverter", "nav-about":"Über LuxIX", "nav-known":"Bekannte Probleme",
+      "nav-convert":"LUT-Konverter", "nav-about":"Über LUXIX", "nav-known":"Bekannte Probleme",
       "foot-based":"GPLv3, kostenlos und bleibt es auch.",
-      "lang-menu":"Sprache", "og-image-alt":"LuxIX - Filmlooks live auf der Panasonic LUMIX GX9", "kofi-line":"Hat LuxIX Ihrer GX9 neues Leben geschenkt? Es ist kostenlos und bleibt es. Ein Kaffee hilft, das Projekt weiterzuführen.", "kofi-pay":"Beim Bezahlen steht dort Fotollection - mein anderes Projekt, derselbe Entwickler.",
+      "lang-menu":"Sprache", "og-image-alt":"LUXIX - Filmlooks live auf der Panasonic LUMIX GX9", "kofi-line":"Hat LUXIX Ihrer GX9 neues Leben geschenkt? Es ist kostenlos und bleibt es. Ein Kaffee hilft, das Projekt weiterzuführen.", "kofi-pay":"Beim Bezahlen steht dort Fotollection - mein anderes Projekt, derselbe Entwickler.",
       "to-top":"Nach oben",
       "foot-lic":"GPLv3-Lizenz",
       "aria-menu":"Menü"
@@ -41,7 +41,7 @@ var FOOT = {
       "promo-cta":"打开 Fotollection",
       "nav-convert":"LUT 转换器", "nav-about":"关于", "nav-known":"已知问题",
       "foot-based":"GPLv3 许可证，免费，并将永远免费。",
-      "lang-menu":"语言", "og-image-alt":"LuxIX：在松下 LUMIX GX9 上实时呈现胶片风格", "kofi-line":"LuxIX 让您的 GX9 重获新生了吗？它免费，并将一直免费。请一杯咖啡，能帮助项目继续走下去。", "kofi-pay":"付款页面上显示的是 Fotollection，那是我的另一个项目，同一位作者。",
+      "lang-menu":"语言", "og-image-alt":"LUXIX：在松下 LUMIX GX9 上实时呈现胶片风格", "kofi-line":"LUXIX 让您的 GX9 重获新生了吗？它免费，并将一直免费。请一杯咖啡，能帮助项目继续走下去。", "kofi-pay":"付款页面上显示的是 Fotollection，那是我的另一个项目，同一位作者。",
       "aria-menu":"菜单",
       "to-top":"返回顶部",
       "foot-lic":"GPLv3 许可证"
@@ -55,7 +55,7 @@ var FOOT = {
       "promo-cta":"Fotollectionを開く",
       "nav-convert":"LUTコンバーター", "nav-about":"概要", "nav-known":"既知の問題",
       "foot-based":"GPLv3・無料で、これからもずっと無料です。",
-      "lang-menu":"言語", "og-image-alt":"LuxIX：パナソニック LUMIX GX9でフィルムルックをライブで", "kofi-line":"LuxIXでGX9がよみがえりましたか？LuxIXはこれからもずっと無料です。コーヒーを一杯ごちそうしていただけると、開発を続ける力になります。", "kofi-pay":"支払い画面には Fotollection と表示されます。私のもう一つのプロジェクトで、作者は同じです。",
+      "lang-menu":"言語", "og-image-alt":"LUXIX：パナソニック LUMIX GX9でフィルムルックをライブで", "kofi-line":"LUXIXでGX9がよみがえりましたか？LUXIXはこれからもずっと無料です。コーヒーを一杯ごちそうしていただけると、開発を続ける力になります。", "kofi-pay":"支払い画面には Fotollection と表示されます。私のもう一つのプロジェクトで、作者は同じです。",
       "aria-menu":"メニュー",
       "to-top":"ページの先頭へ",
       "foot-lic":"GPLv3ライセンス"
@@ -70,8 +70,8 @@ var FOOT = {
       "nav-convert":"Convertisseur de LUT", "nav-about":"À propos", "nav-known":"Problèmes connus",
       "foot-based":"GPLv3, gratuit et le restera.",
       "lang-menu":"Langue",
-      "og-image-alt":"LuxIX - des rendus argentiques en direct sur le Panasonic LUMIX GX9",
-      "kofi-line":"LuxIX a redonné vie à votre GX9 ? Il est gratuit et le restera - un café aide à le faire vivre.", "kofi-pay":"La page de paiement affiche Fotollection - mon autre projet, même auteur.",
+      "og-image-alt":"LUXIX - des rendus argentiques en direct sur le Panasonic LUMIX GX9",
+      "kofi-line":"LUXIX a redonné vie à votre GX9 ? Il est gratuit et le restera - un café aide à le faire vivre.", "kofi-pay":"La page de paiement affiche Fotollection - mon autre projet, même auteur.",
       "aria-menu":"Menu",
       "to-top":"Haut de page",
       "foot-lic":"Licence GPLv3"
@@ -86,8 +86,8 @@ var FOOT = {
       "nav-convert":"Convertitore LUT", "nav-about":"Il progetto", "nav-known":"Problemi noti",
       "foot-based":"GPLv3, gratuito e lo resterà sempre.",
       "lang-menu":"Lingua",
-      "og-image-alt":"LuxIX - look pellicola dal vivo sulla Panasonic LUMIX GX9",
-      "kofi-line":"LuxIX ha ridato vita alla tua GX9? È gratuito e lo sarà sempre: un caffè aiuta a farlo andare avanti.", "kofi-pay":"Nella pagina di pagamento compare Fotollection: è il mio altro progetto, stesso autore.",
+      "og-image-alt":"LUXIX - look pellicola dal vivo sulla Panasonic LUMIX GX9",
+      "kofi-line":"LUXIX ha ridato vita alla tua GX9? È gratuito e lo sarà sempre: un caffè aiuta a farlo andare avanti.", "kofi-pay":"Nella pagina di pagamento compare Fotollection: è il mio altro progetto, stesso autore.",
       "aria-menu":"Menu",
       "to-top":"Torna su",
       "foot-lic":"Licenza GPLv3"
@@ -102,8 +102,8 @@ var FOOT = {
       "nav-convert":"Конвертер LUT", "nav-about":"О проекте", "nav-known":"Известные проблемы",
       "foot-based":"GPLv3, бесплатно и всегда будет бесплатным.",
       "lang-menu":"Язык",
-      "og-image-alt":"LuxIX - плёночные стили вживую на Panasonic LUMIX GX9",
-      "kofi-line":"LuxIX вернула вашу GX9 к жизни? Она бесплатна и всегда будет бесплатной - чашка кофе помогает проекту жить дальше.", "kofi-pay":"На странице оплаты указано Fotollection - это мой другой проект, тот же автор.",
+      "og-image-alt":"LUXIX - плёночные стили вживую на Panasonic LUMIX GX9",
+      "kofi-line":"LUXIX вернула вашу GX9 к жизни? Она бесплатна и всегда будет бесплатной - чашка кофе помогает проекту жить дальше.", "kofi-pay":"На странице оплаты указано Fotollection - это мой другой проект, тот же автор.",
       "aria-menu":"Меню",
       "to-top":"Наверх",
       "foot-lic":"Лицензия GPLv3"
@@ -118,8 +118,8 @@ var FOOT = {
       "nav-convert":"Конвертер LUT", "nav-about":"Про проєкт", "nav-known":"Відомі проблеми",
       "foot-based":"GPLv3, безкоштовна й завжди такою буде.",
       "lang-menu":"Мова",
-      "og-image-alt":"LuxIX - плівкові стилі наживо на Panasonic LUMIX GX9",
-      "kofi-line":"LuxIX повернула вашу GX9 до життя? Вона безкоштовна й такою залишиться - чашка кави допомагає проєкту рухатися далі.", "kofi-pay":"На сторінці оплати вказано Fotollection - це мій інший проєкт, той самий автор.",
+      "og-image-alt":"LUXIX - плівкові стилі наживо на Panasonic LUMIX GX9",
+      "kofi-line":"LUXIX повернула вашу GX9 до життя? Вона безкоштовна й такою залишиться - чашка кави допомагає проєкту рухатися далі.", "kofi-pay":"На сторінці оплати вказано Fotollection - це мій інший проєкт, той самий автор.",
       "aria-menu":"Меню",
       "to-top":"Нагору",
       "foot-lic":"Ліцензія GPLv3"
@@ -134,8 +134,8 @@ var FOOT = {
       "nav-convert":"Conversor de LUT", "nav-about":"Acerca de", "nav-known":"Problemas conocidos",
       "foot-based":"GPLv3, gratuito y siempre lo será.",
       "lang-menu":"Idioma",
-      "og-image-alt":"LuxIX - looks de película en directo en la Panasonic LUMIX GX9",
-      "kofi-line":"¿LuxIX le ha devuelto la vida a su GX9? Es gratuito y siempre lo será - un café ayuda a que siga adelante.", "kofi-pay":"En la página de pago aparece Fotollection: es mi otro proyecto, el mismo autor.",
+      "og-image-alt":"LUXIX - looks de película en directo en la Panasonic LUMIX GX9",
+      "kofi-line":"¿LUXIX le ha devuelto la vida a su GX9? Es gratuito y siempre lo será - un café ayuda a que siga adelante.", "kofi-pay":"En la página de pago aparece Fotollection: es mi otro proyecto, el mismo autor.",
       "aria-menu":"Menú",
       "to-top":"Volver arriba",
       "foot-lic":"Licencia GPLv3"

@@ -1,6 +1,6 @@
 # Scope - what NOVAX9 is, and what it takes on
 
-> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
 > LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
 
 NOVAX9 brings film looks to the Panasonic LUMIX **GX9** (DC-GX9, sold in Japan as the DC-GX7MK3, model MC282): live

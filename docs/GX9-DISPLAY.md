@@ -1,6 +1,6 @@
 # GX9 display map - how NOVAX9 draws on the GX9 screen
 
-> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> **Name:** From 2026-12-23 the project is renamed LUXIX, with a direction focused on
 > LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
 
 Panasonic LUMIX DC-GX9 (MC282), firmware 1.5. Published 2026-12-15. This is the reverse-engineering behind the NOVAX9
