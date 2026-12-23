@@ -2,7 +2,7 @@
  * follow a LUT. Runs in the browser and in node; test_convert.mjs checks it against expect_meter in the golden vectors
  * (the same 9x9x9 table bytes, the same colour count, the statistics within 1e-9), written by the Python twin.
  *
- * colourMatch(cube, fmt, refFn = null, ycc = null) -> {table, hit, n, match, mean, p95, max, chroma, grey}
+ * colourMatch(cube, fmt, refFn = null, ycc = null) -> {table, hit, n, match, mean, p95, max, chroma, tint, grey}
  *   cube  = convert.js readCube() result (convert() returns it as .cube)
  *   fmt   = "cub" | "s5l17" | "s5l33" (the page's three outputs)
  *   refFn = a preset's model ([r, g, b] 0..1 -> [r, g, b]); null = the cube itself, applied as a desktop tool does
@@ -12,12 +12,15 @@
  *   output, applied as NOVAX9 models the camera: BT.601 full range, trilinear on the nodes 0, 32, .., 224, 255, the
  *   6-bit value decoded as 4v up to 56, then 224 + (v - 56) * 31 / 7. The result is an ESTIMATE made on that model,
  *   never a measurement of a camera frame.
- * grey = the reference has (almost) no colour: max CIELAB chroma over U17 <= GREY_C (a black-and-white look).
+ * grey = a black-and-white look, plain or toned: the reference has (almost) no colour (max CIELAB chroma over U17
+ *   <= GREY_C), or one tint per lightness (tint <= TINT_C: sepia, selenium, split toning; owner 2026-12-23).
  *   BW_POLICY decides what the page shows for it: "hide" = no bar and no number, "show" = the bar as for any file.
+ * tint = the mean distance (CIELAB a*b*) of each U17 colour of the reference from the mean tint of its L* bin (width
+ *   TINT_W): about 0 for a monochrome look, toned or not, large for a colour look (meter.py tint_spread).
  * Every step keeps numpy's operation order where it decides a byte (the table); the statistics agree to ~1e-13. */
 import { applyCube, buildYccTable } from "./convert.js?v=3";   /* keep the query equal to the page's convert.js import */
 
-export const X = 2.0, GRID = 17, GREY_C = 6.0;
+export const X = 2.0, GRID = 17, GREY_C = 6.0, TINT_W = 4.0, TINT_C = 4.0;   /* TINT_C: meter.py (MEASURED 2026-12-23) */
 export const BW_POLICY = "hide";                                /* "hide" | "show" (owner decision 2026-12-23: hide) */
 const clip = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
 const KR = 0.299, KB = 0.114, KG = 1.0 - KR - KB;
@@ -94,10 +97,23 @@ function de2000(l1, l2) {                                       /* CIEDE2000 */
   return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH));
 }
 
+/* the mean distance (a*b*) of each colour from the mean tint of its L* bin; bins summed in U17 order (= meter.py) */
+function tintSpread(L, A, B) {
+  const n = L.length, bin = new Int32Array(n);
+  let top = 0;
+  for (let i = 0; i < n; i++) { bin[i] = Math.max(Math.floor(L[i] / TINT_W), 0); top = Math.max(top, bin[i]); }
+  const cnt = new Float64Array(top + 1), sa = new Float64Array(top + 1), sb = new Float64Array(top + 1);
+  for (let i = 0; i < n; i++) { cnt[bin[i]] += 1; sa[bin[i]] += A[i]; sb[bin[i]] += B[i]; }
+  let s = 0;
+  for (let i = 0; i < n; i++) s += Math.hypot(A[i] - sa[bin[i]] / cnt[bin[i]], B[i] - sb[bin[i]] / cnt[bin[i]]);
+  return s / n;
+}
+
 export function colourMatch(cube, fmt, refFn = null, ycc = null) {
   const t6 = fmt === "cub" ? table9Cub(cube) : table9S5l(cube, fmt === "s5l33" ? 33 : 17, ycc);
   const tv = Float64Array.from(t6, code);
   const N = GRID, d = new Float64Array(N * N * N), o = [0, 0, 0], c = [0, 0, 0], la = [0, 0, 0], lb = [0, 0, 0];
+  const RL = new Float64Array(N * N * N), RA = new Float64Array(N * N * N), RB = new Float64Array(N * N * N);
   let k = 0, sum = 0, hit = 0, chroma = 0;
   for (let bi = 0; bi < N; bi++) for (let gi = 0; gi < N; gi++) for (let ri = 0; ri < N; ri++) {
     const r = ri / (N - 1.0), g = gi / (N - 1.0), b = bi / (N - 1.0);
@@ -106,13 +122,16 @@ export function colourMatch(cube, fmt, refFn = null, ycc = null) {
     lab(clip(ref[0], 0, 1) * 255.0, clip(ref[1], 0, 1) * 255.0, clip(ref[2], 0, 1) * 255.0, la);
     lab(c[0], c[1], c[2], lb);
     const e = de2000(la, lb);
+    RL[k] = la[0]; RA[k] = la[1]; RB[k] = la[2];
     d[k++] = e; sum += e; if (e <= X) hit++;
     chroma = Math.max(chroma, Math.hypot(la[1], la[2]));
   }
+  const tint = tintSpread(RL, RA, RB);
   d.sort();
   const p = 0.95 * (d.length - 1), lo = Math.floor(p);           /* numpy's default (linear) percentile */
   const p95 = d[lo] + (d[Math.min(lo + 1, d.length - 1)] - d[lo]) * (p - lo);
-  return { table: t6, hit, n: d.length, match: (100 * hit) / d.length, mean: sum / d.length, p95, max: d[d.length - 1], chroma, grey: chroma <= GREY_C };
+  return { table: t6, hit, n: d.length, match: (100 * hit) / d.length, mean: sum / d.length, p95, max: d[d.length - 1], chroma, tint,
+           grey: chroma <= GREY_C || tint <= TINT_C };
 }
 /* the whole percent the page shows: 100 only when every test colour passes, never rounded up to 100 */
 export const matchPct = (m) => (m.hit === m.n ? 100 : Math.min(99, Math.round(m.match)));

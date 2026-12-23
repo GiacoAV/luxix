@@ -8,7 +8,7 @@ vectors that keep the two in step. GX9 only (model MC282, NOVAX9 0.3.0 or later)
 | `s5l.py` | The reference tool. `bake` a `.cube` into an `.S5L` (17 or 33 points), `cub` check and rename a `.cube` for the camera's `.CUB` path, `info` an `.S5L`, `to9` the 9x9x9 table the camera builds from a file. Writes 8.3 names the camera lists. |
 | `lr.py` | Lightroom / Camera Raw presets (`.xmp`, `.lrtemplate`): the parsers and an **approximate** Lightroom-like colour model. `preset_cube()` samples it into a 33-point `.cube`, which then goes through `s5l.py` like any other. The web converter's [`preset.js`](../../site/assets/js/preset.js) is its JavaScript port. |
 | `s5l_slotmap.py` | A data table from [LumiMod/Luminol](https://github.com/LumiMod) (MIT, notice inside), so `.S5L` files also work on a Luminol S5. |
-| `vectors.json.gz` | 195 golden cases: inline `.cube` files and the sets in [`luts/`](../../luts/), with the SHA-256 and 8.3 name of the expected output - or the fact that the camera refuses the file; plus 30 Lightroom preset cases (title, warnings, the model on the 9x9x9 grid, the outputs) - 43 refusals in all. Every accepted case also carries the colour match `meter.js` must give (`expect_meter`: the camera's 9x9x9 table, the colour count, mean / p95 / max, the grey flag) and every preset its settings count (`expect_count`). |
+| `vectors.json.gz` | 205 golden cases: inline `.cube` files and the sets in [`luts/`](../../luts/), with the SHA-256 and 8.3 name of the expected output - or the fact that the camera refuses the file; plus 30 Lightroom preset cases (title, warnings, the model on the 9x9x9 grid, the outputs) - 43 refusals in all. Every accepted case also carries the colour match `meter.js` must give (`expect_meter`: the camera's 9x9x9 table, the colour count, mean / p95 / max, the tint, the grey flag) and every preset its settings count (`expect_count`). |
 | `test_vectors.py` | Replays every case through `s5l.py` (and `lr.py` for presets). Byte-identical or FAIL. |
 | `test_s5l.py` | (2026-12-20) Builds the camera's own S5L reader [`code/colour/src/s5l.c`](../../code/colour/src/s5l.c) on the host and checks it against `s5l.py` for every `luts/` set and every read-chunk size. |
 | `test_cube_push.py` | (2026-12-20) The camera's push `.cube` parser ([`code/colour/src/cube.c`](../../code/colour/src/cube.c), NOVAX9 block) builds the same table as NOVA's `cube_convert` for every chunking, fails closed, reads a last line without a newline, a BOM and the `#LUMIXPHOTOSTYLE` tag. |
@@ -53,7 +53,7 @@ python3 test_vectors.py          # the Python tool still makes the vectors' byte
 node test_convert.mjs            # the web converter makes the same bytes (Node 18+)
 ```
 
-Both print `195/195 vectors agree`. A change to either tool that moves a single byte fails here; if the change is
+Both print `205/205 vectors agree`. A change to either tool that moves a single byte fails here; if the change is
 intended, the vectors are regenerated from the Python tool and both sides must agree again.
 
 ## Lightroom presets are approximate

@@ -62,7 +62,8 @@ The two latest updates. Everything before them - every release and what changed 
   [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) prepares now shows "Colour match on NOVAX9":
   the share of 4,913 test colours that come out on the camera within a difference you would only see side by side.
   It is worked out on a model of how the camera applies a LUT, not measured on a camera. Lightroom presets also show
-  how many of their settings carry over.
+  how many of their settings carry over. Black-and-white looks, plain or toned (sepia, for example), show no number
+  yet, and a file that cannot be converted says why once, in the page's language.
 - **2026-12-19 - [0.3.1 released](https://github.com/hoangphi01/novax9/releases/tag/v0.3.1): look closer at every film,
   fine-tune it, and a colour wheel for every look.** Press PLAY on a film for its DETAIL screen (tone curve against
   Standard, 24 colour patches before and after, grain / colour / punch / warmth). PLAY again for FINE-TUNE: Strength,

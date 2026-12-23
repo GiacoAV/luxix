@@ -17,8 +17,11 @@ stays in the 0.1.0 release.
   buttons (.CUB / .S5L) and is worked out once per file and format (a new name keeps it). The note after the preset
   paragraph says it is an estimate, not measured on a camera.
 - Presets: the same number against the converter's own model, plus "Approximate: N of M preset settings carried over."
-- Black-and-white looks (grey output) show no bar and no number (`BW_POLICY = "hide"` in meter.js); the note says
-  "Black-and-white looks show no match estimate yet." A row that fails to convert shows no bar either.
+- Black-and-white looks show no bar and no number (`BW_POLICY = "hide"` in meter.js): grey output, or since
+  2026-12-23 one tint per lightness (toned looks: sepia, selenium, split toning; `TINT_C` in meter.js). The note says
+  "Black-and-white looks, plain or toned (sepia, for example), show no match estimate yet." A row that fails to
+  convert shows no bar either; its line says the reason once, in the page's language (the engine's English words only
+  when no translated sentence fits).
 - Copy: the site no longer says a .cube is converted "exactly" (converter note, FAQ, home-page footnote, README), in
   every language.
 - `tools/novalut/test_convert.mjs` checks meter.js against `expect_meter` in `vectors.json.gz` (the same table bytes

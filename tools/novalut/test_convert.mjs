@@ -14,12 +14,12 @@ const HERE = dirname(fileURLToPath(import.meta.url)), REPO = join(HERE, "..", ".
 const V = JSON.parse(gunzipSync(readFileSync(join(HERE, "vectors.json.gz"))).toString("utf8"));
 // ---- shared body: keep it identical in the public copy ----
 const sha = (b) => createHash("sha256").update(b).digest("hex");
-const TOL = 1e-9;                                    // mean, p95, max, chroma; a preset's reference is its model, run by JS and Python each
+const TOL = 1e-9;                                    // mean, p95, max, chroma, tint; a preset's reference is its model, run by JS and Python each
 const worst = { cube: 0, preset: 0 };
 let bad = 0, meters = 0;
 function meterOk(name, m, e, kind) {                 // meter.js vs meter.py: the same table bytes, the same colour count
   meters++;
-  const dev = Math.max(...["mean", "p95", "max", "chroma"].map((k) => Math.abs(m[k] - e[k])));
+  const dev = Math.max(...["mean", "p95", "max", "chroma", "tint"].map((k) => Math.abs(m[k] - e[k])));
   worst[kind] = Math.max(worst[kind], dev);
   if (sha(m.table) === e.table_sha && m.hit === e.hit && m.grey === e.grey && dev <= TOL) return true;
   console.log("FAIL", name, "meter", JSON.stringify({ hit: m.hit, grey: m.grey, dev, table: sha(m.table) === e.table_sha }), "vs hit", e.hit);
