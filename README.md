@@ -236,9 +236,9 @@ The GX9 runs the same Panasonic firmware code base as the GX80 (same RTOS, same 
 menu), which is what made NOVAX9 feasible.
 
 - **Landing page:** [hoangphi01.github.io/novax9](https://hoangphi01.github.io/novax9/)
-- **Get Started:** [get-started.html](https://hoangphi01.github.io/novax9/get-started.html) - what you need and the flow at a glance.
+- **Get Started:** [get-started.html](https://hoangphi01.github.io/novax9/get-started.html) - what NOVAX9 adds to a stock GX9, what you need, and the install in 6 steps.
 - **Install:** [install.html](https://hoangphi01.github.io/novax9/install.html) - the full step-by-step install.
-- **Documentation:** [documentation.html](https://hoangphi01.github.io/novax9/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, the licence.
+- **About the project:** [documentation.html](https://hoangphi01.github.io/novax9/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, why the GX9 is harder, the licence.
 - **FAQ:** [faq.html](https://hoangphi01.github.io/novax9/faq.html) - common questions from GX9 owners.
 - NOVAX9 opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so more source and notes land with each release, once the path is proven safe to share.
 
@@ -257,9 +257,9 @@ on-camera steps instead of a one-click tool:
   exactly the right place or the camera quietly reverts it on the next boot.
 - **No recovery net** - the GX80 has a built-in rescue route; the GX9 has none that can be relied on. A bad flash can
   leave a black screen with no USB, so every step is proven in a simulator before it ever touches a real camera.
-- **GPU display, and nothing to build on** - the menu and film overlay are composited on the GPU across several CPU
+- **GPU display, and no GX9 mod to start from** - the menu and film overlay are composited on the GPU across several CPU
   cores, so drawing safely over live view is far trickier than on the GX80 - and unlike the GX80, the GX9 had no
-  existing mod to start from, so every piece was reverse-engineered from zero.
+  existing mod to start from: NOVAX9 is built on [NOVA's ideas and the community's GX9 research](https://hoangphi01.github.io/novax9/pages/tribute.html).
 
 The safe install path is hardened and proven first; more of the project opens up with each release - the goal is to
 share it freely, without putting anyone's camera at risk.

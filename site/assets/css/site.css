@@ -183,6 +183,8 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 .wip.plan{color:var(--ink-2);background:color-mix(in srgb,var(--ink-2) 10%,transparent);border-color:var(--line)}
 .wip.done{color:#5fcf80;background:color-mix(in srgb,#5fcf80 12%,transparent);border-color:color-mix(in srgb,#5fcf80 35%,var(--line))}
 .wip.prog{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));letter-spacing:.03em;padding:4px 9px}
+.wip.no{color:#ff6467;background:color-mix(in srgb,#ff6467 12%,transparent);border-color:color-mix(in srgb,#ff6467 35%,var(--line))}
+.dtable td>.wip:not(:only-child){display:flex;width:max-content;margin:0 0 9px}
 
 /* gallery */
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:38px}
@@ -240,6 +242,16 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 .dtable th:nth-child(4),.dtable td:nth-child(4){width:9%}
 .dtable th:nth-child(5),.dtable td:nth-child(5){width:40%}
 .dtable .wip{white-space:nowrap}
+@media (max-width:640px){   /* a 3-column .dtable (Get Started): the row name on its own line, the two cells side by side */
+  .dtable:has(>thead th:nth-child(3):last-child){min-width:0}
+  .dtable:has(>thead th:nth-child(3):last-child) tr{display:grid;grid-template-columns:1fr 1fr}
+  .dtable:has(>thead th:nth-child(3):last-child) :is(th,td){width:auto}
+  .dtable:has(>thead th:nth-child(3):last-child) thead th:first-child{display:none}
+  .dtable:has(>thead th:nth-child(3):last-child) :is(tbody th,td[colspan]){grid-column:1/-1}
+  .dtable:has(>thead th:nth-child(3):last-child) tbody th[scope=row]{padding-bottom:2px}
+  .dtable:has(>thead th:nth-child(3):last-child) tbody td{border-top:0;padding-top:8px}
+  .dtable:has(>thead th:nth-child(3):last-child) td+td{padding-left:8px}
+}
 
 /* FAQ accordion */
 .faq{max-width:46em;margin-top:30px;display:flex;flex-direction:column;gap:12px}

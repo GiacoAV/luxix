@@ -1,6 +1,6 @@
 # Localization - the NOVAX9 site
 
-> Status: living. Last reviewed: 2026-12-19.
+> Status: living. Last reviewed: 2026-12-23.
 
 This page is the single source for the site's languages: which languages exist, how a page is built in each, the
 rules every translation follows, and the shared glossary. The camera's own menu languages are a separate track
@@ -26,6 +26,10 @@ Menu order: English first, then each language by its own name (Deutsch, Español
 uses vous; Russian and Ukrainian use вы / ви (lowercase); Spanish uses usted. French and Italian were added for the largest audiences the site had no
 language for (Analytics 2026-12-18: Italy 79, France 62 users); Russian for the size of the Russian-speaking market, Ukrainian and
 Spanish (owner, 2026-12-18).
+
+2026-12-23: the plain-language rewrite of the site (about 120 new or changed strings per language) was translated
+from the English by AI in all nine languages, Vietnamese included, with the rules and the glossary below, then checked
+with check-i18n, the site build and phone screenshots in each language. Corrections are welcome.
 
 ## 2. How a page is built
 

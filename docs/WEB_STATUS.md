@@ -80,17 +80,17 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 
 | Page | Purpose | Status |
 |---|---|---|
-| `index.html` | Home (0.3.1): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 0.3.0 protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
-| `get-started.html` | Onboarding: what you need, how it installs/runs, the flow at a glance, Downloads, "New in 0.3.1", Want to help? | Live |
+| `index.html` | Home (0.3.1): safety ribbon, the scroll tour "How it works" (a real GX9 back turns flat; 5 steps ring the buttons and swap the screen; step dots are buttons, captions name the screen), "Is this your camera?" (real front + back photos), "New in 0.3.0" showcase, "And more on the camera" carousel, "How NOVAX9 protects your camera", On real hardware (Gallery button), Open & free, credits | Live |
+| `get-started.html` | Onboarding (rebuilt 2026-12-23): Is this your camera?, What NOVAX9 adds (stock 1.5 vs NOVAX9 table, `#compare`), How it works, Is it safe?, What you need, The install in 6 steps, Downloads (`#downloads`), one help line | Live |
 | `install.html` | Full install guide: download, back-up, Step 3 OS tabs (`gx9_setpolicy.py`), flash, card files, custom LUTs, controls, recovery | Live |
-| `documentation.html` | Public-safe docs: the GX9, why a community mod, what NOVAX9 is/does, how it loads, compatibility, licence | Live |
+| `documentation.html` | About the project (footer "About"): the GX9, why a community mod, what NOVAX9 is/does, how it loads, why the GX9 is harder (`#harder`), compatibility, licence | Live |
 | `faq.html` | 28 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
 | `changelog.html` | Every release and what changed (0.3.1 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
 | `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser) | Live |
 | `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
-| `pages/limitations.html` | Known limitations and issues, with status and fixed-in version | Live |
-| `pages/safety.html` | Safety and anti-brick, incl. "How 0.3.1 protects your camera" | Live |
+| `pages/limitations.html` | Known issues, with status and fixed-in version | Live |
+| `pages/safety.html` | Safety and anti-brick, incl. "How NOVAX9 protects your camera", Your way back, How we build and test | Live |
 | `pages/contribute.html` | Ways to help and the public toolkits; "Other LUMIX bodies" (what carries over, try the public parts, read-only first steps, never put NOVAX9 files on another camera) | Live |
 | `pages/tribute.html` | Tribute wall of everyone who helped | Live |
 
@@ -141,7 +141,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 - **Structure**: media under `site/assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
   and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in
   `assets/js/icons.js`).
-- **"Why the GX9 is harder" explainer** (get-started, mirrored in README): the concrete GX80-vs-GX9 difference
+- **"Why the GX9 is harder" explainer** (About the project `documentation.html#harder`, mirrored in README): the concrete GX80-vs-GX9 difference
   at story level - GX80 one-click USB installer vs GX9's manual on-card unlock - no addresses or mechanism.
 - **Install-flow diagram**: one 6-step flow in two renderings - a mermaid flowchart in the README, and an inline
   SVG on `install.html` (amber = the two irreversible steps), with an editable draw.io source at

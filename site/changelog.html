@@ -73,10 +73,8 @@
         <div class="prose">
 
 
-          <div class="callout ok"><i data-lucide="sparkles"></i><p data-i="cl-new031"><b>New in 0.3.1:</b> a DETAIL screen for every film, FINE-TUNE with a colour wheel for every look, fine-tune straight from the quick switch, and a short description of every item (press DISP.). A card-only update for 0.1.x, 0.2.x and 0.3.0 - replace <code>GX9LDR.BIN</code>, no re-flash. <b>0.2.3 stays the stable version</b> to come back to. See <a href='pages/limitations.html'>Known issues</a>.</p></div>
-
           <h2 id="v031" data-i="cl-v031">0.3.1 (Latest) - 19 Dec 2026</h2>
-          <p data-i="cl-v031-sub"><b>Look closer at every film, fine-tune it, and a colour wheel for every look.</b> Card-only for anyone on 0.1.x, 0.2.x or 0.3.0 - replace <code>GX9LDR.BIN</code> (keep <code>NOVALUTS.BIN</code> and your <code>CUSTLUTS</code> folder), then cold boot (battery out and back in); no re-flash. Card out still reverts to a stock GX9. SETTINGS -> About NOVAX9 shows "NOVAX9 0.3.1 (20261219)". <b>0.2.3 stays the stable version:</b> if 0.3.1 gives you trouble, go back to it (see the <a href='faq.html'>FAQ</a>).</p>
+          <p data-i="cl-v031-sub-r2"><b>Look closer at every film, fine-tune it, and a colour wheel for every look.</b> Card-only for anyone on 0.1.x, 0.2.x or 0.3.0 - replace <code>GX9LDR.BIN</code> (keep <code>NOVALUTS.BIN</code> and your <code>CUSTLUTS</code> folder), then cold boot: take the battery out, wait 1 minute, put it back and switch on; no re-flash. Card out still reverts to a stock GX9. SETTINGS -> About NOVAX9 shows "NOVAX9 0.3.1 (20261219)". <b>0.2.3 stays the stable version:</b> if 0.3.1 gives you trouble, go back to it (see the <a href='faq.html'>FAQ</a>).</p>
           <ul>
             <li data-i="cl-031-1"><b>New: film DETAIL.</b> On the FILMS screen, press <b>PLAY</b> on a film to see it up close: its tone curve against the camera's Standard picture, 24 colour patches before and after the film, and how much grain, colour, punch and warmth it has. Left/Right go through the films; set the strength and apply it from the same screen.</li>
             <li data-i="cl-031-2"><b>New: FINE-TUNE.</b> Press <b>PLAY</b> again for FINE-TUNE: Strength, Contrast, Highlight, Shadow and Saturation, each from -5 to +5, for films and for your own custom LUTs. Like GX80 NOVA, these act on the picture before the look, so the film keeps its character. SET keeps it, Q.MENU cancels. Each look remembers its own tuning.</li>
@@ -90,7 +88,7 @@
             <li data-i="cl-031-10"><b>Improved: HDMI.</b> With a monitor or TV connected, NOVAX9 stays out of the way and leaves the camera's own HDMI picture alone; unplug and it comes back.</li>
             <li data-i="cl-031-11"><b>Performance vs 0.3.0:</b> the camera's fonts take about 18 KB less memory with exactly the same letters, which pays for the bigger list text and the new screens; the HOME screen draws with slightly less work, even with its second page. This update also includes bug fixes and stability improvements.</li>
             <li data-i="cl-031-12"><b>Kept in memory, not on the card.</b> Fine-tune values, favorites, recipes, strengths and settings stay over a normal power-off with the switch, and are cleared when the battery comes out. 0.3.1 never writes to the card; saving there comes in a later release, with its own safety checks (see <a href='pages/safety.html#v030'>Safety</a>). The camera's menus in Vietnamese, then Chinese and Japanese, come with 0.3.2.</li>
-            <li data-i="cl-031-13"><b>Known issues:</b> with some Olympus lenses the film menu can still freeze (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>). A tester could not reproduce the live-view stretch on half-press (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>) on 0.3.0; if you still see it, please tell us there. A quick press in the menu can still be missed now and then; press again or a little slower. If anything hangs, power off; if the camera does not respond, take out the battery and the card together, wait about 20 s, then try again. If 0.3.1 gives you trouble, go back to 0.2.3, the stable version.</li>
+            <li data-i="cl-031-13"><b>Known issues:</b> with some Olympus lenses the film menu can still freeze (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>). A tester could not reproduce the live-view stretch on half-press (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>) on 0.3.0; if you still see it, please tell us there. A quick press in the menu can still be missed now and then; press again or a little slower. If anything hangs, power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then try again. If 0.3.1 gives you trouble, go back to 0.2.3, the stable version.</li>
           </ul>
 
           <h2 id="v030" data-i="cl-v030">0.3.0 - 17 Dec 2026</h2>
@@ -105,7 +103,7 @@
             <li data-i="cl-030-7"><b>Improved: one way into the menu.</b> Opening the menu from the quick switch (DISP or Down) no longer shows the camera's own menu for a moment, the same as holding DISP since 0.2.3.</li>
             <li data-i="cl-030-8"><b>Improved: About</b> also shows the custom LUTs it found: how many of each type, the folder and how long the read took.</li>
             <li data-i="cl-030-12"><b>Fixed: colours as designed.</b> Until now the GX9 showed every look with its colour shift mirrored, on the screen and in the saved photo alike: neutral greys were right, so most films only looked a little off, but warm shifts came out cool and a teal-orange LUT swapped its tints. Every film, custom LUT and recipe now looks as it was designed, so films look a little different from 0.2.3.</li>
-            <li data-i="cl-030-9"><b>Kept in memory, not on the card.</b> Favorites, recipes, strengths and settings stay over a normal power-off with the switch, and are cleared when the battery comes out (also after a card update). 0.3.0 never writes to the card; saving there comes later, with its own safety checks (see <a href='pages/safety.html#v030'>Safety</a>).</li>
+            <li data-i="cl-030-9"><b>Kept in RAM, not on the card.</b> Favorites, recipes, strengths and settings stay over a normal power-off with the switch, and are cleared when the battery comes out (also after a card update). 0.3.0 never writes to the card; saving there comes later, with its own safety checks (see <a href='pages/safety.html#v030'>Safety</a>).</li>
             <li data-i="cl-030-10"><b>Known issues:</b> with an autofocus lens on the rear screen, the camera's own menu may still show for a moment when NOVAX9 opens. With some Olympus lenses the film menu can still freeze and live view can still stretch (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). A quick press in the menu can still be missed now and then. Some long film descriptions are cut short with "...". If 0.3.0 gives you trouble, go back to 0.2.3, the stable version.</li>
             <li data-i="cl-030-11"><b>Thank you</b> to the Luminol project for the open <code>.S5L</code> LUT format that NOVAX9 reads, and to <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> for the community LUT sets that now load in the camera.</li>
           </ul>
@@ -126,12 +124,12 @@
           </ul>
 
           <h2 id="v022" data-i="cl-v022">0.2.2 - 15 Dec 2026</h2>
-          <p data-i="cl-v022-sub"><b>A clean menu: no focus frame, level gauge or histogram on top.</b> Card-only for anyone on 0.1.x, 0.2.0 or 0.2.1 - replace <code>GX9LDR.BIN</code>, then cold boot (battery out and back in); no re-flash. <code>NOVALUTS.BIN</code> is unchanged, and card out still reverts to a stock GX9. After the cold boot the menu title shows "NOVAX9 0.2.2".</p>
+          <p data-i="cl-v022-sub"><b>A clean menu: no focus frame, level gauge or histogram on top.</b> Card-only for anyone on 0.1.x, 0.2.0 or 0.2.1 - replace <code>GX9LDR.BIN</code>, then cold boot (battery out and back in); no re-flash. <code>NOVALUTS.BIN</code> is unchanged, and card out still reverts to a stock GX9. After the cold boot the menu title shows 'NOVAX9 0.2.2'.</p>
           <ul>
             <li data-i="cl-022-1"><b>New: a clean menu.</b> The camera's own AF frame corners and DISP overlays such as the level gauge and the histogram no longer show on top of the NOVAX9 menu, whatever DISP mode you are in. When you hold DISP, the camera's own menu shows for a moment before NOVAX9 opens, and again for a moment when you close it - that is normal, and closing still takes you straight back to live view.</li>
             <li data-i="cl-022-2"><b>New: open NOVAX9 from the camera's own screens.</b> If the camera's menu, the Photo Style screen or the control panel is up when you hold DISP, NOVAX9 opens right there, and closing it brings you back to that screen.</li>
             <li data-i="cl-022-3"><b>Fixed: garbled screen after using the menu from the control panel.</b> Opening NOVAX9 while the camera showed its control panel (all the shooting settings, no live view), then closing it, could leave the menu and the settings mixed together on screen. It now stays clean.</li>
-            <li data-i="cl-022-4"><b>Known issues:</b> with some Olympus lenses the film menu can still freeze and live view can still stretch (<a href="https://github.com/hoangphi01/novax9/issues/9" target="_blank" rel="noopener">#9</a>, <a href="https://github.com/hoangphi01/novax9/issues/5" target="_blank" rel="noopener">#5</a>); a new report shows the stretch with the Panasonic Leica 12-60mm too, mostly when the camera is handheld. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. The battery icon in the menu does not show the real charge yet (<a href="https://github.com/hoangphi01/novax9/issues/11" target="_blank" rel="noopener">#11</a>). A quick button press in the menu can still be missed now and then. Films far down the list take up to about 0.6 s longer to apply. Some long film descriptions are cut short. FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT on the HOME screen are marked "soon". See <a href="pages/limitations.html">Known issues</a>.</li>
+            <li data-i="cl-022-4"><b>Known issues:</b> with some Olympus lenses the film menu can still freeze and live view can still stretch (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>); a new report shows the stretch with the Panasonic Leica 12-60mm too, mostly when the camera is handheld. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. The battery icon in the menu does not show the real charge yet (<a href='https://github.com/hoangphi01/novax9/issues/11' target='_blank' rel='noopener'>#11</a>). A quick button press in the menu can still be missed now and then. Films far down the list take up to about 0.6 s longer to apply. Some long film descriptions are cut short. FAVORITES, CUSTOM LUTS, RECIPES, SETTINGS and ABOUT on the HOME screen are marked 'soon'. See <a href='pages/limitations.html'>Known issues</a>.</li>
             <li data-i="cl-022-5"><b>Thank you</b> to <a href="https://github.com/plasmasd" target="_blank" rel="noopener">@plasmasd</a> for the full 0.2.1 test report on the 14-42mm power zoom and the histogram case (<a href="https://github.com/hoangphi01/novax9/issues/15" target="_blank" rel="noopener">#15</a>), and to <a href="https://github.com/Ameridru" target="_blank" rel="noopener">@Ameridru</a> for the handheld stretch data with the 12-60mm (<a href="https://github.com/hoangphi01/novax9/issues/5" target="_blank" rel="noopener">#5</a>).</li>
           </ul>
 
@@ -200,7 +198,8 @@
             <li data-i="cl-6"><b>One-time install</b> - a firmware flash (shows as Ver 1.6) plus the <code>gx9_setpolicy.py</code> unlock tool, with reboot-loop recovery documented.</li>
             <li data-i="cl-7"><b>Guides in English and Vietnamese</b> - Get Started, a step-by-step Install guide with per-OS commands, and a FAQ.</li>
           </ul>
-          <div class="callout"><i data-lucide="info"></i><p data-i="cl-note">What is next - 0.3.2: the camera's menus in Vietnamese, then Chinese and Japanese; card saving later, with its own safety checks - is tracked in the <a href="https://github.com/hoangphi01/novax9#status-updated-2026-12-19" target="_blank" rel="noopener">repository Status table</a>.</p></div>
+          <h2 id="next" data-i="cl-next-h">What comes next</h2>
+          <p data-i="cl-next">Next is 0.3.2: the camera's menus in Vietnamese, then Chinese and Japanese. Card saving comes later, with its own safety checks. The <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>repository Status table</a> tracks it all.</p>
 
         </div>
       </div>
@@ -231,7 +230,7 @@
             <div class="footer-head" data-i="foot-res">Resources</div>
             <ul class="footer-links">
               <li><a href="pages/convert.html" data-i="nav-convert">LUT converter</a></li>
-              <li><a href="documentation.html" data-i="nav-docs">Documentation</a></li>
+              <li><a href="documentation.html" data-i="nav-about">About</a></li>
               <li><a href="pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
               <li><a href="changelog.html" data-i="nav-changelog">Changelog</a></li>
             </ul>
@@ -240,7 +239,7 @@
             <div class="footer-head" data-i="foot-project">Project</div>
             <ul class="footer-links">
               <li><a href="pages/theme.html" data-i="nav-themes">Themes</a></li>
-              <li><a href="pages/limitations.html" data-i="nav-limits">Limitations</a></li>
+              <li><a href="pages/limitations.html" data-i="nav-known">Known issues</a></li>
               <li><a href="pages/safety.html" data-i="nav-safety">Safety</a></li>
               <li><a href="pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
               <li><a href="pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
@@ -273,16 +272,15 @@
         "cl-older":"",
         "meta-title":"Changelog - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9", "meta-desc":"NOVAX9 changelog: every release for the Panasonic LUMIX GX9 (GX7 Mark III, MC282) and what changed. Starting with 0.1.0.",
         "og-title":"Changelog - NOVAX9 for the Panasonic LUMIX GX9", "og-desc":"Every NOVAX9 release and what changed, starting with 0.1.0.",
-      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
       star:"Star", sponsor:"Sponsor", kofi:"Coffee",
       foot:"A community film-firmware project for the LUMIX GX9",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
       "cl-kicker":"Changelog",
       "cl-title":"Changelog",
       "cl-lead":"Every NOVAX9 release and what changed. GX9 only.",
-      "cl-new031":"<b>New in 0.3.1:</b> a DETAIL screen for every film, FINE-TUNE with a colour wheel for every look, fine-tune straight from the quick switch, and a short description of every item (press DISP.). A card-only update for 0.1.x, 0.2.x and 0.3.0 - replace <code>GX9LDR.BIN</code>, no re-flash. <b>0.2.3 stays the stable version</b> to come back to. See <a href='pages/limitations.html'>Known issues</a>.",
       "cl-v031":"0.3.1 (Latest) - 19 Dec 2026",
-      "cl-v031-sub":"<b>Look closer at every film, fine-tune it, and a colour wheel for every look.</b> Card-only for anyone on 0.1.x, 0.2.x or 0.3.0 - replace <code>GX9LDR.BIN</code> (keep <code>NOVALUTS.BIN</code> and your <code>CUSTLUTS</code> folder), then cold boot (battery out and back in); no re-flash. Card out still reverts to a stock GX9. SETTINGS -> About NOVAX9 shows \"NOVAX9 0.3.1 (20261219)\". <b>0.2.3 stays the stable version:</b> if 0.3.1 gives you trouble, go back to it (see the <a href='faq.html'>FAQ</a>).",
+      "cl-v031-sub-r2":"<b>Look closer at every film, fine-tune it, and a colour wheel for every look.</b> Card-only for anyone on 0.1.x, 0.2.x or 0.3.0 - replace <code>GX9LDR.BIN</code> (keep <code>NOVALUTS.BIN</code> and your <code>CUSTLUTS</code> folder), then cold boot: take the battery out, wait 1 minute, put it back and switch on; no re-flash. Card out still reverts to a stock GX9. SETTINGS -> About NOVAX9 shows \"NOVAX9 0.3.1 (20261219)\". <b>0.2.3 stays the stable version:</b> if 0.3.1 gives you trouble, go back to it (see the <a href='faq.html'>FAQ</a>).",
       "cl-031-1":"<b>New: film DETAIL.</b> On the FILMS screen, press <b>PLAY</b> on a film to see it up close: its tone curve against the camera's Standard picture, 24 colour patches before and after the film, and how much grain, colour, punch and warmth it has. Left/Right go through the films; set the strength and apply it from the same screen.",
       "cl-031-2":"<b>New: FINE-TUNE.</b> Press <b>PLAY</b> again for FINE-TUNE: Strength, Contrast, Highlight, Shadow and Saturation, each from -5 to +5, for films and for your own custom LUTs. Like GX80 NOVA, these act on the picture before the look, so the film keeps its character. SET keeps it, Q.MENU cancels. Each look remembers its own tuning.",
       "cl-031-3":"<b>New: a colour wheel for every look.</b> FINE-TUNE has a second page: pick one of 12 hues and make it stronger or softer (-5 to +5), on top of the look. \"Reset all...\" puts every row of that look back to its start, after a confirm.",
@@ -295,7 +293,7 @@
       "cl-031-10":"<b>Improved: HDMI.</b> With a monitor or TV connected, NOVAX9 stays out of the way and leaves the camera's own HDMI picture alone; unplug and it comes back.",
       "cl-031-11":"<b>Performance vs 0.3.0:</b> the camera's fonts take about 18 KB less memory with exactly the same letters, which pays for the bigger list text and the new screens; the HOME screen draws with slightly less work, even with its second page. This update also includes bug fixes and stability improvements.",
       "cl-031-12":"<b>Kept in memory, not on the card.</b> Fine-tune values, favorites, recipes, strengths and settings stay over a normal power-off with the switch, and are cleared when the battery comes out. 0.3.1 never writes to the card; saving there comes in a later release, with its own safety checks (see <a href='pages/safety.html#v030'>Safety</a>). The camera's menus in Vietnamese, then Chinese and Japanese, come with 0.3.2.",
-      "cl-031-13":"<b>Known issues:</b> with some Olympus lenses the film menu can still freeze (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>). A tester could not reproduce the live-view stretch on half-press (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>) on 0.3.0; if you still see it, please tell us there. A quick press in the menu can still be missed now and then; press again or a little slower. If anything hangs, power off; if the camera does not respond, take out the battery and the card together, wait about 20 s, then try again. If 0.3.1 gives you trouble, go back to 0.2.3, the stable version.",
+      "cl-031-13":"<b>Known issues:</b> with some Olympus lenses the film menu can still freeze (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>). A tester could not reproduce the live-view stretch on half-press (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>) on 0.3.0; if you still see it, please tell us there. A quick press in the menu can still be missed now and then; press again or a little slower. If anything hangs, power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then try again. If 0.3.1 gives you trouble, go back to 0.2.3, the stable version.",
       "cl-v030":"0.3.0 - 17 Dec 2026",
       "cl-v030-sub":"<b>Your own looks, one press away.</b> Card-only for anyone on 0.1.x or 0.2.x - replace <code>GX9LDR.BIN</code>, then cold boot (battery out and back in); no re-flash. <code>NOVALUTS.BIN</code> is unchanged, and card out still reverts to a stock GX9. HOME -> About shows \"NOVAX9 0.3.0\". <b>0.2.3 stays the stable version:</b> if 0.3.0 gives you trouble, go back to it (see the <a href='faq.html'>FAQ</a>).",
       "cl-030-1":"<b>New: CUSTOM LUTS.</b> Your own looks from the card: put up to 16 <code>.S5L</code> and 16 <code>.CUB</code> files in a <code>CUSTLUTS</code> folder at the card root, each named with at most 8 letters or digits (rename <code>.cube</code> to <code>.CUB</code>, e.g. <code>TEALFLAT.CUB</code>). They open from the CUSTOM LUTS tile on HOME, each under its own name, and apply to live view and saved photos. <b>PLAY</b> on a LUT opens its options with Strength. A guide inside the camera shows the steps. See the <a href='install.html#custom-luts'>install guide</a>.",
@@ -375,7 +373,8 @@
       "cl-5":"<b>Runs from the SD card</b> - loads on every cold boot; take the card out and the camera is a stock GX9.",
       "cl-6":"<b>One-time install</b> - a firmware flash (shows as Ver 1.6) plus the <code>gx9_setpolicy.py</code> unlock tool, with reboot-loop recovery documented.",
       "cl-7":"<b>Guides in English and Vietnamese</b> - Get Started, a step-by-step Install guide with per-OS commands, and a FAQ.",
-      "cl-note":"What is next - 0.3.2: the camera's menus in Vietnamese, then Chinese and Japanese; card saving later, with its own safety checks - is tracked in the <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>repository Status table</a>."
+      "cl-next-h":"What comes next",
+      "cl-next":"Next is 0.3.2: the camera's menus in Vietnamese, then Chinese and Japanese. Card saving comes later, with its own safety checks. The <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>repository Status table</a> tracks it all."
     },
     vi: {
       "cl-older":"",
@@ -384,10 +383,8 @@
       "nav-home":"Trang chủ",
       "nav-start":"Bắt đầu",
       "nav-install":"Cài đặt",
-      "nav-docs":"Tài liệu",
       "nav-faq":"Hỏi đáp",
       "nav-changelog":"Changelog",
-      "nav-limits":"Giới hạn",
       "nav-safety":"An toàn",
       "nav-contribute":"Đóng góp",
       "nav-tribute":"Tri ân",
@@ -399,9 +396,7 @@
       "cl-kicker":"Changelog",
       "cl-title":"Nhật ký thay đổi",
       "cl-lead":"Mỗi bản phát hành NOVAX9 và những gì đã thay đổi. Chỉ dành cho GX9.",
-      "cl-new031":"<b>Mới ở 0.3.1:</b> màn DETAIL cho từng phim, FINE-TUNE kèm bánh xe màu cho mọi look, tinh chỉnh ngay từ quick switch, và bấm DISP. để xem mô tả ngắn của từng mục. Bản cập nhật chỉ qua thẻ cho 0.1.x, 0.2.x và 0.3.0 - thay <code>GX9LDR.BIN</code>, không cần flash lại. <b>0.2.3 vẫn là bản ổn định</b> để quay về. Xem <a href='pages/limitations.html'>Lỗi đã biết</a>.",
-      "cl-v031":"0.3.1 (Mới nhất) - 19 Thg 12 2026",
-      "cl-v031-sub":"<b>Xem kỹ từng phim, tinh chỉnh theo ý bạn, và bánh xe màu cho mọi look.</b> Chỉ qua thẻ cho người đang dùng 0.1.x, 0.2.x hoặc 0.3.0 - thay <code>GX9LDR.BIN</code> (giữ <code>NOVALUTS.BIN</code> và thư mục <code>CUSTLUTS</code> của bạn), rồi cold boot (tháo pin ra lắp lại); không cần flash lại. Rút thẻ ra máy vẫn về GX9 nguyên bản. SETTINGS -> About NOVAX9 hiện \"NOVAX9 0.3.1 (20261219)\". <b>0.2.3 vẫn là bản ổn định:</b> nếu 0.3.1 gây lỗi, hãy quay về bản đó (xem <a href='faq.html'>FAQ</a>).",
+      "cl-v031":"0.3.1 (Mới nhất) - 19 Thg 12 2026", "cl-v031-sub-r2":"<b>Xem kỹ từng phim, tinh chỉnh theo ý bạn, và bánh xe màu cho mọi look.</b> Chỉ cần cập nhật qua thẻ nếu bạn đang dùng 0.1.x, 0.2.x hoặc 0.3.0 - thay <code>GX9LDR.BIN</code> (giữ <code>NOVALUTS.BIN</code> và thư mục <code>CUSTLUTS</code> của bạn), rồi cold boot: tháo pin, chờ 1 phút, lắp lại rồi bật; không cần flash lại. Rút thẻ ra máy vẫn về GX9 nguyên bản. SETTINGS -> About NOVAX9 hiện \"NOVAX9 0.3.1 (20261219)\". <b>0.2.3 vẫn là bản ổn định:</b> nếu 0.3.1 gây lỗi, hãy quay về bản đó (xem <a href='faq.html'>FAQ</a>).",
       "cl-031-1":"<b>Mới: DETAIL cho phim.</b> Ở màn FILMS, bấm <b>PLAY</b> trên một phim để xem kỹ: đường tông so với ảnh Standard của máy, 24 ô màu trước và sau khi áp phim, và mức hạt, màu, độ đậm (punch) và độ ấm của phim. Trái/Phải để chuyển qua các phim; chỉnh cường độ và áp phim ngay trên màn này.",
       "cl-031-2":"<b>Mới: FINE-TUNE (tinh chỉnh).</b> Bấm <b>PLAY</b> thêm lần nữa để vào FINE-TUNE: Strength, Contrast, Highlight, Shadow và Saturation, mỗi mục từ -5 đến +5, cho cả phim lẫn custom LUT của bạn. Giống NOVA trên GX80, các chỉnh này tác động lên ảnh trước khi áp look, nên phim vẫn giữ được chất riêng. SET để giữ, Q.MENU để huỷ. Mỗi look nhớ phần tinh chỉnh của riêng nó.",
       "cl-031-3":"<b>Mới: bánh xe màu cho mọi look.</b> FINE-TUNE có trang thứ hai: chọn một trong 12 sắc độ và làm nó đậm lên hoặc nhạt đi (-5 đến +5), chồng lên look. \"Reset all...\" đưa mọi dòng của look đó về ban đầu, sau khi hỏi xác nhận.",
@@ -428,7 +423,7 @@
       "cl-030-12":"<b>Sửa lỗi: màu đúng như thiết kế.</b> Trước đây GX9 hiển thị mọi look với độ lệch màu bị lật ngược, cả trên màn hình lẫn ảnh lưu: màu xám trung tính vẫn đúng nên đa số film chỉ hơi lệch, nhưng chỉnh ấm lại ra lạnh và LUT teal-cam bị đảo tông. Giờ mọi film, custom LUT và recipe đều đúng như thiết kế, nên film sẽ trông hơi khác so với 0.2.3.",
       "cl-030-9":"<b>Lưu trong bộ nhớ RAM, không ghi vào thẻ.</b> Yêu thích, công thức màu, cường độ và cài đặt được giữ khi tắt máy bằng công tắc, và bị xoá khi tháo pin (kể cả sau một lần cập nhật thẻ). 0.3.0 không bao giờ ghi vào thẻ; lưu ra thẻ sẽ đến sau, với bộ kiểm tra an toàn riêng (xem <a href='pages/safety.html#v030'>An toàn</a>).",
       "cl-030-10":"<b>Lỗi đã biết:</b> với ống kính lấy nét tự động trên màn hình sau, menu của máy có thể vẫn hiện lên một chút khi NOVAX9 mở. Với một số ống kính Olympus, menu phim vẫn có thể bị treo và live view vẫn có thể bị kéo giãn (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Thỉnh thoảng một lần bấm nhanh trong menu vẫn có thể bị bỏ qua. Một số mô tả phim dài bị cắt bằng \"...\". Nếu 0.3.0 gây lỗi, hãy quay về 0.2.3, bản ổn định.",
-      "cl-030-11":"<b>Cảm ơn</b> dự án Luminol vì định dạng LUT <code>.S5L</code> mở mà NOVAX9 đọc, và <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> vì các bộ LUT cộng đồng giờ đã nạp được vào máy.",
+      "cl-030-11":"<b>Cảm ơn</b> dự án Luminol vì định dạng LUT <code>.S5L</code> mở mà NOVAX9 đọc, và <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> vì các bộ LUT cộng đồng giờ đã nạp được vào máy.", "cl-next-h":"Sắp tới", "cl-next":"Tiếp theo là 0.3.2: menu trên máy bằng tiếng Việt, rồi tới tiếng Trung và tiếng Nhật. Tính năng lưu ra thẻ sẽ có sau, kèm các bước kiểm tra an toàn riêng. <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>Bảng Status trong repository</a> theo dõi tất cả.",
       "cl-v023":"0.2.3 (Stable) - 16 Thg 12 2026",
       "cl-v023-sub":"<b>Menu mở tức thì, màn hình đứng yên.</b> Chỉ qua thẻ cho người đang dùng 0.1.x hoặc 0.2.x - thay <code>GX9LDR.BIN</code>, rồi cold boot (tháo pin ra lắp lại); không cần flash lại. <code>NOVALUTS.BIN</code> không đổi, và rút thẻ ra máy vẫn về GX9 nguyên bản. HOME -> About hiện \"NOVAX9 0.2.3 (20261216)\". <b>0.2.3 là bản ổn định:</b> nếu một bản sau gây lỗi, hãy quay về bản này (xem <a href='faq.html'>FAQ</a>).",
       "cl-023-1":"<b>Mới: trang About.</b> Ô cuối trên màn HOME mở trang About: phiên bản và ngày build, firmware máy, gói phim, lời tri ân và nơi được hỗ trợ - mọi thứ cần cho một báo lỗi, trên một màn hình.",
@@ -494,7 +489,6 @@
       "cl-5":"<b>Chạy từ thẻ SD</b> - nạp mỗi lần cold boot; rút thẻ ra là máy trở lại GX9 nguyên bản.",
       "cl-6":"<b>Cài một lần</b> - nạp firmware (hiện Ver 1.6) kèm công cụ mở khóa <code>gx9_setpolicy.py</code>, có hướng dẫn khôi phục khi reboot loop.",
       "cl-7":"<b>Hướng dẫn tiếng Anh và tiếng Việt</b> - Bắt đầu, hướng dẫn Cài đặt từng bước kèm lệnh theo từng hệ điều hành, và FAQ.",
-      "cl-note":"Việc sắp tới - 0.3.2: menu trên máy bằng tiếng Việt, rồi tiếng Trung và tiếng Nhật; lưu ra thẻ đến sau, với bộ kiểm tra an toàn riêng - được theo dõi trong <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>bảng Status của repository</a>.",
       "og-title":"Changelog - NOVAX9 cho Panasonic LUMIX GX9",
       "og-desc":"Mọi bản phát hành NOVAX9 và những gì thay đổi, bắt đầu từ 0.1.0."
     },
@@ -507,10 +501,8 @@
       "nav-home":"Start",
       "nav-start":"Erste Schritte",
       "nav-install":"Installation",
-      "nav-docs":"Dokumentation",
       "nav-faq":"FAQ",
       "nav-changelog":"Änderungsprotokoll",
-      "nav-limits":"Einschränkungen",
       "nav-safety":"Sicherheit",
       "nav-contribute":"Mitmachen",
       "nav-tribute":"Danksagung",
@@ -522,9 +514,7 @@
       "cl-kicker":"Änderungsprotokoll",
       "cl-title":"Änderungsprotokoll",
       "cl-lead":"Jedes NOVAX9-Release und was sich geändert hat. Nur für die GX9.",
-      "cl-new031":"<b>Neu in 0.3.1:</b> ein DETAIL-Bildschirm für jeden Film, FINE-TUNE mit einem Farbrad für jeden Look, Feinabstimmung direkt aus dem Schnellwechsel und mit DISP. eine kurze Beschreibung zu jedem Eintrag. Ein reines Karten-Update für 0.1.x, 0.2.x und 0.3.0: Ersetzen Sie <code>GX9LDR.BIN</code>, kein erneutes Flashen. <b>0.2.3 bleibt die stabile Version</b>, zu der Sie zurückkehren können. Siehe <a href='pages/limitations.html'>Bekannte Probleme</a>.",
-      "cl-v031":"0.3.1 (Aktuell) - 19. Dez. 2026",
-      "cl-v031-sub":"<b>Jeden Film genauer ansehen, ihn feinabstimmen, und ein Farbrad für jeden Look.</b> Ein reines Karten-Update für alle mit 0.1.x, 0.2.x oder 0.3.0: Ersetzen Sie <code>GX9LDR.BIN</code> (behalten Sie <code>NOVALUTS.BIN</code> und Ihren Ordner <code>CUSTLUTS</code>) und machen Sie dann einen Kaltstart (Akku heraus und wieder einsetzen); kein erneutes Flashen. Ohne Karte ist die GX9 weiterhin im Originalzustand. SETTINGS -> About NOVAX9 zeigt „NOVAX9 0.3.1 (20261219)“. <b>0.2.3 bleibt die stabile Version:</b> Wenn 0.3.1 Ihnen Probleme macht, kehren Sie dazu zurück (siehe <a href='faq.html'>FAQ</a>).",
+      "cl-v031":"0.3.1 (Aktuell) - 19. Dez. 2026", "cl-v031-sub-r2":"<b>Jeden Film genauer ansehen, ihn feinabstimmen, und ein Farbrad für jeden Look.</b> Ein reines Karten-Update für alle mit 0.1.x, 0.2.x oder 0.3.0: Ersetzen Sie <code>GX9LDR.BIN</code> (behalten Sie <code>NOVALUTS.BIN</code> und Ihren Ordner <code>CUSTLUTS</code>) und machen Sie dann einen Kaltstart: Akku herausnehmen, 1 Minute warten, wieder einsetzen und einschalten; kein erneutes Flashen. Ohne Karte ist die GX9 weiterhin im Originalzustand. SETTINGS -> About NOVAX9 zeigt „NOVAX9 0.3.1 (20261219)“. <b>0.2.3 bleibt die stabile Version:</b> Wenn 0.3.1 Ihnen Probleme macht, kehren Sie dazu zurück (siehe <a href='faq.html'>FAQ</a>).",
       "cl-031-1":"<b>Neu: Film-DETAIL.</b> Drücken Sie auf dem Bildschirm FILMS <b>PLAY</b> auf einem Film, um ihn genau anzusehen: seine Tonwertkurve im Vergleich zum Standard-Bild der Kamera, 24 Farbfelder vor und nach dem Film und wie viel Körnung, Farbe, Biss und Wärme er hat. Left/Right blättern durch die Filme; Stärke einstellen und anwenden geht auf demselben Bildschirm.",
       "cl-031-2":"<b>Neu: FINE-TUNE.</b> Drücken Sie noch einmal <b>PLAY</b> für FINE-TUNE: Strength, Contrast, Highlight, Shadow und Saturation, jeweils von -5 bis +5, für Filme und für Ihre eigenen LUTs. Wie bei NOVA für die GX80 wirken sie auf das Bild vor dem Look, sodass der Film seinen Charakter behält. SET übernimmt, Q.MENU bricht ab. Jeder Look merkt sich seine eigene Feinabstimmung.",
       "cl-031-3":"<b>Neu: ein Farbrad für jeden Look.</b> FINE-TUNE hat eine zweite Seite: Wählen Sie einen von 12 Farbtönen und machen Sie ihn kräftiger oder zurückhaltender (-5 bis +5), über dem Look. „Reset all...“ setzt nach einer Rückfrage jede Zeile dieses Looks auf den Ausgangswert zurück.",
@@ -551,8 +541,7 @@
       "cl-030-12":"<b>Behoben: Farben wie vorgesehen.</b> Bisher zeigte die GX9 jeden Look mit gespiegelter Farbverschiebung, auf dem Bildschirm ebenso wie im gespeicherten Foto: Neutrale Grautöne stimmten, daher wirkten die meisten Filme nur etwas daneben, aber warme Verschiebungen wurden kühl, und eine Teal-Orange-LUT vertauschte ihre Tönungen. Jeder Film, jede eigene LUT und jedes Rezept sieht jetzt so aus wie vorgesehen, daher sehen Filme etwas anders aus als in 0.2.3.",
       "cl-030-9":"<b>Im Arbeitsspeicher (RAM) gehalten, nicht auf der Karte.</b> Favoriten, Rezepte, Stärken und Einstellungen bleiben bei normalem Ausschalten mit dem Schalter erhalten und werden gelöscht, wenn der Akku herausgenommen wird (auch nach einem Karten-Update). 0.3.0 schreibt nie auf die Karte; das Speichern dort kommt später, mit eigenen Sicherheitsprüfungen (siehe <a href='pages/safety.html#v030'>Sicherheit</a>).",
       "cl-030-10":"<b>Bekannte Probleme:</b> Mit einem Autofokus-Objektiv kann auf dem Monitor beim Öffnen von NOVAX9 noch kurz das kameraeigene Menü erscheinen. Mit einigen Olympus-Objektiven kann das Filmmenü noch einfrieren und Live-View noch gestreckt sein (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Ein kurzer Tastendruck im Menü kann ab und zu noch verloren gehen. Einige lange Filmbeschreibungen werden mit „...“ abgeschnitten. Wenn 0.3.0 Ihnen Probleme macht, kehren Sie zu 0.2.3 zurück, der stabilen Version.",
-      "cl-030-11":"<b>Danke</b> an das Luminol-Projekt für das offene LUT-Format <code>.S5L</code>, das NOVAX9 liest, und an <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> für die LUT-Sets aus der Community, die jetzt in der Kamera laden.",
-      "cl-note":"Was als Nächstes kommt (0.3.2: die Kameramenüs auf Vietnamesisch, danach auf Chinesisch und Japanisch; Speichern auf der Karte später, mit eigenen Sicherheitsprüfungen), steht in der <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>Status-Tabelle des Repositorys</a>."
+      "cl-030-11":"<b>Danke</b> an das Luminol-Projekt für das offene LUT-Format <code>.S5L</code>, das NOVAX9 liest, und an <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> für die LUT-Sets aus der Community, die jetzt in der Kamera laden.", "cl-next-h":"Was als Nächstes kommt", "cl-next":"Als Nächstes kommt 0.3.2: die Kameramenüs auf Vietnamesisch, danach auf Chinesisch und Japanisch. Das Speichern auf der Karte folgt später, mit eigenen Sicherheitsprüfungen. Den aktuellen Stand zeigt die <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>Status-Tabelle des Repositorys</a>."
     },
     zh: {
       "meta-title":"更新日志｜适用于松下 LUMIX GX9 的 NOVAX9 自定义固件",
@@ -562,10 +551,8 @@
       "nav-home":"首页",
       "nav-start":"快速上手",
       "nav-install":"安装",
-      "nav-docs":"文档",
       "nav-faq":"常见问题",
       "nav-changelog":"更新日志",
-      "nav-limits":"已知限制",
       "nav-safety":"安全",
       "nav-contribute":"参与贡献",
       "nav-tribute":"致谢",
@@ -577,9 +564,7 @@
       "cl-kicker":"更新日志",
       "cl-title":"更新日志",
       "cl-lead":"NOVAX9 的每一个版本及其变更内容。仅适用于 GX9。",
-      "cl-new031":"<b>0.3.1 新功能：</b>每款胶卷的 DETAIL 界面、每种风格都带色轮的 FINE-TUNE、直接从快速切换进入微调，以及按 DISP. 查看每个项目的简短说明。对 0.1.x、0.2.x 和 0.3.0 而言只需更新卡上文件：替换 <code>GX9LDR.BIN</code>，无需重新刷写固件。<b>0.2.3 仍是稳定版本</b>，可随时回退。请参阅<a href='pages/limitations.html'>已知问题</a>。",
-      "cl-v031":"0.3.1（最新版）｜2026 年 12 月 19 日",
-      "cl-v031-sub":"<b>细看每款胶卷，按您的喜好微调，每种风格都有色轮。</b>对于正在使用 0.1.x、0.2.x 或 0.3.0 的用户，只需更新卡上文件：替换 <code>GX9LDR.BIN</code>（保留 <code>NOVALUTS.BIN</code> 和您的 <code>CUSTLUTS</code> 文件夹），然后冷启动（取出电池再装回）；无需重新刷写固件。拔卡后相机仍恢复为原厂 GX9。SETTINGS -> About NOVAX9 显示“NOVAX9 0.3.1 (20261219)”。<b>0.2.3 仍是稳定版本：</b>如果 0.3.1 给您带来问题，请回退到 0.2.3（参阅<a href='faq.html'>常见问题</a>）。",
+      "cl-v031":"0.3.1（最新版）｜2026 年 12 月 19 日", "cl-v031-sub-r2":"<b>细看每款胶卷，按您的喜好微调，每种风格都有色轮。</b>对于正在使用 0.1.x、0.2.x 或 0.3.0 的用户，只需更新卡上文件。替换 <code>GX9LDR.BIN</code>（保留 <code>NOVALUTS.BIN</code> 和您的 <code>CUSTLUTS</code> 文件夹），然后冷启动：取出电池，等待 1 分钟，装回后开机；无需重新刷写固件。拔卡后相机仍恢复为原厂 GX9。SETTINGS -> About NOVAX9 显示“NOVAX9 0.3.1 (20261219)”。<b>0.2.3 仍是稳定版本：</b>如果 0.3.1 给您带来问题，请回退到 0.2.3（参阅<a href='faq.html'>常见问题</a>）。",
       "cl-031-1":"<b>新增：胶卷 DETAIL。</b>在 FILMS 界面中，在某款胶卷上按 <b>PLAY</b> 即可细看：与相机“标准”画面对比的影调曲线、应用胶卷前后的 24 个色块，以及它的颗粒、色彩、反差感和暖调程度。用 Left/Right 切换胶卷；在同一界面即可设置浓度并应用。",
       "cl-031-2":"<b>新增：FINE-TUNE。</b>再按一次 <b>PLAY</b> 进入 FINE-TUNE（微调）：Strength、Contrast、Highlight、Shadow 和 Saturation，每项从 -5 到 +5，适用于胶卷和您自己的自定义 LUT。与 GX80 上的 NOVA 一样，这些调整作用于应用风格之前的画面，因此胶卷保留自己的特色。按 SET 保留，按 Q.MENU 取消。每种风格都会记住自己的微调。",
       "cl-031-3":"<b>新增：每种风格都有色轮。</b>FINE-TUNE 有第二页：从 12 个色相中选一个，在风格之上让它更浓或更淡（-5 到 +5）。“Reset all...”在确认后把该风格的每一行恢复为初始值。",
@@ -606,8 +591,7 @@
       "cl-030-12":"<b>修复：色彩符合设计。</b>此前，GX9 显示每种风格时其色偏都是镜像的，屏幕上和保存的照片中都是如此：中性灰是正确的，所以大多数胶卷看起来只是略有偏差，但暖色偏移会变成冷色，青橙 LUT 的色调也会互换。现在每款胶卷、自定义 LUT 和配方都呈现为设计的样子，因此胶卷看起来与 0.2.3 略有不同。",
       "cl-030-9":"<b>保存在内存（RAM）中，而不是卡上。</b>收藏、配方、浓度和设置在用电源开关正常关机时会保留，取出电池后会被清除（更新卡上文件后也会如此）。0.3.0 从不写入卡；保存到卡上的功能将在之后推出，并配有专门的安全检查（参阅<a href='pages/safety.html#v030'>安全</a>）。",
       "cl-030-10":"<b>已知问题：</b>在显示屏上使用自动对焦镜头时，打开 NOVAX9 时相机自身的菜单仍可能短暂显示。使用某些奥林巴斯镜头时，胶卷菜单仍可能卡死，实时取景仍可能被拉伸（<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>、<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>）。在菜单中快速按键偶尔仍可能被漏掉。部分较长的胶卷说明会被截断，以“...”结尾。如果 0.3.0 给您带来问题，请回退到稳定版本 0.2.3。",
-      "cl-030-11":"<b>感谢</b> Luminol 项目提供了 NOVAX9 所读取的开放 <code>.S5L</code> LUT 格式，并感谢 <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> 提供了现在可以在相机中加载的社区 LUT 套装。",
-      "cl-note":"下一步计划，即 0.3.2：相机菜单的越南语版本，之后是中文和日文；之后推出保存到卡上的功能，并配有专门的安全检查。进展记录在<a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>仓库的 Status 表格</a>中。",
+      "cl-030-11":"<b>感谢</b> Luminol 项目提供了 NOVAX9 所读取的开放 <code>.S5L</code> LUT 格式，并感谢 <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> 提供了现在可以在相机中加载的社区 LUT 套装。", "cl-next-h":"接下来的计划", "cl-next":"下一个版本是 0.3.2：相机上的菜单将先支持越南语，然后是中文和日语。保存到卡的功能稍后推出，并配有专门的安全检查。<a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>仓库的 Status 表</a>记录了全部进展。",
       "cl-older":"以下较早版本的说明为英文。"
     },
     ja: {
@@ -618,10 +602,8 @@
       "nav-home":"ホーム",
       "nav-start":"はじめに",
       "nav-install":"インストール",
-      "nav-docs":"ドキュメント",
       "nav-faq":"よくあるご質問",
       "nav-changelog":"更新履歴",
-      "nav-limits":"制限事項",
       "nav-safety":"安全",
       "nav-contribute":"参加・協力",
       "nav-tribute":"謝辞",
@@ -633,9 +615,7 @@
       "cl-kicker":"更新履歴",
       "cl-title":"更新履歴",
       "cl-lead":"NOVAX9のすべてのリリースと変更内容。LUMIX GX9（日本名 DC-GX7MK3）専用です。",
-      "cl-new031":"<b>0.3.1の新機能：</b>すべてのフィルムのDETAIL画面、すべてのルックにカラーホイールが付いたFINE-TUNE、クイック切り換えから直接できる微調整、DISP.で各項目の短い説明。0.1.x／0.2.x／0.3.0からは、カードのファイルを入れ替えるだけのアップデートです（<code>GX9LDR.BIN</code>を置き換えるだけで、ファームウェアの書き換えは不要）。戻す先としては、<b>0.2.3が引き続き安定版です</b>。<a href='pages/limitations.html'>既知の問題</a>もご覧ください。",
-      "cl-v031":"0.3.1（最新版）・2026年12月19日",
-      "cl-v031-sub":"<b>フィルムをじっくり見て、好みに微調整。すべてのルックにカラーホイール。</b>0.1.x／0.2.x／0.3.0をお使いの方は、カードの更新だけで済みます。<code>GX9LDR.BIN</code>を置き換え（<code>NOVALUTS.BIN</code>と<code>CUSTLUTS</code>フォルダーはそのまま）、コールドブート（バッテリーを抜いて入れ直す）してください。ファームウェアの書き換えは不要です。カードを抜けば従来どおり純正状態のGX9に戻ります。SETTINGS → About NOVAX9に「NOVAX9 0.3.1 (20261219)」と表示されます。<b>0.2.3が引き続き安定版です。</b>0.3.1で問題が起きた場合は、0.2.3に戻してください（<a href='faq.html'>よくあるご質問</a>を参照）。",
+      "cl-v031":"0.3.1（最新版）・2026年12月19日", "cl-v031-sub-r2":"<b>フィルムをじっくり見て、好みに微調整。すべてのルックにカラーホイール。</b>0.1.x／0.2.x／0.3.0をお使いの方は、カードの更新だけで済みます。<code>GX9LDR.BIN</code>を置き換えてから（<code>NOVALUTS.BIN</code>と<code>CUSTLUTS</code>フォルダーはそのまま）、コールドブートします。バッテリーを抜いて1分待ち、入れ直してから電源を入れてください。ファームウェアの書き換えは不要です。カードを抜けば従来どおり純正状態のGX9に戻ります。SETTINGS → About NOVAX9に「NOVAX9 0.3.1 (20261219)」と表示されます。<b>0.2.3が引き続き安定版です。</b>0.3.1で問題が起きた場合は、0.2.3に戻してください（<a href='faq.html'>よくあるご質問</a>を参照）。",
       "cl-031-1":"<b>新機能：フィルムのDETAIL。</b>FILMS画面でフィルムを選んで<b>PLAY</b>を押すと、そのフィルムを詳しく見られます。カメラのスタンダードと比べたトーンカーブ、フィルム適用前後の24色のカラーパッチ、粒状・色・コントラスト感・暖かさの度合い。Left／Rightでフィルムを切り換え、同じ画面で濃度の設定と適用ができます。",
       "cl-031-2":"<b>新機能：FINE-TUNE。</b>もう一度<b>PLAY</b>を押すとFINE-TUNE（微調整）が開きます。Strength、Contrast、Highlight、Shadow、Saturationをそれぞれ-5〜+5で設定でき、フィルムにも自分のカスタムLUTにも使えます。GX80用のNOVAと同じく、これらはルックの前の画像に作用するので、フィルムの持ち味は保たれます。SETで確定、Q.MENUでキャンセル。微調整はルックごとに記憶されます。",
       "cl-031-3":"<b>新機能：すべてのルックにカラーホイール。</b>FINE-TUNEには2ページ目があり、12色相から1つを選んで、ルックの上から強めたり弱めたり（-5〜+5）できます。「Reset all...」は、確認のあと、そのルックのすべての行を初期値に戻します。",
@@ -662,8 +642,7 @@
       "cl-030-12":"<b>修正：設計どおりの色に。</b>これまでGX9では、すべてのルックの色ずれが反転して表示されており、画面表示でも保存される写真でも同じでした。ニュートラルなグレーは正しかったため、ほとんどのフィルムは少しずれて見える程度でしたが、暖色寄りの色ずれは寒色に、ティール＆オレンジのLUTは色味が入れ替わっていました。現在は、すべてのフィルム、カスタムLUT、レシピが設計どおりの見え方になるため、フィルムの見え方は0.2.3とは少し異なります。",
       "cl-030-9":"<b>カードではなくメモリー（RAM）に保持。</b>お気に入り、レシピ、濃度、設定は、電源スイッチによる通常の電源オフでは残り、バッテリーを抜くと消去されます（カードのアップデート後も同様）。0.3.0はカードに一切書き込みません。カードへの保存は、専用の安全チェックを経たうえで今後対応します（<a href='pages/safety.html#v030'>安全</a>を参照）。",
       "cl-030-10":"<b>既知の問題：</b>モニター表示でAFレンズを使っている場合、NOVAX9を開くときにカメラ本来のメニューが一瞬表示されることがあります。一部のオリンパス製レンズでは、フィルムメニューのフリーズやライブビューの引き伸ばしがまだ起きることがあります（<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>、<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>）。メニューで素早く押した操作が、まれに反映されないことがあります。長いフィルムの説明文の一部は、途中で「...」になります。0.3.0で問題が起きた場合は、安定版の0.2.3に戻してください。",
-      "cl-030-11":"NOVAX9が読み込むオープンな<code>.S5L</code> LUT形式を公開しているLuminolプロジェクトと、カメラで読み込めるようになったコミュニティのLUTセットを提供してくれた<a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a>さんに、<b>感謝します</b>。",
-      "cl-note":"今後の予定は<a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>リポジトリのStatus表</a>で管理しています。0.3.2：カメラのメニューのベトナム語、続いて中国語と日本語。カードへの保存は、専用の安全チェックを経たうえで、その後に対応します。",
+      "cl-030-11":"NOVAX9が読み込むオープンな<code>.S5L</code> LUT形式を公開しているLuminolプロジェクトと、カメラで読み込めるようになったコミュニティのLUTセットを提供してくれた<a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a>さんに、<b>感謝します</b>。", "cl-next-h":"今後の予定", "cl-next":"次は0.3.2です。カメラ上のメニューがまずベトナム語に、続いて中国語と日本語に対応します。カードへの保存はその後で、専用の安全チェックとともに導入します。進み具合はすべて<a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>リポジトリのStatus表</a>で確認できます。",
       "cl-older":"以下の過去のリリースは英語で掲載しています。"
     },
     fr: {
@@ -675,10 +654,8 @@
       "nav-home":"Accueil",
       "nav-start":"Premiers pas",
       "nav-install":"Installation",
-      "nav-docs":"Documentation",
       "nav-faq":"FAQ",
       "nav-changelog":"Journal des modifications",
-      "nav-limits":"Limitations",
       "nav-safety":"Sécurité",
       "nav-contribute":"Contribuer",
       "nav-tribute":"Remerciements",
@@ -690,9 +667,7 @@
       "cl-kicker":"Journal des modifications",
       "cl-title":"Journal des modifications",
       "cl-lead":"Chaque version de NOVAX9 et ce qui a changé. GX9 uniquement.",
-      "cl-new031":"<b>Nouveau dans la 0.3.1 :</b> un écran DETAIL pour chaque pellicule, FINE-TUNE avec une roue chromatique pour chaque rendu, le réglage fin directement depuis le changement rapide, et une courte description de chaque élément (touche DISP.). Une mise à jour par la carte uniquement pour les 0.1.x, 0.2.x et 0.3.0 - remplacez <code>GX9LDR.BIN</code>, sans reflasher. <b>La 0.2.3 reste la version stable</b> sur laquelle revenir. Voir <a href='pages/limitations.html'>Problèmes connus</a>.",
-      "cl-v031":"0.3.1 (dernière version) - 19 déc. 2026",
-      "cl-v031-sub":"<b>Regardez chaque pellicule de plus près, ajustez-la, et une roue chromatique pour chaque rendu.</b> Mise à jour par la carte uniquement pour quiconque est en 0.1.x, 0.2.x ou 0.3.0 - remplacez <code>GX9LDR.BIN</code> (gardez <code>NOVALUTS.BIN</code> et votre dossier <code>CUSTLUTS</code>), puis faites un démarrage à froid (retirez la batterie et remettez-la) ; sans reflasher. Retirer la carte ramène toujours à un GX9 d'origine. SETTINGS -> About NOVAX9 affiche « NOVAX9 0.3.1 (20261219) ». <b>La 0.2.3 reste la version stable :</b> si la 0.3.1 vous pose problème, revenez-y (voir la <a href='faq.html'>FAQ</a>).",
+      "cl-v031":"0.3.1 (dernière version) - 19 déc. 2026", "cl-v031-sub-r2":"<b>Regardez chaque pellicule de plus près, ajustez-la, et une roue chromatique pour chaque rendu.</b> Mise à jour par la carte uniquement pour quiconque est en 0.1.x, 0.2.x ou 0.3.0 - remplacez <code>GX9LDR.BIN</code> (gardez <code>NOVALUTS.BIN</code> et votre dossier <code>CUSTLUTS</code>), puis faites un démarrage à froid : retirez la batterie, attendez 1 minute, remettez-la et allumez l'appareil ; sans reflasher. Retirer la carte ramène toujours à un GX9 d'origine. SETTINGS -> About NOVAX9 affiche « NOVAX9 0.3.1 (20261219) ». <b>La 0.2.3 reste la version stable :</b> si la 0.3.1 vous pose problème, revenez-y (voir la <a href='faq.html'>FAQ</a>).",
       "cl-031-1":"<b>Nouveau : DETAIL d'une pellicule.</b> Sur l'écran FILMS, appuyez sur <b>PLAY</b> sur une pellicule pour la voir de près : sa courbe de tons face à l'image Standard de l'appareil, 24 plages de couleur avant et après la pellicule, et la quantité de grain, de couleur, de punch et de chaleur qu'elle apporte. Left/Right passent d'une pellicule à l'autre ; réglez l'intensité et appliquez-la depuis le même écran.",
       "cl-031-2":"<b>Nouveau : FINE-TUNE.</b> Appuyez de nouveau sur <b>PLAY</b> pour FINE-TUNE (réglage fin) : Strength, Contrast, Highlight, Shadow et Saturation, chacun de -5 à +5, pour les pellicules et pour vos propres LUT. Comme dans NOVA pour le GX80, ces réglages agissent sur l'image avant le rendu, si bien que la pellicule garde son caractère. SET valide, Q.MENU annule. Chaque rendu garde son propre réglage.",
       "cl-031-3":"<b>Nouveau : une roue chromatique pour chaque rendu.</b> FINE-TUNE a une deuxième page : choisissez l'une des 12 teintes et renforcez-la ou adoucissez-la (-5 à +5), par-dessus le rendu. « Reset all... » remet chaque ligne de ce rendu à son point de départ, après confirmation.",
@@ -719,8 +694,7 @@
       "cl-030-12":"<b>Corrigé : des couleurs conformes à leur conception.</b> Jusqu'ici, le GX9 affichait chaque rendu avec son décalage de couleur inversé, à l'écran comme sur la photo enregistrée : les gris neutres étaient justes, la plupart des pellicules semblaient donc seulement un peu décalées, mais les décalages chauds devenaient froids et une LUT bleu-vert et orange échangeait ses teintes. Chaque pellicule, LUT personnalisée et recette a désormais l'aspect prévu : les pellicules sont donc un peu différentes de la 0.2.3.",
       "cl-030-9":"<b>Gardé en mémoire vive (RAM), pas sur la carte.</b> Les favoris, les recettes, les intensités et les réglages sont conservés lors d'une mise hors tension normale par l'interrupteur, et effacés quand la batterie est retirée (et aussi après une mise à jour par la carte). La 0.3.0 n'écrit jamais sur la carte ; l'enregistrement sur la carte viendra plus tard, avec ses propres contrôles de sécurité (voir <a href='pages/safety.html#v030'>Sécurité</a>).",
       "cl-030-10":"<b>Problèmes connus :</b> avec un objectif autofocus, sur l'écran arrière, le menu de l'appareil peut encore apparaître un instant à l'ouverture de NOVAX9. Avec certains objectifs Olympus, le menu pellicule peut encore se figer et la visée en direct peut encore s'étirer (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Un appui rapide dans le menu peut encore être manqué de temps en temps. Certaines descriptions longues de pellicules sont tronquées par « ... ». Si la 0.3.0 vous pose problème, revenez à la 0.2.3, la version stable.",
-      "cl-030-11":"<b>Merci</b> au projet Luminol pour le format ouvert de LUT <code>.S5L</code> que lit NOVAX9, et à <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> pour les jeux de LUT de la communauté qui se chargent désormais dans l'appareil.",
-      "cl-note":"La suite - 0.3.2 : les menus de l'appareil en vietnamien, puis en chinois et en japonais ; l'enregistrement sur la carte plus tard, avec ses propres contrôles de sécurité - est suivie dans le <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>tableau Status du dépôt</a>."
+      "cl-030-11":"<b>Merci</b> au projet Luminol pour le format ouvert de LUT <code>.S5L</code> que lit NOVAX9, et à <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> pour les jeux de LUT de la communauté qui se chargent désormais dans l'appareil.", "cl-next-h":"La suite", "cl-next":"Prochaine étape, la 0.3.2 : les menus de l'appareil en vietnamien, puis en chinois et en japonais. La sauvegarde sur la carte viendra plus tard, avec ses propres contrôles de sécurité. Le <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>tableau Status du dépôt</a> suit tout cela."
     },
     it: {
       "cl-older":"",
@@ -731,10 +705,8 @@
       "nav-home":"Home",
       "nav-start":"Per iniziare",
       "nav-install":"Installazione",
-      "nav-docs":"Documentazione",
       "nav-faq":"FAQ",
       "nav-changelog":"Registro modifiche",
-      "nav-limits":"Limitazioni",
       "nav-safety":"Sicurezza",
       "nav-contribute":"Contribuisci",
       "nav-tribute":"Ringraziamenti",
@@ -746,9 +718,7 @@
       "cl-kicker":"Registro modifiche",
       "cl-title":"Registro modifiche",
       "cl-lead":"Ogni release di NOVAX9 e cosa è cambiato. Solo GX9.",
-      "cl-new031":"<b>Novità della 0.3.1:</b> una schermata DETAIL per ogni pellicola, FINE-TUNE con una ruota dei colori per ogni look, la regolazione fine direttamente dal cambio rapido e, con DISP., una breve descrizione di ogni voce. Un aggiornamento solo della scheda per la 0.1.x, la 0.2.x e la 0.3.0: sostituisci <code>GX9LDR.BIN</code>, senza riscrivere il firmware. <b>La 0.2.3 resta la versione stabile</b> a cui tornare. Vedi <a href='pages/limitations.html'>Problemi noti</a>.",
-      "cl-v031":"0.3.1 (Ultima) - 19 dic 2026",
-      "cl-v031-sub":"<b>Guarda ogni pellicola da vicino, regolala con precisione, e una ruota dei colori per ogni look.</b> Aggiornamento solo della scheda per chi ha la 0.1.x, la 0.2.x o la 0.3.0: sostituisci <code>GX9LDR.BIN</code> (tieni <code>NOVALUTS.BIN</code> e la tua cartella <code>CUSTLUTS</code>), poi fai un avvio a freddo (togli e reinserisci la batteria); senza riscrivere il firmware. Senza scheda torni comunque a una GX9 di serie. SETTINGS -> About NOVAX9 mostra «NOVAX9 0.3.1 (20261219)». <b>La 0.2.3 resta la versione stabile:</b> se la 0.3.1 ti dà problemi, torna a quella (vedi le <a href='faq.html'>FAQ</a>).",
+      "cl-v031":"0.3.1 (Ultima) - 19 dic 2026", "cl-v031-sub-r2":"<b>Guarda ogni pellicola da vicino, regolala con precisione, e una ruota dei colori per ogni look.</b> Aggiornamento solo della scheda per chi ha la 0.1.x, la 0.2.x o la 0.3.0: sostituisci <code>GX9LDR.BIN</code> (tieni <code>NOVALUTS.BIN</code> e la tua cartella <code>CUSTLUTS</code>), poi fai un avvio a freddo: togli la batteria, attendi 1 minuto, reinseriscila e accendi; senza riscrivere il firmware. Senza scheda torni comunque a una GX9 di serie. SETTINGS -> About NOVAX9 mostra «NOVAX9 0.3.1 (20261219)». <b>La 0.2.3 resta la versione stabile:</b> se la 0.3.1 ti dà problemi, torna a quella (vedi le <a href='faq.html'>FAQ</a>).",
       "cl-031-1":"<b>Nuovo: DETAIL della pellicola.</b> Nella schermata FILMS, premi <b>PLAY</b> su una pellicola per vederla da vicino: la sua curva tonale rispetto all'immagine Standard della fotocamera, 24 tasselli di colore prima e dopo la pellicola, e quanta grana, colore, incisività e calore ha. Left/Right scorrono le pellicole; dalla stessa schermata imposti l'intensità e la applichi.",
       "cl-031-2":"<b>Nuovo: FINE-TUNE.</b> Premi di nuovo <b>PLAY</b> per FINE-TUNE (regolazione fine): Strength, Contrast, Highlight, Shadow e Saturation, ognuna da -5 a +5, per le pellicole e per le tue LUT personalizzate. Come in NOVA per la GX80, agiscono sull'immagine prima del look, così la pellicola mantiene il suo carattere. SET conferma, Q.MENU annulla. Ogni look ricorda la propria regolazione.",
       "cl-031-3":"<b>Nuovo: una ruota dei colori per ogni look.</b> FINE-TUNE ha una seconda pagina: scegli una delle 12 tinte e rendila più forte o più tenue (-5 a +5), sopra il look. «Reset all...» riporta ogni riga di quel look al punto di partenza, dopo una conferma.",
@@ -775,8 +745,7 @@
       "cl-030-12":"<b>Corretto: colori come previsto.</b> Finora la GX9 mostrava ogni look con la sua dominante di colore specchiata, sullo schermo come nella foto salvata: i grigi neutri erano corretti, quindi la maggior parte delle pellicole sembrava solo un po' diversa, ma le dominanti calde risultavano fredde e una LUT teal-orange scambiava le sue tinte. Ora ogni pellicola, LUT personalizzata e ricetta appare come è stata progettata, quindi le pellicole hanno un aspetto un po' diverso rispetto alla 0.2.3.",
       "cl-030-9":"<b>Conservati nella memoria RAM, non sulla scheda.</b> Preferiti, ricette, intensità e impostazioni restano dopo un normale spegnimento con l'interruttore, e vengono cancellati quando si toglie la batteria (anche dopo un aggiornamento della scheda). La 0.3.0 non scrive mai sulla scheda; il salvataggio lì arriverà più avanti, con i suoi controlli di sicurezza (vedi <a href='pages/safety.html#v030'>Sicurezza</a>).",
       "cl-030-10":"<b>Problemi noti:</b> con un obiettivo autofocus, usando il monitor, il menu della fotocamera può ancora apparire per un attimo quando NOVAX9 si apre. Con alcuni obiettivi Olympus il menu pellicole può ancora bloccarsi e il live view può ancora apparire stirato (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Ogni tanto una pressione rapida nel menu può ancora non essere registrata. Alcune descrizioni lunghe delle pellicole vengono troncate con «...». Se la 0.3.0 ti dà problemi, torna alla 0.2.3, la versione stabile.",
-      "cl-030-11":"<b>Grazie</b> al progetto Luminol per il formato LUT aperto <code>.S5L</code> che NOVAX9 legge, e a <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> per i set di LUT della comunità che ora si caricano nella fotocamera.",
-      "cl-note":"Cosa arriva dopo - 0.3.2: i menu della fotocamera in vietnamita, poi in cinese e giapponese; il salvataggio sulla scheda più avanti, con i suoi controlli di sicurezza - è seguito nella <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>tabella Status del repository</a>."
+      "cl-030-11":"<b>Grazie</b> al progetto Luminol per il formato LUT aperto <code>.S5L</code> che NOVAX9 legge, e a <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> per i set di LUT della comunità che ora si caricano nella fotocamera.", "cl-next-h":"Cosa arriva dopo", "cl-next":"La prossima è la 0.3.2: i menu della fotocamera in vietnamita, poi in cinese e giapponese. Il salvataggio sulla scheda arriverà più avanti, con i suoi controlli di sicurezza. La <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>tabella Status del repository</a> tiene traccia di tutto."
     },
     ru: {
       "cl-older":"",
@@ -787,10 +756,8 @@
       "nav-home":"Главная",
       "nav-start":"Начало работы",
       "nav-install":"Установка",
-      "nav-docs":"Документация",
       "nav-faq":"FAQ",
       "nav-changelog":"Журнал изменений",
-      "nav-limits":"Ограничения",
       "nav-safety":"Безопасность",
       "nav-contribute":"Участие",
       "nav-tribute":"Благодарности",
@@ -802,9 +769,7 @@
       "cl-kicker":"Журнал изменений",
       "cl-title":"Журнал изменений",
       "cl-lead":"Все релизы NOVAX9 и что в них изменилось. Только GX9.",
-      "cl-new031":"<b>Новое в 0.3.1:</b> экран DETAIL для каждой плёнки, FINE-TUNE с цветовым колесом для каждого стиля, точная настройка прямо из быстрого переключения и краткое описание каждого пункта (кнопка DISP.). Обновление только через карту для 0.1.x, 0.2.x и 0.3.0 - замените <code>GX9LDR.BIN</code>, перепрошивка не нужна. <b>0.2.3 остаётся стабильной версией</b>, к которой можно вернуться. См. <a href='pages/limitations.html'>Известные проблемы</a>.",
-      "cl-v031":"0.3.1 (последняя) - 19 дек. 2026",
-      "cl-v031-sub":"<b>Каждая плёнка вблизи, точная настройка и цветовое колесо для каждого стиля.</b> Только через карту для всех, у кого 0.1.x, 0.2.x или 0.3.0: замените <code>GX9LDR.BIN</code> (оставьте <code>NOVALUTS.BIN</code> и вашу папку <code>CUSTLUTS</code>), затем выполните холодный старт (выньте и снова вставьте аккумулятор); перепрошивка не нужна. Без карты камера по-прежнему становится заводской GX9. SETTINGS -> About NOVAX9 показывает «NOVAX9 0.3.1 (20261219)». <b>0.2.3 остаётся стабильной версией:</b> если с 0.3.1 возникнут проблемы, вернитесь к ней (см. <a href='faq.html'>Вопросы и ответы</a>).",
+      "cl-v031":"0.3.1 (последняя) - 19 дек. 2026", "cl-v031-sub-r2":"<b>Каждая плёнка вблизи, точная настройка и цветовое колесо для каждого стиля.</b> Только через карту для всех, у кого 0.1.x, 0.2.x или 0.3.0: замените <code>GX9LDR.BIN</code> (оставьте <code>NOVALUTS.BIN</code> и вашу папку <code>CUSTLUTS</code>), затем выполните холодный старт: выньте аккумулятор, подождите 1 минуту, вставьте его обратно и включите камеру; перепрошивка не нужна. Без карты камера по-прежнему становится заводской GX9. SETTINGS -> About NOVAX9 показывает «NOVAX9 0.3.1 (20261219)». <b>0.2.3 остаётся стабильной версией:</b> если с 0.3.1 возникнут проблемы, вернитесь к ней (см. <a href='faq.html'>Вопросы и ответы</a>).",
       "cl-031-1":"<b>Новое: DETAIL для плёнки.</b> На экране FILMS нажмите <b>PLAY</b> на плёнке, чтобы рассмотреть её: тональная кривая в сравнении со стандартной картинкой камеры (Standard), 24 цветовых поля до и после плёнки и сколько в ней зерна, цвета, контраста и тепла. Влево/Вправо переключают плёнки; интенсивность задаётся и применяется на том же экране.",
       "cl-031-2":"<b>Новое: FINE-TUNE.</b> Нажмите <b>PLAY</b> ещё раз для FINE-TUNE (точной настройки): Strength, Contrast, Highlight, Shadow и Saturation, каждый от -5 до +5, для плёнок и для ваших пользовательских LUT. Как в NOVA для GX80, они действуют на изображение до стиля, поэтому плёнка сохраняет свой характер. SET сохраняет, Q.MENU отменяет. Каждый стиль помнит свою настройку.",
       "cl-031-3":"<b>Новое: цветовое колесо для каждого стиля.</b> У FINE-TUNE есть вторая страница: выберите один из 12 цветовых тонов и сделайте его сильнее или мягче (от -5 до +5), поверх стиля. «Reset all...» после подтверждения возвращает все строки этого стиля к исходным значениям.",
@@ -831,8 +796,7 @@
       "cl-030-12":"<b>Исправлено: цвета как задумано.</b> До сих пор GX9 показывала каждый стиль с зеркально отражённым цветовым сдвигом - и на экране, и на сохранённом фото: нейтральные серые были верными, поэтому большинство плёнок выглядели лишь слегка не так, но тёплые сдвиги становились холодными, а LUT в стиле teal-orange меняла оттенки местами. Теперь каждая плёнка, пользовательская LUT и рецепт выглядят так, как задумано, поэтому плёнки выглядят немного иначе, чем в 0.2.3.",
       "cl-030-9":"<b>Хранится в RAM, а не на карте.</b> Избранное, рецепты, интенсивность и настройки сохраняются при обычном выключении выключателем и стираются, когда вынимается аккумулятор (а также после обновления с карты). 0.3.0 никогда не записывает на карту; сохранение туда появится позже, со своими проверками безопасности (см. <a href='pages/safety.html#v030'>Безопасность</a>).",
       "cl-030-10":"<b>Известные проблемы:</b> с автофокусным объективом на мониторе собственное меню камеры всё ещё может на мгновение появляться при открытии NOVAX9. С некоторыми объективами Olympus меню плёнок всё ещё может зависать, а изображение Live View - растягиваться (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Быстрое нажатие в меню иногда всё ещё может не срабатывать. Некоторые длинные описания плёнок обрезаются с «...». Если с 0.3.0 возникнут проблемы, вернитесь к 0.2.3 - стабильной версии.",
-      "cl-030-11":"<b>Спасибо</b> проекту Luminol за открытый формат LUT <code>.S5L</code>, который читает NOVAX9, и <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> за наборы LUT от сообщества, которые теперь загружаются в камеру.",
-      "cl-note":"Что дальше - 0.3.2: меню камеры на вьетнамском, затем на китайском и японском; сохранение на карту - позже, со своими проверками безопасности. Всё это отслеживается в <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>таблице Status в репозитории</a>."
+      "cl-030-11":"<b>Спасибо</b> проекту Luminol за открытый формат LUT <code>.S5L</code>, который читает NOVAX9, и <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> за наборы LUT от сообщества, которые теперь загружаются в камеру.", "cl-next-h":"Что дальше", "cl-next":"Следующая версия - 0.3.2: меню камеры на вьетнамском, затем на китайском и японском. Сохранение на карту появится позже, со своими проверками безопасности. Всё это отслеживается в <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>таблице Status в репозитории</a>."
     },
     uk: {
       "cl-older":"",
@@ -843,10 +807,8 @@
       "nav-home":"Головна",
       "nav-start":"Початок роботи",
       "nav-install":"Встановлення",
-      "nav-docs":"Документація",
       "nav-faq":"FAQ",
       "nav-changelog":"Журнал змін",
-      "nav-limits":"Обмеження",
       "nav-safety":"Безпека",
       "nav-contribute":"Долучитися",
       "nav-tribute":"Подяки",
@@ -858,9 +820,7 @@
       "cl-kicker":"Журнал змін",
       "cl-title":"Журнал змін",
       "cl-lead":"Кожен реліз NOVAX9 і що в ньому змінилося. Лише GX9.",
-      "cl-new031":"<b>Нове в 0.3.1:</b> екран DETAIL для кожної плівки, FINE-TUNE з колом кольорів для кожного стилю, точне налаштування просто зі швидкого перемикання і короткий опис кожного пункту (кнопка DISP.). Оновлення лише через карту для 0.1.x, 0.2.x і 0.3.0 - замініть <code>GX9LDR.BIN</code>, без повторного прошивання. <b>0.2.3 лишається стабільною версією</b>, до якої можна повернутися. Див. <a href='pages/limitations.html'>Відомі проблеми</a>.",
-      "cl-v031":"0.3.1 (остання) - 19 грудня 2026",
-      "cl-v031-sub":"<b>Кожна плівка зблизька, точне налаштування і коло кольорів для кожного стилю.</b> Лише через карту для всіх, хто на 0.1.x, 0.2.x або 0.3.0: замініть <code>GX9LDR.BIN</code> (залиште <code>NOVALUTS.BIN</code> і вашу теку <code>CUSTLUTS</code>), потім зробіть холодний старт (вийміть акумулятор і вставте знову); без повторного прошивання. Без карти камера, як і раніше, повертається до заводської GX9. SETTINGS -> About NOVAX9 показує «NOVAX9 0.3.1 (20261219)». <b>0.2.3 лишається стабільною версією:</b> якщо з 0.3.1 виникають проблеми, поверніться до неї (див. <a href='faq.html'>Питання та відповіді</a>).",
+      "cl-v031":"0.3.1 (остання) - 19 грудня 2026", "cl-v031-sub-r2":"<b>Кожна плівка зблизька, точне налаштування і коло кольорів для кожного стилю.</b> Лише через карту для всіх, хто на 0.1.x, 0.2.x або 0.3.0: замініть <code>GX9LDR.BIN</code> (залиште <code>NOVALUTS.BIN</code> і вашу теку <code>CUSTLUTS</code>), потім зробіть холодний старт: вийміть акумулятор, зачекайте 1 хвилину, вставте його назад і ввімкніть камеру; без повторного прошивання. Без карти камера, як і раніше, повертається до заводської GX9. SETTINGS -> About NOVAX9 показує «NOVAX9 0.3.1 (20261219)». <b>0.2.3 лишається стабільною версією:</b> якщо з 0.3.1 виникають проблеми, поверніться до неї (див. <a href='faq.html'>Питання та відповіді</a>).",
       "cl-031-1":"<b>Нове: DETAIL для плівки.</b> На екрані FILMS натисніть <b>PLAY</b> на плівці, щоб роздивитися її: тональна крива порівняно зі стандартним зображенням камери (Standard), 24 кольорові поля до і після плівки та скільки в ній зерна, кольору, контрасту й тепла. Ліворуч/Праворуч гортають плівки; інтенсивність задається й застосовується на тому самому екрані.",
       "cl-031-2":"<b>Нове: FINE-TUNE.</b> Натисніть <b>PLAY</b> ще раз для FINE-TUNE (точного налаштування): Strength, Contrast, Highlight, Shadow і Saturation, кожен від -5 до +5, для плівок і для ваших користувацьких LUT. Як у NOVA для GX80, вони діють на зображення до стилю, тож плівка зберігає свій характер. SET зберігає, Q.MENU скасовує. Кожен стиль пам’ятає своє налаштування.",
       "cl-031-3":"<b>Нове: коло кольорів для кожного стилю.</b> FINE-TUNE має другу сторінку: виберіть один із 12 відтінків і зробіть його сильнішим або м’якшим (від -5 до +5), поверх стилю. «Reset all...» після підтвердження повертає всі рядки цього стилю до початкових значень.",
@@ -887,8 +847,7 @@
       "cl-030-12":"<b>Виправлено: кольори як задумано.</b> Досі GX9 показувала кожен стиль із дзеркально відображеним зсувом кольору - і на екрані, і на збереженому фото: нейтральні сірі були правильними, тому більшість плівок виглядали лише трохи не так, але теплі зсуви ставали холодними, а LUT teal-orange міняла свої відтінки місцями. Тепер кожна плівка, користувацька LUT і рецепт виглядають так, як їх задумано, тож плівки виглядають трохи інакше, ніж у 0.2.3.",
       "cl-030-9":"<b>Зберігається в RAM, а не на карті.</b> Обране, рецепти, інтенсивність і налаштування лишаються після звичайного вимкнення перемикачем і стираються, коли виймають акумулятор (також після оновлення з карти). Версія 0.3.0 ніколи не записує на карту; збереження на неї з’явиться пізніше, з власними перевірками безпеки (див. <a href='pages/safety.html#v030'>Безпека</a>).",
       "cl-030-10":"<b>Відомі проблеми:</b> з автофокусним об’єктивом на моніторі власне меню камери ще може на мить з’являтися під час відкриття NOVAX9. З деякими об’єктивами Olympus меню плівок ще може зависати, а Live View - розтягуватися (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). Коротке натискання в меню ще може зрідка не спрацьовувати. Деякі довгі описи плівок обрізаються з «...». Якщо з 0.3.0 виникають проблеми, поверніться до 0.2.3 - стабільної версії.",
-      "cl-030-11":"<b>Дякуємо</b> проєкту Luminol за відкритий формат LUT <code>.S5L</code>, який читає NOVAX9, і <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> за спільнотні набори LUT, які тепер завантажуються в камері.",
-      "cl-note":"Що далі - 0.3.2: меню камери в’єтнамською, потім китайською та японською; збереження на карту - пізніше, з власними перевірками безпеки. Усе це відстежується в <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>таблиці Status у репозиторії</a>."
+      "cl-030-11":"<b>Дякуємо</b> проєкту Luminol за відкритий формат LUT <code>.S5L</code>, який читає NOVAX9, і <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> за спільнотні набори LUT, які тепер завантажуються в камері.", "cl-next-h":"Що далі", "cl-next":"Наступна версія - 0.3.2: меню камери в’єтнамською, потім китайською та японською. Збереження на карту з’явиться пізніше, з власними перевірками безпеки. Усе це відстежується в <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>таблиці Status у репозиторії</a>."
     },
     es: {
       "cl-older":"",
@@ -899,10 +858,8 @@
       "nav-home":"Inicio",
       "nav-start":"Primeros pasos",
       "nav-install":"Instalación",
-      "nav-docs":"Documentación",
       "nav-faq":"FAQ",
       "nav-changelog":"Registro de cambios",
-      "nav-limits":"Limitaciones",
       "nav-safety":"Seguridad",
       "nav-contribute":"Contribuir",
       "nav-tribute":"Agradecimientos",
@@ -914,9 +871,7 @@
       "cl-kicker":"Registro de cambios",
       "cl-title":"Registro de cambios",
       "cl-lead":"Cada versión publicada de NOVAX9 y lo que cambió. Solo GX9.",
-      "cl-new031":"<b>Novedades de la 0.3.1:</b> una pantalla DETAIL para cada película, FINE-TUNE con una rueda de color para cada look, el ajuste fino directamente desde el cambio rápido y, con DISP., una breve descripción de cada elemento. Una actualización solo de tarjeta para 0.1.x, 0.2.x y 0.3.0: sustituya <code>GX9LDR.BIN</code>, sin volver a flashear. <b>La 0.2.3 sigue siendo la versión estable</b> a la que volver. Consulte <a href='pages/limitations.html'>Problemas conocidos</a>.",
-      "cl-v031":"0.3.1 (la más reciente) - 19 dic. 2026",
-      "cl-v031-sub":"<b>Cada película de cerca, su ajuste fino y una rueda de color para cada look.</b> Solo tarjeta para quien tenga la 0.1.x, la 0.2.x o la 0.3.0: sustituya <code>GX9LDR.BIN</code> (conserve <code>NOVALUTS.BIN</code> y su carpeta <code>CUSTLUTS</code>) y haga un arranque en frío (quitar y volver a colocar la batería); sin volver a flashear. Sin tarjeta la cámara sigue volviendo a ser una GX9 de fábrica. SETTINGS -> About NOVAX9 muestra \"NOVAX9 0.3.1 (20261219)\". <b>La 0.2.3 sigue siendo la versión estable:</b> si la 0.3.1 le da problemas, vuelva a ella (consulte las <a href='faq.html'>preguntas frecuentes</a>).",
+      "cl-v031":"0.3.1 (la más reciente) - 19 dic. 2026", "cl-v031-sub-r2":"<b>Cada película de cerca, su ajuste fino y una rueda de color para cada look.</b> Solo tarjeta para quien tenga la 0.1.x, la 0.2.x o la 0.3.0: sustituya <code>GX9LDR.BIN</code> (conserve <code>NOVALUTS.BIN</code> y su carpeta <code>CUSTLUTS</code>) y haga un arranque en frío: quite la batería, espere 1 minuto, vuelva a colocarla y encienda la cámara; sin volver a flashear. Sin tarjeta la cámara sigue volviendo a ser una GX9 de fábrica. SETTINGS -> About NOVAX9 muestra \"NOVAX9 0.3.1 (20261219)\". <b>La 0.2.3 sigue siendo la versión estable:</b> si la 0.3.1 le da problemas, vuelva a ella (consulte las <a href='faq.html'>preguntas frecuentes</a>).",
       "cl-031-1":"<b>Nuevo: DETAIL de una película.</b> En la pantalla FILMS, pulse <b>PLAY</b> sobre una película para verla de cerca: su curva de tonos frente a la imagen Standard de la cámara, 24 parches de color antes y después de la película, y cuánto grano, color, fuerza y calidez tiene. Izquierda/Derecha recorren las películas; ajuste la intensidad y aplíquela desde la misma pantalla.",
       "cl-031-2":"<b>Nuevo: FINE-TUNE.</b> Pulse <b>PLAY</b> otra vez para FINE-TUNE (ajuste fino): Strength, Contrast, Highlight, Shadow y Saturation, cada uno de -5 a +5, para las películas y para sus propias LUT personalizadas. Como en NOVA para la GX80, actúan sobre la imagen antes del look, así que la película conserva su carácter. SET lo guarda, Q.MENU lo cancela. Cada look recuerda su propio ajuste.",
       "cl-031-3":"<b>Nuevo: una rueda de color para cada look.</b> FINE-TUNE tiene una segunda página: elija uno de los 12 tonos y hágalo más intenso o más suave (-5 a +5), sobre el look. \"Reset all...\" devuelve cada fila de ese look a su punto de partida, tras una confirmación.",
@@ -943,8 +898,7 @@
       "cl-030-12":"<b>Corregido: colores tal como se diseñaron.</b> Hasta ahora, la GX9 mostraba cada look con su desplazamiento de color invertido en espejo, tanto en pantalla como en la foto guardada: los grises neutros eran correctos, así que la mayoría de las películas solo se veían un poco distintas, pero los desplazamientos cálidos salían fríos y una LUT teal-orange intercambiaba sus tintes. Ahora cada película, LUT personalizada y receta se ve tal como se diseñó, así que las películas se ven un poco diferentes respecto a la 0.2.3.",
       "cl-030-9":"<b>En la RAM, no en la tarjeta.</b> Los favoritos, recetas, intensidades y ajustes se conservan tras un apagado normal con el interruptor y se borran al quitar la batería (también tras una actualización de la tarjeta). La 0.3.0 nunca escribe en la tarjeta; guardar allí llegará más adelante, con sus propias comprobaciones de seguridad (consulte <a href='pages/safety.html#v030'>Seguridad</a>).",
       "cl-030-10":"<b>Problemas conocidos:</b> con un objetivo autofoco en el monitor trasero, el menú propio de la cámara puede seguir apareciendo un instante cuando se abre NOVAX9. Con algunos objetivos Olympus, el menú de películas aún puede bloquearse y la visión en directo aún puede estirarse (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>, <a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>). De vez en cuando, una pulsación rápida en el menú todavía puede no registrarse. Algunas descripciones largas de películas se cortan con \"...\". Si la 0.3.0 le da problemas, vuelva a la 0.2.3, la versión estable.",
-      "cl-030-11":"<b>Gracias</b> al proyecto Luminol por el formato de LUT abierto <code>.S5L</code> que lee NOVAX9, y a <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> por los conjuntos de LUT de la comunidad que ahora se cargan en la cámara.",
-      "cl-note":"Lo próximo se sigue en la <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>tabla Status del repositorio</a>: en la 0.3.2, los menús de la cámara en vietnamita, y después en chino y japonés; el guardado en la tarjeta llegará más adelante, con sus propias comprobaciones de seguridad."
+      "cl-030-11":"<b>Gracias</b> al proyecto Luminol por el formato de LUT abierto <code>.S5L</code> que lee NOVAX9, y a <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a> por los conjuntos de LUT de la comunidad que ahora se cargan en la cámara.", "cl-next-h":"Lo que viene", "cl-next":"Lo próximo es la 0.3.2: los menús de la cámara en vietnamita, y después en chino y japonés. El guardado en la tarjeta llegará más adelante, con sus propias comprobaciones de seguridad. Puede seguirlo todo en la <a href='https://github.com/hoangphi01/novax9#status-updated-2026-12-19' target='_blank' rel='noopener'>tabla Status del repositorio</a>."
     }
   };
 </script>

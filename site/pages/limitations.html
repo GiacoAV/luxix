@@ -15,15 +15,15 @@
     if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
   });
 </script>
-<title>Limitations & Known Issues - NOVAX9</title>
-<meta name="description" content="Known issues and limitations of NOVAX9 for the Panasonic LUMIX GX9 - what's reported, by whom, the status, and which version fixed it. Crediting the people who test on real hardware. GX9 only." />
+<title>Known Issues - NOVAX9 for the LUMIX GX9</title>
+<meta name="description" content="Known issues and limitations of NOVAX9 on the Panasonic LUMIX GX9: what was reported, by whom, the status and which version fixed it, with credit to testers." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/pages/limitations.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="Limitations & Known Issues - NOVAX9" />
+<meta property="og:title" content="Known Issues - NOVAX9 for the LUMIX GX9" />
 <meta property="og:description" content="Known issues, their status, and which version fixed them - with credit to the people who found them." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/pages/limitations.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
@@ -62,7 +62,7 @@
     <section class="page-head">
       <div class="wrap">
         <div class="kicker"><i data-lucide="clipboard-list"></i><span data-i="lim-kicker">Known issues</span></div>
-        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="lim-title">Limitations & known issues</h1>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="lim-title-r2">Known issues</h1>
         <p class="lead" data-i="lim-lead">NOVAX9 is experimental and improves release by release. Every known issue is listed here openly - what it is, who found it, its status, and which version fixed it.</p>
       </div>
     </section>
@@ -89,21 +89,21 @@
                   <td data-i="i18-issue"><b>With an autofocus lens on the rear screen, the camera's menu can show for a moment when NOVAX9 opens</b></td>
                   <td><span data-i="by-testing">Found in testing</span></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
-                  <td class="nowrap">&mdash;</td>
+                  <td class="nowrap">-</td>
                   <td data-i="i18-notes">New in 0.2.3 (known issue), still open in 0.3.1. With an autofocus lens the rear screen runs at a different size, so NOVAX9 cannot prepare the menu ahead and the camera's own menu can show for a moment on open, as in 0.2.2. Closing, the viewfinder and manual lenses are not affected. Reports with your lens model help.</td>
                 </tr>
                 <tr>
                   <td data-i="i13-issue"><b>A quick button press in the menu is sometimes ignored</b></td>
                   <td><span data-i="by-testing">Found in testing</span></td>
                   <td><span class="wip prog"><i data-lucide="circle-dashed"></i><span data-i="st-prog">In prog</span></span></td>
-                  <td class="nowrap">&mdash;</td>
+                  <td class="nowrap">-</td>
                   <td data-i="i13-notes"><b>Improved in 0.2.1, not gone yet.</b> Pressing the arrow buttons quickly in the NOVAX9 menu can skip a press: while the menu is redrawing, the camera does not read the buttons, so a tap that starts and ends inside a redraw is lost. 0.2.1 redraws the menu 2.4x faster, so it happens much less often. If a press is missed, press again or a little slower. The camera's own menu does not have this.</td>
                 </tr>
                 <tr>
                   <td data-i="i21-issue"><b>Fine-tune values, favorites, recipes, strengths and settings are not saved to the card</b></td>
                   <td><span data-i="by-design">By design (0.3.1)</span></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
-                  <td class="nowrap">&mdash;</td>
+                  <td class="nowrap">-</td>
                   <td data-i="i21-notes">0.3.1 keeps them in the camera's RAM: they stay over a normal power-off with the switch, and are cleared when the battery comes out (also after a card update). This is on purpose - 0.3.1 never writes to the card. Saving them to the card comes in a later release, with its own safety checks (see <a href="safety.html#v030">Safety</a>). The Language row in SETTINGS is a placeholder until 0.3.2.</td>
                 </tr>
                 <tr>
@@ -153,7 +153,7 @@
                   <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
                   <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
                   <td class="nowrap"><b>0.2.3</b></td>
-                  <td data-i="i7-notes"><b>Fixed in 0.2.3.</b> With the film menu open, the live view behind it could break into bright vertical white bars and banding, leaving the menu frozen, after switching the camera off with the menu open and straight back on. 0.2.0 closed the menu when the camera reused its screen memory; 0.2.3 also detects every new power-on and starts clean, so switching off and on with the menu open returns to a clean live view, like the camera's own menu (verified on hardware). Reported on 0.1.3.</td>
+                  <td data-i="i7-notes"><b>Fixed in 0.2.3.</b> With the film menu open, the live view behind it could break into bright vertical white bars and banding, leaving the menu frozen, after switching the camera off with the menu open and straight back on. 0.2.0 closed the menu when the camera reused its screen RAM; 0.2.3 also detects every new power-on and starts clean, so switching off and on with the menu open returns to a clean live view, like the camera's own menu (verified on hardware). Reported on 0.1.3.</td>
                 </tr>
                 <tr>
                   <td data-i="i2-issue"><b>The camera's focus frame, level gauge and histogram showed over the menu (cosmetic)</b> (<a href="https://github.com/hoangphi01/novax9/issues/15" target="_blank" rel="noopener">#15</a>)</td>
@@ -201,15 +201,15 @@
                   <td data-i="i8-issue"><b>Camera freezes on the film menu with certain lenses</b> (<a href="https://github.com/hoangphi01/novax9/issues/9" target="_blank" rel="noopener">#9</a>)</td>
                   <td><a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
-                  <td class="nowrap">&mdash;</td>
-                  <td data-i="i8-notes">Still open in 0.3.1. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.</td>
+                  <td class="nowrap">-</td>
+                  <td data-i="i8-notes">Still open in 0.3.1. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.</td>
                 </tr>
                 <tr>
                   <td data-i="i1-issue"><b>Live view stretched during autofocus half-press</b> (<a href="https://github.com/hoangphi01/novax9/issues/5" target="_blank" rel="noopener">#5</a>)</td>
                   <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a>, <a href="https://github.com/kaweewattt" target="_blank" rel="noopener">@kaweewattt</a>, <a href="https://github.com/Ameridru" target="_blank" rel="noopener">@Ameridru</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
-                  <td class="nowrap">&mdash;</td>
-                  <td data-i="i1-notes">Still open in 0.3.1. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the NOVAX9 label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained. On 0.3.0 a tester could not reproduce it any more; if you still see it, please tell us in <a href="https://github.com/hoangphi01/novax9/issues/5">#5</a>.</td>
+                  <td class="nowrap">-</td>
+                  <td data-i="i1-notes">Still open in 0.3.1. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the NOVAX9 label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained. On 0.3.0 a tester could not reproduce it any more; if you still see it, please tell us in <a href='https://github.com/hoangphi01/novax9/issues/5'>#5</a>.</td>
                 </tr>
                 <tr>
                   <td data-i="i5-issue"><b>Saved photos don't follow a film switch (and the on-screen review can look wrong)</b></td>
@@ -264,7 +264,7 @@
             <div class="footer-head" data-i="foot-res">Resources</div>
             <ul class="footer-links">
               <li><a href="../pages/convert.html" data-i="nav-convert">LUT converter</a></li>
-              <li><a href="../documentation.html" data-i="nav-docs">Documentation</a></li>
+              <li><a href="../documentation.html" data-i="nav-about">About</a></li>
               <li><a href="../pages/gallery.html" data-i="nav-gallery">Gallery</a></li>
               <li><a href="../changelog.html" data-i="nav-changelog">Changelog</a></li>
             </ul>
@@ -273,7 +273,7 @@
             <div class="footer-head" data-i="foot-project">Project</div>
             <ul class="footer-links">
               <li><a href="../pages/theme.html" data-i="nav-themes">Themes</a></li>
-              <li><a href="../pages/limitations.html" data-i="nav-limits">Limitations</a></li>
+              <li><a href="../pages/limitations.html" data-i="nav-known">Known issues</a></li>
               <li><a href="../pages/safety.html" data-i="nav-safety">Safety</a></li>
               <li><a href="../pages/contribute.html" data-i="nav-contribute">Contribute</a></li>
               <li><a href="../pages/tribute.html" data-i="nav-tribute">Tribute</a></li>
@@ -303,13 +303,13 @@
   <script>
     window.I18N = {
       en: {
-        "meta-title":"Limitations & Known Issues - NOVAX9 for the LUMIX GX9", "meta-desc":"Known issues and limitations of NOVAX9 on the Panasonic LUMIX GX9: what was reported, by whom, the status and which version fixed it, with credit to testers.",
-        "og-title":"Limitations & Known Issues - NOVAX9 for the LUMIX GX9", "og-desc":"Known issues, their status, and which version fixed them - with credit to the people who found them.",
-        "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
+        "meta-title":"Known Issues - NOVAX9 for the LUMIX GX9", "meta-desc":"Known issues and limitations of NOVAX9 on the Panasonic LUMIX GX9: what was reported, by whom, the status and which version fixed it, with credit to testers.",
+        "og-title":"Known Issues - NOVAX9 for the LUMIX GX9", "og-desc":"Known issues, their status, and which version fixed them - with credit to the people who found them.",
+        "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
         "star":"Star", "sponsor":"Sponsor", "kofi":"Coffee", "foot":"A community film-firmware project for the LUMIX GX9",
         "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
         "lim-kicker":"Known issues",
-        "lim-title":"Limitations & known issues",
+        "lim-title-r2":"Known issues",
         "lim-lead":"NOVAX9 is experimental and improves release by release. Every known issue is listed here openly - what it is, who found it, its status, and which version fixed it.",
         "lim-honor":"<b>Thank you to everyone who tests on real hardware and reports back.</b> This project is community-driven - the people credited below made NOVAX9 better by finding and reporting a problem. Found something? Please <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>open an issue</a>; you'll be credited here.",
         "th-issue":"Issue", "th-by":"Reported by", "th-status":"Status", "th-fixed":"Fixed in", "th-notes":"Notes",
@@ -326,9 +326,9 @@
         "i1-issue":"<b>Live view stretched during autofocus half-press</b> (<a href='https://github.com/hoangphi01/novax9/issues/5' target='_blank' rel='noopener'>#5</a>)",
         "st-fixed":"Fixed",
         "lim-scrollhint":"On a phone, scroll the table sideways to see every column.",
-        "i1-notes":"Still open in 0.3.1. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the NOVAX9 label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained. On 0.3.0 a tester could not reproduce it any more; if you still see it, please tell us in <a href='https://github.com/hoangphi01/novax9/issues/5'>#5</a>.",
+        "i1-notes":"Still open in 0.3.1. With some Olympus lenses, half-pressing the shutter to autofocus can stretch the live-view image - even with no film selected, so the film look itself is not the cause (the colour stays correct). Field testing on real hardware (thank you @kaweewattt) has narrowed it down: only the picture stretches (the camera's icons and the NOVAX9 label stay put); it shows in bright light (or with exposure compensation lowered) and almost never in dim light, not on every half-press, and usually clears once focus locks; it is independent of focus peaking and AFS/AFC, so far reproduces with the Olympus 12-40mm f2.8, and does not happen with the card out or with pin-point AF. The 0.1.1 attempt made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. 0.2.0 fixes the related half-press freeze; the stretch itself is still being worked on. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. A new data point (thank you @Ameridru, Panasonic Leica DG 12-60mm, 0.2.0): the stretch showed while holding the camera by hand but not with the camera resting on a table, where only a brightness flicker remained. On 0.3.0 a tester could not reproduce it any more; if you still see it, please tell us in <a href='https://github.com/hoangphi01/novax9/issues/5'>#5</a>.",
         "i8-issue":"<b>Camera freezes on the film menu with certain lenses</b> (<a href='https://github.com/hoangphi01/novax9/issues/9' target='_blank' rel='noopener'>#9</a>)",
-        "i8-notes":"Still open in 0.3.1. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait ~20 s, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.",
+        "i8-notes":"Still open in 0.3.1. With the Olympus 14-150mm f4-5.6 or 12-40mm f2.8, opening the film menu can freeze the camera on the film screen; changing to a different lens while it is frozen releases it. Applying a film without opening the menu is fine, and the other lenses tested (Olympus 17mm f1.8, 45mm f1.8, Panasonic 12-32mm kit, 20mm f1.7) do not reproduce it. If it happens: power off; if the camera does not respond, take out the battery and the card together, wait about 20 seconds, then retry. Reports with your lens model help a lot. Reported on 0.1.0 and 0.1.3; likely related to the autofocus stretch below.",
         "i4-issue":"<b>Film look not applied at all (0.1.1 only)</b>",
         "i4-notes":"0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
         "lim-note":"<b>This page is updated as issues are reported and fixed.</b> For the full history of changes, see the <a href='../changelog.html'>changelog</a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk.",
@@ -366,15 +366,12 @@
         "by-testing":"Found in testing"
       },
     vi: {
-      "meta-title":"Giới hạn và lỗi đã biết - NOVAX9 cho LUMIX GX9",
-      "meta-desc":"Lỗi đã biết và giới hạn của NOVAX9 trên Panasonic LUMIX GX9: lỗi gì, ai báo, trạng thái và bản nào đã sửa, ghi nhận những người test trên máy thật.",
+      "meta-desc":"Lỗi đã biết và giới hạn của NOVAX9 trên Panasonic LUMIX GX9: lỗi gì, ai báo, trạng thái và bản nào đã sửa, ghi nhận những người test trên máy thật.", "og-title":"Vấn đề đã biết - NOVAX9 cho LUMIX GX9", "meta-title":"Vấn đề đã biết - NOVAX9 cho LUMIX GX9",
       "nav-home":"Trang chủ",
       "nav-start":"Bắt đầu",
       "nav-install":"Cài đặt",
-      "nav-docs":"Tài liệu",
       "nav-faq":"Hỏi đáp",
       "nav-changelog":"Changelog",
-      "nav-limits":"Giới hạn",
       "nav-safety":"An toàn",
       "nav-contribute":"Đóng góp",
       "nav-tribute":"Tri ân",
@@ -383,8 +380,7 @@
       "kofi":"Cà phê",
       "foot":"Dự án firmware phim cộng đồng cho LUMIX GX9",
       "cr5":"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
-      "lim-kicker":"Vấn đề đã biết",
-      "lim-title":"Giới hạn & vấn đề đã biết",
+      "lim-kicker":"Vấn đề đã biết", "lim-title-r2":"Vấn đề đã biết",
       "lim-lead":"NOVAX9 là thử nghiệm và tốt lên qua từng bản. Mọi vấn đề đã biết đều được liệt kê công khai tại đây - là gì, ai phát hiện, trạng thái, và bản nào đã sửa.",
       "lim-honor":"<b>Cảm ơn tất cả những người thử trên máy thật và báo lại.</b> Đây là dự án cộng đồng - những người được ghi danh bên dưới đã giúp NOVAX9 tốt hơn bằng cách tìm ra và báo cáo một vấn đề. Phát hiện lỗi? Hãy <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>mở một issue</a>; bạn sẽ được ghi danh tại đây.",
       "th-issue":"Vấn đề",
@@ -444,21 +440,16 @@
       "st-test":"Đang kiểm tra",
       "st-confirm":"Cần xác nhận",
       "by-testing":"Phát hiện khi thử nghiệm",
-      "og-title":"Giới hạn và lỗi đã biết - NOVAX9 cho LUMIX GX9",
       "og-desc":"Lỗi đã biết, trạng thái, và bản nào đã sửa - ghi nhận những người đã tìm ra."
     },
     de: {
-      "meta-title":"Einschränkungen & bekannte Probleme - NOVAX9 für die LUMIX GX9",
-      "meta-desc":"Bekannte Probleme und Einschränkungen von NOVAX9 auf der LUMIX GX9: was gemeldet wurde, von wem, der Status und welche Version es behob, mit Dank an die Tester.",
-      "og-title":"Einschränkungen & bekannte Probleme - NOVAX9 für die LUMIX GX9",
+      "meta-desc":"Bekannte Probleme und Einschränkungen von NOVAX9 auf der LUMIX GX9: was gemeldet wurde, von wem, der Status und welche Version es behob, mit Dank an die Tester.", "og-title":"Bekannte Probleme - NOVAX9 für die LUMIX GX9", "meta-title":"Bekannte Probleme - NOVAX9 für die LUMIX GX9",
       "og-desc":"Bekannte Probleme, ihr Status und welche Version sie behoben hat, mit Dank an alle, die sie gefunden haben.",
       "nav-home":"Start",
       "nav-start":"Erste Schritte",
       "nav-install":"Installation",
-      "nav-docs":"Dokumentation",
       "nav-faq":"FAQ",
       "nav-changelog":"Änderungsprotokoll",
-      "nav-limits":"Einschränkungen",
       "nav-safety":"Sicherheit",
       "nav-contribute":"Mitmachen",
       "nav-tribute":"Danksagung",
@@ -467,8 +458,7 @@
       "kofi":"Kaffee",
       "foot":"Ein Community-Filmfirmware-Projekt für die LUMIX GX9",
       "cr5":"Inoffizielles Community-Projekt. Nicht mit Panasonic verbunden und nicht von Panasonic unterstützt. Keine Gewährleistung. Nutzung auf eigene Gefahr.",
-      "lim-kicker":"Bekannte Probleme",
-      "lim-title":"Einschränkungen & bekannte Probleme",
+      "lim-kicker":"Bekannte Probleme", "lim-title-r2":"Bekannte Probleme",
       "lim-lead":"NOVAX9 ist experimentell und wird von Release zu Release besser. Jedes bekannte Problem steht hier offen: was es ist, wer es gefunden hat, sein Status und welche Version es behoben hat.",
       "lim-honor":"<b>Danke an alle, die auf echter Hardware testen und berichten.</b> Dieses Projekt lebt von der Community: Die unten genannten Personen haben NOVAX9 besser gemacht, indem sie ein Problem gefunden und gemeldet haben. Etwas gefunden? Bitte <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>eröffnen Sie ein Issue</a>; Sie werden hier genannt.",
       "th-issue":"Problem",
@@ -530,17 +520,13 @@
       "by-testing":"Beim Testen gefunden"
     },
     zh: {
-      "meta-title":"限制与已知问题｜适用于松下 LUMIX GX9 的 NOVAX9",
-      "meta-desc":"适用于松下 LUMIX GX9 的 NOVAX9 的已知问题与限制：报告了什么、由谁报告、当前状态，以及在哪个版本中修复。感谢在真机上测试的各位。仅适用于 GX9。",
-      "og-title":"限制与已知问题｜适用于松下 LUMIX GX9 的 NOVAX9",
+      "meta-desc":"适用于松下 LUMIX GX9 的 NOVAX9 的已知问题与限制：报告了什么、由谁报告、当前状态，以及在哪个版本中修复。感谢在真机上测试的各位。仅适用于 GX9。", "og-title":"已知问题｜适用于松下 LUMIX GX9 的 NOVAX9", "meta-title":"已知问题｜适用于松下 LUMIX GX9 的 NOVAX9",
       "og-desc":"已知问题、当前状态以及在哪个版本中修复，并向发现问题的各位致谢。",
       "nav-home":"首页",
       "nav-start":"快速上手",
       "nav-install":"安装",
-      "nav-docs":"文档",
       "nav-faq":"常见问题",
       "nav-changelog":"更新日志",
-      "nav-limits":"已知限制",
       "nav-safety":"安全",
       "nav-contribute":"参与贡献",
       "nav-tribute":"致谢",
@@ -549,8 +535,7 @@
       "kofi":"咖啡",
       "foot":"面向 LUMIX GX9 的社区胶片风格固件项目",
       "cr5":"非官方社区项目。与松下无任何关联，亦未获其认可。不提供任何担保。使用风险由您自行承担。",
-      "lim-kicker":"已知问题",
-      "lim-title":"限制与已知问题",
+      "lim-kicker":"已知问题", "lim-title-r2":"已知问题",
       "lim-lead":"NOVAX9 处于实验阶段，并随着每次发布不断改进。所有已知问题都在此公开列出：问题是什么、由谁发现、当前状态，以及在哪个版本中修复。",
       "lim-honor":"<b>感谢每一位在真机上测试并反馈的朋友。</b>本项目由社区推动，下方致谢的各位通过发现并报告问题，让 NOVAX9 变得更好。发现了问题？请<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>提交 Issue</a>，您的名字将列在这里。",
       "th-issue":"问题",
@@ -612,17 +597,13 @@
       "by-testing":"测试中发现"
     },
     ja: {
-      "meta-title":"制限事項と既知の問題｜LUMIX GX9用NOVAX9",
-      "meta-desc":"LUMIX GX9（日本名 DC-GX7MK3）用NOVAX9の既知の問題と制限事項。報告内容、報告者、状況、修正バージョンを、テスターへの謝辞とともに掲載。",
-      "og-title":"制限事項と既知の問題｜LUMIX GX9用NOVAX9",
+      "meta-desc":"LUMIX GX9（日本名 DC-GX7MK3）用NOVAX9の既知の問題と制限事項。報告内容、報告者、状況、修正バージョンを、テスターへの謝辞とともに掲載。", "og-title":"既知の問題｜LUMIX GX9用NOVAX9", "meta-title":"既知の問題｜LUMIX GX9用NOVAX9",
       "og-desc":"既知の問題、その状況、修正されたバージョン。見つけてくださった方々への謝辞とともに掲載しています。",
       "nav-home":"ホーム",
       "nav-start":"はじめに",
       "nav-install":"インストール",
-      "nav-docs":"ドキュメント",
       "nav-faq":"よくあるご質問",
       "nav-changelog":"更新履歴",
-      "nav-limits":"制限事項",
       "nav-safety":"安全",
       "nav-contribute":"参加・協力",
       "nav-tribute":"謝辞",
@@ -631,8 +612,7 @@
       "kofi":"コーヒー",
       "foot":"LUMIX GX9のためのコミュニティ製フィルムファームウェアプロジェクト",
       "cr5":"非公式のコミュニティプロジェクトです。パナソニックとは提携しておらず、承認も受けていません。無保証です。ご自身の責任でご使用ください。",
-      "lim-kicker":"既知の問題",
-      "lim-title":"制限事項と既知の問題",
+      "lim-kicker":"既知の問題", "lim-title-r2":"既知の問題",
       "lim-lead":"NOVAX9は実験的なプロジェクトで、リリースごとに改善を重ねています。既知の問題はすべてここで公開しています。問題の内容、発見者、状況、修正されたバージョンを確認できます。",
       "lim-honor":"<b>実機でテストし、報告してくださるすべての方に感謝します。</b>このプロジェクトはコミュニティによって支えられています。以下にお名前を挙げた方々は、問題を見つけて報告することでNOVAX9をより良くしてくれました。何か見つけた場合は、<a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>Issueを作成</a>してください。ここにお名前を掲載します。",
       "th-issue":"問題",
@@ -694,17 +674,13 @@
       "by-testing":"テストで発見"
     },
     fr: {
-      "meta-title":"Limitations et problèmes connus - NOVAX9 pour le LUMIX GX9",
-      "meta-desc":"Problèmes connus et limitations de NOVAX9 sur le Panasonic LUMIX GX9 : ce qui a été signalé, par qui, l'état et la version corrective, avec crédit aux testeurs.",
-      "og-title":"Limitations et problèmes connus - NOVAX9 pour le LUMIX GX9",
+      "meta-desc":"Problèmes connus et limitations de NOVAX9 sur le Panasonic LUMIX GX9 : ce qui a été signalé, par qui, l'état et la version corrective, avec crédit aux testeurs.", "og-title":"Problèmes connus - NOVAX9 pour le LUMIX GX9", "meta-title":"Problèmes connus - NOVAX9 pour le LUMIX GX9",
       "og-desc":"Les problèmes connus, leur état et la version qui les a corrigés - avec crédit aux personnes qui les ont trouvés.",
       "nav-home":"Accueil",
       "nav-start":"Premiers pas",
       "nav-install":"Installation",
-      "nav-docs":"Documentation",
       "nav-faq":"FAQ",
       "nav-changelog":"Journal des modifications",
-      "nav-limits":"Limitations",
       "nav-safety":"Sécurité",
       "nav-contribute":"Contribuer",
       "nav-tribute":"Remerciements",
@@ -713,8 +689,7 @@
       "kofi":"Café",
       "foot":"Un projet communautaire de firmware à rendus argentiques pour le LUMIX GX9",
       "cr5":"Projet communautaire non officiel. Ni affilié à Panasonic, ni approuvé par Panasonic. Aucune garantie. Utilisation à vos propres risques.",
-      "lim-kicker":"Problèmes connus",
-      "lim-title":"Limitations et problèmes connus",
+      "lim-kicker":"Problèmes connus", "lim-title-r2":"Problèmes connus",
       "lim-lead":"NOVAX9 est expérimental et s'améliore de version en version. Chaque problème connu est listé ici en toute transparence - ce qu'il est, qui l'a trouvé, son état, et quelle version l'a corrigé.",
       "lim-honor":"<b>Merci à toutes les personnes qui testent sur le vrai matériel et nous font un retour.</b> Ce projet est porté par la communauté - les personnes citées ci-dessous ont amélioré NOVAX9 en trouvant et en signalant un problème. Vous avez trouvé quelque chose ? <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>Ouvrez une issue</a> ; vous serez crédité ici.",
       "th-issue":"Problème",
@@ -776,17 +751,13 @@
       "by-testing":"Trouvé lors des tests"
     },
     it: {
-      "meta-title":"Limitazioni e problemi noti - NOVAX9 per la LUMIX GX9",
-      "meta-desc":"Problemi noti e limitazioni di NOVAX9 sulla LUMIX GX9: cosa è stato segnalato, da chi, lo stato e la versione che li ha risolti, con i crediti ai tester.",
-      "og-title":"Limitazioni e problemi noti - NOVAX9 per la LUMIX GX9",
+      "meta-desc":"Problemi noti e limitazioni di NOVAX9 sulla LUMIX GX9: cosa è stato segnalato, da chi, lo stato e la versione che li ha risolti, con i crediti ai tester.", "og-title":"Problemi noti - NOVAX9 per la LUMIX GX9", "meta-title":"Problemi noti - NOVAX9 per la LUMIX GX9",
       "og-desc":"I problemi noti di NOVAX9 sulla Panasonic LUMIX GX9, il loro stato e la versione che li ha risolti, con i crediti alle persone che li hanno trovati.",
       "nav-home":"Home",
       "nav-start":"Per iniziare",
       "nav-install":"Installazione",
-      "nav-docs":"Documentazione",
       "nav-faq":"FAQ",
       "nav-changelog":"Registro modifiche",
-      "nav-limits":"Limitazioni",
       "nav-safety":"Sicurezza",
       "nav-contribute":"Contribuisci",
       "nav-tribute":"Ringraziamenti",
@@ -795,8 +766,7 @@
       "kofi":"Caffè",
       "foot":"Un progetto comunitario di firmware pellicola per la LUMIX GX9",
       "cr5":"Progetto comunitario non ufficiale. Non affiliato né approvato da Panasonic. Nessuna garanzia. Usalo a tuo rischio.",
-      "lim-kicker":"Problemi noti",
-      "lim-title":"Limitazioni e problemi noti",
+      "lim-kicker":"Problemi noti", "lim-title-r2":"Problemi noti",
       "lim-lead":"NOVAX9 è sperimentale e migliora a ogni release. Ogni problema noto è elencato qui apertamente: cos'è, chi l'ha trovato, il suo stato e la versione che l'ha risolto.",
       "lim-honor":"<b>Grazie a tutti quelli che fanno test su hardware reale e ci riferiscono i risultati.</b> Questo progetto è guidato dalla comunità: le persone citate qui sotto hanno migliorato NOVAX9 trovando e segnalando un problema. Hai trovato qualcosa? <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>Apri una issue</a>; sarai citato qui.",
       "th-issue":"Problema",
@@ -858,17 +828,13 @@
       "by-testing":"Trovato nei test"
     },
     ru: {
-      "meta-title":"Ограничения и известные проблемы - NOVAX9 для LUMIX GX9",
-      "meta-desc":"Известные проблемы и ограничения NOVAX9 на Panasonic LUMIX GX9: что и кем найдено, статус и версия с исправлением, с благодарностью тестировщикам.",
-      "og-title":"Ограничения и известные проблемы - NOVAX9 для LUMIX GX9",
+      "meta-desc":"Известные проблемы и ограничения NOVAX9 на Panasonic LUMIX GX9: что и кем найдено, статус и версия с исправлением, с благодарностью тестировщикам.", "og-title":"Известные проблемы - NOVAX9 для LUMIX GX9", "meta-title":"Известные проблемы - NOVAX9 для LUMIX GX9",
       "og-desc":"Известные проблемы, их статус и версия, в которой они исправлены, - с благодарностью тем, кто их нашёл.",
       "nav-home":"Главная",
       "nav-start":"Начало работы",
       "nav-install":"Установка",
-      "nav-docs":"Документация",
       "nav-faq":"FAQ",
       "nav-changelog":"Журнал изменений",
-      "nav-limits":"Ограничения",
       "nav-safety":"Безопасность",
       "nav-contribute":"Участие",
       "nav-tribute":"Благодарности",
@@ -877,8 +843,7 @@
       "kofi":"Кофе",
       "foot":"Проект сообщества: плёночная прошивка для LUMIX GX9",
       "cr5":"Неофициальный проект сообщества. Не связан с Panasonic и не одобрен ею. Без гарантий. Используйте на свой страх и риск.",
-      "lim-kicker":"Известные проблемы",
-      "lim-title":"Ограничения и известные проблемы",
+      "lim-kicker":"Известные проблемы", "lim-title-r2":"Известные проблемы",
       "lim-lead":"NOVAX9 - экспериментальный проект, который становится лучше с каждым релизом. Здесь открыто перечислены все известные проблемы: в чём суть, кто её нашёл, каков статус и в какой версии она исправлена.",
       "lim-honor":"<b>Спасибо всем, кто тестирует на реальной камере и сообщает о результатах.</b> Этот проект развивается сообществом - люди, указанные ниже, сделали NOVAX9 лучше, найдя проблему и сообщив о ней. Нашли что-то? Пожалуйста, <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>создайте issue</a> - вас укажут здесь.",
       "th-issue":"Проблема",
@@ -940,17 +905,13 @@
       "by-testing":"Найдено при тестировании"
     },
     uk: {
-      "meta-title":"Обмеження та відомі проблеми - NOVAX9 для LUMIX GX9",
-      "meta-desc":"Відомі проблеми та обмеження NOVAX9 на Panasonic LUMIX GX9: що й ким повідомлено, статус і версія з виправленням, з подякою тестувальникам.",
-      "og-title":"Обмеження та відомі проблеми - NOVAX9 для LUMIX GX9",
+      "meta-desc":"Відомі проблеми та обмеження NOVAX9 на Panasonic LUMIX GX9: що й ким повідомлено, статус і версія з виправленням, з подякою тестувальникам.", "og-title":"Відомі проблеми - NOVAX9 для LUMIX GX9", "meta-title":"Відомі проблеми - NOVAX9 для LUMIX GX9",
       "og-desc":"Відомі проблеми, їхній статус і версія, у якій їх виправлено - з подякою людям, які їх знайшли.",
       "nav-home":"Головна",
       "nav-start":"Початок роботи",
       "nav-install":"Встановлення",
-      "nav-docs":"Документація",
       "nav-faq":"FAQ",
       "nav-changelog":"Журнал змін",
-      "nav-limits":"Обмеження",
       "nav-safety":"Безпека",
       "nav-contribute":"Долучитися",
       "nav-tribute":"Подяки",
@@ -959,8 +920,7 @@
       "kofi":"Кава",
       "foot":"Проєкт плівкової прошивки від спільноти для LUMIX GX9",
       "cr5":"Неофіційний проєкт спільноти. Не пов’язаний із компанією Panasonic і не схвалений нею. Без гарантій. Використовуйте на власний ризик.",
-      "lim-kicker":"Відомі проблеми",
-      "lim-title":"Обмеження та відомі проблеми",
+      "lim-kicker":"Відомі проблеми", "lim-title-r2":"Відомі проблеми",
       "lim-lead":"NOVAX9 експериментальна й покращується з кожним релізом. Усі відомі проблеми відкрито перелічено тут - у чому проблема, хто її знайшов, її статус і в якій версії її виправлено.",
       "lim-honor":"<b>Дякуємо всім, хто тестує на справжній камері й повідомляє про результати.</b> Цей проєкт тримається на спільноті - люди, згадані нижче, зробили NOVAX9 кращою, знайшовши проблему й повідомивши про неї. Щось знайшли? Будь ласка, <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>відкрийте issue</a>; ми згадаємо вас тут.",
       "th-issue":"Проблема",
@@ -1022,17 +982,13 @@
       "by-testing":"Знайдено під час тестування"
     },
     es: {
-      "meta-title":"Limitaciones y problemas conocidos - NOVAX9 para la LUMIX GX9",
-      "meta-desc":"Problemas conocidos y limitaciones de NOVAX9 (LUMIX GX9): qué se informó, quién, su estado y qué versión lo corrigió, con reconocimiento a quienes lo probaron.",
-      "og-title":"Limitaciones y problemas conocidos - NOVAX9 para la LUMIX GX9",
+      "meta-desc":"Problemas conocidos y limitaciones de NOVAX9 (LUMIX GX9): qué se informó, quién, su estado y qué versión lo corrigió, con reconocimiento a quienes lo probaron.", "og-title":"Problemas conocidos - NOVAX9 para la LUMIX GX9", "meta-title":"Problemas conocidos - NOVAX9 para la LUMIX GX9",
       "og-desc":"Problemas conocidos, su estado y qué versión los corrigió - con crédito a las personas que los encontraron.",
       "nav-home":"Inicio",
       "nav-start":"Primeros pasos",
       "nav-install":"Instalación",
-      "nav-docs":"Documentación",
       "nav-faq":"FAQ",
       "nav-changelog":"Registro de cambios",
-      "nav-limits":"Limitaciones",
       "nav-safety":"Seguridad",
       "nav-contribute":"Contribuir",
       "nav-tribute":"Agradecimientos",
@@ -1041,8 +997,7 @@
       "kofi":"Café",
       "foot":"Un proyecto comunitario de firmware de looks de película para la LUMIX GX9",
       "cr5":"Proyecto comunitario no oficial. Sin afiliación ni respaldo de Panasonic. Sin garantía. Úselo bajo su propia responsabilidad.",
-      "lim-kicker":"Problemas conocidos",
-      "lim-title":"Limitaciones y problemas conocidos",
+      "lim-kicker":"Problemas conocidos", "lim-title-r2":"Problemas conocidos",
       "lim-lead":"NOVAX9 es experimental y mejora versión a versión. Todos los problemas conocidos se enumeran aquí abiertamente: qué son, quién los encontró, su estado y qué versión los corrigió.",
       "lim-honor":"<b>Gracias a todas las personas que prueban en hardware real e informan de los resultados.</b> Este proyecto lo impulsa la comunidad - las personas mencionadas abajo mejoraron NOVAX9 al encontrar un problema e informar de él. ¿Ha encontrado algo? <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>Abra un issue</a>; aparecerá en los créditos de esta página.",
       "th-issue":"Problema",
