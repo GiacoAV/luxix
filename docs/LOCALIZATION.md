@@ -1,7 +1,9 @@
 # Localization - the NOVAX9 site
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written. **On the site, write
+> LuxIX in every language**; keep NOVAX9 only where the text names what a built camera shows (builds up to 0.3.1):
+> the version label (NOVAX9 0.3.1, NOVAX9 0.3.x), the SETTINGS row About NOVAX9, quoted screen text.
 
 > Status: living. Last reviewed: 2026-12-23.
 
@@ -133,7 +135,7 @@ manuals of the same menu generation (no Spanish DC-GX9 advanced manual was found
 
 | English | 日本語 | 简体中文 | Deutsch | Français | Italiano | Русский | Українська | Español |
 |---|---|---|---|---|---|---|---|---|
-| NOVAX9 (the project) | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 | NOVAX9 |
+| LuxIX (the project; NOVAX9 only for what builds up to 0.3.1 show) | LuxIX | LuxIX | LuxIX | LuxIX | LuxIX | LuxIX | LuxIX | LuxIX |
 | custom firmware | カスタムファームウェア | 自定义固件 | Custom-Firmware | firmware personnalisé | firmware personalizzato | кастомная прошивка | кастомна прошивка | firmware personalizado |
 | mod (loads from the SD card) | MOD（SDカードから読み込む拡張） | MOD（从 SD 卡加载的扩展） | Mod (wird von der SD-Karte geladen) | mod (chargé depuis la carte SD) | mod (caricata dalla scheda SD) | мод (загружается с карты SD) | мод (завантажується з карти SD) | mod (se carga desde la tarjeta SD) |
 | film look / look | フィルムルック / ルック | 胶片风格 / 风格 | Filmlook / Look | rendu argentique / rendu | look pellicola / look | плёночный стиль / стиль | плівковий стиль / стиль | look de película / look |

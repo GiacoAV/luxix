@@ -1,9 +1,10 @@
 # WEB_STATUS - NOVAX9 public landing site
 
 > **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
-> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written. The site itself says
+> LuxIX since 2026-12-23; NOVAX9 stays only where it names what builds up to 0.3.1 show on the camera.
 
-Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
+Living tracker for the public site (`github.com/hoangphi01/luxix`, served at
 <https://hoangphi01.github.io/luxix/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 

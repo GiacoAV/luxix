@@ -15,16 +15,16 @@
     if (window.requestIdleCallback) requestIdleCallback(ga, { timeout: 2000 }); else setTimeout(ga, 200);
   });
 </script>
-<title>LUT converter - NOVAX9</title>
-<meta name="description" content="Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded." />
+<title>LUT converter - LuxIX</title>
+<meta name="description" content="Prepare your .cube LUTs for LuxIX CUSTOM LUTS on the LUMIX GX9: an 8-letter name, the full title, .CUB or .S5L. Runs in your browser - nothing is uploaded." />
 <link rel="canonical" href="https://hoangphi01.github.io/luxix/pages/convert.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="article" />
-<meta property="og:site_name" content="NOVAX9" />
-<meta property="og:title" content="LUT converter - NOVAX9" />
-<meta property="og:description" content="Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS - in your browser, nothing is uploaded." />
+<meta property="og:site_name" content="LuxIX" />
+<meta property="og:title" content="LUT converter - LuxIX" />
+<meta property="og:description" content="Prepare your .cube LUTs for LuxIX CUSTOM LUTS - in your browser, nothing is uploaded." />
 <meta property="og:url" content="https://hoangphi01.github.io/luxix/pages/convert.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/luxix/assets/img/banner.png" />
 <meta property="og:locale" content="en_US" />
@@ -63,7 +63,7 @@
 <body>
   <header>
     <div class="wrap bar">
-      <a class="logo" href="../"><img class="m" src="../assets/img/favicon.svg?v=3" alt="" width="30" height="30" />NOVAX9</a>
+      <a class="logo" href="../"><img class="m" src="../assets/img/favicon.svg?v=3" alt="" width="30" height="30" />LuxIX</a>
       <button type="button" class="hamburger" aria-label="Menu" data-i-aria-label="aria-menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
@@ -73,7 +73,7 @@
         <a class="nav-link" href="guide.html" data-i="nav-guide">Guide</a>
         <a class="nav-link" href="contribute.html" data-i="nav-contribute">Contribute</a>
         <a class="nav-link" href="../faq.html" data-i="nav-faq">FAQ</a>
-        <a class="nav-btn" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
+        <a class="nav-btn" href="https://github.com/hoangphi01/luxix" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a>
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a>
         <!--lang-menu-->
@@ -110,8 +110,8 @@
           <button type="button" class="ostab-btn" data-fmt="s5l33" aria-pressed="false" data-i="cv-s33">.S5L 33-point</button>
         </div>
         <p class="small" style="color:var(--muted)" data-i="cv-fmt-note">.CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).</p>
-        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube needs no rebuilding.</p>
-        <p class="small" style="color:var(--muted)" data-i="cv-match-note"><b>Colour match</b> is an estimate. The page runs 4,913 test colours, from every hue and brightness, through a model of how the camera applies a LUT. It is not measured on a real camera. The number is the share of colours that come out the same as on a computer, or so close that you would only see the difference side by side (CIEDE2000 of 2 or less). The camera keeps each LUT as 729 points, so strong looks lose a little. For a Lightroom preset, the comparison is with its NOVAX9 rebuild, not with Lightroom.</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so LuxIX rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube needs no rebuilding.</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-match-note"><b>Colour match</b> is an estimate. The page runs 4,913 test colours, from every hue and brightness, through a model of how the camera applies a LUT. It is not measured on a real camera. The number is the share of colours that come out the same as on a computer, or so close that you would only see the difference side by side (CIEDE2000 of 2 or less). The camera keeps each LUT as 729 points, so strong looks lose a little. For a Lightroom preset, the comparison is with its LuxIX rebuild, not with Lightroom.</p>
         <p class="small" style="color:var(--muted)" data-i="cv-match-bw" id="cv-match-bw">Black-and-white looks, plain or toned (sepia, for example), show no match estimate yet.</p>
 
         <div class="cv-list" id="cv-list"></div>
@@ -136,13 +136,13 @@
 
 <!-- footer:start (generated from assets/_footer.html by tools/build-site.py - do not edit inline) -->
   <!-- support:start (the end-of-page support box; build-site.py drops it on pages that carry their own: SUPPORT_OWN) -->
-  <div class="wrap" style="margin-top:-16px;padding-bottom:40px"><div class="callout" style="max-width:46rem"><i data-lucide="coffee"></i><p><span data-i="kofi-line">Did NOVAX9 bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.</span><br><a class="nav-btn tip" style="margin-top:12px" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a> <a class="nav-btn" style="margin-top:12px;margin-left:6px" href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a><span style="display:block;margin-top:10px;font-size:13px;color:var(--muted)" data-i="kofi-pay">The checkout shows Fotollection - my other project, same maker.</span></p></div></div>
+  <div class="wrap" style="margin-top:-16px;padding-bottom:40px"><div class="callout" style="max-width:46rem"><i data-lucide="coffee"></i><p><span data-i="kofi-line">Did LuxIX bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.</span><br><a class="nav-btn tip" style="margin-top:12px" href="https://buy.stripe.com/7sYbJ10gI6Id1Ujf22es000" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Coffee</span></a> <a class="nav-btn" style="margin-top:12px;margin-left:6px" href="https://github.com/hoangphi01/luxix" target="_blank" rel="noopener"><i data-lucide="star"></i><span data-i="star">Star</span></a><span style="display:block;margin-top:10px;font-size:13px;color:var(--muted)" data-i="kofi-pay">The checkout shows Fotollection - my other project, same maker.</span></p></div></div>
   <!-- support:end -->
   <footer>
     <div class="wrap">
       <div class="footer-row">
         <div class="footer-brand">
-          <div class="logo"><img class="m" src="../assets/img/favicon.svg?v=3" alt="" width="30" height="30" />NOVAX9</div>
+          <div class="logo"><img class="m" src="../assets/img/favicon.svg?v=3" alt="" width="30" height="30" />LuxIX</div>
           <p class="footer-tag" data-i="foot">A community film-firmware project for the LUMIX GX9</p>
           <a class="promo-btn" href="../get-started.html"><i data-lucide="rocket"></i><span data-i="nav-start">Get Started</span></a>
         </div>
@@ -179,19 +179,19 @@
           <div>
             <div class="footer-head" data-i="foot-connect">Community</div>
             <ul class="footer-links">
-              <li><a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/hoangphi01/novax9/issues" target="_blank" rel="noopener">Issues</a></li>
-              <li><a href="https://github.com/hoangphi01/novax9/discussions" target="_blank" rel="noopener">Discussions</a></li>
+              <li><a href="https://github.com/hoangphi01/luxix" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/hoangphi01/luxix/issues" target="_blank" rel="noopener">Issues</a></li>
+              <li><a href="https://github.com/hoangphi01/luxix/discussions" target="_blank" rel="noopener">Discussions</a></li>
               <li><a href="https://fotollection.org" target="_blank" rel="noopener" data-i="promo-cta">Open Fotollection</a></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="footer-base">
-        <a class="footer-lic" href="https://github.com/hoangphi01/novax9/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
+        <a class="footer-lic" href="https://github.com/hoangphi01/luxix/blob/main/LICENSE" target="_blank" rel="noopener" style="align-self:center;line-height:0" aria-label="GPLv3 licence" data-i-aria-label="foot-lic"><img src="../assets/img/gplv3-88x31.png" alt="GPLv3" width="88" height="31" /></a>
         <span class="footer-based" data-i="foot-based">GPLv3, free and always will be.</span>
         <span class="footer-disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</span>
-        <span class="footer-copy">&copy; <span id="yr"></span> NOVAX9</span>
+        <span class="footer-copy">&copy; <span id="yr"></span> LuxIX</span>
       </div>
     </div>
   </footer>
@@ -200,8 +200,8 @@
   <script>
     window.I18N = {
       en: {
-        "meta-title":"LUT Converter - Custom LUTs for NOVAX9 on the LUMIX GX9", "meta-desc":"Prepare .cube LUTs or Lightroom presets for NOVAX9 CUSTOM LUTS on the LUMIX GX9: 8-letter name, full title, .CUB or .S5L. Runs in your browser, no upload.", "aria-fmt":"Format",
-        "og-title":"LUT Converter - Custom LUTs for NOVAX9 on the LUMIX GX9", "og-desc":"Prepare your .cube LUTs for NOVAX9 CUSTOM LUTS - in your browser, nothing is uploaded.",
+        "meta-title":"LUT Converter - Custom LUTs for LuxIX on the LUMIX GX9", "meta-desc":"Prepare .cube LUTs or Lightroom presets for LuxIX CUSTOM LUTS on the LUMIX GX9: 8-letter name, full title, .CUB or .S5L. Runs in your browser, no upload.", "aria-fmt":"Format",
+        "og-title":"LUT Converter - Custom LUTs for LuxIX on the LUMIX GX9", "og-desc":"Prepare your .cube LUTs for LuxIX CUSTOM LUTS - in your browser, nothing is uploaded.",
         "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-safety":"Safety", "nav-contribute":"Contribute", "nav-tribute":"Tribute",
         "star":"Star", "sponsor":"Sponsor", "kofi":"Coffee", "foot":"A community film-firmware project for the LUMIX GX9",
         "cr5":"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
@@ -209,7 +209,7 @@
         "cv-private":"<b>Your files never leave your browser.</b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
         "cv-drop":"Drop .cube files or Lightroom presets here, or click to choose", "cv-drop2":".cube, .xmp or .lrtemplate - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
         "cv-fmt":"Save as", "cv-cub":".CUB (recommended)", "cv-s17":".S5L 17-point", "cv-s33":".S5L 33-point",
-        "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).", "cv-approx":"<b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube needs no rebuilding.", "cv-match-note":"<b>Colour match</b> is an estimate. The page runs 4,913 test colours, from every hue and brightness, through a model of how the camera applies a LUT. It is not measured on a real camera. The number is the share of colours that come out the same as on a computer, or so close that you would only see the difference side by side (CIEDE2000 of 2 or less). The camera keeps each LUT as 729 points, so strong looks lose a little. For a Lightroom preset, the comparison is with its NOVAX9 rebuild, not with Lightroom.", "cv-match-bw":"Black-and-white looks, plain or toned (sepia, for example), show no match estimate yet.",
+        "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).", "cv-approx":"<b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so LuxIX rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube needs no rebuilding.", "cv-match-note":"<b>Colour match</b> is an estimate. The page runs 4,913 test colours, from every hue and brightness, through a model of how the camera applies a LUT. It is not measured on a real camera. The number is the share of colours that come out the same as on a computer, or so close that you would only see the difference side by side (CIEDE2000 of 2 or less). The camera keeps each LUT as 729 points, so strong looks lose a little. For a Lightroom preset, the comparison is with its LuxIX rebuild, not with Lightroom.", "cv-match-bw":"Black-and-white looks, plain or toned (sepia, for example), show no match estimate yet.",
         "cv-dl":"Download", "cv-clear":"Clear", "cv-h-next":"Then, on the card",
         "cv-n1":"Make a folder named <code>CUSTLUTS</code> at the top of the SD card (next to <code>GX9LDR.BIN</code>).",
         "cv-n2":"Copy the files in <b>with the names given here</b> - 8 letters or digits, then <code>.CUB</code> or <code>.S5L</code>. Up to 16 of each.",
@@ -221,12 +221,12 @@
         "e-size":"The camera's .CUB takes 2 to 33 points - choose .S5L to bake this LUT.", "e-big":"Over the 2 MB the camera reads for a .CUB - choose .S5L to bake it.",
         "e-tiny":"A LUT needs at least 2 points.", "e-domain":"DOMAIN_MAX must be greater than DOMAIN_MIN on every channel - the camera refuses this file.",
         "e-data":"The colour lines do not match LUT_3D_SIZE (cut short, extra lines or unreadable numbers).", "e-other":"This file cannot be converted.", "e-preset":"This preset cannot be read (not a Lightroom .xmp / .lrtemplate with develop settings).", "wp-spatial":"Not applied, a LUT cannot do it:", "wp-abs-wb":"Absolute white balance needs the raw file, not applied (use Temp / Tint as a shift):", "wp-table":"Embedded profile or look table, not applied:", "wp-profile":"Camera profile, not applied (the GX9 picture style is the base):", "wp-unknown":"Settings the converter does not know, ignored:", "wp-bw-hsl":"HSL colour changes are ignored in black and white, as in Lightroom; the B&W mix is used.",
-        "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-match":"Colour match on NOVAX9: {n}% (estimated)", "cv-carried":"Approximate: {a} of {m} preset settings carried over.", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
+        "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-match":"Colour match on LuxIX: {n}% (estimated)", "cv-carried":"Approximate: {a} of {m} preset settings carried over.", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
         "w-non-ascii":"Letters outside A-Z show as ? on the camera.", "w-long-title":"Longer than 23 bytes: the camera shortens it.", "w-title-not-in-first-512":"The title line could not be placed at the top of the file."
       },
     vi: {
-      "meta-title":"Chuyển đổi LUT - LUT riêng cho NOVAX9 trên LUMIX GX9",
-      "meta-desc":"Chuẩn bị .cube hoặc preset Lightroom cho CUSTOM LUTS của NOVAX9 trên LUMIX GX9: tên 8 chữ, tiêu đề, .CUB hoặc .S5L. Chạy trong trình duyệt, không tải lên.",
+      "meta-title":"Chuyển đổi LUT - LUT riêng cho LuxIX trên LUMIX GX9",
+      "meta-desc":"Chuẩn bị .cube hoặc preset Lightroom cho CUSTOM LUTS của LuxIX trên LUMIX GX9: tên 8 chữ, tiêu đề, .CUB hoặc .S5L. Chạy trong trình duyệt, không tải lên.",
       "nav-home":"Trang chủ",
       "nav-start":"Bắt đầu",
       "nav-install":"Cài đặt",
@@ -251,7 +251,7 @@
       "cv-s17":".S5L 17 điểm",
       "cv-s33":".S5L 33 điểm",
       "cv-fmt-note":".CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).",
-      "cv-approx":"<b>Preset Lightroom (.xmp, .lrtemplate) được chuyển gần đúng.</b> Adobe không công bố cách các thanh trượt hoạt động, nên NOVAX9 dựng lại từng thiết lập theo đúng mục đích của nó: look ra gần giống, không giống hệt. Clarity, texture, dehaze, grain, vignette, độ nét và camera profile không thể thành LUT; danh sách bên dưới ghi rõ preset dùng những cái nào. File .cube thì không cần dựng lại.", "cv-match-note":"<b>Độ khớp màu</b> là con số ước tính. Trang này cho 4.913 màu thử, đủ mọi sắc độ và độ sáng, đi qua một mô hình mô phỏng cách máy áp LUT. Con số không được đo trên máy thật. Đó là tỉ lệ màu ra giống như trên máy tính, hoặc gần đến mức chỉ thấy khác khi đặt cạnh nhau (CIEDE2000 từ 2 trở xuống). Máy lưu mỗi LUT thành 729 điểm, nên look mạnh sẽ hụt đi một chút. Với preset Lightroom, phép so là với bản dựng lại của NOVAX9, không phải với Lightroom.", "cv-match-bw":"Look đen trắng, kể cả loại có tông màu như sepia, chưa có ước tính độ khớp màu.",
+      "cv-approx":"<b>Preset Lightroom (.xmp, .lrtemplate) được chuyển gần đúng.</b> Adobe không công bố cách các thanh trượt hoạt động, nên LuxIX dựng lại từng thiết lập theo đúng mục đích của nó: look ra gần giống, không giống hệt. Clarity, texture, dehaze, grain, vignette, độ nét và camera profile không thể thành LUT; danh sách bên dưới ghi rõ preset dùng những cái nào. File .cube thì không cần dựng lại.", "cv-match-note":"<b>Độ khớp màu</b> là con số ước tính. Trang này cho 4.913 màu thử, đủ mọi sắc độ và độ sáng, đi qua một mô hình mô phỏng cách máy áp LUT. Con số không được đo trên máy thật. Đó là tỉ lệ màu ra giống như trên máy tính, hoặc gần đến mức chỉ thấy khác khi đặt cạnh nhau (CIEDE2000 từ 2 trở xuống). Máy lưu mỗi LUT thành 729 điểm, nên look mạnh sẽ hụt đi một chút. Với preset Lightroom, phép so là với bản dựng lại của LuxIX, không phải với Lightroom.", "cv-match-bw":"Look đen trắng, kể cả loại có tông màu như sepia, chưa có ước tính độ khớp màu.",
       "cv-dl":"Tải về",
       "cv-clear":"Xóa",
       "cv-h-next":"Sau đó, trên thẻ",
@@ -283,21 +283,21 @@
       "wp-bw-hsl":"Chỉnh màu HSL bị bỏ qua ở chế độ đen trắng, như trong Lightroom; dùng phần trộn đen trắng.",
       "cv-name":"Tên trên màn hình",
       "cv-saveas":"Lưu thành",
-      "cv-ok":"Sẵn sàng", "cv-match":"Độ khớp màu trên NOVAX9: {n} % (ước tính)", "cv-carried":"Gần đúng: giữ được {a} trên {m} thiết lập của preset.",
+      "cv-ok":"Sẵn sàng", "cv-match":"Độ khớp màu trên LuxIX: {n} % (ước tính)", "cv-carried":"Gần đúng: giữ được {a} trên {m} thiết lập của preset.",
       "cv-err":"Không chuyển được",
       "cv-zip":"Tải tất cả (.zip)",
       "w-non-ascii":"Chữ ngoài A-Z hiện thành ? trên máy.",
       "w-long-title":"Dài hơn 23 byte: máy sẽ rút gọn.",
       "w-title-not-in-first-512":"Không đặt được dòng tên ở đầu file.",
       "aria-fmt":"Định dạng",
-      "og-title":"Chuyển đổi LUT - LUT riêng cho NOVAX9 trên LUMIX GX9",
-      "og-desc":"Chuẩn bị LUT .cube cho CUSTOM LUTS của NOVAX9 - ngay trong trình duyệt, không tải gì lên."
+      "og-title":"Chuyển đổi LUT - LUT riêng cho LuxIX trên LUMIX GX9",
+      "og-desc":"Chuẩn bị LUT .cube cho CUSTOM LUTS của LuxIX - ngay trong trình duyệt, không tải gì lên."
     },
     de: {
-      "meta-title":"LUT-Konverter - eigene LUTs für NOVAX9 auf der LUMIX GX9",
-      "meta-desc":"Bereiten Sie .cube-LUTs oder Lightroom-Presets für NOVAX9 CUSTOM LUTS auf der LUMIX GX9 vor: Name mit 8 Zeichen, Titel, .CUB oder .S5L. Im Browser, ohne Upload.",
-      "og-title":"LUT-Konverter - eigene LUTs für NOVAX9 auf der LUMIX GX9",
-      "og-desc":"Bereiten Sie Ihre .cube-LUTs für NOVAX9 CUSTOM LUTS vor: in Ihrem Browser, nichts wird hochgeladen.",
+      "meta-title":"LUT-Konverter - eigene LUTs für LuxIX auf der LUMIX GX9",
+      "meta-desc":"Bereiten Sie .cube-LUTs oder Lightroom-Presets für LuxIX CUSTOM LUTS auf der LUMIX GX9 vor: Name mit 8 Zeichen, Titel, .CUB oder .S5L. Im Browser, ohne Upload.",
+      "og-title":"LUT-Konverter - eigene LUTs für LuxIX auf der LUMIX GX9",
+      "og-desc":"Bereiten Sie Ihre .cube-LUTs für LuxIX CUSTOM LUTS vor: in Ihrem Browser, nichts wird hochgeladen.",
       "nav-home":"Start",
       "nav-start":"Erste Schritte",
       "nav-install":"Installation",
@@ -322,7 +322,7 @@
       "cv-s17":".S5L mit 17 Punkten",
       "cv-s33":".S5L mit 33 Punkten",
       "cv-fmt-note":".CUB lässt Ihre LUT, wie sie ist, und setzt nur ihren Namen. .S5L ist der kompakte Container im LUMIX-Stil (dasselbe Format wie Luminol auf der S5).",
-      "cv-approx":"<b>Lightroom-Presets (.xmp, .lrtemplate) werden nur näherungsweise umgewandelt.</b> Adobe veröffentlicht nicht, wie seine Regler rechnen, daher baut NOVAX9 jede Einstellung aus dem nach, was sie bewirken soll: Der Look kommt nahe heran, ist aber nicht exakt. Klarheit, Struktur, Dunst entfernen, Körnung, Vignettierung, Schärfen und Kameraprofile können keine LUT werden; die Liste zeigt, welche davon ein Preset verwendet. Eine .cube muss nicht nachgebaut werden.", "cv-match-note":"Die <b>Farbtreue</b> ist eine Schätzung. Die Seite schickt 4.913 Testfarben aus allen Farbtönen und Helligkeiten durch ein Modell davon, wie die Kamera eine LUT anwendet. Gemessen wird nicht an einer echten Kamera. Die Zahl ist der Anteil der Farben, die genauso herauskommen wie am Computer oder so nah daran, dass Sie den Unterschied nur im direkten Vergleich sehen (CIEDE2000 von 2 oder weniger). Die Kamera speichert jede LUT als 729 Punkte, daher verlieren kräftige Looks etwas. Bei einem Lightroom-Preset wird mit dem Nachbau von NOVAX9 verglichen, nicht mit Lightroom.", "cv-match-bw":"Schwarzweiß-Looks, neutral oder getönt (zum Beispiel Sepia), zeigen noch keine geschätzte Farbtreue.",
+      "cv-approx":"<b>Lightroom-Presets (.xmp, .lrtemplate) werden nur näherungsweise umgewandelt.</b> Adobe veröffentlicht nicht, wie seine Regler rechnen, daher baut LuxIX jede Einstellung aus dem nach, was sie bewirken soll: Der Look kommt nahe heran, ist aber nicht exakt. Klarheit, Struktur, Dunst entfernen, Körnung, Vignettierung, Schärfen und Kameraprofile können keine LUT werden; die Liste zeigt, welche davon ein Preset verwendet. Eine .cube muss nicht nachgebaut werden.", "cv-match-note":"Die <b>Farbtreue</b> ist eine Schätzung. Die Seite schickt 4.913 Testfarben aus allen Farbtönen und Helligkeiten durch ein Modell davon, wie die Kamera eine LUT anwendet. Gemessen wird nicht an einer echten Kamera. Die Zahl ist der Anteil der Farben, die genauso herauskommen wie am Computer oder so nah daran, dass Sie den Unterschied nur im direkten Vergleich sehen (CIEDE2000 von 2 oder weniger). Die Kamera speichert jede LUT als 729 Punkte, daher verlieren kräftige Looks etwas. Bei einem Lightroom-Preset wird mit dem Nachbau von LuxIX verglichen, nicht mit Lightroom.", "cv-match-bw":"Schwarzweiß-Looks, neutral oder getönt (zum Beispiel Sepia), zeigen noch keine geschätzte Farbtreue.",
       "cv-dl":"Herunterladen",
       "cv-clear":"Leeren",
       "cv-h-next":"Dann auf der Karte",
@@ -354,7 +354,7 @@
       "wp-bw-hsl":"HSL-Farbänderungen werden in Schwarzweiß ignoriert, wie in Lightroom; die S/W-Mischung wird verwendet.",
       "cv-name":"Name auf dem Bildschirm",
       "cv-saveas":"Gespeichert als",
-      "cv-ok":"Bereit", "cv-match":"Farbtreue auf NOVAX9: {n} % (geschätzt)", "cv-carried":"Näherungsweise: {a} von {m} Preset-Einstellungen übernommen.",
+      "cv-ok":"Bereit", "cv-match":"Farbtreue auf LuxIX: {n} % (geschätzt)", "cv-carried":"Näherungsweise: {a} von {m} Preset-Einstellungen übernommen.",
       "cv-err":"Nicht umgewandelt",
       "cv-zip":"Alle herunterladen (.zip)",
       "w-non-ascii":"Buchstaben außerhalb von A-Z erscheinen auf der Kamera als ?.",
@@ -363,10 +363,10 @@
       "aria-fmt":"Format"
     },
     zh: {
-      "meta-title":"LUT 转换器｜为 LUMIX GX9 上的 NOVAX9 准备自定义 LUT",
-      "meta-desc":"为 LUMIX GX9 上的 NOVAX9 CUSTOM LUTS 准备您的 .cube LUT 或 Lightroom 预设：8 个字母的文件名、完整标题、.CUB 或 .S5L 格式。在您的浏览器中运行，不会上传任何内容。",
-      "og-title":"LUT 转换器｜为 LUMIX GX9 上的 NOVAX9 准备自定义 LUT",
-      "og-desc":"为 NOVAX9 CUSTOM LUTS 准备您的 .cube LUT：在浏览器中运行，不会上传任何内容。",
+      "meta-title":"LUT 转换器｜为 LUMIX GX9 上的 LuxIX 准备自定义 LUT",
+      "meta-desc":"为 LUMIX GX9 上的 LuxIX CUSTOM LUTS 准备您的 .cube LUT 或 Lightroom 预设：8 个字母的文件名、完整标题、.CUB 或 .S5L 格式。在您的浏览器中运行，不会上传任何内容。",
+      "og-title":"LUT 转换器｜为 LUMIX GX9 上的 LuxIX 准备自定义 LUT",
+      "og-desc":"为 LuxIX CUSTOM LUTS 准备您的 .cube LUT：在浏览器中运行，不会上传任何内容。",
       "nav-home":"首页",
       "nav-start":"快速上手",
       "nav-install":"安装",
@@ -391,7 +391,7 @@
       "cv-s17":".S5L 17 点",
       "cv-s33":".S5L 33 点",
       "cv-fmt-note":".CUB 会原样保留您的 LUT，只设置其名称。.S5L 是 LUMIX 式的紧凑容器格式（与 S5 上的 Luminol 所用格式相同）。",
-      "cv-approx":"<b>Lightroom 预设（.xmp、.lrtemplate）的转换是近似的。</b>Adobe 没有公开其滑块的计算方式，因此 NOVAX9 根据每项设置应有的效果来重建：效果接近，但并不完全一致。清晰度、纹理、去朦胧、颗粒、暗角、锐化和相机配置文件无法转换为 LUT；列表会注明预设用到了哪些。.cube 文件则无需重建。", "cv-match-note":"<b>色彩一致度</b>是估算值。本页将 4913 种测试颜色（涵盖所有色相和亮度）送入一个模拟相机如何应用 LUT 的模型，并非在真实相机上测得。该数值是与电脑上效果相同、或接近到只有并排对比才能看出差别（CIEDE2000 不超过 2）的颜色所占的比例。相机将每个 LUT 保存为 729 个点，因此效果强烈的风格会略有损失。对于 Lightroom 预设，比较对象是 NOVAX9 的重建结果，而不是 Lightroom。", "cv-match-bw":"黑白风格（包括棕褐色等带色调的黑白）暂不显示色彩一致度估算。",
+      "cv-approx":"<b>Lightroom 预设（.xmp、.lrtemplate）的转换是近似的。</b>Adobe 没有公开其滑块的计算方式，因此 LuxIX 根据每项设置应有的效果来重建：效果接近，但并不完全一致。清晰度、纹理、去朦胧、颗粒、暗角、锐化和相机配置文件无法转换为 LUT；列表会注明预设用到了哪些。.cube 文件则无需重建。", "cv-match-note":"<b>色彩一致度</b>是估算值。本页将 4913 种测试颜色（涵盖所有色相和亮度）送入一个模拟相机如何应用 LUT 的模型，并非在真实相机上测得。该数值是与电脑上效果相同、或接近到只有并排对比才能看出差别（CIEDE2000 不超过 2）的颜色所占的比例。相机将每个 LUT 保存为 729 个点，因此效果强烈的风格会略有损失。对于 Lightroom 预设，比较对象是 LuxIX 的重建结果，而不是 Lightroom。", "cv-match-bw":"黑白风格（包括棕褐色等带色调的黑白）暂不显示色彩一致度估算。",
       "cv-dl":"下载",
       "cv-clear":"清除",
       "cv-h-next":"接下来，在 SD 卡上",
@@ -423,7 +423,7 @@
       "wp-bw-hsl":"与 Lightroom 一样，黑白模式下忽略 HSL 颜色调整，改用黑白混合。",
       "cv-name":"屏幕上的名称",
       "cv-saveas":"保存为",
-      "cv-ok":"就绪", "cv-match":"NOVAX9 上的色彩一致度：{n}%（估算）", "cv-carried":"近似转换：预设的 {m} 项设置中沿用了 {a} 项。",
+      "cv-ok":"就绪", "cv-match":"LuxIX 上的色彩一致度：{n}%（估算）", "cv-carried":"近似转换：预设的 {m} 项设置中沿用了 {a} 项。",
       "cv-err":"未转换",
       "cv-zip":"全部下载（.zip）",
       "w-non-ascii":"A-Z 以外的字符在相机上会显示为 ?。",
@@ -432,10 +432,10 @@
       "aria-fmt":"格式"
     },
     ja: {
-      "meta-title":"LUTコンバーター｜LUMIX GX9のNOVAX9用カスタムLUT",
-      "meta-desc":"LUMIX GX9のNOVAX9 CUSTOM LUTS用に.cube LUTやLightroomプリセットを準備。8文字の名前、フルタイトル、.CUBか.S5L。ブラウザーで動作し、アップロードなし。",
-      "og-title":"LUTコンバーター｜LUMIX GX9のNOVAX9用カスタムLUT",
-      "og-desc":"NOVAX9 CUSTOM LUTS用に.cube LUTを準備します。ブラウザー上で動作し、何もアップロードされません。",
+      "meta-title":"LUTコンバーター｜LUMIX GX9のLuxIX用カスタムLUT",
+      "meta-desc":"LUMIX GX9のLuxIX CUSTOM LUTS用に.cube LUTやLightroomプリセットを準備。8文字の名前、フルタイトル、.CUBか.S5L。ブラウザーで動作し、アップロードなし。",
+      "og-title":"LUTコンバーター｜LUMIX GX9のLuxIX用カスタムLUT",
+      "og-desc":"LuxIX CUSTOM LUTS用に.cube LUTを準備します。ブラウザー上で動作し、何もアップロードされません。",
       "nav-home":"ホーム",
       "nav-start":"はじめに",
       "nav-install":"インストール",
@@ -460,7 +460,7 @@
       "cv-s17":".S5L 17ポイント",
       "cv-s33":".S5L 33ポイント",
       "cv-fmt-note":".CUBはLUTをそのまま保持し、名前だけを設定します。.S5Lは、LUMIX形式のコンパクトなコンテナです（S5のLuminolと同じ形式）。",
-      "cv-approx":"<b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。</b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定が本来もたらす効果をもとに再構成します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは再構成の必要がありません。", "cv-match-note":"<b>色の一致度</b>は推定値です。このページでは、あらゆる色相と明るさにわたる4,913色のテスト色を、カメラがLUTを適用する仕組みのモデルに通します。実際のカメラで測った値ではありません。数値は、パソコン上と同じ色になるか、並べて比べないと違いが分からないほど近い色（CIEDE2000で2以下）の割合です。カメラは各LUTを729点で保持するため、効果の強いルックは少し再現しきれません。Lightroomプリセットの場合は、LightroomではなくNOVAX9による再構成と比べています。", "cv-match-bw":"白黒のルック（セピアなどの調色を含む）には、まだ一致度の推定を表示していません。",
+      "cv-approx":"<b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。</b>Adobeはスライダーの計算方法を公開していないため、LuxIXは各設定が本来もたらす効果をもとに再構成します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは再構成の必要がありません。", "cv-match-note":"<b>色の一致度</b>は推定値です。このページでは、あらゆる色相と明るさにわたる4,913色のテスト色を、カメラがLUTを適用する仕組みのモデルに通します。実際のカメラで測った値ではありません。数値は、パソコン上と同じ色になるか、並べて比べないと違いが分からないほど近い色（CIEDE2000で2以下）の割合です。カメラは各LUTを729点で保持するため、効果の強いルックは少し再現しきれません。Lightroomプリセットの場合は、LightroomではなくLuxIXによる再構成と比べています。", "cv-match-bw":"白黒のルック（セピアなどの調色を含む）には、まだ一致度の推定を表示していません。",
       "cv-dl":"ダウンロード",
       "cv-clear":"クリア",
       "cv-h-next":"その後のカードの準備",
@@ -492,7 +492,7 @@
       "wp-bw-hsl":"モノクロではLightroomと同じくHSLの色調整は無視され、白黒ミックスが使われます。",
       "cv-name":"画面上の名前",
       "cv-saveas":"保存名",
-      "cv-ok":"準備完了", "cv-match":"NOVAX9での色の一致度：{n}%（推定）", "cv-carried":"近似：プリセットの設定{m}項目のうち{a}項目を反映しています。",
+      "cv-ok":"準備完了", "cv-match":"LuxIXでの色の一致度：{n}%（推定）", "cv-carried":"近似：プリセットの設定{m}項目のうち{a}項目を反映しています。",
       "cv-err":"変換不可",
       "cv-zip":"すべてダウンロード（.zip）",
       "w-non-ascii":"A〜Z以外の文字は、カメラでは「?」と表示されます。",
@@ -501,11 +501,11 @@
       "aria-fmt":"形式"
     },
     fr: {
-      "meta-title":"Convertisseur de LUT - LUT personnalisées pour NOVAX9 (LUMIX GX9)",
-      "meta-desc":"Préparez vos .cube ou presets Lightroom pour CUSTOM LUTS de NOVAX9 (LUMIX GX9) : nom de 8 lettres, titre complet, .CUB ou .S5L. Dans le navigateur, sans envoi.",
+      "meta-title":"Convertisseur de LUT - LUT personnalisées pour LuxIX (LUMIX GX9)",
+      "meta-desc":"Préparez vos .cube ou presets Lightroom pour CUSTOM LUTS de LuxIX (LUMIX GX9) : nom de 8 lettres, titre complet, .CUB ou .S5L. Dans le navigateur, sans envoi.",
       "aria-fmt":"Format",
-      "og-title":"Convertisseur de LUT - LUT personnalisées pour NOVAX9 (LUMIX GX9)",
-      "og-desc":"Préparez vos LUT .cube pour CUSTOM LUTS de NOVAX9 sur le LUMIX GX9 - dans votre navigateur, rien n'est envoyé en ligne.",
+      "og-title":"Convertisseur de LUT - LUT personnalisées pour LuxIX (LUMIX GX9)",
+      "og-desc":"Préparez vos LUT .cube pour CUSTOM LUTS de LuxIX sur le LUMIX GX9 - dans votre navigateur, rien n'est envoyé en ligne.",
       "nav-home":"Accueil",
       "nav-start":"Premiers pas",
       "nav-install":"Installation",
@@ -530,7 +530,7 @@
       "cv-s17":".S5L 17 points",
       "cv-s33":".S5L 33 points",
       "cv-fmt-note":".CUB garde votre LUT telle quelle et ne fixe que son nom. .S5L est le conteneur compact de style LUMIX (le même format que Luminol sur le S5).",
-      "cv-approx":"<b>Les presets Lightroom (.xmp, .lrtemplate) sont convertis de façon approximative.</b> Adobe ne publie pas le fonctionnement de ses curseurs : NOVAX9 reconstruit donc chaque réglage d'après ce qu'il est censé faire, et le rendu s'en approche sans être exact. La clarté, la texture, la correction du voile, le grain, le vignetage, la netteté et les profils d'appareil ne peuvent pas devenir une LUT ; la liste indique ceux qu'utilise un preset. Un fichier .cube, lui, n'a pas besoin d'être reconstruit.", "cv-match-note":"La <b>fidélité des couleurs</b> est une estimation. La page fait passer 4 913 couleurs de test, de toutes les teintes et luminosités, dans un modèle de la façon dont l'appareil applique une LUT. Elle n'est pas mesurée sur un vrai appareil. Le chiffre est la part des couleurs qui sortent comme sur un ordinateur, ou si proches que la différence ne se voit que côte à côte (CIEDE2000 de 2 ou moins). L'appareil garde chaque LUT sous forme de 729 points : les rendus marqués perdent donc un peu. Pour un preset Lightroom, la comparaison se fait avec sa reconstruction par NOVAX9, pas avec Lightroom.", "cv-match-bw":"Les rendus noir et blanc, neutres ou virés (sépia, par exemple), n'affichent pas encore d'estimation de fidélité.",
+      "cv-approx":"<b>Les presets Lightroom (.xmp, .lrtemplate) sont convertis de façon approximative.</b> Adobe ne publie pas le fonctionnement de ses curseurs : LuxIX reconstruit donc chaque réglage d'après ce qu'il est censé faire, et le rendu s'en approche sans être exact. La clarté, la texture, la correction du voile, le grain, le vignetage, la netteté et les profils d'appareil ne peuvent pas devenir une LUT ; la liste indique ceux qu'utilise un preset. Un fichier .cube, lui, n'a pas besoin d'être reconstruit.", "cv-match-note":"La <b>fidélité des couleurs</b> est une estimation. La page fait passer 4 913 couleurs de test, de toutes les teintes et luminosités, dans un modèle de la façon dont l'appareil applique une LUT. Elle n'est pas mesurée sur un vrai appareil. Le chiffre est la part des couleurs qui sortent comme sur un ordinateur, ou si proches que la différence ne se voit que côte à côte (CIEDE2000 de 2 ou moins). L'appareil garde chaque LUT sous forme de 729 points : les rendus marqués perdent donc un peu. Pour un preset Lightroom, la comparaison se fait avec sa reconstruction par LuxIX, pas avec Lightroom.", "cv-match-bw":"Les rendus noir et blanc, neutres ou virés (sépia, par exemple), n'affichent pas encore d'estimation de fidélité.",
       "cv-dl":"Télécharger",
       "cv-clear":"Effacer",
       "cv-h-next":"Ensuite, sur la carte",
@@ -562,7 +562,7 @@
       "wp-bw-hsl":"Les réglages de couleur TSL sont ignorés en noir et blanc, comme dans Lightroom ; le mélange N&B est utilisé.",
       "cv-name":"Nom à l'écran",
       "cv-saveas":"Enregistré sous",
-      "cv-ok":"Prêt", "cv-match":"Fidélité des couleurs sur NOVAX9 : {n} % (estimation)", "cv-carried":"Approximatif : {a} des {m} réglages du preset sont repris.",
+      "cv-ok":"Prêt", "cv-match":"Fidélité des couleurs sur LuxIX : {n} % (estimation)", "cv-carried":"Approximatif : {a} des {m} réglages du preset sont repris.",
       "cv-err":"Non converti",
       "cv-zip":"Tout télécharger (.zip)",
       "w-non-ascii":"Les lettres hors de A-Z s'affichent comme ? sur l'appareil.",
@@ -570,11 +570,11 @@
       "w-title-not-in-first-512":"La ligne de titre n'a pas pu être placée en tête du fichier."
     },
     it: {
-      "meta-title":"Convertitore LUT - LUT personalizzate NOVAX9 per la LUMIX GX9",
-      "meta-desc":"Prepara LUT .cube o preset di Lightroom per CUSTOM LUTS di NOVAX9 sulla LUMIX GX9: nome di 8 lettere, titolo completo, .CUB o .S5L. Nel browser, senza upload.",
+      "meta-title":"Convertitore LUT - LUT personalizzate LuxIX per la LUMIX GX9",
+      "meta-desc":"Prepara LUT .cube o preset di Lightroom per CUSTOM LUTS di LuxIX sulla LUMIX GX9: nome di 8 lettere, titolo completo, .CUB o .S5L. Nel browser, senza upload.",
       "aria-fmt":"Formato",
-      "og-title":"Convertitore LUT - LUT personalizzate NOVAX9 per la LUMIX GX9",
-      "og-desc":"Prepara le tue LUT .cube per CUSTOM LUTS di NOVAX9 sulla Panasonic LUMIX GX9, direttamente nel browser: non viene caricato nulla.",
+      "og-title":"Convertitore LUT - LUT personalizzate LuxIX per la LUMIX GX9",
+      "og-desc":"Prepara le tue LUT .cube per CUSTOM LUTS di LuxIX sulla Panasonic LUMIX GX9, direttamente nel browser: non viene caricato nulla.",
       "nav-home":"Home",
       "nav-start":"Per iniziare",
       "nav-install":"Installazione",
@@ -599,7 +599,7 @@
       "cv-s17":".S5L a 17 punti",
       "cv-s33":".S5L a 33 punti",
       "cv-fmt-note":".CUB mantiene la tua LUT così com'è e ne imposta solo il nome. .S5L è il contenitore compatto in stile LUMIX (lo stesso formato di Luminol sulla S5).",
-      "cv-approx":"<b>I preset di Lightroom (.xmp, .lrtemplate) vengono convertiti in modo approssimativo.</b> Adobe non pubblica come funzionano i suoi cursori, quindi NOVAX9 ricostruisce ogni impostazione da ciò che dovrebbe fare: il look si avvicina, ma non è esatto. Chiarezza, texture, rimozione foschia, grana, vignettatura, nitidezza e profili fotocamera non possono diventare una LUT; l'elenco indica quali usa un preset. Un .cube non ha bisogno di essere ricostruito.", "cv-match-note":"La <b>fedeltà del colore</b> è una stima. La pagina fa passare 4.913 colori di prova, di ogni tinta e luminosità, attraverso un modello di come la fotocamera applica una LUT. Non è misurata su una fotocamera vera. Il numero è la quota di colori che escono uguali a come appaiono sul computer, o così vicini che la differenza si vede solo mettendoli fianco a fianco (CIEDE2000 di 2 o meno). La fotocamera conserva ogni LUT come 729 punti, quindi i look più forti perdono un po'. Per un preset di Lightroom il confronto è con la sua ricostruzione in NOVAX9, non con Lightroom.", "cv-match-bw":"I look in bianco e nero, neutri o virati (per esempio seppia), non mostrano ancora una stima della fedeltà del colore.",
+      "cv-approx":"<b>I preset di Lightroom (.xmp, .lrtemplate) vengono convertiti in modo approssimativo.</b> Adobe non pubblica come funzionano i suoi cursori, quindi LuxIX ricostruisce ogni impostazione da ciò che dovrebbe fare: il look si avvicina, ma non è esatto. Chiarezza, texture, rimozione foschia, grana, vignettatura, nitidezza e profili fotocamera non possono diventare una LUT; l'elenco indica quali usa un preset. Un .cube non ha bisogno di essere ricostruito.", "cv-match-note":"La <b>fedeltà del colore</b> è una stima. La pagina fa passare 4.913 colori di prova, di ogni tinta e luminosità, attraverso un modello di come la fotocamera applica una LUT. Non è misurata su una fotocamera vera. Il numero è la quota di colori che escono uguali a come appaiono sul computer, o così vicini che la differenza si vede solo mettendoli fianco a fianco (CIEDE2000 di 2 o meno). La fotocamera conserva ogni LUT come 729 punti, quindi i look più forti perdono un po'. Per un preset di Lightroom il confronto è con la sua ricostruzione in LuxIX, non con Lightroom.", "cv-match-bw":"I look in bianco e nero, neutri o virati (per esempio seppia), non mostrano ancora una stima della fedeltà del colore.",
       "cv-dl":"Scarica",
       "cv-clear":"Cancella",
       "cv-h-next":"Poi, sulla scheda",
@@ -631,7 +631,7 @@
       "wp-bw-hsl":"Le modifiche HSL del colore vengono ignorate in bianco e nero, come in Lightroom; viene usato il mix B/N.",
       "cv-name":"Nome sullo schermo",
       "cv-saveas":"Salvato come",
-      "cv-ok":"Pronto", "cv-match":"Fedeltà del colore su NOVAX9: {n} % (stima)", "cv-carried":"Approssimativo: riprese {a} delle {m} impostazioni del preset.",
+      "cv-ok":"Pronto", "cv-match":"Fedeltà del colore su LuxIX: {n} % (stima)", "cv-carried":"Approssimativo: riprese {a} delle {m} impostazioni del preset.",
       "cv-err":"Non convertito",
       "cv-zip":"Scarica tutto (.zip)",
       "w-non-ascii":"Le lettere fuori da A-Z appaiono come ? sulla fotocamera.",
@@ -639,11 +639,11 @@
       "w-title-not-in-first-512":"Non è stato possibile mettere la riga del titolo all'inizio del file."
     },
     ru: {
-      "meta-title":"Конвертер LUT - пользовательские LUT для NOVAX9 на LUMIX GX9",
-      "meta-desc":"Подготовьте LUT .cube или пресеты Lightroom для CUSTOM LUTS в NOVAX9 на GX9: имя из 8 знаков, полное название, .CUB или .S5L. В браузере, без загрузки.",
+      "meta-title":"Конвертер LUT - пользовательские LUT для LuxIX на LUMIX GX9",
+      "meta-desc":"Подготовьте LUT .cube или пресеты Lightroom для CUSTOM LUTS в LuxIX на GX9: имя из 8 знаков, полное название, .CUB или .S5L. В браузере, без загрузки.",
       "aria-fmt":"Формат",
-      "og-title":"Конвертер LUT - пользовательские LUT для NOVAX9 на LUMIX GX9",
-      "og-desc":"Подготовьте свои LUT .cube для CUSTOM LUTS в NOVAX9 - прямо в браузере, ничего не загружается.",
+      "og-title":"Конвертер LUT - пользовательские LUT для LuxIX на LUMIX GX9",
+      "og-desc":"Подготовьте свои LUT .cube для CUSTOM LUTS в LuxIX - прямо в браузере, ничего не загружается.",
       "nav-home":"Главная",
       "nav-start":"Начало работы",
       "nav-install":"Установка",
@@ -668,7 +668,7 @@
       "cv-s17":".S5L, 17 точек",
       "cv-s33":".S5L, 33 точки",
       "cv-fmt-note":".CUB оставляет вашу LUT как есть и только задаёт ей имя. .S5L - компактный контейнер в стиле LUMIX (тот же формат, что у Luminol на S5).",
-      "cv-approx":"<b>Пресеты Lightroom (.xmp, .lrtemplate) конвертируются приблизительно.</b> Adobe не публикует, как работают её ползунки, поэтому NOVAX9 воссоздаёт каждую настройку по её назначению: стиль получается близким, но не точным. Чёткость, текстура, удаление дымки, зерно, виньетка, резкость и профили камеры не могут стать частью LUT; в списке указано, какие из них использует пресет. Файл .cube воссоздавать не нужно.", "cv-match-note":"<b>Совпадение цвета</b> - это оценка. Страница пропускает 4913 тестовых цветов всех оттенков и яркостей через модель того, как камера применяет LUT. На настоящей камере оно не измеряется. Число - это доля цветов, которые выходят такими же, как на компьютере, или настолько близкими, что разница видна только при сравнении рядом (CIEDE2000 не больше 2). Камера хранит каждую LUT как 729 точек, поэтому сильные стили немного теряют. Для пресета Lightroom сравнение идёт с его воссозданием в NOVAX9, а не с Lightroom.", "cv-match-bw":"Для чёрно-белых стилей, в том числе тонированных (например, сепия), оценка совпадения цвета пока не показывается.",
+      "cv-approx":"<b>Пресеты Lightroom (.xmp, .lrtemplate) конвертируются приблизительно.</b> Adobe не публикует, как работают её ползунки, поэтому LuxIX воссоздаёт каждую настройку по её назначению: стиль получается близким, но не точным. Чёткость, текстура, удаление дымки, зерно, виньетка, резкость и профили камеры не могут стать частью LUT; в списке указано, какие из них использует пресет. Файл .cube воссоздавать не нужно.", "cv-match-note":"<b>Совпадение цвета</b> - это оценка. Страница пропускает 4913 тестовых цветов всех оттенков и яркостей через модель того, как камера применяет LUT. На настоящей камере оно не измеряется. Число - это доля цветов, которые выходят такими же, как на компьютере, или настолько близкими, что разница видна только при сравнении рядом (CIEDE2000 не больше 2). Камера хранит каждую LUT как 729 точек, поэтому сильные стили немного теряют. Для пресета Lightroom сравнение идёт с его воссозданием в LuxIX, а не с Lightroom.", "cv-match-bw":"Для чёрно-белых стилей, в том числе тонированных (например, сепия), оценка совпадения цвета пока не показывается.",
       "cv-dl":"Скачать",
       "cv-clear":"Очистить",
       "cv-h-next":"Затем на карте",
@@ -700,7 +700,7 @@
       "wp-bw-hsl":"Изменения цвета HSL в чёрно-белом режиме игнорируются, как и в Lightroom; используется смешение каналов B&W.",
       "cv-name":"Имя на экране",
       "cv-saveas":"Сохраняется как",
-      "cv-ok":"Готово", "cv-match":"Совпадение цвета на NOVAX9: {n} % (оценка)", "cv-carried":"Приблизительно: перенесено {a} из {m} настроек пресета.",
+      "cv-ok":"Готово", "cv-match":"Совпадение цвета на LuxIX: {n} % (оценка)", "cv-carried":"Приблизительно: перенесено {a} из {m} настроек пресета.",
       "cv-err":"Не конвертировано",
       "cv-zip":"Скачать все (.zip)",
       "w-non-ascii":"Буквы вне A-Z отображаются на камере как ?.",
@@ -708,11 +708,11 @@
       "w-title-not-in-first-512":"Строку названия не удалось поместить в начало файла."
     },
     uk: {
-      "meta-title":"Конвертер LUT - користувацькі LUT для NOVAX9 на LUMIX GX9",
-      "meta-desc":"Підготуйте LUT .cube чи пресети Lightroom для CUSTOM LUTS у NOVAX9 на LUMIX GX9: ім’я з 8 знаків, повна назва, .CUB або .S5L. У браузері, без вивантаження.",
+      "meta-title":"Конвертер LUT - користувацькі LUT для LuxIX на LUMIX GX9",
+      "meta-desc":"Підготуйте LUT .cube чи пресети Lightroom для CUSTOM LUTS у LuxIX на LUMIX GX9: ім’я з 8 знаків, повна назва, .CUB або .S5L. У браузері, без вивантаження.",
       "aria-fmt":"Формат",
-      "og-title":"Конвертер LUT - користувацькі LUT для NOVAX9 на LUMIX GX9",
-      "og-desc":"Підготуйте свої LUT .cube для CUSTOM LUTS у NOVAX9 - прямо в браузері, нічого не вивантажується на сервер.",
+      "og-title":"Конвертер LUT - користувацькі LUT для LuxIX на LUMIX GX9",
+      "og-desc":"Підготуйте свої LUT .cube для CUSTOM LUTS у LuxIX - прямо в браузері, нічого не вивантажується на сервер.",
       "nav-home":"Головна",
       "nav-start":"Початок роботи",
       "nav-install":"Встановлення",
@@ -737,7 +737,7 @@
       "cv-s17":".S5L, 17 точок",
       "cv-s33":".S5L, 33 точки",
       "cv-fmt-note":".CUB залишає вашу LUT без змін і лише задає їй ім’я. .S5L - компактний контейнер у стилі LUMIX (той самий формат, що й у Luminol на S5).",
-      "cv-approx":"<b>Пресети Lightroom (.xmp, .lrtemplate) конвертуються приблизно.</b> Adobe не публікує, як працюють її повзунки, тому NOVAX9 відтворює кожне налаштування за його призначенням: стиль виходить близьким, але не точним. Чіткість, текстура, усунення серпанку, зерно, віньєтка, різкість і профілі камери не можуть стати частиною LUT; у списку вказано, які з них використовує пресет. Файл .cube відтворювати не потрібно.", "cv-match-note":"<b>Збіг кольору</b> - це оцінка. Сторінка пропускає 4913 тестових кольорів усіх відтінків і яскравостей через модель того, як камера застосовує LUT. На справжній камері його не вимірюють. Число - це частка кольорів, які виходять такими самими, як на комп’ютері, або настільки близькими, що різницю видно лише під час порівняння поруч (CIEDE2000 не більше 2). Камера зберігає кожну LUT як 729 точок, тому сильні стилі трохи втрачають. Для пресета Lightroom порівняння йде з його відтворенням у NOVAX9, а не з Lightroom.", "cv-match-bw":"Для чорно-білих стилів, зокрема тонованих (наприклад, сепія), оцінка збігу кольору поки не показується.",
+      "cv-approx":"<b>Пресети Lightroom (.xmp, .lrtemplate) конвертуються приблизно.</b> Adobe не публікує, як працюють її повзунки, тому LuxIX відтворює кожне налаштування за його призначенням: стиль виходить близьким, але не точним. Чіткість, текстура, усунення серпанку, зерно, віньєтка, різкість і профілі камери не можуть стати частиною LUT; у списку вказано, які з них використовує пресет. Файл .cube відтворювати не потрібно.", "cv-match-note":"<b>Збіг кольору</b> - це оцінка. Сторінка пропускає 4913 тестових кольорів усіх відтінків і яскравостей через модель того, як камера застосовує LUT. На справжній камері його не вимірюють. Число - це частка кольорів, які виходять такими самими, як на комп’ютері, або настільки близькими, що різницю видно лише під час порівняння поруч (CIEDE2000 не більше 2). Камера зберігає кожну LUT як 729 точок, тому сильні стилі трохи втрачають. Для пресета Lightroom порівняння йде з його відтворенням у LuxIX, а не з Lightroom.", "cv-match-bw":"Для чорно-білих стилів, зокрема тонованих (наприклад, сепія), оцінка збігу кольору поки не показується.",
       "cv-dl":"Завантажити",
       "cv-clear":"Очистити",
       "cv-h-next":"Далі - на карті",
@@ -769,7 +769,7 @@
       "wp-bw-hsl":"Зміни кольорів HSL у чорно-білому режимі ігноруються, як і в Lightroom; використовується чорно-біле змішування каналів.",
       "cv-name":"Назва на екрані",
       "cv-saveas":"Збережено як",
-      "cv-ok":"Готово", "cv-match":"Збіг кольору на NOVAX9: {n} % (оцінка)", "cv-carried":"Приблизно: перенесено {a} з {m} налаштувань пресета.",
+      "cv-ok":"Готово", "cv-match":"Збіг кольору на LuxIX: {n} % (оцінка)", "cv-carried":"Приблизно: перенесено {a} з {m} налаштувань пресета.",
       "cv-err":"Не конвертовано",
       "cv-zip":"Завантажити все (.zip)",
       "w-non-ascii":"Літери поза межами A-Z камера показує як ?",
@@ -777,11 +777,11 @@
       "w-title-not-in-first-512":"Рядок назви не вдалося розмістити на початку файлу."
     },
     es: {
-      "meta-title":"Conversor de LUT - LUT personalizadas para NOVAX9 en la GX9",
-      "meta-desc":"Prepare LUT .cube o presets de Lightroom para CUSTOM LUTS de NOVAX9 en la LUMIX GX9: nombre de 8 letras, título, .CUB o .S5L. En su navegador, sin subir nada.",
+      "meta-title":"Conversor de LUT - LUT personalizadas para LuxIX en la GX9",
+      "meta-desc":"Prepare LUT .cube o presets de Lightroom para CUSTOM LUTS de LuxIX en la LUMIX GX9: nombre de 8 letras, título, .CUB o .S5L. En su navegador, sin subir nada.",
       "aria-fmt":"Formato",
-      "og-title":"Conversor de LUT - LUT personalizadas para NOVAX9 en la GX9",
-      "og-desc":"Prepare sus LUT .cube para CUSTOM LUTS de NOVAX9 - en su navegador, no se sube nada.",
+      "og-title":"Conversor de LUT - LUT personalizadas para LuxIX en la GX9",
+      "og-desc":"Prepare sus LUT .cube para CUSTOM LUTS de LuxIX - en su navegador, no se sube nada.",
       "nav-home":"Inicio",
       "nav-start":"Primeros pasos",
       "nav-install":"Instalación",
@@ -806,7 +806,7 @@
       "cv-s17":".S5L de 17 puntos",
       "cv-s33":".S5L de 33 puntos",
       "cv-fmt-note":".CUB conserva su LUT tal cual y solo ajusta su nombre. .S5L es el contenedor compacto al estilo LUMIX (el mismo formato que Luminol en la S5).",
-      "cv-approx":"<b>Los presets de Lightroom (.xmp, .lrtemplate) se convierten de forma aproximada.</b> Adobe no publica cómo funcionan sus controles deslizantes, así que NOVAX9 reconstruye cada ajuste a partir de lo que debe hacer: el look se acerca, pero no es exacto. Claridad, textura, eliminación de neblina, grano, viñeta, enfoque y perfiles de cámara no pueden convertirse en una LUT; la lista indica cuáles usa un preset. Un .cube no necesita reconstruirse.", "cv-match-note":"La <b>fidelidad de color</b> es una estimación. La página pasa 4913 colores de prueba, de todos los tonos y niveles de brillo, por un modelo de cómo la cámara aplica una LUT. No se mide en una cámara real. La cifra es la parte de los colores que salen igual que en su equipo, o tan cerca que la diferencia solo se ve al ponerlos uno al lado del otro (CIEDE2000 de 2 o menos). La cámara guarda cada LUT como 729 puntos, así que los looks intensos pierden un poco. En un preset de Lightroom, la comparación es con su reconstrucción en NOVAX9, no con Lightroom.", "cv-match-bw":"Los looks en blanco y negro, neutros o virados (por ejemplo, sepia), aún no muestran una estimación de fidelidad.",
+      "cv-approx":"<b>Los presets de Lightroom (.xmp, .lrtemplate) se convierten de forma aproximada.</b> Adobe no publica cómo funcionan sus controles deslizantes, así que LuxIX reconstruye cada ajuste a partir de lo que debe hacer: el look se acerca, pero no es exacto. Claridad, textura, eliminación de neblina, grano, viñeta, enfoque y perfiles de cámara no pueden convertirse en una LUT; la lista indica cuáles usa un preset. Un .cube no necesita reconstruirse.", "cv-match-note":"La <b>fidelidad de color</b> es una estimación. La página pasa 4913 colores de prueba, de todos los tonos y niveles de brillo, por un modelo de cómo la cámara aplica una LUT. No se mide en una cámara real. La cifra es la parte de los colores que salen igual que en su equipo, o tan cerca que la diferencia solo se ve al ponerlos uno al lado del otro (CIEDE2000 de 2 o menos). La cámara guarda cada LUT como 729 puntos, así que los looks intensos pierden un poco. En un preset de Lightroom, la comparación es con su reconstrucción en LuxIX, no con Lightroom.", "cv-match-bw":"Los looks en blanco y negro, neutros o virados (por ejemplo, sepia), aún no muestran una estimación de fidelidad.",
       "cv-dl":"Descargar",
       "cv-clear":"Borrar",
       "cv-h-next":"Después, en la tarjeta",
@@ -838,7 +838,7 @@
       "wp-bw-hsl":"Los cambios de color HSL se ignoran en blanco y negro, como en Lightroom; se usa la mezcla B&W.",
       "cv-name":"Nombre en pantalla",
       "cv-saveas":"Guardado como",
-      "cv-ok":"Listo", "cv-match":"Fidelidad de color en NOVAX9: {n} % (estimada)", "cv-carried":"Aproximado: se conservan {a} de {m} ajustes del preset.",
+      "cv-ok":"Listo", "cv-match":"Fidelidad de color en LuxIX: {n} % (estimada)", "cv-carried":"Aproximado: se conservan {a} de {m} ajustes del preset.",
       "cv-err":"No convertido",
       "cv-zip":"Descargar todo (.zip)",
       "w-non-ascii":"Las letras fuera de A-Z aparecen como ? en la cámara.",
