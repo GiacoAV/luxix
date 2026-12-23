@@ -3,7 +3,7 @@
 var FOOT = {
   en:{ "foot-explore":"Explore", "foot-project":"Project", "foot-connect":"Community", "foot-res":"Resources", "nav-themes":"Themes", "nav-gallery":"Gallery", "nav-guide":"Guide", "promo-cta":"Open Fotollection", "nav-convert":"LUT converter", "nav-about":"About", "nav-known":"Known issues",
        "foot-based":"GPLv3, free and always will be.",
-       "lang-menu":"Language", "og-image-alt":"LUXIX - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did LUXIX bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "kofi-pay":"The checkout shows Fotollection - my other project, same maker.", "aria-menu":"Menu", "to-top":"Back to top", "foot-lic":"GPLv3 licence" },
+       "lang-menu":"Language", "og-image-alt":"LUXIX - film looks live on the Panasonic LUMIX GX9", "kofi-line":"Did LUXIX bring your GX9 back to life? It is free and always will be - a coffee helps keep it going.", "kofi-pay":"The checkout shows Fotollection - my other project, same maker.", "aria-menu":"Menu", "to-top":"Back to top", "rn-title":"NOVAX9 is now LUXIX", "rn-body":"The same free film-firmware project for the LUMIX GX9, with a new name. Releases up to 0.3.1 keep the name NOVAX9 on the camera; LUXIX starts at 0.3.2.", "rn-ok":"Got it", "rn-never":"Don't show again", "foot-lic":"GPLv3 licence" },
     vi: {
       "foot-explore":"Khám phá",
       "foot-project":"Dự án",
@@ -15,7 +15,7 @@ var FOOT = {
       "foot-based":"GPLv3, miễn phí và sẽ luôn như vậy.",
       "lang-menu":"Ngôn ngữ", "og-image-alt":"LUXIX - màu phim trực tiếp trên Panasonic LUMIX GX9", "kofi-line":"LUXIX đã giúp chiếc GX9 của bạn sống lại? Dự án miễn phí và sẽ luôn miễn phí - một ly cà phê giúp dự án đi tiếp.", "kofi-pay":"Trang thanh toán hiện tên Fotollection - dự án khác của tôi, cùng một tác giả.",
       "aria-menu":"Menu",
-      "to-top":"Lên đầu trang",
+      "to-top":"Lên đầu trang", "rn-title":"NOVAX9 giờ là LUXIX", "rn-body":"Vẫn là dự án firmware phim miễn phí cho LUMIX GX9, nay mang tên mới. Các bản phát hành đến 0.3.1 vẫn hiện tên NOVAX9 trên máy; LUXIX bắt đầu từ 0.3.2.", "rn-ok":"Đã hiểu", "rn-never":"Không hiện lại",
       "foot-lic":"Giấy phép GPLv3"
     },
     de: {
@@ -28,7 +28,7 @@ var FOOT = {
       "nav-convert":"LUT-Konverter", "nav-about":"Über LUXIX", "nav-known":"Bekannte Probleme",
       "foot-based":"GPLv3, kostenlos und bleibt es auch.",
       "lang-menu":"Sprache", "og-image-alt":"LUXIX - Filmlooks live auf der Panasonic LUMIX GX9", "kofi-line":"Hat LUXIX Ihrer GX9 neues Leben geschenkt? Es ist kostenlos und bleibt es. Ein Kaffee hilft, das Projekt weiterzuführen.", "kofi-pay":"Beim Bezahlen steht dort Fotollection - mein anderes Projekt, derselbe Entwickler.",
-      "to-top":"Nach oben",
+      "to-top":"Nach oben", "rn-title":"NOVAX9 heißt jetzt LUXIX", "rn-body":"Dasselbe kostenlose Filmfirmware-Projekt für die LUMIX GX9, mit neuem Namen. Versionen bis 0.3.1 zeigen auf der Kamera weiterhin NOVAX9; LUXIX beginnt mit 0.3.2.", "rn-ok":"Verstanden", "rn-never":"Nicht mehr anzeigen",
       "foot-lic":"GPLv3-Lizenz",
       "aria-menu":"Menü"
     },
@@ -43,7 +43,7 @@ var FOOT = {
       "foot-based":"GPLv3 许可证，免费，并将永远免费。",
       "lang-menu":"语言", "og-image-alt":"LUXIX：在松下 LUMIX GX9 上实时呈现胶片风格", "kofi-line":"LUXIX 让您的 GX9 重获新生了吗？它免费，并将一直免费。请一杯咖啡，能帮助项目继续走下去。", "kofi-pay":"付款页面上显示的是 Fotollection，那是我的另一个项目，同一位作者。",
       "aria-menu":"菜单",
-      "to-top":"返回顶部",
+      "to-top":"返回顶部", "rn-title":"NOVAX9 现已更名为 LUXIX", "rn-body":"仍是那个面向 LUMIX GX9 的免费胶片风格固件项目，现在有了新名字。0.3.1 及更早的版本在相机上仍显示 NOVAX9；LUXIX 从 0.3.2 开始。", "rn-ok":"知道了", "rn-never":"不再显示",
       "foot-lic":"GPLv3 许可证"
     },
     ja: {
@@ -57,7 +57,7 @@ var FOOT = {
       "foot-based":"GPLv3・無料で、これからもずっと無料です。",
       "lang-menu":"言語", "og-image-alt":"LUXIX：パナソニック LUMIX GX9でフィルムルックをライブで", "kofi-line":"LUXIXでGX9がよみがえりましたか？LUXIXはこれからもずっと無料です。コーヒーを一杯ごちそうしていただけると、開発を続ける力になります。", "kofi-pay":"支払い画面には Fotollection と表示されます。私のもう一つのプロジェクトで、作者は同じです。",
       "aria-menu":"メニュー",
-      "to-top":"ページの先頭へ",
+      "to-top":"ページの先頭へ", "rn-title":"NOVAX9はLUXIXになりました", "rn-body":"LUMIX GX9のための無料のフィルムファームウェアプロジェクトはそのままに、名前が新しくなりました。0.3.1までのリリースはカメラにNOVAX9と表示されます。LUXIXは0.3.2からです。", "rn-ok":"了解", "rn-never":"今後は表示しない",
       "foot-lic":"GPLv3ライセンス"
     },
     fr: {
@@ -73,7 +73,7 @@ var FOOT = {
       "og-image-alt":"LUXIX - des rendus argentiques en direct sur le Panasonic LUMIX GX9",
       "kofi-line":"LUXIX a redonné vie à votre GX9 ? Il est gratuit et le restera - un café aide à le faire vivre.", "kofi-pay":"La page de paiement affiche Fotollection - mon autre projet, même auteur.",
       "aria-menu":"Menu",
-      "to-top":"Haut de page",
+      "to-top":"Haut de page", "rn-title":"NOVAX9 devient LUXIX", "rn-body":"Le même projet gratuit de firmware à rendus argentiques pour le LUMIX GX9, sous un nouveau nom. Les versions jusqu'à 0.3.1 affichent toujours NOVAX9 sur l'appareil ; LUXIX commence avec la 0.3.2.", "rn-ok":"Compris", "rn-never":"Ne plus afficher",
       "foot-lic":"Licence GPLv3"
     },
     it: {
@@ -89,7 +89,7 @@ var FOOT = {
       "og-image-alt":"LUXIX - look pellicola dal vivo sulla Panasonic LUMIX GX9",
       "kofi-line":"LUXIX ha ridato vita alla tua GX9? È gratuito e lo sarà sempre: un caffè aiuta a farlo andare avanti.", "kofi-pay":"Nella pagina di pagamento compare Fotollection: è il mio altro progetto, stesso autore.",
       "aria-menu":"Menu",
-      "to-top":"Torna su",
+      "to-top":"Torna su", "rn-title":"NOVAX9 ora si chiama LUXIX", "rn-body":"Lo stesso progetto gratuito di firmware pellicola per la LUMIX GX9, con un nome nuovo. Le versioni fino alla 0.3.1 mostrano ancora NOVAX9 sulla fotocamera; LUXIX inizia con la 0.3.2.", "rn-ok":"Ho capito", "rn-never":"Non mostrare più",
       "foot-lic":"Licenza GPLv3"
     },
     ru: {
@@ -105,7 +105,7 @@ var FOOT = {
       "og-image-alt":"LUXIX - плёночные стили вживую на Panasonic LUMIX GX9",
       "kofi-line":"LUXIX вернула вашу GX9 к жизни? Она бесплатна и всегда будет бесплатной - чашка кофе помогает проекту жить дальше.", "kofi-pay":"На странице оплаты указано Fotollection - это мой другой проект, тот же автор.",
       "aria-menu":"Меню",
-      "to-top":"Наверх",
+      "to-top":"Наверх", "rn-title":"NOVAX9 теперь называется LUXIX", "rn-body":"Тот же бесплатный проект плёночной прошивки для LUMIX GX9, но с новым названием. Версии до 0.3.1 по-прежнему показывают на камере NOVAX9; LUXIX начинается с 0.3.2.", "rn-ok":"Понятно", "rn-never":"Больше не показывать",
       "foot-lic":"Лицензия GPLv3"
     },
     uk: {
@@ -121,7 +121,7 @@ var FOOT = {
       "og-image-alt":"LUXIX - плівкові стилі наживо на Panasonic LUMIX GX9",
       "kofi-line":"LUXIX повернула вашу GX9 до життя? Вона безкоштовна й такою залишиться - чашка кави допомагає проєкту рухатися далі.", "kofi-pay":"На сторінці оплати вказано Fotollection - це мій інший проєкт, той самий автор.",
       "aria-menu":"Меню",
-      "to-top":"Нагору",
+      "to-top":"Нагору", "rn-title":"NOVAX9 тепер називається LUXIX", "rn-body":"Той самий безкоштовний проєкт плівкової прошивки для LUMIX GX9, але з новою назвою. Версії до 0.3.1 і надалі показують на камері NOVAX9; LUXIX починається з 0.3.2.", "rn-ok":"Зрозуміло", "rn-never":"Більше не показувати",
       "foot-lic":"Ліцензія GPLv3"
     },
     es: {
@@ -137,7 +137,7 @@ var FOOT = {
       "og-image-alt":"LUXIX - looks de película en directo en la Panasonic LUMIX GX9",
       "kofi-line":"¿LUXIX le ha devuelto la vida a su GX9? Es gratuito y siempre lo será - un café ayuda a que siga adelante.", "kofi-pay":"En la página de pago aparece Fotollection: es mi otro proyecto, el mismo autor.",
       "aria-menu":"Menú",
-      "to-top":"Volver arriba",
+      "to-top":"Volver arriba", "rn-title":"NOVAX9 ahora se llama LUXIX", "rn-body":"El mismo proyecto gratuito de firmware de looks de película para la LUMIX GX9, con un nombre nuevo. Las versiones hasta la 0.3.1 siguen mostrando NOVAX9 en la cámara; LUXIX empieza con la 0.3.2.", "rn-ok":"Entendido", "rn-never":"No volver a mostrar",
       "foot-lic":"Licencia GPLv3"
     }
   };

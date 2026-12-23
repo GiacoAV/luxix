@@ -88,5 +88,24 @@
   (function(){ function onScroll(){ toTop.classList.toggle('show', (window.scrollY||document.documentElement.scrollTop) > 400); }
     window.addEventListener('scroll', onScroll, { passive:true }); onScroll(); })();
 
+  // The NOVAX9 -> LUXIX notice (owner 2026-12-23; markup in assets/_footer.html): opens when a visitor arrives.
+  // "Got it", Esc or a click outside hide it for this visit (sessionStorage), "Don't show again" for good (localStorage).
+  var rn = document.getElementById('rename-note');
+  if(rn && rn.showPopover){
+    var rnNever = null, rnSeen = null;
+    try{ rnNever = localStorage.getItem('luxix-rename'); rnSeen = sessionStorage.getItem('luxix-rename'); }catch(e){}
+    if(!rnNever && !rnSeen){
+      rn.addEventListener('toggle', function(e){
+        if(e.newState === 'closed') try{ sessionStorage.setItem('luxix-rename', '1'); }catch(err){}
+      });
+      rn.addEventListener('click', function(e){
+        var b = e.target.closest('[data-rn]'); if(!b) return;
+        if(b.getAttribute('data-rn') === 'never') try{ localStorage.setItem('luxix-rename', '1'); }catch(err){}
+        rn.hidePopover();
+      });
+      rn.showPopover();
+    }
+  }
+
   if(window.lucide) lucide.createIcons();
 })();
