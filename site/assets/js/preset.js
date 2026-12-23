@@ -496,7 +496,22 @@ export function presetSettings(bytes, fileName) {               /* = lr.preset_s
   if (/\.xmp$/i.test(fileName)) return parseXmp(text);
   throw new PresetError("unknown preset format (expected .xmp or .lrtemplate)");
 }
-export function presetCube(bytes, fileName, n = CUBE_N) {       /* = lr.preset_cube -> {cube, title, warnings, fn} */
+/* settingsCount(S) -> {applied, total, dropped}: the preset's look settings and how many of them the model applies
+   (= meter.py settings_count). applied = SUPPORTED keys off their default; dropped = the keys the warning line
+   names (warningCodes, so the count and that line never disagree). HSL keys in black and white count neither way:
+   Lightroom ignores them there too (the page's wp-bw-hsl line). The page shows "applied of total" next to the
+   colour match. */
+export function settingsCount(S) {
+  const bw = truthy(S.get("ConvertToGrayscale")), dropped = warningCodes(S).filter((w) => w[0] !== "bw-hsl").map((w) => w[1]);
+  let applied = 0;
+  for (const [k, v] of S) {
+    if (!SUPPORTED.has(k) || (k === "ConvertToGrayscale" ? !truthy(v) : isDefault(k, v))) continue;
+    if (bw && /^(Hue|Saturation|Luminance)Adjustment/.test(k)) continue;
+    applied++;
+  }
+  return { applied, total: applied + dropped.length, dropped };
+}
+export function presetCube(bytes, fileName, n = CUBE_N) {       /* = lr.preset_cube -> {cube, title, warnings, fn, count} */
   const [settings, name] = presetSettings(bytes, fileName);
   const fn = buildModel(settings);
   let title = name || fileName.replace(/\\/g, "/").split("/").pop().replace(/\.(xmp|lrtemplate)$/i, "");
@@ -506,5 +521,5 @@ export function presetCube(bytes, fileName, n = CUBE_N) {       /* = lr.preset_c
     const o = fn([ri / (n - 1), gi / (n - 1), bi / (n - 1)]);
     lines.push(`${o[0].toFixed(6)} ${o[1].toFixed(6)} ${o[2].toFixed(6)}`);
   }
-  return { cube: new TextEncoder().encode(lines.join("\n") + "\n"), title, warnings: warningCodes(settings), fn };
+  return { cube: new TextEncoder().encode(lines.join("\n") + "\n"), title, warnings: warningCodes(settings), fn, count: settingsCount(settings) };
 }

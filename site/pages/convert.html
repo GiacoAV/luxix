@@ -55,6 +55,8 @@
   .cv-row .msg{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
   .cv-row .msg.err{color:#ff6467} .cv-row .msg.warn{color:#e3a067}
   .cv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .cv-row .meter{grid-column:1/-1;height:8px;margin-top:-2px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}   /* colour match bar (2026-12-23) */
+  .cv-row .meter i{display:block;height:100%;background:var(--brand)}
   @media (max-width:520px){.cv-row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -108,7 +110,9 @@
           <button type="button" class="ostab-btn" data-fmt="s5l33" aria-pressed="false" data-i="cv-s33">.S5L 33-point</button>
         </div>
         <p class="small" style="color:var(--muted)" data-i="cv-fmt-note">.CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).</p>
-        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube is converted exactly.</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-approx"><b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube needs no rebuilding.</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-match-note"><b>Colour match</b> is an estimate. The page runs 4,913 test colours, from every hue and brightness, through a model of how the camera applies a LUT. It is not measured on a real camera. The number is the share of colours that come out the same as on a computer, or so close that you would only see the difference side by side (CIEDE2000 of 2 or less). The camera keeps each LUT as 729 points, so strong looks lose a little. For a Lightroom preset, the comparison is with its NOVAX9 rebuild, not with Lightroom.</p>
+        <p class="small" style="color:var(--muted)" data-i="cv-match-bw" id="cv-match-bw">Black-and-white looks show no match estimate yet.</p>
 
         <div class="cv-list" id="cv-list"></div>
         <div class="callout warn" id="cv-many" hidden><i data-lucide="triangle-alert"></i><p></p></div>
@@ -205,7 +209,7 @@
         "cv-private":"<b>Your files never leave your browser.</b> The converter runs on this page, on your computer: nothing is uploaded, nothing is stored.",
         "cv-drop":"Drop .cube files or Lightroom presets here, or click to choose", "cv-drop2":".cube, .xmp or .lrtemplate - .CUB takes 2 to 33 points, up to 2 MB; bigger LUTs: choose .S5L",
         "cv-fmt":"Save as", "cv-cub":".CUB (recommended)", "cv-s17":".S5L 17-point", "cv-s33":".S5L 33-point",
-        "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).", "cv-approx":"<b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube is converted exactly.",
+        "cv-fmt-note":".CUB keeps your LUT as it is and only sets its name. .S5L is the compact LUMIX-style container (the same format as Luminol on the S5).", "cv-approx":"<b>Lightroom presets (.xmp, .lrtemplate) are converted approximately.</b> Adobe does not publish how its sliders work, so NOVAX9 rebuilds each setting from what it is meant to do: the look comes close, not exact. Clarity, texture, dehaze, grain, vignette, sharpening and camera profiles cannot become a LUT; the list says which ones a preset uses. A .cube needs no rebuilding.", "cv-match-note":"<b>Colour match</b> is an estimate. The page runs 4,913 test colours, from every hue and brightness, through a model of how the camera applies a LUT. It is not measured on a real camera. The number is the share of colours that come out the same as on a computer, or so close that you would only see the difference side by side (CIEDE2000 of 2 or less). The camera keeps each LUT as 729 points, so strong looks lose a little. For a Lightroom preset, the comparison is with its NOVAX9 rebuild, not with Lightroom.", "cv-match-bw":"Black-and-white looks show no match estimate yet.",
         "cv-dl":"Download", "cv-clear":"Clear", "cv-h-next":"Then, on the card",
         "cv-n1":"Make a folder named <code>CUSTLUTS</code> at the top of the SD card (next to <code>GX9LDR.BIN</code>).",
         "cv-n2":"Copy the files in <b>with the names given here</b> - 8 letters or digits, then <code>.CUB</code> or <code>.S5L</code>. Up to 16 of each.",
@@ -217,7 +221,7 @@
         "e-size":"The camera's .CUB takes 2 to 33 points - choose .S5L to bake this LUT.", "e-big":"Over the 2 MB the camera reads for a .CUB - choose .S5L to bake it.",
         "e-tiny":"A LUT needs at least 2 points.", "e-domain":"DOMAIN_MAX must be greater than DOMAIN_MIN on every channel - the camera refuses this file.",
         "e-data":"The colour lines do not match LUT_3D_SIZE (cut short, extra lines or unreadable numbers).", "e-other":"This file cannot be converted.", "e-preset":"This preset cannot be read (not a Lightroom .xmp / .lrtemplate with develop settings).", "wp-spatial":"Not applied, a LUT cannot do it:", "wp-abs-wb":"Absolute white balance needs the raw file, not applied (use Temp / Tint as a shift):", "wp-table":"Embedded profile or look table, not applied:", "wp-profile":"Camera profile, not applied (the GX9 picture style is the base):", "wp-unknown":"Settings the converter does not know, ignored:", "wp-bw-hsl":"HSL colour changes are ignored in black and white, as in Lightroom; the B&W mix is used.",
-        "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
+        "cv-name":"Name on screen", "cv-saveas":"Saved as", "cv-ok":"Ready", "cv-match":"Colour match on NOVAX9: {n}% (estimated)", "cv-carried":"Approximate: {a} of {m} preset settings carried over.", "cv-err":"Not converted", "cv-zip":"Download all (.zip)",
         "w-non-ascii":"Letters outside A-Z show as ? on the camera.", "w-long-title":"Longer than 23 bytes: the camera shortens it.", "w-title-not-in-first-512":"The title line could not be placed at the top of the file."
       },
     vi: {
@@ -247,7 +251,7 @@
       "cv-s17":".S5L 17 điểm",
       "cv-s33":".S5L 33 điểm",
       "cv-fmt-note":".CUB giữ nguyên LUT, chỉ đặt tên. .S5L là định dạng gọn kiểu LUMIX (cùng định dạng Luminol trên S5).",
-      "cv-approx":"<b>Preset Lightroom (.xmp, .lrtemplate) được chuyển gần đúng.</b> Adobe không công bố cách các thanh trượt hoạt động, nên NOVAX9 dựng lại từng thiết lập theo đúng mục đích của nó: look ra gần giống, không giống hệt. Clarity, texture, dehaze, grain, vignette, độ nét và camera profile không thể thành LUT; danh sách bên dưới ghi rõ preset dùng những cái nào. File .cube thì được chuyển chính xác.",
+      "cv-approx":"<b>Preset Lightroom (.xmp, .lrtemplate) được chuyển gần đúng.</b> Adobe không công bố cách các thanh trượt hoạt động, nên NOVAX9 dựng lại từng thiết lập theo đúng mục đích của nó: look ra gần giống, không giống hệt. Clarity, texture, dehaze, grain, vignette, độ nét và camera profile không thể thành LUT; danh sách bên dưới ghi rõ preset dùng những cái nào. File .cube thì không cần dựng lại.", "cv-match-note":"<b>Độ khớp màu</b> là con số ước tính. Trang này cho 4.913 màu thử, đủ mọi sắc độ và độ sáng, đi qua một mô hình mô phỏng cách máy áp LUT. Con số không được đo trên máy thật. Đó là tỉ lệ màu ra giống như trên máy tính, hoặc gần đến mức chỉ thấy khác khi đặt cạnh nhau (CIEDE2000 từ 2 trở xuống). Máy lưu mỗi LUT thành 729 điểm, nên look mạnh sẽ hụt đi một chút. Với preset Lightroom, phép so là với bản dựng lại của NOVAX9, không phải với Lightroom.", "cv-match-bw":"Look đen trắng chưa có ước tính độ khớp màu.",
       "cv-dl":"Tải về",
       "cv-clear":"Xóa",
       "cv-h-next":"Sau đó, trên thẻ",
@@ -279,7 +283,7 @@
       "wp-bw-hsl":"Chỉnh màu HSL bị bỏ qua ở chế độ đen trắng, như trong Lightroom; dùng phần trộn đen trắng.",
       "cv-name":"Tên trên màn hình",
       "cv-saveas":"Lưu thành",
-      "cv-ok":"Sẵn sàng",
+      "cv-ok":"Sẵn sàng", "cv-match":"Độ khớp màu trên NOVAX9: {n} % (ước tính)", "cv-carried":"Gần đúng: giữ được {a} trên {m} thiết lập của preset.",
       "cv-err":"Không chuyển được",
       "cv-zip":"Tải tất cả (.zip)",
       "w-non-ascii":"Chữ ngoài A-Z hiện thành ? trên máy.",
@@ -318,7 +322,7 @@
       "cv-s17":".S5L mit 17 Punkten",
       "cv-s33":".S5L mit 33 Punkten",
       "cv-fmt-note":".CUB lässt Ihre LUT, wie sie ist, und setzt nur ihren Namen. .S5L ist der kompakte Container im LUMIX-Stil (dasselbe Format wie Luminol auf der S5).",
-      "cv-approx":"<b>Lightroom-Presets (.xmp, .lrtemplate) werden nur näherungsweise umgewandelt.</b> Adobe veröffentlicht nicht, wie seine Regler rechnen, daher baut NOVAX9 jede Einstellung aus dem nach, was sie bewirken soll: Der Look kommt nahe heran, ist aber nicht exakt. Klarheit, Struktur, Dunst entfernen, Körnung, Vignettierung, Schärfen und Kameraprofile können keine LUT werden; die Liste zeigt, welche davon ein Preset verwendet. Eine .cube wird exakt umgewandelt.",
+      "cv-approx":"<b>Lightroom-Presets (.xmp, .lrtemplate) werden nur näherungsweise umgewandelt.</b> Adobe veröffentlicht nicht, wie seine Regler rechnen, daher baut NOVAX9 jede Einstellung aus dem nach, was sie bewirken soll: Der Look kommt nahe heran, ist aber nicht exakt. Klarheit, Struktur, Dunst entfernen, Körnung, Vignettierung, Schärfen und Kameraprofile können keine LUT werden; die Liste zeigt, welche davon ein Preset verwendet. Eine .cube muss nicht nachgebaut werden.", "cv-match-note":"Die <b>Farbtreue</b> ist eine Schätzung. Die Seite schickt 4.913 Testfarben aus allen Farbtönen und Helligkeiten durch ein Modell davon, wie die Kamera eine LUT anwendet. Gemessen wird nicht an einer echten Kamera. Die Zahl ist der Anteil der Farben, die genauso herauskommen wie am Computer oder so nah daran, dass Sie den Unterschied nur im direkten Vergleich sehen (CIEDE2000 von 2 oder weniger). Die Kamera speichert jede LUT als 729 Punkte, daher verlieren kräftige Looks etwas. Bei einem Lightroom-Preset wird mit dem Nachbau von NOVAX9 verglichen, nicht mit Lightroom.", "cv-match-bw":"Schwarzweiß-Looks zeigen noch keine geschätzte Farbtreue.",
       "cv-dl":"Herunterladen",
       "cv-clear":"Leeren",
       "cv-h-next":"Dann auf der Karte",
@@ -350,7 +354,7 @@
       "wp-bw-hsl":"HSL-Farbänderungen werden in Schwarzweiß ignoriert, wie in Lightroom; die S/W-Mischung wird verwendet.",
       "cv-name":"Name auf dem Bildschirm",
       "cv-saveas":"Gespeichert als",
-      "cv-ok":"Bereit",
+      "cv-ok":"Bereit", "cv-match":"Farbtreue auf NOVAX9: {n} % (geschätzt)", "cv-carried":"Näherungsweise: {a} von {m} Preset-Einstellungen übernommen.",
       "cv-err":"Nicht umgewandelt",
       "cv-zip":"Alle herunterladen (.zip)",
       "w-non-ascii":"Buchstaben außerhalb von A-Z erscheinen auf der Kamera als ?.",
@@ -387,7 +391,7 @@
       "cv-s17":".S5L 17 点",
       "cv-s33":".S5L 33 点",
       "cv-fmt-note":".CUB 会原样保留您的 LUT，只设置其名称。.S5L 是 LUMIX 式的紧凑容器格式（与 S5 上的 Luminol 所用格式相同）。",
-      "cv-approx":"<b>Lightroom 预设（.xmp、.lrtemplate）的转换是近似的。</b>Adobe 没有公开其滑块的计算方式，因此 NOVAX9 根据每项设置应有的效果来重建：效果接近，但并不完全一致。清晰度、纹理、去朦胧、颗粒、暗角、锐化和相机配置文件无法转换为 LUT；列表会注明预设用到了哪些。.cube 文件则会被精确转换。",
+      "cv-approx":"<b>Lightroom 预设（.xmp、.lrtemplate）的转换是近似的。</b>Adobe 没有公开其滑块的计算方式，因此 NOVAX9 根据每项设置应有的效果来重建：效果接近，但并不完全一致。清晰度、纹理、去朦胧、颗粒、暗角、锐化和相机配置文件无法转换为 LUT；列表会注明预设用到了哪些。.cube 文件则无需重建。", "cv-match-note":"<b>色彩一致度</b>是估算值。本页将 4913 种测试颜色（涵盖所有色相和亮度）送入一个模拟相机如何应用 LUT 的模型，并非在真实相机上测得。该数值是与电脑上效果相同、或接近到只有并排对比才能看出差别（CIEDE2000 不超过 2）的颜色所占的比例。相机将每个 LUT 保存为 729 个点，因此效果强烈的风格会略有损失。对于 Lightroom 预设，比较对象是 NOVAX9 的重建结果，而不是 Lightroom。", "cv-match-bw":"黑白风格暂不显示色彩一致度估算。",
       "cv-dl":"下载",
       "cv-clear":"清除",
       "cv-h-next":"接下来，在 SD 卡上",
@@ -419,7 +423,7 @@
       "wp-bw-hsl":"与 Lightroom 一样，黑白模式下忽略 HSL 颜色调整，改用黑白混合。",
       "cv-name":"屏幕上的名称",
       "cv-saveas":"保存为",
-      "cv-ok":"就绪",
+      "cv-ok":"就绪", "cv-match":"NOVAX9 上的色彩一致度：{n}%（估算）", "cv-carried":"近似转换：预设的 {m} 项设置中沿用了 {a} 项。",
       "cv-err":"未转换",
       "cv-zip":"全部下载（.zip）",
       "w-non-ascii":"A-Z 以外的字符在相机上会显示为 ?。",
@@ -456,7 +460,7 @@
       "cv-s17":".S5L 17ポイント",
       "cv-s33":".S5L 33ポイント",
       "cv-fmt-note":".CUBはLUTをそのまま保持し、名前だけを設定します。.S5Lは、LUMIX形式のコンパクトなコンテナです（S5のLuminolと同じ形式）。",
-      "cv-approx":"<b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。</b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定が本来もたらす効果をもとに再構成します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは正確に変換されます。",
+      "cv-approx":"<b>Lightroomプリセット（.xmp、.lrtemplate）の変換は近似です。</b>Adobeはスライダーの計算方法を公開していないため、NOVAX9は各設定が本来もたらす効果をもとに再構成します。仕上がりは近くなりますが、完全には一致しません。明瞭度、テクスチャ、かすみの除去、粒子、周辺光量補正、シャープ、カメラプロファイルはLUTにできません。プリセットがどれを使っているかは一覧に表示されます。.cubeは再構成の必要がありません。", "cv-match-note":"<b>色の一致度</b>は推定値です。このページでは、あらゆる色相と明るさにわたる4,913色のテスト色を、カメラがLUTを適用する仕組みのモデルに通します。実際のカメラで測った値ではありません。数値は、パソコン上と同じ色になるか、並べて比べないと違いが分からないほど近い色（CIEDE2000で2以下）の割合です。カメラは各LUTを729点で保持するため、効果の強いルックは少し再現しきれません。Lightroomプリセットの場合は、LightroomではなくNOVAX9による再構成と比べています。", "cv-match-bw":"白黒のルックには、まだ一致度の推定を表示していません。",
       "cv-dl":"ダウンロード",
       "cv-clear":"クリア",
       "cv-h-next":"その後のカードの準備",
@@ -488,7 +492,7 @@
       "wp-bw-hsl":"モノクロではLightroomと同じくHSLの色調整は無視され、白黒ミックスが使われます。",
       "cv-name":"画面上の名前",
       "cv-saveas":"保存名",
-      "cv-ok":"準備完了",
+      "cv-ok":"準備完了", "cv-match":"NOVAX9での色の一致度：{n}%（推定）", "cv-carried":"近似：プリセットの設定{m}項目のうち{a}項目を反映しています。",
       "cv-err":"変換不可",
       "cv-zip":"すべてダウンロード（.zip）",
       "w-non-ascii":"A〜Z以外の文字は、カメラでは「?」と表示されます。",
@@ -526,7 +530,7 @@
       "cv-s17":".S5L 17 points",
       "cv-s33":".S5L 33 points",
       "cv-fmt-note":".CUB garde votre LUT telle quelle et ne fixe que son nom. .S5L est le conteneur compact de style LUMIX (le même format que Luminol sur le S5).",
-      "cv-approx":"<b>Les presets Lightroom (.xmp, .lrtemplate) sont convertis de façon approximative.</b> Adobe ne publie pas le fonctionnement de ses curseurs : NOVAX9 reconstruit donc chaque réglage d'après ce qu'il est censé faire, et le rendu s'en approche sans être exact. La clarté, la texture, la correction du voile, le grain, le vignetage, la netteté et les profils d'appareil ne peuvent pas devenir une LUT ; la liste indique ceux qu'utilise un preset. Un fichier .cube, lui, est converti exactement.",
+      "cv-approx":"<b>Les presets Lightroom (.xmp, .lrtemplate) sont convertis de façon approximative.</b> Adobe ne publie pas le fonctionnement de ses curseurs : NOVAX9 reconstruit donc chaque réglage d'après ce qu'il est censé faire, et le rendu s'en approche sans être exact. La clarté, la texture, la correction du voile, le grain, le vignetage, la netteté et les profils d'appareil ne peuvent pas devenir une LUT ; la liste indique ceux qu'utilise un preset. Un fichier .cube, lui, n'a pas besoin d'être reconstruit.", "cv-match-note":"La <b>fidélité des couleurs</b> est une estimation. La page fait passer 4 913 couleurs de test, de toutes les teintes et luminosités, dans un modèle de la façon dont l'appareil applique une LUT. Elle n'est pas mesurée sur un vrai appareil. Le chiffre est la part des couleurs qui sortent comme sur un ordinateur, ou si proches que la différence ne se voit que côte à côte (CIEDE2000 de 2 ou moins). L'appareil garde chaque LUT sous forme de 729 points : les rendus marqués perdent donc un peu. Pour un preset Lightroom, la comparaison se fait avec sa reconstruction par NOVAX9, pas avec Lightroom.", "cv-match-bw":"Les rendus noir et blanc n'affichent pas encore d'estimation de fidélité.",
       "cv-dl":"Télécharger",
       "cv-clear":"Effacer",
       "cv-h-next":"Ensuite, sur la carte",
@@ -558,7 +562,7 @@
       "wp-bw-hsl":"Les réglages de couleur TSL sont ignorés en noir et blanc, comme dans Lightroom ; le mélange N&B est utilisé.",
       "cv-name":"Nom à l'écran",
       "cv-saveas":"Enregistré sous",
-      "cv-ok":"Prêt",
+      "cv-ok":"Prêt", "cv-match":"Fidélité des couleurs sur NOVAX9 : {n} % (estimation)", "cv-carried":"Approximatif : {a} des {m} réglages du preset sont repris.",
       "cv-err":"Non converti",
       "cv-zip":"Tout télécharger (.zip)",
       "w-non-ascii":"Les lettres hors de A-Z s'affichent comme ? sur l'appareil.",
@@ -595,7 +599,7 @@
       "cv-s17":".S5L a 17 punti",
       "cv-s33":".S5L a 33 punti",
       "cv-fmt-note":".CUB mantiene la tua LUT così com'è e ne imposta solo il nome. .S5L è il contenitore compatto in stile LUMIX (lo stesso formato di Luminol sulla S5).",
-      "cv-approx":"<b>I preset di Lightroom (.xmp, .lrtemplate) vengono convertiti in modo approssimativo.</b> Adobe non pubblica come funzionano i suoi cursori, quindi NOVAX9 ricostruisce ogni impostazione da ciò che dovrebbe fare: il look si avvicina, ma non è esatto. Chiarezza, texture, rimozione foschia, grana, vignettatura, nitidezza e profili fotocamera non possono diventare una LUT; l'elenco indica quali usa un preset. Un .cube viene convertito in modo esatto.",
+      "cv-approx":"<b>I preset di Lightroom (.xmp, .lrtemplate) vengono convertiti in modo approssimativo.</b> Adobe non pubblica come funzionano i suoi cursori, quindi NOVAX9 ricostruisce ogni impostazione da ciò che dovrebbe fare: il look si avvicina, ma non è esatto. Chiarezza, texture, rimozione foschia, grana, vignettatura, nitidezza e profili fotocamera non possono diventare una LUT; l'elenco indica quali usa un preset. Un .cube non ha bisogno di essere ricostruito.", "cv-match-note":"La <b>fedeltà del colore</b> è una stima. La pagina fa passare 4.913 colori di prova, di ogni tinta e luminosità, attraverso un modello di come la fotocamera applica una LUT. Non è misurata su una fotocamera vera. Il numero è la quota di colori che escono uguali a come appaiono sul computer, o così vicini che la differenza si vede solo mettendoli fianco a fianco (CIEDE2000 di 2 o meno). La fotocamera conserva ogni LUT come 729 punti, quindi i look più forti perdono un po'. Per un preset di Lightroom il confronto è con la sua ricostruzione in NOVAX9, non con Lightroom.", "cv-match-bw":"I look in bianco e nero non mostrano ancora una stima della fedeltà del colore.",
       "cv-dl":"Scarica",
       "cv-clear":"Cancella",
       "cv-h-next":"Poi, sulla scheda",
@@ -627,7 +631,7 @@
       "wp-bw-hsl":"Le modifiche HSL del colore vengono ignorate in bianco e nero, come in Lightroom; viene usato il mix B/N.",
       "cv-name":"Nome sullo schermo",
       "cv-saveas":"Salvato come",
-      "cv-ok":"Pronto",
+      "cv-ok":"Pronto", "cv-match":"Fedeltà del colore su NOVAX9: {n} % (stima)", "cv-carried":"Approssimativo: riprese {a} delle {m} impostazioni del preset.",
       "cv-err":"Non convertito",
       "cv-zip":"Scarica tutto (.zip)",
       "w-non-ascii":"Le lettere fuori da A-Z appaiono come ? sulla fotocamera.",
@@ -664,7 +668,7 @@
       "cv-s17":".S5L, 17 точек",
       "cv-s33":".S5L, 33 точки",
       "cv-fmt-note":".CUB оставляет вашу LUT как есть и только задаёт ей имя. .S5L - компактный контейнер в стиле LUMIX (тот же формат, что у Luminol на S5).",
-      "cv-approx":"<b>Пресеты Lightroom (.xmp, .lrtemplate) конвертируются приблизительно.</b> Adobe не публикует, как работают её ползунки, поэтому NOVAX9 воссоздаёт каждую настройку по её назначению: стиль получается близким, но не точным. Чёткость, текстура, удаление дымки, зерно, виньетка, резкость и профили камеры не могут стать частью LUT; в списке указано, какие из них использует пресет. Файл .cube конвертируется точно.",
+      "cv-approx":"<b>Пресеты Lightroom (.xmp, .lrtemplate) конвертируются приблизительно.</b> Adobe не публикует, как работают её ползунки, поэтому NOVAX9 воссоздаёт каждую настройку по её назначению: стиль получается близким, но не точным. Чёткость, текстура, удаление дымки, зерно, виньетка, резкость и профили камеры не могут стать частью LUT; в списке указано, какие из них использует пресет. Файл .cube воссоздавать не нужно.", "cv-match-note":"<b>Совпадение цвета</b> - это оценка. Страница пропускает 4913 тестовых цветов всех оттенков и яркостей через модель того, как камера применяет LUT. На настоящей камере оно не измеряется. Число - это доля цветов, которые выходят такими же, как на компьютере, или настолько близкими, что разница видна только при сравнении рядом (CIEDE2000 не больше 2). Камера хранит каждую LUT как 729 точек, поэтому сильные стили немного теряют. Для пресета Lightroom сравнение идёт с его воссозданием в NOVAX9, а не с Lightroom.", "cv-match-bw":"Для чёрно-белых стилей оценка совпадения цвета пока не показывается.",
       "cv-dl":"Скачать",
       "cv-clear":"Очистить",
       "cv-h-next":"Затем на карте",
@@ -696,7 +700,7 @@
       "wp-bw-hsl":"Изменения цвета HSL в чёрно-белом режиме игнорируются, как и в Lightroom; используется смешение каналов B&W.",
       "cv-name":"Имя на экране",
       "cv-saveas":"Сохраняется как",
-      "cv-ok":"Готово",
+      "cv-ok":"Готово", "cv-match":"Совпадение цвета на NOVAX9: {n} % (оценка)", "cv-carried":"Приблизительно: перенесено {a} из {m} настроек пресета.",
       "cv-err":"Не конвертировано",
       "cv-zip":"Скачать все (.zip)",
       "w-non-ascii":"Буквы вне A-Z отображаются на камере как ?.",
@@ -733,7 +737,7 @@
       "cv-s17":".S5L, 17 точок",
       "cv-s33":".S5L, 33 точки",
       "cv-fmt-note":".CUB залишає вашу LUT без змін і лише задає їй ім’я. .S5L - компактний контейнер у стилі LUMIX (той самий формат, що й у Luminol на S5).",
-      "cv-approx":"<b>Пресети Lightroom (.xmp, .lrtemplate) конвертуються приблизно.</b> Adobe не публікує, як працюють її повзунки, тому NOVAX9 відтворює кожне налаштування за його призначенням: стиль виходить близьким, але не точним. Чіткість, текстура, усунення серпанку, зерно, віньєтка, різкість і профілі камери не можуть стати частиною LUT; у списку вказано, які з них використовує пресет. Файл .cube конвертується точно.",
+      "cv-approx":"<b>Пресети Lightroom (.xmp, .lrtemplate) конвертуються приблизно.</b> Adobe не публікує, як працюють її повзунки, тому NOVAX9 відтворює кожне налаштування за його призначенням: стиль виходить близьким, але не точним. Чіткість, текстура, усунення серпанку, зерно, віньєтка, різкість і профілі камери не можуть стати частиною LUT; у списку вказано, які з них використовує пресет. Файл .cube відтворювати не потрібно.", "cv-match-note":"<b>Збіг кольору</b> - це оцінка. Сторінка пропускає 4913 тестових кольорів усіх відтінків і яскравостей через модель того, як камера застосовує LUT. На справжній камері його не вимірюють. Число - це частка кольорів, які виходять такими самими, як на комп’ютері, або настільки близькими, що різницю видно лише під час порівняння поруч (CIEDE2000 не більше 2). Камера зберігає кожну LUT як 729 точок, тому сильні стилі трохи втрачають. Для пресета Lightroom порівняння йде з його відтворенням у NOVAX9, а не з Lightroom.", "cv-match-bw":"Для чорно-білих стилів оцінка збігу кольору поки не показується.",
       "cv-dl":"Завантажити",
       "cv-clear":"Очистити",
       "cv-h-next":"Далі - на карті",
@@ -765,7 +769,7 @@
       "wp-bw-hsl":"Зміни кольорів HSL у чорно-білому режимі ігноруються, як і в Lightroom; використовується чорно-біле змішування каналів.",
       "cv-name":"Назва на екрані",
       "cv-saveas":"Збережено як",
-      "cv-ok":"Готово",
+      "cv-ok":"Готово", "cv-match":"Збіг кольору на NOVAX9: {n} % (оцінка)", "cv-carried":"Приблизно: перенесено {a} з {m} налаштувань пресета.",
       "cv-err":"Не конвертовано",
       "cv-zip":"Завантажити все (.zip)",
       "w-non-ascii":"Літери поза межами A-Z камера показує як ?",
@@ -802,7 +806,7 @@
       "cv-s17":".S5L de 17 puntos",
       "cv-s33":".S5L de 33 puntos",
       "cv-fmt-note":".CUB conserva su LUT tal cual y solo ajusta su nombre. .S5L es el contenedor compacto al estilo LUMIX (el mismo formato que Luminol en la S5).",
-      "cv-approx":"<b>Los presets de Lightroom (.xmp, .lrtemplate) se convierten de forma aproximada.</b> Adobe no publica cómo funcionan sus controles deslizantes, así que NOVAX9 reconstruye cada ajuste a partir de lo que debe hacer: el look se acerca, pero no es exacto. Claridad, textura, eliminación de neblina, grano, viñeta, enfoque y perfiles de cámara no pueden convertirse en una LUT; la lista indica cuáles usa un preset. Un .cube se convierte de forma exacta.",
+      "cv-approx":"<b>Los presets de Lightroom (.xmp, .lrtemplate) se convierten de forma aproximada.</b> Adobe no publica cómo funcionan sus controles deslizantes, así que NOVAX9 reconstruye cada ajuste a partir de lo que debe hacer: el look se acerca, pero no es exacto. Claridad, textura, eliminación de neblina, grano, viñeta, enfoque y perfiles de cámara no pueden convertirse en una LUT; la lista indica cuáles usa un preset. Un .cube no necesita reconstruirse.", "cv-match-note":"La <b>fidelidad de color</b> es una estimación. La página pasa 4913 colores de prueba, de todos los tonos y niveles de brillo, por un modelo de cómo la cámara aplica una LUT. No se mide en una cámara real. La cifra es la parte de los colores que salen igual que en su equipo, o tan cerca que la diferencia solo se ve al ponerlos uno al lado del otro (CIEDE2000 de 2 o menos). La cámara guarda cada LUT como 729 puntos, así que los looks intensos pierden un poco. En un preset de Lightroom, la comparación es con su reconstrucción en NOVAX9, no con Lightroom.", "cv-match-bw":"Los looks en blanco y negro aún no muestran una estimación de fidelidad.",
       "cv-dl":"Descargar",
       "cv-clear":"Borrar",
       "cv-h-next":"Después, en la tarjeta",
@@ -834,7 +838,7 @@
       "wp-bw-hsl":"Los cambios de color HSL se ignoran en blanco y negro, como en Lightroom; se usa la mezcla B&W.",
       "cv-name":"Nombre en pantalla",
       "cv-saveas":"Guardado como",
-      "cv-ok":"Listo",
+      "cv-ok":"Listo", "cv-match":"Fidelidad de color en NOVAX9: {n} % (estimada)", "cv-carried":"Aproximado: se conservan {a} de {m} ajustes del preset.",
       "cv-err":"No convertido",
       "cv-zip":"Descargar todo (.zip)",
       "w-non-ascii":"Las letras fuera de A-Z aparecen como ? en la cámara.",
@@ -845,9 +849,11 @@
   </script>
   <script src="../assets/js/site.js?v=16"></script>
   <script type="module">
-    import { convert, crc32 } from "../assets/js/convert.js?v=2";
-    import { presetCube, isPreset } from "../assets/js/preset.js?v=1";   // Lightroom presets -> an approximate .cube
+    import { convert, crc32 } from "../assets/js/convert.js?v=3";
+    import { presetCube, isPreset } from "../assets/js/preset.js?v=2";   // Lightroom presets -> an approximate .cube
+    import { colourMatch, matchPct, showMatch, BW_POLICY } from "../assets/js/meter.js?v=1";   // the estimated colour match of each row
     const $ = (s) => document.querySelector(s);
+    if (BW_POLICY !== "hide") $("#cv-match-bw").hidden = true;   // the note's black-and-white line follows meter.js
     const T = (k) => { const L = (window.I18N && (window.I18N[window.NOVA_LANG || "en"] || window.I18N.en)) || {}; return L[k] || window.I18N.en[k] || k; };
     let fmt = "cub", items = [];                       // {file, bytes, title, res, err}
     document.querySelectorAll(".cv-opts .ostab-btn").forEach((b) => b.addEventListener("click", () => {
@@ -887,6 +893,9 @@
           let bytes = it.bytes, name = it.file.name;
           if (isPreset(name)) { it.preset = it.preset || presetCube(it.bytes, name); bytes = it.preset.cube; name = it.preset.title + ".cube"; }
           it.res = convert(bytes, name, { ...opt, title: it.title, used }); it.err = null; if (it.title === null) it.title = it.res.title;
+          it.mt = it.mt || {};                         // the colour match per output format (a new name keeps it)
+          if (!(fmt in it.mt)) { try { it.mt[fmt] = colourMatch(it.res.cube, fmt, it.preset ? it.preset.fn : null, it.res.ycc); } catch (e) { it.mt[fmt] = null; } }
+          it.res.cube = it.res.ycc = null;             // the parsed LUT is not kept
         }
         catch (e) { it.res = null; it.err = e.message || String(e); }
       }
@@ -901,6 +910,13 @@
       }).filter(Boolean).join(" ");
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    function matchHtml(it) {                          // the estimated colour match: a line and a bar, or nothing (no result; B&W per BW_POLICY)
+      const m = it.res && it.mt ? it.mt[fmt] : null, c = it.preset && it.preset.count;
+      if (!showMatch(m)) return "";
+      const pct = matchPct(m), line = T("cv-match").replace("{n}", pct), sep = /[\u3000-\u9fff\uff00-\uffef]$/.test(line) ? "" : " ";   // CJK: no typed space
+      return '<div class="msg">' + line + (c && c.total ? sep + '<span class="small" style="color:var(--muted)">' + T("cv-carried").replace("{a}", c.applied).replace("{m}", c.total) + "</span>" : "") +
+        '</div><div class="meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
+    }
     function draw() {
       const list = $("#cv-list"); list.innerHTML = "";
       items.forEach((it, i) => {
@@ -909,6 +925,7 @@
         row.innerHTML = '<div class="src">' + esc(it.file.name) + '</div>' +
           '<label><span class="small" style="color:var(--muted)">' + T("cv-name") + '</span><input type="text" maxlength="60" value="' + esc(it.title || "") + '"' + (it.err ? " disabled" : "") + '></label>' +
           '<div><span class="small" style="color:var(--muted)">' + T("cv-saveas") + '</span><div class="out">' + (it.res ? esc(it.res.name) : "-") + '</div></div>' +
+          matchHtml(it) +
           '<div class="msg ' + (it.err ? "err" : warn ? "warn" : "") + '">' + (it.err ? T("cv-err") + ": " + errText(it.err) : warn ? esc(warn) : T("cv-ok")) + '</div>';
         const inp = row.querySelector("input");
         inp.addEventListener("change", () => { it.title = inp.value; run(); });

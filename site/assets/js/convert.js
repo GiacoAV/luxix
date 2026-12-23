@@ -165,7 +165,7 @@ export function readCube(bytes) {                              /* = cube2gx3.rea
 }
 
 /* ---------------------------------------------------------------- samplers ---------------------------------------- */
-function applyCube(cube, r01, g01, b01, out) {                  /* = cube2gx3.apply_cube (trilinear), out[3] 0..1 */
+export function applyCube(cube, r01, g01, b01, out) {           /* = cube2gx3.apply_cube (trilinear), out[3] 0..1; meter.js uses it too */
   const n = cube.n, d = cube.data, x = [r01, g01, b01], i0 = [0, 0, 0], f = [0, 0, 0];
   for (let c = 0; c < 3; c++) {
     let v = (x[c] - cube.dmin[c]) / (cube.dmax[c] - cube.dmin[c]);
@@ -306,15 +306,17 @@ export function retitleCube(raw, title) {                      /* = s5l.py retit
 }
 
 /* ---------------------------------------------------------------- the converter ------------------------------------ */
-export function checkCub(bytes, meta) {                        /* = s5l.py check_cub */
+export function checkCub(bytes, meta) {                        /* = s5l.py check_cub; returns the parsed cube */
   if (meta.size > CUB_MAX_BYTES) throw new ConvertError(meta.size + " bytes is over the 2 MiB camera limit");
   if (meta.oneD) throw new ConvertError("1D LUTs are not supported");
   if (meta.n === null) throw new ConvertError("no LUT_3D_SIZE line");
   if (!(meta.n >= 2 && meta.n <= CUB_MAX_N)) throw new ConvertError(meta.n + "-point LUT - use 33 points or bake it to S5L");
-  readCube(bytes);
+  return readCube(bytes);
 }
 /* convert(bytes, fileName, {format: "cub" | "s5l", size: 17 | 33, clip: false, title: optional full name, used: Set})
- * -> {name: "TEALFLAT.CUB", bytes, title, n, style, warnings[]} */
+ * -> {name: "TEALFLAT.CUB", bytes, title, n, style, warnings[], cube, ycc}
+ *    cube = the parsed source (readCube), ycc = the S5L's own table (null for .CUB): meter.js reads both, so nothing
+ *    is parsed or built twice */
 export function convert(bytes, fileName, opt = {}) {
   const format = opt.format || "cub", used = opt.used || new Set();
   const meta = cubeMeta(bytes);
@@ -322,17 +324,18 @@ export function convert(bytes, fileName, opt = {}) {
   const warnings = [];
   if (/[^\x20-\x7e]/.test(title)) warnings.push("non-ascii");                 /* the camera shows these as '?' */
   if (utf8(title).length > 23) warnings.push("long-title");                     /* cut to 23 bytes on the camera */
-  let out, ext;
+  let out, ext, cube, ycc = null;
   if (format === "cub") {
-    checkCub(bytes, meta);
+    cube = checkCub(bytes, meta);
     out = title !== (meta.title || "").trim() ? retitleCube(bytes, title) : bytes;
     ext = ".CUB";
     if (cubeMeta(out.subarray(0, 512)).title !== title.replace(/"/g, "'")) warnings.push("title-not-in-first-512");
   } else {
     if (meta.oneD) throw new ConvertError("1D / shaper LUTs are not supported");
-    const n = opt.size === 33 ? 33 : 17, cube = readCube(bytes);
-    out = pack(buildYccTable(cube, n, !!opt.clip), buildLvBlock(cube, !!opt.clip), title, meta.style, n);
+    const n = opt.size === 33 ? 33 : 17;
+    cube = readCube(bytes); ycc = buildYccTable(cube, n, !!opt.clip);
+    out = pack(ycc, buildLvBlock(cube, !!opt.clip), title, meta.style, n);
     ext = ".S5L";
   }
-  return { name: name83(title, used) + ext, bytes: out, title, n: meta.n, style: meta.style, warnings };
+  return { name: name83(title, used) + ext, bytes: out, title, n: meta.n, style: meta.style, warnings, cube, ycc };
 }

@@ -4,10 +4,25 @@ Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
 <https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-23
 
 **Current versions:** latest **0.3.1** (released 19 Dec 2026); stable **0.2.3** (the rollback). The one-time firmware
 stays in the 0.1.0 release.
+
+## LUT converter: colour match (2026-12-23)
+- Each converted row shows "Colour match on NOVAX9: N% (estimated)" and a thin bar (`assets/js/meter.js`, new; two
+  page-local CSS rules `.cv-row .meter`; the bar is aria-hidden, the number is in the text). The number: 4,913 test
+  colours (the 17x17x17 sRGB grid) go through NOVAX9's model of how the camera applies a LUT; it is the share within
+  CIEDE2000 2 of the file on a computer, a whole percent, 100 only when every colour passes. It follows the format
+  buttons (.CUB / .S5L) and is worked out once per file and format (a new name keeps it). The note after the preset
+  paragraph says it is an estimate, not measured on a camera.
+- Presets: the same number against the converter's own model, plus "Approximate: N of M preset settings carried over."
+- Black-and-white looks (grey output) show no bar and no number (`BW_POLICY = "hide"` in meter.js); the note says
+  "Black-and-white looks show no match estimate yet." A row that fails to convert shows no bar either.
+- Copy: the site no longer says a .cube is converted "exactly" (converter note, FAQ, home-page footnote, README), in
+  every language.
+- `tools/novalut/test_convert.mjs` checks meter.js against `expect_meter` in `vectors.json.gz` (the same table bytes
+  and colour count, statistics within 1e-9) and the settings count against `expect_count`.
 
 ## Christmas theme, landing page only (2026-12-20)
 - The theme CSS lives in `site/assets/css/site.css` (the `CHRISTMAS THEME` block, site.css v=25). The landing page turns it
@@ -87,7 +102,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 | `faq.html` | 28 public-safe Q&A (every language) with `FAQPage` structured data generated from them | Live |
 | `changelog.html` | Every release and what changed (0.3.1 Latest, 0.2.3 Stable) | Live |
 | `pages/guide.html` | The user guide, screen by screen | Live |
-| `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser) | Live |
+| `pages/convert.html` | LUT converter (.cube to 8.3-named .CUB / .S5L, in the browser, with an estimated colour match) | Live |
 | `pages/gallery.html` | Real GX9 photos, straight out of camera | Live |
 | `pages/limitations.html` | Known issues, with status and fixed-in version | Live |
 | `pages/safety.html` | Safety and anti-brick, incl. "How NOVAX9 protects your camera", Your way back, How we build and test | Live |

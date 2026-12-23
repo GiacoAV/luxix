@@ -55,6 +55,14 @@ NOVA stays the project for the GX80 / GX85 / GX7 Mark II; NOVAX9 is for the GX9 
 The two latest updates. Everything before them - every release and what changed - is in the
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) (and the [known issues](https://hoangphi01.github.io/novax9/pages/limitations.html)).
 
+- **2026-12-23 - the site in plain words, and an estimated colour match in the LUT converter.** Every page of the
+  [site](https://hoangphi01.github.io/novax9/) was rewritten in shorter, plainer sentences, in all ten languages, and
+  [Get Started](https://hoangphi01.github.io/novax9/get-started.html) now opens with the stock GX9 next to the same
+  camera with NOVAX9. Each file the
+  [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) prepares now shows "Colour match on NOVAX9":
+  the share of 4,913 test colours that come out on the camera within a difference you would only see side by side.
+  It is worked out on a model of how the camera applies a LUT, not measured on a camera. Lightroom presets also show
+  how many of their settings carry over.
 - **2026-12-19 - [0.3.1 released](https://github.com/hoangphi01/novax9/releases/tag/v0.3.1): look closer at every film,
   fine-tune it, and a colour wheel for every look.** Press PLAY on a film for its DETAIL screen (tone curve against
   Standard, 24 colour patches before and after, grain / colour / punch / warmth). PLAY again for FINE-TUNE: Strength,
@@ -64,12 +72,6 @@ The two latest updates. Everything before them - every release and what changed 
   wheel from -5 to +5, one rule for the dials, HOME on two pages (SETTINGS on page 2, About NOVAX9 inside it), bigger
   list text, and NOVAX9 stays out of the way with HDMI connected. Card-only; **0.2.3 stays the stable version**. See
   the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
-- **2026-12-18 - the site in five languages, and Lightroom presets in the converter.** The site now reads in English,
-  German, Vietnamese, Japanese and Simplified Chinese; the Japanese and Chinese camera terms follow Panasonic's own manuals. The
-  [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) also takes Lightroom presets (`.xmp`,
-  `.lrtemplate`) - converted approximately, because Adobe does not publish how its sliders work; a `.cube` converts
-  exactly. The install guide and FAQ gained the service-menu step (MENU/SET opens ROM BACKUP), the capital `GX9F.TXT`
-  rule, and "delete the firmware file after the flash".
 
 ## Running on a real GX9
 
