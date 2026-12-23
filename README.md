@@ -4,7 +4,7 @@
 
 <h3 align="center">The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9: film looks, Real-Time LUTs and a film menu, live in the viewfinder</h3>
 
-<p align="center"><b>[PUBLIC VERSION]</b> · landing page: <a href="https://hoangphi01.github.io/novax9/">hoangphi01.github.io/novax9</a></p>
+<p align="center"><b>[PUBLIC VERSION]</b> · landing page: <a href="https://hoangphi01.github.io/luxix/">hoangphi01.github.io/luxix</a></p>
 
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
@@ -31,7 +31,7 @@
 > flashes the firmware once (see the install guide). **0.2.3 stays the stable version** - if 0.3.1 gives you trouble,
 > come back to it.
 > **[Download 0.3.1 from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.3.1)** and follow the
-> **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
+> **[install guide](https://hoangphi01.github.io/luxix/install.html)**. This repo is the public landing site plus the
 > released binaries and the one-time unlock tool. NOVAX9 will be fully open-sourced; it opens up in stages for
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
 > more follows with each release.
@@ -52,20 +52,20 @@ different firmware, and almost everything that makes NOVAX9 work on it was writt
   recipes, favorites and the quick switch.
 - **Your own looks:** custom LUTs (`.CUB` / `.S5L`), the in-browser LUT converter and Lightroom presets.
 - **Safety:** minimal-diff builds, a key-free flash-safety verifier and recovery that never depends on NOVAX9
-  ([safety](https://hoangphi01.github.io/novax9/pages/safety.html)).
+  ([safety](https://hoangphi01.github.io/luxix/pages/safety.html)).
 
 NOVA stays the project for the GX80 / GX85 / GX7 Mark II; NOVAX9 is for the GX9 only.
 
 ## What's new
 
 The two latest updates. Everything before them - every release and what changed - is in the
-[Changelog](https://hoangphi01.github.io/novax9/changelog.html) (and the [known issues](https://hoangphi01.github.io/novax9/pages/limitations.html)).
+[Changelog](https://hoangphi01.github.io/luxix/changelog.html) (and the [known issues](https://hoangphi01.github.io/luxix/pages/limitations.html)).
 
 - **2026-12-23 - the site in plain words, and an estimated colour match in the LUT converter.** Every page of the
-  [site](https://hoangphi01.github.io/novax9/) was rewritten in shorter, plainer sentences, in all ten languages, and
-  [Get Started](https://hoangphi01.github.io/novax9/get-started.html) now opens with the stock GX9 next to the same
+  [site](https://hoangphi01.github.io/luxix/) was rewritten in shorter, plainer sentences, in all ten languages, and
+  [Get Started](https://hoangphi01.github.io/luxix/get-started.html) now opens with the stock GX9 next to the same
   camera with NOVAX9. Each file the
-  [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) prepares now shows "Colour match on NOVAX9":
+  [LUT converter](https://hoangphi01.github.io/luxix/pages/convert.html) prepares now shows "Colour match on NOVAX9":
   the share of 4,913 test colours that come out on the camera within a difference you would only see side by side.
   It is worked out on a model of how the camera applies a LUT, not measured on a camera. Lightroom presets also show
   how many of their settings carry over. Black-and-white looks, plain or toned (sepia, for example), show no number
@@ -78,7 +78,7 @@ The two latest updates. Everything before them - every release and what changed 
   opens a short description of a film, setting or row (film descriptions are no longer cut short). Also: a recipe
   wheel from -5 to +5, one rule for the dials, HOME on two pages (SETTINGS on page 2, About NOVAX9 inside it), bigger
   list text, and NOVAX9 stays out of the way with HDMI connected. Card-only; **0.2.3 stays the stable version**. See
-  the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
+  the [changelog](https://hoangphi01.github.io/luxix/changelog.html).
 
 ## Running on a real GX9
 
@@ -200,7 +200,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
    **[0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)**, and the latest card files `GX9LDR.BIN` +
    `NOVALUTS.BIN` from **[0.3.1, the latest](https://github.com/hoangphi01/novax9/releases/tag/v0.3.1)**, or **[0.2.3, the stable version](https://github.com/hoangphi01/novax9/releases/tag/v0.2.3)**
    to roll back (each release has its own `SHA256SUMS`). Already installed? Just replace `GX9LDR.BIN` - no re-flash.
-2. Read the **[install guide](https://hoangphi01.github.io/novax9/install.html)** fully, then:
+2. Read the **[install guide](https://hoangphi01.github.io/luxix/install.html)** fully, then:
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
 3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.
    Card out = stock, any time.
@@ -244,11 +244,11 @@ Real-Time LUTs and extra video/exposure tools), and built on public GX9 research
 The GX9 runs the same Panasonic firmware code base as the GX80 (same RTOS, same display stack, same Photo Style
 menu), which is what made NOVAX9 feasible.
 
-- **Landing page:** [hoangphi01.github.io/novax9](https://hoangphi01.github.io/novax9/)
-- **Get Started:** [get-started.html](https://hoangphi01.github.io/novax9/get-started.html) - what NOVAX9 adds to a stock GX9, what you need, and the install in 6 steps.
-- **Install:** [install.html](https://hoangphi01.github.io/novax9/install.html) - the full step-by-step install.
-- **About the project:** [documentation.html](https://hoangphi01.github.io/novax9/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, why the GX9 is harder, the licence.
-- **FAQ:** [faq.html](https://hoangphi01.github.io/novax9/faq.html) - common questions from GX9 owners.
+- **Landing page:** [hoangphi01.github.io/luxix](https://hoangphi01.github.io/luxix/)
+- **Get Started:** [get-started.html](https://hoangphi01.github.io/luxix/get-started.html) - what NOVAX9 adds to a stock GX9, what you need, and the install in 6 steps.
+- **Install:** [install.html](https://hoangphi01.github.io/luxix/install.html) - the full step-by-step install.
+- **About the project:** [documentation.html](https://hoangphi01.github.io/luxix/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, why the GX9 is harder, the licence.
+- **FAQ:** [faq.html](https://hoangphi01.github.io/luxix/faq.html) - common questions from GX9 owners.
 - NOVAX9 opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so more source and notes land with each release, once the path is proven safe to share.
 
 ## Why the GX9 is harder than the GX80
@@ -268,7 +268,7 @@ on-camera steps instead of a one-click tool:
   leave a black screen with no USB, so every step is proven in a simulator before it ever touches a real camera.
 - **GPU display, and no GX9 mod to start from** - the menu and film overlay are composited on the GPU across several CPU
   cores, so drawing safely over live view is far trickier than on the GX80 - and unlike the GX80, the GX9 had no
-  existing mod to start from: NOVAX9 is built on [NOVA's ideas and the community's GX9 research](https://hoangphi01.github.io/novax9/pages/tribute.html).
+  existing mod to start from: NOVAX9 is built on [NOVA's ideas and the community's GX9 research](https://hoangphi01.github.io/luxix/pages/tribute.html).
 
 The safe install path is hardened and proven first; more of the project opens up with each release - the goal is to
 share it freely, without putting anyone's camera at risk.

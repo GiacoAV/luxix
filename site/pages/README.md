@@ -28,7 +28,7 @@ instead, where it has no published URL yet and nothing breaks.
    `index, follow`, add it to `PAGES` (the build writes it into the sitemap in every language), and link it from
    the nav or a parent page.
 
-The served URL is the path: `pages/<name>.html` -> `https://hoangphi01.github.io/novax9/pages/<name>.html`.
+The served URL is the path: `pages/<name>.html` -> `https://hoangphi01.github.io/luxix/pages/<name>.html`.
 
 ## Where different kinds of content go
 

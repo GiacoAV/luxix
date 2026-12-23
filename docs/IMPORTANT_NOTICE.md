@@ -13,7 +13,7 @@ NOVAX9 opens up in stages, because the GX9 is far riskier to modify than the GX8
 field notes - the low-risk, hands-on findings that help owners and other researchers - shared as the project
 goes. Deeper reverse-engineering internals stay private for now, for safety. More follows with each release.
 
-> Install steps are in the [install guide](https://hoangphi01.github.io/novax9/install.html). Full battery; never
+> Install steps are in the [install guide](https://hoangphi01.github.io/luxix/install.html). Full battery; never
 > interrupt a firmware flash.
 
 > [!CAUTION]

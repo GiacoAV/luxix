@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you for taking the time to report this. NOVAX9 is for the Panasonic LUMIX **GX9 only** (sold in Japan as the DC-GX7MK3).
-        Before you start: check the [FAQ](https://hoangphi01.github.io/novax9/faq.html) and the [known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
+        Before you start: check the [FAQ](https://hoangphi01.github.io/luxix/faq.html) and the [known issues](https://hoangphi01.github.io/luxix/pages/limitations.html).
         Ideas and feature requests go to [Discussions - Ideas](https://github.com/hoangphi01/novax9/discussions/categories/ideas), so issues stay for problems.
 
         **If the camera restarts in a loop or clicks from inside:** take the battery and the SD card out together now, wait about 20 seconds, then put only the battery back. Then report.

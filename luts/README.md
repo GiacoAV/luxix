@@ -9,7 +9,7 @@ also work in desktop editors (Lightroom, Capture One, DaVinci Resolve, Premiere)
 **Load a set on your GX9 (0.3.0 and later):**
 1. Make a folder called `CUSTLUTS` at the root of the SD card (FAT32), next to `GX9LDR.BIN`.
 
-   The easiest way to prepare a set: the [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html) gives
+   The easiest way to prepare a set: the [LUT converter](https://hoangphi01.github.io/luxix/pages/convert.html) gives
    each file an 8-letter name and sets its full title, in your browser (nothing is uploaded). The same tool runs on
    the command line as [`tools/novalut/s5l.py`](../tools/novalut/).
 2. Copy the `.cube` files you want into it and **rename each one to at most 8 letters or digits with the ending
@@ -19,7 +19,7 @@ also work in desktop editors (Lightroom, Capture One, DaVinci Resolve, Premiere)
 4. Put the card back and open **HOME -> CUSTOM LUTS**. Each look shows the `TITLE` line from inside its file (for
    example "Leica Classic Color"; a long title is shortened to fit), so the author's name for the look stays.
 
-The full rules are in the [install guide](https://hoangphi01.github.io/novax9/install.html#custom-luts).
+The full rules are in the [install guide](https://hoangphi01.github.io/luxix/install.html#custom-luts).
 
 ## The sets
 

@@ -9,7 +9,7 @@ please discuss it there, not here.
 
 See also: the [field notes](IMPORTANT_NOTICE.md) (lessons and hazards), the [address map](GX9-MAPPING.md) (published
 addresses), the [developer guide](DEVELOPER.md), and
-[how to contribute](https://hoangphi01.github.io/novax9/pages/contribute.html).
+[how to contribute](https://hoangphi01.github.io/luxix/pages/contribute.html).
 
 ## Anyone with a GX9 can help (no RE needed)
 
@@ -54,7 +54,7 @@ addresses), the [developer guide](DEVELOPER.md), and
   a record.
 - **Quick presses can be missed while the menu redraws.** Improving, not gone.
 - **Custom LUTs from the card - done in 0.3.0.** Up to 16 `.S5L` + 16 `.CUB` files load from `A:\CUSTLUTS` (names of
-  at most 8 letters; see the [install guide](https://hoangphi01.github.io/novax9/install.html#custom-luts)). Kept here
+  at most 8 letters; see the [install guide](https://hoangphi01.github.io/luxix/install.html#custom-luts)). Kept here
   as a record.
 - **Save fine-tune values, favorites, recipes and settings to the card.** In 0.3.1 they live in memory only: kept over the power
   switch, cleared when the battery comes out. Writing to the card is the riskiest thing a mod can do, so it gets its
@@ -74,4 +74,4 @@ lenses ([#9](https://github.com/hoangphi01/novax9/issues/9)), and the camera-men
 
 - Read the [field notes](IMPORTANT_NOTICE.md) and the [developer map](DEVELOPER.md) first.
 - Develop offline, and keep card-out as your recovery.
-- See [Contribute](https://hoangphi01.github.io/novax9/pages/contribute.html) for how to send work back.
+- See [Contribute](https://hoangphi01.github.io/luxix/pages/contribute.html) for how to send work back.

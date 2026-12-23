@@ -4,7 +4,7 @@
 > LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
 
 Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
-<https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the release materials.
+<https://hoangphi01.github.io/luxix/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
 
 **Last updated:** 2026-12-23

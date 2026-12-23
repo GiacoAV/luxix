@@ -1,6 +1,6 @@
 # tools/novalut - make custom LUT files for NOVAX9, and check the converter
 
-The Python tool behind the [LUT converter](https://hoangphi01.github.io/novax9/pages/convert.html), plus the golden
+The Python tool behind the [LUT converter](https://hoangphi01.github.io/luxix/pages/convert.html), plus the golden
 vectors that keep the two in step. GX9 only (model MC282, NOVAX9 0.3.0 or later).
 
 | File | What it is |
@@ -43,7 +43,7 @@ python3 s5l.py info LEICASTA.S5L
 The name comes from the LUT's `TITLE` line ("Leica Standard" -> `LEICASTA`), else from the file name; `MAP.TXT` in
 the output folder lists which file came from which `.cube`.
 
-The card rules are in the [install guide](https://hoangphi01.github.io/novax9/install.html#custom-luts): up to 16
+The card rules are in the [install guide](https://hoangphi01.github.io/luxix/install.html#custom-luts): up to 16
 `.S5L` and 16 `.CUB` in `A:\CUSTLUTS`, 8.3 names, `.CUB` 2 to 33 points and at most 2 MiB.
 
 ## Check

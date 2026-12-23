@@ -29,7 +29,7 @@ editor if you want them.
 Usable now in Lightroom / Capture One / DaVinci / Premiere. **Not tested
 in-camera** — the GX9 cannot load user `.cube` files on NOVAX9 0.2.0 yet.
 
-> Maintainer note (2026-12-17): since NOVAX9 0.3.0 these load in-camera through CUSTOM LUTS - rename to an 8.3 `.CUB` name (see [../../README.md](../../README.md) and the LUT converter at https://hoangphi01.github.io/novax9/pages/convert.html).
+> Maintainer note (2026-12-17): since NOVAX9 0.3.0 these load in-camera through CUSTOM LUTS - rename to an 8.3 `.CUB` name (see [../../README.md](../../README.md) and the LUT converter at https://hoangphi01.github.io/luxix/pages/convert.html).
 
 ## Regenerate
 

@@ -32,4 +32,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://hoangphi01.github.io/novax9/sitemap.xml
+Sitemap: https://hoangphi01.github.io/luxix/sitemap.xml

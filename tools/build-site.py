@@ -64,7 +64,7 @@ SITEMAP_META = {"index.html": ("weekly", "1.0"), "get-started.html": ("weekly", 
                 "pages/tribute.html": ("monthly", "0.6"), "pages/christmas.html": ("monthly", "0.5"),
                 "pages/theme.html": ("monthly", "0.6"), "pages/theme/dark_night.html": ("monthly", "0.5"),
                 "pages/theme/strawberry_dark.html": ("monthly", "0.5"), "pages/theme/strawberry_light.html": ("monthly", "0.5")}
-SITE_URL = "https://hoangphi01.github.io/novax9/"
+SITE_URL = "https://hoangphi01.github.io/luxix/"
 
 LANGS = [  # order = the menu order (English first, then by the language's own name as Fotollection does)
     {"code": "en", "tag": "en", "dir": "", "og": "en_US", "name": "English"},
@@ -593,7 +593,7 @@ def render(page, src, lang, dicts, foot, footer_tpl, built_langs, problems):
 # per build (GITHUB_TOKEN in Actions; anonymous works too). Shown under Get started as "N downloads", nothing else
 # (owner). No answer -> the count is left out, the build does not fail. Since 2026-12-21 this baked number is only the
 # fallback: an inline script on the home page re-reads the same sum in the visitor's browser and swaps it in (owner).
-DL_REPO = "hoangphi01/novax9"
+DL_REPO = "hoangphi01/luxix"
 DL_SEP = {"en": ",", "de": ".", "es": ".", "fr": "\u202f", "it": ".", "vi": ".", "ru": "\u202f", "uk": "\u202f", "ja": ",", "zh": ","}
 _dl = []
 
