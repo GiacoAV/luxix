@@ -372,7 +372,7 @@ def _update_map(out_dir, rows):
                 old[k] = v
     old.update(rows)
     with open(path, 'w') as f:
-        f.write('# NOVAX9 CUSTLUTS map: card file <TAB> source / title (written by s5l.py; the camera does not read it)\n')
+        f.write('# LUXIX CUSTLUTS map: card file <TAB> source / title (written by s5l.py; the camera does not read it)\n')
         for k in sorted(old):
             f.write('%s\t%s\n' % (k, old[k]))
 

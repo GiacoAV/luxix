@@ -516,7 +516,7 @@ export function presetCube(bytes, fileName, n = CUBE_N) {       /* = lr.preset_c
   const fn = buildModel(settings);
   let title = name || fileName.replace(/\\/g, "/").split("/").pop().replace(/\.(xmp|lrtemplate)$/i, "");
   title = title.replace(/"/g, "'").replace(/[\r\n]/g, " ").trim() || "Preset";
-  const lines = [`TITLE "${title}"`, "# approximate: a Lightroom preset modelled by NOVAX9 (Adobe slider maths unpublished)", `LUT_3D_SIZE ${n}`];
+  const lines = [`TITLE "${title}"`, "# approximate: a Lightroom preset modelled by LUXIX (Adobe slider maths unpublished)", `LUT_3D_SIZE ${n}`];
   for (let bi = 0; bi < n; bi++) for (let gi = 0; gi < n; gi++) for (let ri = 0; ri < n; ri++) {
     const o = fn([ri / (n - 1), gi / (n - 1), bi / (n - 1)]);
     lines.push(`${o[0].toFixed(6)} ${o[1].toFixed(6)} ${o[2].toFixed(6)}`);

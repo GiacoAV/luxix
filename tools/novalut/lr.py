@@ -795,7 +795,7 @@ def preset_cube(raw, file_name, n=CUBE_N):
     b, g, r = np.meshgrid(k, k, k, indexing='ij')                    # r fastest, then g, then b (the .cube order)
     rgb = np.stack([r.ravel(), g.ravel(), b.ravel()], -1)
     out = np.clip(fn(rgb), 0, 1)
-    lines = ['TITLE "%s"' % title, '# approximate: a Lightroom preset modelled by NOVAX9 (Adobe slider maths unpublished)',
+    lines = ['TITLE "%s"' % title, '# approximate: a Lightroom preset modelled by LUXIX (Adobe slider maths unpublished)',
              'LUT_3D_SIZE %d' % n]
     lines += ['%.6f %.6f %.6f' % tuple(v) for v in out]
     return ('\n'.join(lines) + '\n').encode('utf-8'), title, warning_codes(settings)
