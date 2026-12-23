@@ -1,5 +1,8 @@
 # Safe rules
 
+> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+
 The rules that keep this repository and its live site healthy. Follow them for every change. GX9 only
 (model MC282). For firmware and service-mode risk, read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) first.
 

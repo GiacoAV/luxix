@@ -1,5 +1,8 @@
 # WEB_STATUS - NOVAX9 public landing site
 
+> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+
 Living tracker for the public site (`github.com/hoangphi01/novax9`, served at
 <https://hoangphi01.github.io/novax9/>). This is the PUBLIC repo: the landing site + the release materials.
 No reverse-engineering addresses, loader/payload internals or keys live here. When in doubt, leave it out.
@@ -156,7 +159,7 @@ Pre-publish checklist [historical, 0.3.0 - all done]:
 - **Performance (2026-12-19)**: the sticky header has no `backdrop-filter` (97 % opaque bar instead; 94 % let scrolling text show through); fonts the first
   screen needs are preloaded and Lucide icons are drawn at build time (`tools/build-site.py`); the tour's `.cam-shadow`
   moves by `transform`, not `bottom`; Gallery / home real-hardware photos have 720 px webp + `srcset`.
-- **Structure**: media under `site/assets/img/` (`banner.png`, favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
+- **Structure**: media under `site/assets/img/` (`banner.png`, `banner-luxix.png` (the README banner), favicons, `v030/` home-page screens, `v030/stage/` the tour camera, `gallery/`, `shots/`)
   and `demo/` (real GX9 photos); shared CSS/JS under `assets/css` + `assets/js` (Lucide icons self-hosted in
   `assets/js/icons.js`).
 - **"Why the GX9 is harder" explainer** (About the project `documentation.html#harder`, mirrored in README): the concrete GX80-vs-GX9 difference

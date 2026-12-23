@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="NOVAX9 - Custom Firmware for LUMIX GX9" src="site/assets/img/banner.png" width="820">
+  <img alt="LuxIX - The First Custom Firmware for Panasonic LUMIX GX9" src="site/assets/img/banner-luxix.png" width="820">
 </p>
 
 <h3 align="center">The <b>FIRST</b> working custom firmware for the Panasonic LUMIX GX9: film looks, Real-Time LUTs and a film menu, live in the viewfinder</h3>
@@ -17,6 +17,12 @@
 </p>
 
 ---
+
+> [!NOTE]
+> **From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on LUMIX: its
+> own interface and bespoke features.** Releases v0.1.0 to 0.3.1 keep the name NOVAX9; from 0.3.2 they are LUXIX
+> (LUXIX 0.3.2). This README and the docs keep the name NOVAX9 as written. Still for the GX9 / GX7 Mark III (MC282)
+> only.
 
 > **NOVAX9 0.3.1 is out** - look closer at every film, fine-tune it, and a colour wheel for every look: a film DETAIL
 > screen, FINE-TUNE (strength, contrast, highlight, shadow, saturation, and a 12-hue wheel on page 2), fine-tune

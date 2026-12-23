@@ -1,5 +1,8 @@
 # Scope - what NOVAX9 is, and what it takes on
 
+> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+
 NOVAX9 brings film looks to the Panasonic LUMIX **GX9** (DC-GX9, sold in Japan as the DC-GX7MK3, model MC282): live
 in the viewfinder and on the rear screen, and in every saved JPEG. It is free, open, and built to stay reversible -
 take the SD card out and the camera is a stock GX9 again. This page says what fits that aim and what does not, so ideas

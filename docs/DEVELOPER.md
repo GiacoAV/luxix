@@ -1,5 +1,8 @@
 # Developer guide
 
+> **Name:** From 2026-12-23 the project is renamed LUXIX (written LuxIX on the web), with a direction focused on
+> LUMIX: its own interface and bespoke features. This document keeps the name NOVAX9 as written.
+
 A developer's map of NOVAX9: how it is built, what is public today, and where you can help. GX9 only
 (model MC282). Please read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) and the contributor-safety rules in
 [SAFE_RULE.md](SAFE_RULE.md#5-for-contributors-and-testers-keep-your-camera---and-others-safe) first - firmware
