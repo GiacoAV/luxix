@@ -350,6 +350,14 @@ NOVAX9 is free and always will be. If it brought your GX9 back to life, a
 The checkout page shows **Fotollection**: that is the maintainer's other project ([fotollection.org](https://fotollection.org)), same maker.
 A star, a test report or a shared photo helps just as much.
 
+## From NOVAX9 to LUXIX
+
+NOVAX9 took its name from NOVA, the GX80 project that inspired it, and many people read it as a port of NOVA. It is
+not one: it is inspired by NOVA and built on community GX9 research, for a camera NOVA does not run on. From
+2026-12-23 the project is LUXIX, with a direction focused on LUMIX: its own interface and bespoke features. Lux is
+light and the first letters of LUMIX; IX is the 9 of the GX9 and the end of LUMIX. Releases v0.1.0 to 0.3.1 keep the
+name NOVAX9; LUXIX starts at 0.3.2. NOVA stays the inspiration and keeps its credit below.
+
 ## Credits and licence
 
 - **Design, NOVAX9 and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** - the NOVAX9 interface
