@@ -86,6 +86,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | `code/emu/sim_check.py` | Pure-Python offline invariant check (the capture-path freeze). |
 | `code/verify/` | **Key-free flash-safety verifier**: `verify_flash_safety.py` + `stock_partitions.json` - checks a `GX9__V15.bin` only changes the allowed partitions and leaves every locked one byte-identical to Panasonic stock. No content key needed. |
 | `contrib/README.md` | Where the community shares work back: one folder per handle (`contrib/<handle>/`), PR into `main`. |
+| `contrib/GiacoAV/README.md` | LUMIX LX100 II (firmware 1.1) address map compared with the GX9: loading, matched functions, screens, memory. LX100 II only, not tested on a GX9. |
 | `luts/README.md` | Community film looks as `.cube` LUT sets: one folder per handle (`luts/<handle>/<set>/`), the index table of sets, the contribution rules, and the in-camera status (loadable since 0.3.0 through `A:\CUSTLUTS`, renamed to 8.3 `.CUB`). Add a row to its table for every merged set. First set: @zctorbuildsthing (#13). |
 
 ## Shared assets + config
