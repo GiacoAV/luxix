@@ -70,7 +70,7 @@ So the hook is not the same as on the GX9. The equivalent of the GX9's `0x0407d0
 
 **LUT:** same section offset (`image + 0x14e4`), same `0xb78` size, mode 7, flags `0x07`. I hook the entry of LUT3D_PUSH, not the call site.
 
-**Cr / Cb order:** the port uses the convention of [CAPTURE-LUT-SPEC.md](../../docs/CAPTURE-LUT-SPEC.md) section 4.1 (Cr in the low six bits, Cb in the high six). LUTs work in live view, photos and video, but the red-only / blue-only / warm test of that section is still to do.
+**Cr / Cb order:** the port uses the convention of [CAPTURE-LUT-SPEC.md](../../docs/CAPTURE-LUT-SPEC.md) section 4.1 (Cr in the low six bits, Cb in the high six). Checked on the camera on 2026-12-18 with a teal-orange LUT from the card: reds go orange and blues go teal, on the monitor and in the saved JPEG.
 
 ## 3. Screens and drawing
 
